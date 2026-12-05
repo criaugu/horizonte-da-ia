@@ -2,6 +2,7 @@
   "name": "corpo-como-arquitetura",
   "version": "0.1.0",
   "private": true,
+  "license": "(MIT AND CC-BY-4.0)",
   "description": "O Horizonte da IA — um jogo de aventura em pixel art sobre como a IA funciona; dados, validação e build",
   "scripts": {
     "validate": "node scripts/validate.js",

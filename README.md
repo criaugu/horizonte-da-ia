@@ -99,3 +99,7 @@ npm run export         planilha completa dos verbetes, com a anatomia, em gaveta
 ```
 
 `historical: true` marca analogias que foram inspiração real para a técnica de IA (ex.: córtex visual → CNN), e não comparações feitas depois. `status` vai de `rascunho` a `migrado` e a `revisado`.
+
+## Licença
+
+Código sob a licença [MIT](LICENSE); conteúdo (textos dos conceitos, pixel art e imagens) sob a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). O que fica em cada uma, as exceções e como dar o crédito estão em [`LICENSE-CONTEUDO.md`](LICENSE-CONTEUDO.md).
