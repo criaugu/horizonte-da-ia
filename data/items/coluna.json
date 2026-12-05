@@ -1,0 +1,88 @@
+{
+  "id": "coluna",
+  "order": 2060,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "spine",
+    "pos": {
+      "x": 0,
+      "y": 0.62,
+      "z": -0.1
+    }
+  },
+  "bodySystem": "esqueletico",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1097/00007632-199807010-00005",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1512.03385",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2002.04745",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Coluna vertebral e medula espinhal",
+      "aka": null,
+      "desc": "Uma pilha de vértebras semelhantes, normalmente 33, com um canal no centro. Por esse canal desce a medula espinhal, um cabo nervoso contínuo que, no adulto, termina por volta da primeira ou segunda vértebra lombar; abaixo disso seguem só feixes de raízes nervosas. Em cada segmento, nervos entram trazendo sinais do corpo e saem levando comandos, mas o cabo principal segue inteiro."
+    },
+    "ai": {
+      "simple": {
+        "name": "A \"espinha\" da IA (Transformer e o canal central)",
+        "def": "O Transformer, o desenho usado em quase todas as IAs de texto de hoje, é um mesmo tipo de bloco repetido dezenas de vezes, empilhado. Um canal central atravessa a pilha inteira levando a informação de ponta a ponta. Cada bloco lê o que está no canal, calcula um pequeno ajuste e soma esse ajuste de volta, sem apagar o que já estava lá.",
+        "why": "Nos dois casos há uma pilha de peças parecidas e um canal contínuo que passa por todas. Em cada segmento algo entra e algo sai do canal (os nervos na medula, os ajustes de cada bloco no Transformer), mas o canal em si segue adiante.",
+        "gap": "A medula não chega até o fim da coluna, e os nervos de cada segmento servem a partes diferentes do corpo; no Transformer, o canal vai do primeiro ao último bloco, e qualquer bloco pode ler e escrever qualquer coisa nele. Além disso, a soma no canal é uma conta, não um cabo: nada impede um bloco de desfazer o que outro escreveu."
+      },
+      "advanced": {
+        "name": "Pilha de blocos do Transformer e residual stream (pre-norm)",
+        "def": "O Transformer dos LLMs atuais é uma pilha de N blocos de mesma forma (de dezenas a mais de cem), cada um com subcamadas de atenção e de MLP. No arranjo pre-norm, cada subcamada F atualiza o residual stream x como x + F(Norm(x)), com Norm sendo LayerNorm ou RMSNorm: lê uma versão normalizada do canal e escreve nele uma contribuição aditiva. O residual stream é, assim, o embedding de entrada somado a todas as contribuições anteriores.",
+        "why": "A repetição de um módulo semelhante com um canal comum que todos leem e no qual todos escrevem é o princípio estrutural nos dois casos: os nervos espinhais de cada segmento se conectam à medula, e cada bloco lê do residual stream e soma nele sua saída. A soma residual (He et al., 2016) mantém um caminho direto por onde sinal e gradiente atravessam muitas camadas sem se degradar, e pôr a normalização antes da subcamada (pre-norm; Xiong et al., 2020) torna estável o treino de redes profundas.",
+        "gap": "A medula é um cabo físico que termina em L1-L2 no adulto, e cada nervo espinhal serve a um território fixo do corpo; o residual stream é um vetor-soma que percorre toda a profundidade, e qualquer bloco pode ler e escrever em qualquer direção dele, inclusive cancelando contribuições anteriores. O número de vértebras é praticamente constante na espécie; a profundidade do Transformer é um hiperparâmetro que varia entre modelos."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Spine and spinal cord",
+      "aka": null,
+      "desc": "A stack of similar vertebrae, normally 33, with a canal at the center. Down this canal runs the spinal cord, a continuous nerve cable that, in adults, ends around the first or second lumbar vertebra; below that there are only bundles of nerve roots. At each segment, nerves enter bringing signals from the body and leave carrying commands, but the main cable continues unbroken."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI's \"backbone\" (Transformer and the central channel)",
+        "def": "The Transformer, the design used in nearly all of today's text AIs, is the same kind of block repeated dozens of times, stacked up. A central channel runs through the whole stack, carrying information from end to end. Each block reads what is in the channel, computes a small adjustment and adds that adjustment back, without erasing what was already there.",
+        "why": "In both cases there is a stack of similar pieces and a continuous channel running through all of them. At each segment something enters and something leaves the channel (the nerves in the spinal cord, each block's adjustments in the Transformer), but the channel itself carries on.",
+        "gap": "The spinal cord does not reach the end of the spine, and each segment's nerves serve different parts of the body; in the Transformer, the channel runs from the first to the last block, and any block can read and write anything in it. Also, the sum in the channel is arithmetic, not a cable: nothing stops one block from undoing what another wrote."
+      },
+      "advanced": {
+        "name": "Transformer block stack and residual stream (pre-norm)",
+        "def": "The Transformer in today's LLMs is a stack of N blocks of the same form (from dozens to over a hundred), each with attention and MLP sublayers. In the pre-norm arrangement, each sublayer F updates the residual stream x as x + F(Norm(x)), with Norm being LayerNorm or RMSNorm: it reads a normalized version of the channel and writes an additive contribution into it. The residual stream is thus the input embedding plus all previous contributions.",
+        "why": "Repeating a similar module with a shared channel that all of them read from and write to is the structural principle in both cases: the spinal nerves of each segment connect to the cord, and each block reads from the residual stream and adds its output to it. The residual sum (He et al., 2016) keeps a direct path through which signal and gradient cross many layers without degrading, and placing normalization before the sublayer (pre-norm; Xiong et al., 2020) makes training deep networks stable.",
+        "gap": "The spinal cord is a physical cable that ends at L1-L2 in adults, and each spinal nerve serves a fixed territory of the body; the residual stream is a running-sum vector that spans the full depth, and any block can read and write along any direction of it, including cancelling earlier contributions. The number of vertebrae is nearly constant across the species; Transformer depth is a hyperparameter that varies between models."
+      }
+    }
+  },
+  "related": [
+    "escalonamento-sinaptico",
+    "atencao-seletiva",
+    "memoria-semantica",
+    "esqueleto",
+    "tecido"
+  ]
+}

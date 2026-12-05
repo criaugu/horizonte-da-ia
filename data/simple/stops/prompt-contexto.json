@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "O modelo usa dois recursos. Os pesos são fixados no treino. O contexto é o texto da conversa, que ele relê a cada passo. Mudar o contexto não muda os pesos.",
+    "phenomenon": "Diante da linha de inferência há uma bancada com uma faixa de texto. No início, as instruções do sistema; depois, documentos, mensagens e a pergunta. Quanto mais a faixa cresce, mais lenta e cara fica cada passagem. Os trechos do meio ficam mais apagados que os das pontas. Atrás da bancada, os pesos permanecem imóveis.",
+    "intuition": "O prompt é o texto que você envia. O system prompt são instruções que quem desenvolve o produto coloca antes da conversa. Juntos, formam o contexto: tudo o que o modelo consegue consultar naquela resposta. O contexto tem um tamanho máximo, a janela de contexto. O que está nos pesos foi aprendido no treino e não muda quando você conversa.",
+    "everydayExample": "Imagine um técnico de futebol experiente que recebe uma pasta de jogadas antes da partida. A experiência dele não muda por causa da pasta. Mas a pasta orienta o que ele diz naquele dia. Se a pasta tiver 300 páginas, a leitura demora mais. É mais fácil deixar passar um detalhe no meio do que um na primeira ou na última página.",
+    "workedExample": {
+      "title": "Uma informação escondida entre 20 documentos",
+      "illustrative": true,
+      "steps": [
+        "Um assistente de busca monta o contexto. Ele junta um system prompt (“Responda só com base nos documentos”), 20 trechos e a pergunta. São cerca de 4 mil tokens. A pergunta é “Em que ano a ponte foi inaugurada?”. Cenário ilustrativo; os números do passo 2 vêm de Liu et al., 2023.",
+        "Se o trecho com a resposta é o 1º ou o 20º, o modelo tende a acertar mais. Se é o 10º, o acerto cai. Liu et al. acharam essa curva em U. Um dos modelos acertou menos com a resposta no meio do que sem documento algum (56,1%).",
+        "Dobrar o contexto para 40 trechos não dobra só o trabalho. Na atenção padrão, cada token é comparado com todos os outros. Então 2 vezes mais texto significa cerca de 4 vezes mais comparações.",
+        "Depois da resposta, abre-se uma conversa nova, sem os documentos, e repete-se a pergunta. A data da ponte não está mais disponível. Ela estava só no contexto, não nos pesos.",
+        "Na prática, funciona melhor enviar poucos trechos relevantes e pôr o mais importante no início ou no fim. Despejar tudo na janela costuma render menos."
+      ]
+    },
+    "limit": "A memória de trabalho humana guarda poucos itens e se apaga com o tempo. A janela de contexto guarda de alguns milhares a, em 2026, um milhão de tokens ou mais. Ela guarda o texto literal e não esquece com o tempo. O que passa do limite não cabe. O sistema ao redor recusa o pedido, corta as mensagens mais antigas ou as resume. A cena mostra o meio “apagado”, mas o texto do meio continua inteiro na entrada. O que piora é o uso que o modelo faz dele.",
+    "misconceptions": [
+      {
+        "myth": "Se eu conto algo ao modelo numa conversa, ele aprende e se lembra nas próximas.",
+        "fact": "O que está no contexto não altera os pesos. Lembrar entre conversas exige um sistema ao redor, como uma memória externa que devolve informações ao contexto."
+      },
+      {
+        "myth": "Quanto maior o contexto, melhor a resposta.",
+        "fact": "Mais contexto custa mais e pode piorar o resultado. A precisão tende a cair com muitos tokens e quando a informação relevante fica no meio."
+      },
+      {
+        "myth": "O system prompt é uma trava que o modelo não consegue desobedecer.",
+        "fact": "O system prompt é texto no contexto, como o resto. Ele orienta forte a resposta, mas não bloqueia nada. Por isso os produtos também usam filtros e permissões fora do modelo."
+      }
+    ],
+    "check": {
+      "question": "Uma pessoa cola um regulamento de 200 páginas na conversa e pergunta sobre um artigo que está na página 100. Cite dois motivos pelos quais a resposta pode sair pior do que se ela colasse só o artigo.",
+      "answer": "Primeiro, informação no meio de contextos longos tende a ser menos usada: é o efeito “perdido no meio”. Segundo, muitos tokens irrelevantes pioram a precisão em geral. Além disso, a resposta fica mais lenta e mais cara."
+    },
+    "glossary": [
+      {
+        "term": "Prompt",
+        "def": "O texto enviado ao modelo numa chamada: pedido, exemplos, documentos e histórico."
+      },
+      {
+        "term": "System prompt",
+        "def": "Instruções colocadas antes da conversa por quem desenvolve o produto, para orientar o comportamento."
+      },
+      {
+        "term": "Janela de contexto",
+        "def": "Quantidade máxima de tokens que o modelo processa de uma vez, somando entrada e saída."
+      },
+      {
+        "term": "Pesos",
+        "def": "Números internos ajustados no treino. Não mudam durante a conversa."
+      },
+      {
+        "term": "Perdido no meio (lost in the middle)",
+        "def": "Queda de desempenho quando a informação relevante fica no meio de um contexto longo."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The model uses two resources. The weights are fixed in training. The context is the conversation text, which it rereads at every step. Changing the context does not change the weights.",
+    "phenomenon": "In front of the inference line there is a bench with a strip of text. At the start, the system instructions; then documents, messages and the question. The more the strip grows, the slower and costlier each pass gets. The parts in the middle look dimmer than the ends. Behind the bench, the weights stay still.",
+    "intuition": "The prompt is the text you send. The system prompt is instructions that whoever builds the product places before the conversation. Together they form the context: everything the model can consult for that answer. The context has a maximum size, the context window. What is in the weights was learned in training and does not change when you chat.",
+    "everydayExample": "Imagine an experienced football coach who gets a folder of plays before the match. His experience does not change because of the folder, but the folder guides what he says that day. If the folder has 300 pages, reading takes longer. It is easier to miss a detail in the middle than one on the first or last page.",
+    "workedExample": {
+      "title": "One fact hidden among 20 documents",
+      "illustrative": true,
+      "steps": [
+        "A search assistant builds the context. It puts together a system prompt (“Answer only from the documents”), 20 passages and the question. That is about 4 thousand tokens. The question is “In what year was the bridge opened?”. Illustrative scenario; the numbers in step 2 come from Liu et al., 2023.",
+        "If the passage with the answer is the 1st or the 20th, the model tends to do better. If it is the 10th, accuracy drops. Liu et al. found this U-shaped curve. One tested model scored lower with the answer in the middle than with no documents at all (56.1%).",
+        "Doubling the context to 40 passages does not just double the work. In standard attention, each token is compared with every other token. So 2 times more text means about 4 times more comparisons.",
+        "After the answer, a new conversation starts without the documents and the question is asked again. The bridge's date is no longer available. It was only in the context, not in the weights.",
+        "In practice, it works better to send a few relevant passages and put the key one at the start or end. Pouring everything into the window usually gives less."
+      ]
+    },
+    "limit": "Human working memory holds a few items and fades over time. The context window holds from a few thousand to, in 2026, a million tokens or more. It holds the text verbatim and does not fade over time. Whatever goes past the limit does not fit. The surrounding system rejects the request, drops the oldest messages or summarizes them. The scene shows the middle “dimmed”, but the middle text is still fully present in the input. What gets worse is how the model uses it.",
+    "misconceptions": [
+      {
+        "myth": "If I tell the model something, it learns it and remembers it in later conversations.",
+        "fact": "What is in the context does not change the weights. Remembering across conversations takes a surrounding system, such as an external memory that returns information to the context."
+      },
+      {
+        "myth": "The bigger the context, the better the answer.",
+        "fact": "More context costs more and can make the result worse. Accuracy tends to drop with many tokens and when the relevant information sits in the middle."
+      },
+      {
+        "myth": "The system prompt is a lock the model cannot disobey.",
+        "fact": "The system prompt is text in the context, like the rest. It strongly guides the answer, but it blocks nothing. That is why products also use filters and permissions outside the model."
+      }
+    ],
+    "check": {
+      "question": "Someone pastes a 200-page regulation into the conversation and asks about a clause on page 100. Give two reasons why the answer may be worse than if they had pasted only that clause.",
+      "answer": "First, information in the middle of long contexts tends to be used less. This is the “lost in the middle” effect. Second, many irrelevant tokens hurt accuracy in general. On top of that, the answer becomes slower and more expensive."
+    },
+    "glossary": [
+      {
+        "term": "Prompt",
+        "def": "The text sent to the model in a call: request, examples, documents and history."
+      },
+      {
+        "term": "System prompt",
+        "def": "Instructions placed before the conversation by whoever builds the product, to guide behaviour."
+      },
+      {
+        "term": "Context window",
+        "def": "The maximum number of tokens the model processes at once, counting input and output."
+      },
+      {
+        "term": "Weights",
+        "def": "Internal numbers tuned in training. They do not change during the conversation."
+      },
+      {
+        "term": "Lost in the middle",
+        "def": "A drop in performance when the relevant information sits in the middle of a long context."
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "terms": [
+    {
+      "id": "retalho-imagem",
+      "source": "dosovitskiy-2021",
+      "pt": {
+        "term": "Retalho (patch)",
+        "match": ["retalhos", "retalho"],
+        "def": "Quadrado de tamanho fixo cortado de uma imagem, como 16 × 16 pixels. Os números de cor dele viram um vetor, que entra na sequência como entraria um token."
+      },
+      "en": {
+        "term": "Patch",
+        "match": ["patches", "image patch"],
+        "def": "A fixed-size square cut from an image, such as 16 × 16 pixels. Its colour numbers become a vector, which joins the sequence the way a token would."
+      }
+    },
+    {
+      "id": "codificador-imagem",
+      "source": "liu-2023-llava",
+      "pt": {
+        "term": "Codificador de imagem",
+        "match": ["codificador de imagem"],
+        "def": "Rede treinada que transforma uma imagem em vetores, em geral um por retalho. Num modelo de visão e linguagem, esses vetores ainda passam por uma projeção antes de se juntar aos tokens de texto."
+      },
+      "en": {
+        "term": "Image encoder",
+        "match": ["image encoder"],
+        "def": "A trained network that turns an image into vectors, usually one per patch. In a vision-language model, these vectors still go through a projection before joining the text tokens."
+      }
+    },
+    {
+      "id": "modelo-visao-linguagem",
+      "source": "liu-2023-llava",
+      "pt": {
+        "term": "Modelo de visão e linguagem",
+        "match": ["modelos de visão e linguagem", "modelo de visão e linguagem"],
+        "def": "Modelo que recebe imagem e texto na mesma sequência e gera texto a partir dos dois, como o LLaVA. A imagem entra como vetores, não como palavras."
+      },
+      "en": {
+        "term": "Vision-language model",
+        "match": ["vision-language models", "vision-language model"],
+        "def": "A model that takes image and text in the same sequence and generates text from both, such as LLaVA. The image goes in as vectors, not as words."
+      }
+    }
+  ]
+}

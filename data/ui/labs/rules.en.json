@@ -1,0 +1,288 @@
+{
+  "hzRulesTitle": "Try it: rules or examples?",
+  "hzRulesBadge": "really works, in miniature: the rules and the model (Naive Bayes, which counts words) do the real maths, here in your browser; the messages and the examples were invented for the lab",
+  "hzRulesIntro": "Twelve invented messages arrive on a phone; six are scams. There are two ways to sort them: with rules someone writes by hand (symbolic AI) or with a model that learns from examples (machine learning). Both are tested on the same messages.",
+  "hzRulesModePick": "Choose how to sort",
+  "hzRulesModeRules": "1. Hand-written rules",
+  "hzRulesModeExamples": "2. Learning from examples",
+  "hzRulesStep1": "1. The rules (switch them on and off)",
+  "hzRulesRuleDesc": "Looks for {{terms}}. In the test messages, it appears in: scams {{s}} · normal {{n}}.",
+  "hzRulesStep2": "2. How the filter decides",
+  "hzRulesHow": "It marks a message as a scam if at least one rule that is on matches. Nothing was learned: someone wrote each rule, and you can read why each message was marked.",
+  "hzRulesStep3": "3. What changes: the 12 test messages",
+  "hzRulesTestLabel": "Test messages, with the answer key and the decision",
+  "hzRulesMsg": "Message {{n}}",
+  "hzRulesTruthScam": "answer key: scam",
+  "hzRulesTruthNormal": "answer key: normal",
+  "hzRulesHitOne": "Filter: marked as a scam. Rule that matched: {{list}}.",
+  "hzRulesHitMany": "Filter: marked as a scam. Rules that matched: {{list}}.",
+  "hzRulesNoHit": "Filter: let it through. No rule that is on matches.",
+  "hzRulesOutCaught": "✓ right: scam caught",
+  "hzRulesOutMissed": "! wrong: scam got through",
+  "hzRulesOutFalse": "! wrong: false alarm",
+  "hzRulesOutPassed": "✓ right: normal message let through",
+  "hzRulesChanged": "changed",
+  "hzRulesScoreRules": "With {{on}} of {{total}} rules on, the filter caught {{caught}} of {{scams}} scams and marked {{fa}} of {{normals}} normal messages as scams.",
+  "hzRulesScoreModel": "With {{n}} examples ({{s}} scams, {{k}} normal), the model caught {{caught}} of {{scams}} scams and marked {{fa}} of {{normals}} normal messages as scams.",
+  "hzRulesModelEmpty": "With no examples, the model has learned no words: every chance stays at 50% and it lets everything through.",
+  "hzRulesOneSide": "One of the two kinds of example is missing: the model only learns the difference when it sees both scams and normal messages.",
+  "hzRulesMoved": "Messages that switched sides: {{list}}.",
+  "hzRulesNoMove": "No message switched sides.",
+  "hzRulesExStep1": "1. The training examples (tick the ones the model will see)",
+  "hzRulesExTagScam": "scam",
+  "hzRulesExTagNormal": "normal",
+  "hzRulesExCount": "The model sees {{n}} of {{total}} examples: {{s}} scams and {{k}} normal. These examples are not in the test.",
+  "hzRulesExStep2": "2. What the model learned (nobody wrote this)",
+  "hzRulesLearnedScam": "Words most typical of the training scams",
+  "hzRulesLearnedNormal": "Words most typical of the normal training messages",
+  "hzRulesLearnedRow": "“{{w}}”: {{x}} times more common (count: {{c}})",
+  "hzRulesLearnedNone": "none yet",
+  "hzRulesExHow": "For each kind (scam and normal), the model multiplies the frequencies of the words it has seen and compares the two results; the % is the model's estimate, not a guarantee. It marks a message as a scam when the chance is above 50%. Words that never appeared in the examples are ignored. This model, Naive Bayes, is just one way of learning from examples; the decision tree is another.",
+  "hzRulesExStep3": "3. What changes: the same 12 test messages",
+  "hzRulesModelFlag": "Model: {{p}}% chance of a scam; marked as a scam.",
+  "hzRulesModelPass": "Model: {{p}}% chance of a scam; let it through.",
+  "hzRulesWhyScam": "Words that pulled most towards scam: {{list}}.",
+  "hzRulesWhyNormal": "Words that pulled most towards normal: {{list}}.",
+  "hzRulesUnknown": "No word in this message appeared in the examples: the chance is roughly the share of scams among the examples.",
+  "hzRulesReset": "Start over",
+  "hzRulesCompareTitle": "Side by side, on the same test",
+  "hzRulesCompareRules": "Hand-written rules (as they are now): caught {{caught}} of {{scams}} scams; false alarms: {{fa}} of {{normals}}.",
+  "hzRulesCompareModel": "Model that learned from examples (the ones ticked now): caught {{caught}} of {{scams}} scams; false alarms: {{fa}} of {{normals}}.",
+  "hzRulesOnlyRules": "Scams only the rules caught: {{list}}.",
+  "hzRulesOnlyModel": "Scams only the model caught: {{list}}. The rules here are simple on purpose and the examples were hand-picked: the lab shows kinds of failure, not which is better.",
+  "hzRulesNone": "none",
+  "hzRulesNoteRules": "The rules are readable: you can say why each message was marked and fix a rule. But they are fragile: they only catch what someone foresaw (the “I changed my number” scam has no suspicious word), and common words like “bank transfer” or “prize” also show up in normal messages. Unlike you, this filter learned nothing.",
+  "hzRulesNoteExamples": "With every example ticked, the model catches scams no rule describes, because their words appeared in the scam examples. But it also learns a bias: in the examples, “parcel” and “today” only appear in scams, so it distrusts a real delivery. And it does not recognise a kind of scam it has never seen. As early as 1998, researchers described a spam filter using Naive Bayes. You also learn from examples, but you adjust the weights of a neural network and look at context, not just word counts.",
+  "hzDemoRules": {
+    "illustrative": true,
+    "stop": [
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "to",
+      "of",
+      "in",
+      "on",
+      "at",
+      "for",
+      "with",
+      "by",
+      "from",
+      "is",
+      "are",
+      "was",
+      "be",
+      "been",
+      "it",
+      "its",
+      "this",
+      "that",
+      "you",
+      "your",
+      "my",
+      "me",
+      "we",
+      "us",
+      "our",
+      "can",
+      "will",
+      "has",
+      "have",
+      "there",
+      "here",
+      "do",
+      "did",
+      "didn",
+      "about",
+      "out",
+      "some",
+      "just",
+      "one",
+      "any",
+      "ll",
+      "re",
+      "if",
+      "so",
+      "up",
+      "not"
+    ],
+    "rules": [
+      {
+        "id": "urgent",
+        "name": "Talks about urgency",
+        "terms": [
+          "urgent",
+          "immediately",
+          "final notice",
+          "right away"
+        ],
+        "on": true
+      },
+      {
+        "id": "pay",
+        "name": "Mentions a gift card or a bank transfer",
+        "terms": [
+          "gift card",
+          "bank transfer",
+          "wire"
+        ],
+        "on": true
+      },
+      {
+        "id": "link",
+        "name": "Has a link",
+        "terms": [
+          "http://",
+          "https://",
+          "www."
+        ],
+        "on": true
+      },
+      {
+        "id": "prize",
+        "name": "Talks about a prize",
+        "terms": [
+          "prize",
+          "winner",
+          "won"
+        ],
+        "on": true
+      },
+      {
+        "id": "code",
+        "name": "Asks for a code or a password",
+        "terms": [
+          "code",
+          "password"
+        ],
+        "on": true
+      }
+    ],
+    "test": [
+      {
+        "id": "t1",
+        "scam": true,
+        "text": "Your name is about to go on a list of people who owe money. Avoid collection at https://easy-deal.invalid/name"
+      },
+      {
+        "id": "t2",
+        "scam": false,
+        "text": "I paid my share of the pizza by bank transfer, can you check?"
+      },
+      {
+        "id": "t3",
+        "scam": true,
+        "text": "Hi Mom, I changed my number. Save this one and text me, I need a favor."
+      },
+      {
+        "id": "t4",
+        "scam": false,
+        "text": "The school raffle is on Saturday. The prize is a breakfast basket."
+      },
+      {
+        "id": "t5",
+        "scam": true,
+        "text": "Congratulations! You were picked and won a TV. Just pay the shipping with a gift card to release your prize."
+      },
+      {
+        "id": "t6",
+        "scam": false,
+        "text": "Your parcel is out for delivery and arrives today in the afternoon."
+      },
+      {
+        "id": "t7",
+        "scam": true,
+        "text": "Your parcel is on hold. Pay the release fee at https://parcel-tracking.invalid/fee"
+      },
+      {
+        "id": "t8",
+        "scam": false,
+        "text": "Urgent: I forgot my key. Can you leave the gate open when you go out?"
+      },
+      {
+        "id": "t9",
+        "scam": true,
+        "text": "This is your bank, it is urgent. To cancel a purchase you did not make, tell me the code we just sent you."
+      },
+      {
+        "id": "t10",
+        "scam": false,
+        "text": "Here is the carrot cake recipe: https://recipes.example/carrot-cake"
+      },
+      {
+        "id": "t11",
+        "scam": true,
+        "text": "Dad, my phone broke and I am on a friend's. Can you help me with some money today?"
+      },
+      {
+        "id": "t12",
+        "scam": false,
+        "text": "Sunday lunch is at Grandma's house. Can you bring a dish for dessert?"
+      }
+    ],
+    "train": [
+      {
+        "id": "e1",
+        "scam": true,
+        "text": "Hi Dad, this is my new number. Text me here, I need help with a payment."
+      },
+      {
+        "id": "e2",
+        "scam": true,
+        "text": "Mom, I lost my phone. Save this new number and send me a message, I need help."
+      },
+      {
+        "id": "e3",
+        "scam": true,
+        "text": "Your parcel has a customs fee. Pay the fee today or it will be sent back."
+      },
+      {
+        "id": "e4",
+        "scam": true,
+        "text": "Your bank card has been blocked. Enter the code we sent to unblock it."
+      },
+      {
+        "id": "e5",
+        "scam": true,
+        "text": "You won a shopping voucher! Confirm your details to receive it."
+      },
+      {
+        "id": "e6",
+        "scam": true,
+        "text": "Your account has a pending payment. Pay today to settle it."
+      },
+      {
+        "id": "e7",
+        "scam": false,
+        "text": "Tomorrow there is a fair at the school. Each family brings a dish."
+      },
+      {
+        "id": "e8",
+        "scam": false,
+        "text": "I bought bread and milk. Need anything else from the shop?"
+      },
+      {
+        "id": "e9",
+        "scam": false,
+        "text": "I kept the change from the market, I will give it back tomorrow."
+      },
+      {
+        "id": "e10",
+        "scam": false,
+        "text": "Sent the rent by bank transfer, the receipt photo is in the group chat."
+      },
+      {
+        "id": "e11",
+        "scam": false,
+        "text": "The bus is late, I will be home about twenty minutes later."
+      },
+      {
+        "id": "e12",
+        "scam": false,
+        "text": "I won the neighborhood raffle! Shall we pick up the prize on Saturday?"
+      }
+    ]
+  }
+}

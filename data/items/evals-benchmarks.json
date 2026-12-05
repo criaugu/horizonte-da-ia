@@ -1,0 +1,83 @@
+{
+  "id": "evals-benchmarks",
+  "order": 6010,
+  "layer": "avaliacao-seguranca",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2009.03300",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2311.12022",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.06770",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.14249",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito: medir desempenho com testes padronizados é uma prática de engenharia, não um processo biológico — o corpo não se avalia fazendo uma prova."
+    },
+    "ai": {
+      "simple": {
+        "name": "As \"provas\" que medem se a IA está boa (Evals e benchmarks)",
+        "def": "São conjuntos padronizados de perguntas e tarefas usados para medir e comparar IAs — como uma prova que todo modelo faz. Exemplos atuais: perguntas de ciência de nível de doutorado, consertos em programas reais, quebra-cabeças visuais de lógica e um exame com questões que especialistas consideram dificílimas.",
+        "why": "Fica fora do corpo porque é uma ferramenta de quem desenvolve e compara IAs, não uma parte do funcionamento delas. Sem esses testes, não dá para saber se uma mudança melhorou ou piorou o modelo.",
+        "gap": "Nota alta na prova nem sempre significa IA boa no mundo real: as perguntas podem ter vazado para os dados de treino (a IA \"decorou o gabarito\"), as provas ficam fáceis demais quando todos os modelos tiram nota máxima, e, quando a nota vira meta, os desenvolvedores passam a otimizar para a prova, e não para a habilidade."
+      },
+      "advanced": {
+        "name": "Evals e benchmarks",
+        "def": "Conjuntos padronizados de tarefas com métrica fixa: MMLU (conhecimento multitarefa, hoje saturado), GPQA Diamond (ciência de pós-graduação, à prova de busca), SWE-bench Verified (resolução de issues reais do GitHub, subconjunto validado por humanos), Humanity's Last Exam (questões de fronteira escritas por especialistas) e ARC-AGI (raciocínio abstrato a partir de poucos exemplos). Complementados por evals internas, avaliações de segurança e de capacidades perigosas e comparações por preferência humana.",
+        "why": "Auxiliar: a avaliação sistemática é essencial ao ciclo de desenvolvimento — escolher checkpoints, comparar modelos, decidir lançamentos —, mas é um instrumento externo ao modelo, sem análogo biológico direto.",
+        "gap": "Três armadilhas principais: contaminação (itens do teste presentes nos dados de pré-treino inflam a nota), saturação (o benchmark perde poder de discriminação quando os modelos de fronteira se aproximam do teto, como aconteceu com o MMLU) e lei de Goodhart (quando a métrica vira alvo, otimiza-se o benchmark e não a capacidade — ajuste ao formato, scaffolds sob medida). Além disso, desempenho em benchmark estático prevê mal o desempenho em tarefas longas e abertas de agente."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose: measuring performance with standardized tests is an engineering practice, not a biological process — the body doesn't assess itself by taking an exam."
+    },
+    "ai": {
+      "simple": {
+        "name": "The \"exams\" that measure whether an AI is good (Evals and benchmarks)",
+        "def": "They're standardized sets of questions and tasks used to measure and compare AIs — like an exam every model takes. Current examples: PhD-level science questions, fixes to real software, visual logic puzzles, and an exam with questions experts consider extremely hard.",
+        "why": "It sits outside the body because it's a tool for whoever builds and compares AIs, not a part of how they work. Without these tests, there's no way to know whether a change made the model better or worse.",
+        "gap": "A high score doesn't always mean a good AI in the real world: the questions may have leaked into the training data (the AI \"memorized the answer key\"), exams become too easy once every model scores at the top, and once the score becomes the goal, developers start optimizing for the exam rather than the skill."
+      },
+      "advanced": {
+        "name": "Evals and benchmarks",
+        "def": "Standardized task sets with a fixed metric: MMLU (multitask knowledge, now saturated), GPQA Diamond (graduate-level, Google-proof science), SWE-bench Verified (resolving real GitHub issues, a human-validated subset), Humanity's Last Exam (frontier questions written by experts) and ARC-AGI (abstract reasoning from few examples). Complemented by internal evals, safety and dangerous-capability evaluations, and human-preference comparisons.",
+        "why": "Auxiliary: systematic evaluation is essential to the development cycle — choosing checkpoints, comparing models, deciding releases — but it's an instrument external to the model, with no direct biological analog.",
+        "gap": "Three main pitfalls: contamination (test items present in pretraining data inflate the score), saturation (a benchmark loses discriminative power as frontier models approach the ceiling, as happened with MMLU) and Goodhart's law (when the metric becomes a target, the benchmark gets optimized rather than the capability — format overfitting, tailor-made scaffolds). Also, performance on static benchmarks poorly predicts performance on long, open-ended agent tasks."
+      }
+    }
+  },
+  "related": [
+    "interpretabilidade",
+    "calibracao",
+    "reward-hacking",
+    "tronco-encefalico",
+    "curadoria-dados",
+    "observabilidade-agentes"
+  ]
+}

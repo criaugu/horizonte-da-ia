@@ -1,0 +1,71 @@
+{
+  "id": "tokenizacao-bpe",
+  "order": 1030,
+  "layer": "dados",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1508.07909",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.15425",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito. A pergunta \"como achar as unidades num fluxo contínuo\" tem paralelo biológico, tratado em Segmentação estatística da fala. O que fica aqui é só a parte de engenharia: o dicionário fixo de números, a reserva em bytes e o custo desigual por idioma, que não correspondem a nenhum processo do corpo."
+    },
+    "ai": {
+      "simple": {
+        "name": "O dicionário de pedaços da IA (Tokenizador)",
+        "def": "Antes de entrar na IA, o texto é cortado em pedaços chamados tokens (trechos de palavra, palavras inteiras ou sinais), e cada pedaço vira um número de um dicionário fixo, com dezenas ou centenas de milhares de entradas. O que não estiver no dicionário ainda pode ser escrito em pedacinhos mínimos (bytes, os blocos de que as letras são feitas no computador), e o processo é reversível: dos números se volta exatamente ao texto original.",
+        "why": "Fica fora do corpo porque essas escolhas (tamanho do dicionário, reserva em bytes, volta exata ao texto) são decisões de engenharia sem equivalente biológico. A ideia estatística por trás do corte está no item Segmentação estatística da fala.",
+        "gap": "O dicionário é montado com muito mais texto em inglês do que em outras línguas, então a mesma frase pode custar bem mais pedaços em português e muito mais em línguas pouco representadas. Isso deixa o uso mais caro e mais lento e reduz quanto texto cabe de uma vez na memória de trabalho da IA."
+      },
+      "advanced": {
+        "name": "Tokenizador (vocabulário fixo, BPE em nível de byte)",
+        "def": "Mapeamento determinístico e reversível entre texto e uma sequência de IDs inteiros de um vocabulário fixo (tipicamente de 32 mil a mais de 200 mil entradas), aprendido uma única vez antes do pré-treino por BPE, Unigram ou variantes. O BPE em nível de byte garante cobertura total: qualquer cadeia UTF-8 é representável, sem token \"desconhecido\". A matriz de embedding e a camada de saída ficam presas a esse vocabulário.",
+        "why": "Auxiliar porque vocabulário de IDs, fallback em bytes, reversibilidade exata e tamanho de vocabulário são escolhas de engenharia sem correlato neural. O princípio estatístico de descobrir unidades a partir de regularidades está em Segmentação estatística da fala.",
+        "gap": "Um vocabulário otimizado para a distribuição do corpus gera custo desigual por idioma: a mesma informação pode exigir até cerca de 15 vezes mais tokens em algumas línguas (Petrov et al., 2023), o que encarece a inferência, consome janela de contexto e tende a piorar o desempenho. Trocar o tokenizador depois do pré-treino exige retreinar ao menos os embeddings e a camada de saída."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose. The question \"how to find the units in a continuous stream\" has a biological parallel, covered in Statistical speech segmentation. What remains here is only the engineering part: the fixed dictionary of numbers, the byte fallback and the unequal cost across languages, none of which matches a process in the body."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI's dictionary of pieces (Tokenizer)",
+        "def": "Before entering the AI, text is cut into pieces called tokens (parts of words, whole words or symbols), and each piece becomes a number from a fixed dictionary with tens or hundreds of thousands of entries. Anything missing from the dictionary can still be spelled out in tiny pieces (bytes, the blocks letters are made of inside a computer), and the process is reversible: the numbers turn back into exactly the original text.",
+        "why": "It sits outside the body because these choices (dictionary size, byte fallback, exact round-trip to text) are engineering decisions with no biological equivalent. The statistical idea behind the cutting is in the item Statistical speech segmentation.",
+        "gap": "The dictionary is built from far more English text than text in other languages, so the same sentence can cost many more pieces in Portuguese and far more in under-represented languages. That makes use more expensive and slower and reduces how much text fits at once in the AI's working memory."
+      },
+      "advanced": {
+        "name": "Tokenizer (fixed vocabulary, byte-level BPE)",
+        "def": "A deterministic, reversible mapping between text and a sequence of integer IDs from a fixed vocabulary (typically from 32 thousand to over 200 thousand entries), learned once before pre-training with BPE, Unigram or variants. Byte-level BPE guarantees full coverage: any UTF-8 string is representable, with no \"unknown\" token. The embedding matrix and the output layer are tied to this vocabulary.",
+        "why": "Auxiliary because the ID vocabulary, byte fallback, exact reversibility and vocabulary size are engineering choices with no neural correlate. The statistical principle of discovering units from regularities is in Statistical speech segmentation.",
+        "gap": "A vocabulary optimized for the corpus distribution creates unequal cost across languages: the same information can require up to about 15 times more tokens in some languages (Petrov et al., 2023), which makes inference more expensive, uses up context window and tends to hurt performance. Changing the tokenizer after pre-training requires retraining at least the embeddings and the output layer."
+      }
+    }
+  },
+  "related": [
+    "segmentacao-estatistica",
+    "impulso-nervoso"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "coclea-audio",
+  "order": 2180,
+  "layer": "arquitetura",
+  "scale": "orgao",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.36,
+      "y": 0.92,
+      "z": 0
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": true,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nn831",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1121/1.1915893",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.04356",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Cóclea",
+      "aka": "Caracol do ouvido",
+      "desc": "É a estrutura em espiral do ouvido interno que separa o som em suas frequências: cada trecho da membrana dentro dela vibra mais com um tom específico, os agudos perto da entrada e os graves no fundo da espiral. Os tons graves ocupam proporcionalmente mais espaço e os agudos ficam mais apertados, por isso nossa percepção de altura não acompanha a frequência de forma linear."
+    },
+    "ai": {
+      "simple": {
+        "name": "Transformar som numa imagem de frequências (Espectrograma)",
+        "def": "É a técnica que transforma um áudio num mapa que mostra quanto de cada frequência (grave, agudo) existe em cada instante. Muitas IAs de voz, como as de transcrição de fala, recebem o som nesse formato, com as frequências espaçadas de um jeito parecido com o da audição humana (a escala Mel).",
+        "why": "Nos dois casos um som complexo é decomposto em suas frequências antes de qualquer interpretação, e as frequências graves recebem mais detalhe do que as agudas.",
+        "gap": "A cóclea faz isso de forma contínua e se ajusta ao som (amplifica sons fracos e comprime os fortes); o espectrograma é um cálculo fixo, feito em janelas de tempo de tamanho igual para todas as frequências."
+      },
+      "advanced": {
+        "name": "Espectrograma log-Mel",
+        "def": "Representação tempo-frequência obtida pela Transformada de Fourier de Curto Prazo (STFT) em janelas fixas (por exemplo, 25 ms com passo de 10 ms), com as magnitudes agrupadas em bandas na escala Mel e comprimidas por logaritmo. É a entrada de muitos modelos de fala, como o Whisper (Radford et al., 2022), que usa 80 canais log-Mel; outros modelos aprendem diretamente da forma de onda ou de códigos de áudio discretos.",
+        "why": "A escala Mel (Stevens, Volkmann e Newman, 1937) foi derivada de julgamentos humanos de altura e reflete a tonotopia coclear, compressiva nas frequências altas; usá-la é uma herança histórica direta da psicoacústica. A compressão logarítmica também lembra a compressão de amplitude que ocorre na cóclea.",
+        "gap": "A STFT usa a mesma janela para todas as frequências e, portanto, tem resolução tempo-frequência uniforme; a cóclea reparte o compromisso de Gabor de outro modo, com filtros de largura de banda proporcional à frequência (Q aproximadamente constante, como numa transformada wavelet): finos em frequência nos graves, rápidos nos agudos, próximos de um código eficiente para sons naturais e fala (Lewicki, 2002). A cóclea também é ativa e não linear (as células ciliadas externas amplificam e comprimem) e recebe controle do cérebro. Só a escala Mel é inspiração histórica; a STFT vem do processamento de sinais."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Cochlea",
+      "aka": "The ear's snail",
+      "desc": "It is the spiral structure of the inner ear that separates sound into its frequencies: each stretch of the membrane inside it vibrates most for a specific tone, high pitches near the entrance and low pitches deep in the spiral. Low tones take up proportionally more space and high tones are packed more tightly, which is why our perception of pitch does not follow frequency linearly."
+    },
+    "ai": {
+      "simple": {
+        "name": "Turning sound into a frequency picture (Spectrogram)",
+        "def": "It is the technique that turns audio into a map showing how much of each frequency (low, high) is present at each instant. Many voice AIs, such as speech transcription systems, receive sound in this format, with frequencies spaced in a way similar to human hearing (the Mel scale).",
+        "why": "In both cases a complex sound is broken down into its frequencies before any interpretation, and low frequencies get more detail than high ones.",
+        "gap": "The cochlea does this continuously and adapts to the sound (it amplifies faint sounds and compresses loud ones); the spectrogram is a fixed calculation, done in time windows of the same size for every frequency."
+      },
+      "advanced": {
+        "name": "Log-Mel spectrogram",
+        "def": "A time-frequency representation obtained by the Short-Time Fourier Transform (STFT) over fixed windows (for example, 25 ms with a 10 ms stride), with magnitudes pooled into Mel-scale bands and compressed by a logarithm. It is the input to many speech models, such as Whisper (Radford et al., 2022), which uses 80 log-Mel channels; other models learn directly from the waveform or from discrete audio codes.",
+        "why": "The Mel scale (Stevens, Volkmann and Newman, 1937) was derived from human pitch judgments and reflects cochlear tonotopy, compressive at high frequencies; using it is a direct historical inheritance from psychoacoustics. Logarithmic compression also resembles the amplitude compression that happens in the cochlea.",
+        "gap": "The STFT uses the same window for every frequency and thus has uniform time-frequency resolution; the cochlea splits the Gabor trade-off differently, with filters whose bandwidth is proportional to frequency (roughly constant Q, as in a wavelet transform): fine in frequency at low pitches, fast at high pitches, close to an efficient code for natural sounds and speech (Lewicki, 2002). The cochlea is also active and nonlinear (outer hair cells amplify and compress) and receives control from the brain. Only the Mel scale is historical inspiration; the STFT comes from signal processing."
+      }
+    }
+  },
+  "related": [
+    "multimodalidade",
+    "retina-cnn"
+  ]
+}

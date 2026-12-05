@@ -1,0 +1,126 @@
+{
+  "pt": {
+    "takeaway": "O otimizador é a regra que transforma gradientes em mudanças reais nos pesos. A taxa de aprendizado define o tamanho dos passos, e errar nela deixa o treino instável ou lento.",
+    "phenomenon": "As setas deixadas pela retropropagação chegam a um regulador com um botão giratório. O regulador transforma cada seta num pequeno movimento das conexões. A linha da perda, ao fundo, desce um degrau. Com o botão alto demais, os movimentos passam do ponto, e a linha sobe e oscila. Com o botão baixo demais, a linha quase não se mexe.",
+    "intuition": "O gradiente diz para que lado mudar cada peso, e o otimizador decide quanto. A regra mais simples dá um passo no sentido contrário ao gradiente. A taxa de aprendizado controla o tamanho do passo. Passo grande demais passa do ponto e pode piorar o resultado. Passo pequeno demais funciona, mas demora muito mais. Regras mais elaboradas lembram os passos anteriores e dão a cada peso um passo próprio.",
+    "everydayExample": "Pense em regular a temperatura do chuveiro. Você sente que a água está fria: esse é o erro. Você sabe que precisa girar para o lado quente: essa é a direção. Se girar demais, a água fica quente demais e você gira de volta, num vaivém. Se girar pouco de cada vez, acerta, mas demora. A direção vem da sensação; quanto girar é uma regra sua, e essa regra é o otimizador.",
+    "workedExample": {
+      "title": "O mesmo gradiente, quatro tamanhos de passo",
+      "illustrative": true,
+      "steps": [
+        "Volte à rede da parada anterior: w2 = 0,5, gradiente de w2 = −4 e perda 2. Para simplificar, só w2 será ajustado. A saída é y = 2 × w2 e o alvo é 3 (valores ilustrativos).",
+        "A regra do SGD (descida do gradiente estocástica) é: novo peso = peso − taxa × gradiente. Com taxa 0,1: 0,5 − 0,1 × (−4) = 0,9. A saída vira 1,8 e a perda cai de 2 para 0,72.",
+        "Com taxa 0,01, o peso vai a 0,54 e a saída a 1,08. A perda fica em cerca de 1,84. Melhorou, mas pouco: seriam necessários muitos passos.",
+        "Com taxa 0,5, o peso salta para 2,5 e a saída para 5. O passo passou do alvo, e a perda volta a 2. O peso passa a oscilar entre 0,5 e 2,5. Com taxa 1,0, o peso vai a 4,5, a saída a 9 e a perda a 18. O treino diverge, e o erro cresce a cada passo.",
+        "Neste exemplo, a taxa 0,25 levaria a saída exatamente a 3. Num modelo real, essa taxa ideal não é conhecida de antemão. Há bilhões de pesos, e os gradientes mudam de um lote para outro. Por isso ela é escolhida por testes e segue um cronograma."
+      ]
+    },
+    "limit": "O regulador da cena parece um único botão para tudo. Mas otimizadores como o Adam dão a cada peso um passo próprio. Esse passo vem do histórico dos gradientes dele. A ideia de descer uma encosta só vale localmente. O gradiente descreve a inclinação no ponto atual e para aquele lote. A superfície da perda tem bilhões de dimensões. Num treino físico, a carga muda e o músculo se adapta depois. No otimizador, a regra muda os próprios pesos, na hora.",
+    "misconceptions": [
+      {
+        "myth": "O gradiente já é a atualização dos pesos.",
+        "fact": "O gradiente só indica direção e sensibilidade. O otimizador decide a atualização. Ele aplica a taxa de aprendizado e, no Adam, médias e escalas próprias para cada peso."
+      },
+      {
+        "myth": "Taxa de aprendizado maior sempre faz o modelo aprender mais rápido.",
+        "fact": "Acima de certo ponto, os passos passam do alvo e a perda oscila ou dispara. O treino pode divergir. Abaixo de certo ponto, o treino fica lento ou estaciona com perda alta."
+      },
+      {
+        "myth": "O Adam dispensa escolher a taxa de aprendizado.",
+        "fact": "O Adam adapta a escala de cada peso, mas ainda usa uma taxa global. Em LLMs, usa também um cronograma com aquecimento e decaimento. Uma escolha ruim ainda causa instabilidade."
+      }
+    ],
+    "check": {
+      "question": "Dois treinos partem dos mesmos pesos e calculam exatamente os mesmos gradientes, mas um usa SGD e o outro, Adam. Os pesos ficam iguais depois do primeiro passo? Por quê?",
+      "answer": "Em geral, não. Os gradientes são iguais, mas a regra que os transforma em passo é diferente. O SGD multiplica cada gradiente pela taxa. O Adam o divide pelo tamanho típico dos gradientes daquele peso. Assim, pesos com gradientes muito diferentes podem receber passos de tamanho parecido no Adam."
+    },
+    "glossary": [
+      {
+        "term": "Otimizador",
+        "def": "Regra que transforma gradientes em mudanças nos pesos."
+      },
+      {
+        "term": "Taxa de aprendizado",
+        "def": "Número que define o tamanho do passo de cada atualização."
+      },
+      {
+        "term": "SGD (descida do gradiente estocástica)",
+        "def": "Regra básica que move cada peso no sentido contrário ao gradiente, calculado em um lote de exemplos."
+      },
+      {
+        "term": "Momento",
+        "def": "Técnica que soma ao passo atual uma fração dos passos anteriores, para suavizar o caminho."
+      },
+      {
+        "term": "Adam e AdamW",
+        "def": "Otimizadores que ajustam o passo de cada peso com médias dos gradientes recentes. O AdamW aplica o decaimento de pesos em separado."
+      },
+      {
+        "term": "Aquecimento e cronograma",
+        "def": "Plano que começa com passos pequenos e sobe até a taxa máxima. Depois a taxa diminui ao longo do treino."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The optimizer is the rule that turns gradients into real changes in the weights. The learning rate sets the size of the steps, and getting it wrong makes training unstable or slow.",
+    "phenomenon": "The arrows left by backpropagation reach a regulator with a turning knob. The regulator turns each arrow into a small movement of the connections. The loss line in the background drops one step. With the knob too high, the movements overshoot, and the line rises and swings. With the knob too low, the line barely moves.",
+    "intuition": "The gradient says which way to change each weight, and the optimizer decides how much. The simplest rule takes a step against the gradient. The learning rate controls the size of the step. A step that is too big overshoots and can make the result worse. A step that is too small works, but takes much longer. More elaborate rules remember earlier steps and give each weight a step of its own.",
+    "everydayExample": "Think of setting the shower temperature. You feel the water is cold, the error, and you know you must turn toward hot, the direction. If you turn too far, the water gets too hot and you turn back, back and forth. If you turn a little at a time, you get there, but it takes long. The direction comes from the feeling. How far to turn is a rule of yours, and that rule is the optimizer.",
+    "workedExample": {
+      "title": "Same gradient, four step sizes",
+      "illustrative": true,
+      "steps": [
+        "Go back to the network from the previous stop: w2 = 0.5, gradient of w2 = −4 and loss 2. To keep it simple, only w2 will be adjusted. The output is y = 2 × w2 and the target is 3 (illustrative values).",
+        "The SGD rule (stochastic gradient descent) is: new weight = weight − rate × gradient. With rate 0.1: 0.5 − 0.1 × (−4) = 0.9. The output becomes 1.8 and the loss drops from 2 to 0.72.",
+        "With rate 0.01, the weight goes to 0.54, the output to 1.08 and the loss to about 1.84. Better, but only a little: many steps would be needed.",
+        "With rate 0.5, the weight jumps to 2.5 and the output to 5. The step overshot the target, and the loss goes back to 2. The weight starts swinging between 0.5 and 2.5. With rate 1.0, the weight goes to 4.5, the output to 9 and the loss to 18. Training diverges, and the error grows at each step.",
+        "In this example, a rate of 0.25 would take the output exactly to 3. In a real model, this ideal rate is not known in advance. There are billions of weights, and gradients change from one batch to the next. So it is chosen by testing and follows a schedule."
+      ]
+    },
+    "limit": "The scene's regulator looks like a single knob for everything. But optimizers like Adam give each weight a step of its own. That step comes from the history of its gradients. The idea of going down a slope only holds locally. The gradient describes the slope at the current point and for that batch. The loss surface has billions of dimensions. In physical training, the load changes and the muscle adapts later. In the optimizer, the rule changes the weights themselves, right away.",
+    "misconceptions": [
+      {
+        "myth": "The gradient is already the update of the weights.",
+        "fact": "The gradient only shows direction and sensitivity. The optimizer decides the update. It applies the learning rate and, in Adam, averages and a scale for each weight."
+      },
+      {
+        "myth": "A bigger learning rate always makes the model learn faster.",
+        "fact": "Above a certain point, the steps overshoot the target and the loss swings or shoots up. Training can diverge. Below a certain point, training gets slow or stalls at a high loss."
+      },
+      {
+        "myth": "Adam removes the need to choose a learning rate.",
+        "fact": "Adam adapts the scale of each weight, but still uses a global rate. In LLMs, it also uses a schedule with warmup and decay. A poor choice still causes instability."
+      }
+    ],
+    "check": {
+      "question": "Two training runs start from the same weights and compute exactly the same gradients, but one uses SGD and the other Adam. Are the weights the same after the first step? Why?",
+      "answer": "Usually not. The gradients are equal, but the rule that turns them into a step is different. SGD multiplies each gradient by the rate. Adam divides it by the typical size of that weight's gradients. So weights with very different gradients can get steps of similar size in Adam."
+    },
+    "glossary": [
+      {
+        "term": "Optimizer",
+        "def": "A rule that turns gradients into changes in the weights."
+      },
+      {
+        "term": "Learning rate",
+        "def": "A number that sets the size of each update step."
+      },
+      {
+        "term": "SGD (stochastic gradient descent)",
+        "def": "The basic rule that moves each weight against the gradient, calculated on a batch of examples."
+      },
+      {
+        "term": "Momentum",
+        "def": "A technique that adds to the current step a fraction of earlier steps, to smooth the path."
+      },
+      {
+        "term": "Adam and AdamW",
+        "def": "Optimizers that adjust each weight's step using averages of recent gradients. AdamW applies weight decay separately."
+      },
+      {
+        "term": "Warmup and schedule",
+        "def": "A plan that starts with small steps, rises to the maximum rate and then lowers it during training."
+      }
+    ]
+  }
+}

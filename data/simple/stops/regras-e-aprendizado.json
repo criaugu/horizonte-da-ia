@@ -1,0 +1,134 @@
+{
+  "pt": {
+    "takeaway": "Nem toda IA aprende com exemplos. Algumas seguem regras escritas por pessoas. As que aprendem podem fazer isso de três jeitos: com resposta certa, sem resposta ou com recompensa.",
+    "phenomenon": "Na feira, duas barracas ficam lado a lado, com três caminhos atrás. Na primeira, um programa segue, linha a linha, um livro de regras “se isto, então aquilo”. Na segunda, uma máquina traça uma fronteira entre grupos de exemplos com etiqueta.",
+    "intuition": "Há duas grandes formas de fazer um programa decidir: escrever regras ou aprender com exemplos. Regras escritas por pessoas formam a IA simbólica. Ajustar números a partir de exemplos é o aprendizado de máquina; redes neurais são um tipo dele.",
+    "everydayExample": "Pense num filtro de mensagens de golpe. Regras escritas só pegam o que alguém previu: “se pede código por SMS, é golpe”. Com exemplos, um algoritmo acha o padrão em milhares de mensagens marcadas, sem dizer uma regra clara.",
+    "workedExample": {
+      "title": "O mesmo filtro, feito de dois jeitos",
+      "illustrative": true,
+      "steps": [
+        "Com regras, uma pessoa escreve: “se a mensagem contém ‘código de verificação’ e pede para repassar, é golpe”. Uma mensagem com outras palavras passa sem marca, porque nenhuma regra a cobre.",
+        "Com exemplos (aprendizado supervisionado), junta-se um conjunto de mensagens já marcadas. Num caso clássico de estudo, foram 4.601 e-mails, cada um com 57 medidas. Quase todas eram frequências de palavras e sinais (Hastie et al., 2009).",
+        "Uma árvore de decisão aprende, com esses exemplos, perguntas em sequência. Uma delas: “a palavra ‘grátis’ aparece mais de 2 vezes?”. Valores ilustrativos: ninguém escreveu essa pergunta, ela saiu dos dados.",
+        "Sem resposta (não supervisionado): com as mesmas mensagens sem marca, um algoritmo pode só agrupar as parecidas. Ele forma grupos, mas não diz qual é o de golpe.",
+        "Com recompensa (por reforço): o sistema tenta ações e recebe uma nota depois. Por exemplo, +1 quando a pessoa confirma o golpe. Ele ajusta as ações para ganhar mais nota."
+      ]
+    },
+    "limit": "Na prática, os jeitos se misturam: sistemas reais combinam regras escritas com partes aprendidas. Em geral, um mesmo modelo de linguagem passa por pré-treino autossupervisionado, ajuste supervisionado e reforço. Regras não são uma versão pior: servem bem quando cada decisão precisa ser conferida.",
+    "misconceptions": [
+      {
+        "myth": "Se é IA, ela aprendeu sozinha com dados.",
+        "fact": "Sistemas de regras e de busca também são IA e não aprendem. Pessoas escreveram cada regra, como no sistema especialista MYCIN."
+      },
+      {
+        "myth": "Aprendizado de máquina, redes neurais e aprendizado profundo são categorias separadas, como degraus.",
+        "fact": "Uma fica dentro da outra. Aprendizado profundo é um tipo de rede neural, e redes neurais são um tipo de aprendizado de máquina. A IA simbólica fica ao lado, não abaixo."
+      },
+      {
+        "myth": "Modelos de linguagem foram treinados com respostas certas marcadas por pessoas.",
+        "fact": "No pré-treino, ninguém marcou respostas: o próprio texto dá a palavra seguinte. Exemplos escritos por pessoas e notas de preferência entram depois, no pós-treino."
+      }
+    ],
+    "check": {
+      "question": "Um aplicativo separa as fotos do celular em grupos de rostos parecidos, sem saber o nome de ninguém. Depois você dá um nome a um grupo, e ele reconhece essa pessoa em fotos novas. Que jeito de aprender aparece em cada etapa?",
+      "answer": "Agrupar sem nomes é aprendizado não supervisionado: não há resposta certa, só semelhança. Ao dar o nome, o grupo vira um conjunto de exemplos com resposta. Reconhecer a pessoa em fotos novas é aprendizado supervisionado."
+    },
+    "glossary": [
+      {
+        "term": "IA simbólica",
+        "def": "IA feita de regras, lógica e busca escritas por pessoas. O programa aplica o que foi escrito."
+      },
+      {
+        "term": "Sistema especialista",
+        "def": "Programa de IA simbólica com regras escritas com especialistas. Um mecanismo separado aplica essas regras."
+      },
+      {
+        "term": "Aprendizado de máquina",
+        "def": "IA em que o programa ajusta números a partir de exemplos para achar um padrão. Ninguém entrega as regras prontas."
+      },
+      {
+        "term": "Aprendizado supervisionado",
+        "def": "Aprender com exemplos que trazem a resposta certa, como mensagens já marcadas “golpe” ou “não é golpe”."
+      },
+      {
+        "term": "Aprendizado não supervisionado",
+        "def": "Aprender sem respostas, agrupando os exemplos pelo que têm de parecido."
+      },
+      {
+        "term": "Aprendizado por reforço",
+        "def": "Aprender tentando ações e recebendo uma nota, a recompensa. A nota às vezes vem só depois de vários passos."
+      },
+      {
+        "term": "Autossupervisionado",
+        "def": "Aprendizado em que a resposta vem dos próprios dados, como a palavra seguinte de um texto."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Not every AI learns from examples. Some follow rules written by people. Those that learn can do it in three ways: with the right answer, with no answer or with a reward.",
+    "phenomenon": "At the fair, two stalls stand side by side, with three paths behind them. At the first, a program follows a book of “if this, then that” rules, line by line. At the second, a machine draws a boundary between groups of labelled examples.",
+    "intuition": "There are two broad ways to make a program decide: write rules or learn from examples. Rules written by people make up symbolic AI. Adjusting numbers from examples is machine learning; neural networks are one kind of it.",
+    "everydayExample": "Think of a filter for scam messages. Written rules only catch what someone foresaw: “if it asks for a code by text, scam”. With examples, an algorithm finds the pattern in thousands of marked messages, without stating a clear rule.",
+    "workedExample": {
+      "title": "The same filter, built two ways",
+      "illustrative": true,
+      "steps": [
+        "With rules, a person writes: “if it has ‘verification code’ and asks to pass it on, scam”. A message with different words gets through unmarked, because no rule covers it.",
+        "With examples (supervised learning), you collect a set of already marked messages. In a classic study, there were 4,601 emails, each with 57 measures. Almost all were frequencies of words and characters (Hastie et al., 2009).",
+        "From those examples, a decision tree learns a sequence of questions. One is “does the word ‘free’ appear more than 2 times?”. Illustrative values: nobody wrote that question, it came out of the data.",
+        "With no answer (unsupervised): given the same unmarked messages, an algorithm can only group similar ones. It forms groups, but does not say which one is the scam.",
+        "With a reward (reinforcement): the system tries actions and gets a score afterwards. For example, +1 when the person confirms the scam. It adjusts its actions to earn a higher score."
+      ]
+    },
+    "limit": "In practice, the ways mix: real systems combine written rules with learned parts. In general, a single language model goes through self-supervised pre-training, supervised fine-tuning and reinforcement. Rules are not a worse version: they work well when every decision must be checkable.",
+    "misconceptions": [
+      {
+        "myth": "If it is AI, it learned by itself from data.",
+        "fact": "Rule-based and search systems are AI too, and they learn nothing. People wrote every rule, as in the MYCIN expert system."
+      },
+      {
+        "myth": "Machine learning, neural networks and deep learning are separate categories, like steps on a ladder.",
+        "fact": "One sits inside the other. Deep learning is a kind of neural network, and neural networks are a kind of machine learning. Symbolic AI sits beside them, not below."
+      },
+      {
+        "myth": "Language models were trained on correct answers labelled by people.",
+        "fact": "In pre-training, nobody labelled answers: the text itself gives the next word. Examples written by people and preference scores come later, in post-training."
+      }
+    ],
+    "check": {
+      "question": "A phone app sorts your photos into groups of similar faces, without knowing anyone's name. Then you name one group, and it recognizes that person in new photos. Which way of learning shows up at each stage?",
+      "answer": "Grouping without names is unsupervised learning: there is no right answer, only similarity. When you add the name, the group becomes a set of labelled examples. Recognizing the person in new photos is supervised learning."
+    },
+    "glossary": [
+      {
+        "term": "Symbolic AI",
+        "def": "AI made of rules, logic and search written by people. The program applies what was written."
+      },
+      {
+        "term": "Expert system",
+        "def": "A symbolic AI program with rules written with experts. A separate engine applies those rules."
+      },
+      {
+        "term": "Machine learning",
+        "def": "AI in which the program adjusts numbers from examples to find a pattern. Nobody hands it ready-made rules."
+      },
+      {
+        "term": "Supervised learning",
+        "def": "Learning from examples with the right answer, such as messages already marked “scam” or “not a scam”."
+      },
+      {
+        "term": "Unsupervised learning",
+        "def": "Learning without answers, by grouping examples according to what they have in common."
+      },
+      {
+        "term": "Reinforcement learning",
+        "def": "Learning by trying actions and getting a score, the reward. The score sometimes comes only after several steps."
+      },
+      {
+        "term": "Self-supervised",
+        "def": "Learning in which the answer comes from the data itself, such as the next word of a text."
+      }
+    ]
+  }
+}

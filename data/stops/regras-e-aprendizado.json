@@ -1,0 +1,334 @@
+{
+  "id": "regras-e-aprendizado",
+  "order": 250,
+  "scene": "horizon-reframed",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "dopamina"
+  ],
+  "mirror": "dopamina",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "russell-norvig-2021",
+      "url": "https://aima.cs.berkeley.edu/",
+      "title": "Artificial Intelligence: A Modern Approach (4th ed.)",
+      "authors": "Russell, S.; Norvig, P.",
+      "year": 2021,
+      "kind": "book",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "buchanan-shortliffe-1984",
+      "url": "https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-01.pdf",
+      "title": "Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project, Chapter 1: The Context of the MYCIN Experiments",
+      "authors": "Buchanan, B. G.; Shortliffe, E. H. (orgs.)",
+      "year": 1984,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "campbell-2002",
+      "url": "https://doi.org/10.1016/S0004-3702(01)00129-1",
+      "title": "Deep Blue",
+      "authors": "Campbell, M.; Hoane, A. J., Jr.; Hsu, F.-h.",
+      "year": 2002,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "hastie-tibshirani-friedman-2009",
+      "url": "https://hastie.su.domains/ElemStatLearn/",
+      "title": "The Elements of Statistical Learning: Data Mining, Inference, and Prediction (2nd ed.)",
+      "authors": "Hastie, T.; Tibshirani, R.; Friedman, J.",
+      "year": 2009,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "sahami-1998",
+      "url": "https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-009.pdf",
+      "title": "A Bayesian Approach to Filtering Junk E-Mail (AAAI-98 Workshop on Learning for Text Categorization, Technical Report WS-98-05, pp. 55-62)",
+      "authors": "Sahami, M.; Dumais, S.; Heckerman, D.; Horvitz, E.",
+      "year": 1998,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "sutton-barto-2018",
+      "url": "https://www.andrew.cmu.edu/course/10-703/textbook/BartoSutton.pdf",
+      "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+      "authors": "Sutton, R. S.; Barto, A. G.",
+      "year": 2018,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "jurafsky-martin-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "ouyang-2022",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Ouyang, L.; Wu, J.; Jiang, X.; Almeida, D.; Wainwright, C. L.; et al.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O MYCIN, desenvolvido em Stanford, é um sistema especialista: uma base de conhecimento com regras do tipo \"SE … ENTÃO …\" e um mecanismo de inferência separado que as aplica, para aconselhar a escolha de antibióticos em pacientes com infecção bacteriana.",
+      "en": "MYCIN, developed at Stanford, is an expert system: a knowledge base of \"IF … THEN …\" rules and a separate inference engine that applies them, to advise on antibiotic choice for patients with bacterial infections.",
+      "sources": [
+        "buchanan-shortliffe-1984"
+      ]
+    },
+    {
+      "pt": "No MYCIN, o conhecimento entrou por engenharia do conhecimento: o processo de passar o conhecimento de especialistas, no caso médicos de doenças infecciosas, para a base de regras do programa.",
+      "en": "In MYCIN, knowledge came in through knowledge engineering: the process of mapping experts' knowledge, in this case infectious disease physicians, into the program's rule base.",
+      "sources": [
+        "buchanan-shortliffe-1984"
+      ]
+    },
+    {
+      "pt": "O Deep Blue, a máquina de xadrez que venceu o campeão mundial Garry Kasparov em 1997, escolhia jogadas por busca, com chips próprios de busca num sistema muito paralelo e uma função de avaliação complexa.",
+      "en": "Deep Blue, the chess machine that defeated world champion Garry Kasparov in 1997, chose its moves by search, with dedicated search chips in a massively parallel system and a complex evaluation function.",
+      "sources": [
+        "campbell-2002"
+      ]
+    },
+    {
+      "pt": "No livro-texto de Russell e Norvig, lógica e representação de conhecimento formam uma parte própria, e aprendizado a partir de exemplos, aprendizado profundo e aprendizado por reforço formam outra: são abordagens lado a lado dentro do mesmo campo.",
+      "en": "In Russell and Norvig's textbook, logic and knowledge representation form a part of their own, and learning from examples, deep learning and reinforcement learning form another: they are approaches side by side within the same field.",
+      "sources": [
+        "russell-norvig-2021"
+      ]
+    },
+    {
+      "pt": "No aprendizado supervisionado, o objetivo é prever um resultado a partir de medidas de entrada, com exemplos que trazem o resultado certo; no não supervisionado, não há resultado, e o objetivo é descrever como os dados se agrupam e se relacionam.",
+      "en": "In supervised learning, the goal is to predict an outcome from input measures, with examples that include the correct outcome; in unsupervised learning, there is no outcome, and the goal is to describe how the data are organized and related.",
+      "sources": [
+        "hastie-tibshirani-friedman-2009"
+      ]
+    },
+    {
+      "pt": "Um exemplo clássico de aprendizado supervisionado é um conjunto de 4.601 e-mails, cada um marcado como spam ou não e descrito por 57 medidas, quase todas frequências de palavras e sinais, usado para treinar um detector automático de spam.",
+      "en": "A classic example of supervised learning is a set of 4,601 emails, each labeled as spam or not and described by 57 measures, mostly word and character frequencies, used to train an automatic spam detector.",
+      "sources": [
+        "hastie-tibshirani-friedman-2009"
+      ]
+    },
+    {
+      "pt": "Árvores de decisão dividem o espaço das entradas em regiões com perguntas sucessivas; florestas aleatórias (Breiman, 2001) treinam muitas árvores pouco correlacionadas e combinam seus resultados; máquinas de vetores de suporte constroem uma fronteira entre classes.",
+      "en": "Decision trees split the input space into regions through successive questions; random forests (Breiman, 2001) train many weakly correlated trees and combine their outputs; support vector machines construct a boundary between classes.",
+      "sources": [
+        "hastie-tibshirani-friedman-2009"
+      ]
+    },
+    {
+      "pt": "Sahami, Dumais, Heckerman e Horvitz (1998) treinaram um classificador Naive Bayes com e-mails já marcados como lixo ou legítimos para filtrar spam, e observaram que regras escritas à mão pelos usuários precisam ser refeitas sempre que o tipo de spam muda.",
+      "en": "Sahami, Dumais, Heckerman and Horvitz (1998) trained a Naive Bayes classifier on emails already labelled as junk or legitimate to filter spam, and noted that rules written by hand by users have to be redone whenever the kind of spam changes.",
+      "sources": [
+        "sahami-1998"
+      ]
+    },
+    {
+      "pt": "No aprendizado por reforço, quem aprende não recebe a ação certa: descobre por tentativa quais ações rendem mais recompensa, que pode vir atrasada.",
+      "en": "In reinforcement learning, the learner is not told the correct action: it discovers by trial which actions yield the most reward, which may come with a delay.",
+      "sources": [
+        "sutton-barto-2018"
+      ]
+    },
+    {
+      "pt": "O pré-treino de um modelo de linguagem é chamado autossupervisionado: não é preciso acrescentar rótulos, porque a própria sequência de palavras fornece a resposta, que é a palavra seguinte.",
+      "en": "Pretraining a language model is called self-supervised: no labels need to be added, because the sequence of words itself provides the answer, which is the next word.",
+      "sources": [
+        "jurafsky-martin-cap7"
+      ]
+    },
+    {
+      "pt": "No InstructGPT, o ajuste após o pré-treino teve duas etapas: aprendizado supervisionado com respostas de demonstração escritas por pessoas e, depois, aprendizado por reforço a partir de classificações humanas das respostas do modelo.",
+      "en": "In InstructGPT, tuning after pretraining had two stages: supervised learning on demonstration answers written by people and then reinforcement learning from human rankings of the model's outputs.",
+      "sources": [
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "Neurônios de dopamina respondem quando uma recompensa não era prevista e caem abaixo do nível basal quando uma recompensa prevista é omitida; esse padrão acompanha o erro de diferença temporal dos algoritmos de aprendizado por reforço (hipótese do erro de predição de recompensa).",
+      "en": "Dopamine neurons respond when a reward was not predicted and drop below baseline when a predicted reward is omitted; this pattern parallels the temporal-difference error of reinforcement learning algorithms (the reward prediction error hypothesis).",
+      "sources": [
+        "sutton-barto-2018"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Regras escritas ou padrões aprendidos",
+    "question": "Toda IA aprende com exemplos?",
+    "takeaway": "Não: algumas IAs seguem regras escritas por pessoas, e as que aprendem com exemplos podem aprender de três jeitos, com resposta certa, sem resposta ou com recompensa.",
+    "phenomenon": "Na feira, duas barracas ficam lado a lado. Na primeira, um livro grosso de regras \"se isto, então aquilo\" está aberto, e um programa segue as linhas uma a uma. Na segunda, uma pilha de exemplos com etiquetas passa por uma máquina que, aos poucos, traça uma fronteira entre os grupos. Atrás delas, três caminhos mostram jeitos diferentes de aprender.",
+    "intuition": "Há duas grandes formas de fazer um programa decidir. Na IA simbólica, pessoas escrevem as regras e a lógica, e o programa as aplica. No aprendizado de máquina, ninguém escreve a regra: o programa ajusta números a partir de exemplos até achar um padrão. As redes neurais são um tipo de aprendizado de máquina, e os modelos de linguagem são redes neurais. Quem aprende com exemplos pode receber a resposta certa (supervisionado), não receber resposta e procurar estrutura, por exemplo agrupando o que é parecido (não supervisionado) ou tentar ações e receber uma nota (por reforço).",
+    "everydayExample": "Pense num filtro de mensagens de golpe. Você pode escrever regras: se a mensagem pede um código que chegou por SMS, marque como golpe. Ou pode juntar milhares de mensagens já marcadas \"golpe\" e \"não é golpe\" e deixar um algoritmo achar o padrão. A primeira forma só pega o que alguém previu; a segunda acerta casos que ninguém escreveu, mas sem dizer uma regra clara.",
+    "workedExample": {
+      "title": "O mesmo filtro, feito de dois jeitos",
+      "illustrative": true,
+      "steps": [
+        "Com regras: uma pessoa escreve \"SE a mensagem contém 'código de verificação' E pede para repassar, ENTÃO golpe\". Uma mensagem nova com outras palavras passa sem ser marcada, porque nenhuma regra a cobre.",
+        "Com exemplos (supervisionado): junta-se um conjunto de mensagens já marcadas. Num caso clássico de estudo, foram 4.601 e-mails, cada um descrito por 57 medidas, quase todas frequências de palavras e sinais (Hastie et al., 2009).",
+        "Uma árvore de decisão aprende perguntas em sequência a partir desses exemplos, como \"a palavra 'grátis' aparece mais de 2 vezes?\". Valores ilustrativos: ninguém escreveu essa pergunta, ela saiu dos dados.",
+        "Sem resposta (não supervisionado): com as mesmas mensagens sem marcação, um algoritmo pode só agrupar as parecidas. Ele forma grupos, mas não diz qual grupo é golpe.",
+        "Com recompensa (por reforço): um sistema que escolhe ações e recebe uma nota depois, como +1 quando a pessoa confirma que era golpe, ajusta as escolhas para ganhar mais nota."
+      ]
+    },
+    "technical": {
+      "term": "IA simbólica, aprendizado de máquina e paradigmas de aprendizado",
+      "def": "IA simbólica: representa conhecimento em símbolos, regras e lógica, e chega a conclusões por inferência ou busca; um sistema especialista separa a base de conhecimento (regras SE-ENTÃO escritas com especialistas) do mecanismo de inferência (Buchanan e Shortliffe, 1984). Aprendizado de máquina: estima uma função a partir de dados, como árvores de decisão, florestas aleatórias e máquinas de vetores de suporte (Hastie et al., 2009), ou o classificador Naive Bayes, que estima a classe a partir das frequências das palavras e já foi usado para filtrar spam (Sahami et al., 1998). Aprendizado supervisionado: pares de entrada e saída rotulada; não supervisionado: só entradas, para achar agrupamentos e estrutura; por reforço: um agente interage com um ambiente e maximiza a recompensa acumulada (Sutton e Barto, 2018). O pré-treino de modelos de linguagem é autossupervisionado, porque o rótulo é o próximo token do próprio texto (Jurafsky e Martin, 2026); o pós-treino pode combinar ajuste supervisionado e aprendizado por reforço com feedback humano, como no InstructGPT (Ouyang et al., 2022)."
+    },
+    "mirror": "No verbete da dopamina, neurônios disparam quando uma recompensa chega sem ter sido prevista e caem abaixo do normal quando uma recompensa prevista não vem. Esse sinal se parece com o erro que os algoritmos de aprendizado por reforço usam para ajustar suas estimativas (Sutton e Barto, 2018), e ajuda a imaginar o terceiro jeito de aprender: pela nota que chega depois, não pela resposta certa.",
+    "limit": "A cena separa as barracas com nitidez, mas na prática os jeitos se misturam: sistemas reais combinam regras escritas com partes aprendidas, e um mesmo modelo de linguagem passa por pré-treino autossupervisionado, ajuste supervisionado e reforço. Também não há hierarquia: regras não são uma versão \"antiga e pior\" do aprendizado; em tarefas com regras claras e estáveis, elas podem ser a escolha certa, porque cada decisão pode ser conferida.",
+    "misconceptions": [
+      {
+        "myth": "Se é IA, então aprendeu sozinha com dados.",
+        "fact": "Sistemas de regras e de busca também são IA e não aprendem nada: pessoas escreveram cada regra, como no sistema especialista MYCIN."
+      },
+      {
+        "myth": "Aprendizado de máquina, redes neurais e aprendizado profundo são categorias separadas, como degraus.",
+        "fact": "Uma está dentro da outra: aprendizado profundo é um tipo de rede neural, e redes neurais são um tipo de aprendizado de máquina. A IA simbólica fica ao lado, não abaixo."
+      },
+      {
+        "myth": "Modelos de linguagem foram treinados com respostas certas marcadas por pessoas.",
+        "fact": "No pré-treino, ninguém marcou respostas: o próprio texto fornece a palavra seguinte. Exemplos escritos por pessoas e notas de preferência entram depois, no pós-treino."
+      }
+    ],
+    "check": {
+      "question": "Um aplicativo separa fotos de um celular em grupos de rostos parecidos, sem saber o nome de ninguém. Depois, você dá nome a um grupo, e ele passa a reconhecer essa pessoa em fotos novas. Que jeitos de aprender aparecem em cada etapa?",
+      "answer": "Agrupar sem nomes é aprendizado não supervisionado: não há resposta certa, só semelhança. Quando você dá o nome, o grupo vira um conjunto de exemplos rotulados, e reconhecer a pessoa em fotos novas é aprendizado supervisionado."
+    },
+    "glossary": [
+      {
+        "term": "IA simbólica",
+        "def": "IA feita de regras, lógica e busca escritas por pessoas; o programa aplica o que foi escrito."
+      },
+      {
+        "term": "Sistema especialista",
+        "def": "Programa de IA simbólica com uma base de regras escritas com especialistas e um mecanismo que as aplica."
+      },
+      {
+        "term": "Aprendizado de máquina",
+        "def": "Forma de IA em que o programa ajusta números a partir de exemplos para achar um padrão, em vez de receber regras prontas."
+      },
+      {
+        "term": "Aprendizado supervisionado",
+        "def": "Aprender com exemplos que trazem a resposta certa, como mensagens já marcadas \"golpe\" ou \"não é golpe\"."
+      },
+      {
+        "term": "Aprendizado não supervisionado",
+        "def": "Aprender sem respostas, agrupando ou organizando os exemplos pelo que têm de parecido."
+      },
+      {
+        "term": "Aprendizado por reforço",
+        "def": "Aprender tentando ações e recebendo uma nota (recompensa), às vezes só depois de vários passos."
+      },
+      {
+        "term": "Autossupervisionado",
+        "def": "Aprendizado em que a resposta vem dos próprios dados, como a palavra seguinte de um texto."
+      }
+    ]
+  },
+  "en": {
+    "title": "Written rules or learned patterns",
+    "question": "Does every AI learn from examples?",
+    "takeaway": "No: some AIs follow rules written by people, and those that learn from examples can learn in three ways, with the right answer, with no answer or with a reward.",
+    "phenomenon": "At the fair, two stalls stand side by side. At the first, a thick book of \"if this, then that\" rules lies open, and a program follows the lines one by one. At the second, a stack of labeled examples passes through a machine that gradually draws a boundary between the groups. Behind them, three paths show different ways of learning.",
+    "intuition": "There are two broad ways to make a program decide. In symbolic AI, people write the rules and the logic, and the program applies them. In machine learning, nobody writes the rule: the program adjusts numbers from examples until it finds a pattern. Neural networks are one kind of machine learning, and language models are neural networks. A system that learns from examples can be given the right answer (supervised), be given no answer and look for structure, for example by grouping what is similar (unsupervised), or try actions and receive a score (reinforcement).",
+    "everydayExample": "Think of a filter for scam messages. You can write rules: if the message asks for a code that came by text message, mark it as a scam. Or you can collect thousands of messages already marked \"scam\" and \"not a scam\" and let an algorithm find the pattern. The first way only catches what someone foresaw; the second gets cases right that nobody wrote down, but without stating a clear rule.",
+    "workedExample": {
+      "title": "The same filter, built two ways",
+      "illustrative": true,
+      "steps": [
+        "With rules: a person writes \"IF the message contains 'verification code' AND asks you to pass it on, THEN scam\". A new message with different words gets through unmarked, because no rule covers it.",
+        "With examples (supervised): a set of already labeled messages is collected. In a classic study case, there were 4,601 emails, each described by 57 measures, mostly word and character frequencies (Hastie et al., 2009).",
+        "A decision tree learns a sequence of questions from those examples, such as \"does the word 'free' appear more than 2 times?\". Illustrative values: nobody wrote that question, it came out of the data.",
+        "With no answer (unsupervised): given the same messages without labels, an algorithm can only group the similar ones. It forms groups, but does not say which group is the scam.",
+        "With a reward (reinforcement): a system that chooses actions and gets a score afterwards, such as +1 when the person confirms it was a scam, adjusts its choices to earn a higher score."
+      ]
+    },
+    "technical": {
+      "term": "Symbolic AI, machine learning and learning paradigms",
+      "def": "Symbolic AI: represents knowledge as symbols, rules and logic, and reaches conclusions by inference or search; an expert system separates the knowledge base (IF-THEN rules written with experts) from the inference engine (Buchanan and Shortliffe, 1984). Machine learning: estimates a function from data, as in decision trees, random forests and support vector machines (Hastie et al., 2009), or the Naive Bayes classifier, which estimates the class from word frequencies and was used early on to filter spam (Sahami et al., 1998). Supervised learning: pairs of inputs and labeled outputs; unsupervised: inputs only, to find clusters and structure; reinforcement: an agent interacts with an environment and maximizes cumulative reward (Sutton and Barto, 2018). Language model pretraining is self-supervised, because the label is the next token of the text itself (Jurafsky and Martin, 2026); post-training can combine supervised fine-tuning and reinforcement learning from human feedback, as in InstructGPT (Ouyang et al., 2022)."
+    },
+    "mirror": "In the dopamine item, neurons fire when a reward arrives without having been predicted and drop below baseline when a predicted reward does not come. That signal resembles the error that reinforcement learning algorithms use to adjust their estimates (Sutton and Barto, 2018), and it helps picture the third way of learning: through the score that comes afterwards, not through the right answer.",
+    "limit": "The scene separates the stalls sharply, but in practice the ways mix: real systems combine written rules with learned parts, and a single language model goes through self-supervised pretraining, supervised fine-tuning and reinforcement. There is no hierarchy either: rules are not an \"old and worse\" version of learning; for tasks with clear and stable rules they can be the right choice, because every decision can be checked.",
+    "misconceptions": [
+      {
+        "myth": "If it is AI, it learned by itself from data.",
+        "fact": "Rule-based and search systems are AI too and learn nothing: people wrote every rule, as in the MYCIN expert system."
+      },
+      {
+        "myth": "Machine learning, neural networks and deep learning are separate categories, like steps on a ladder.",
+        "fact": "One sits inside the other: deep learning is a kind of neural network, and neural networks are a kind of machine learning. Symbolic AI sits beside them, not below."
+      },
+      {
+        "myth": "Language models were trained on correct answers labeled by people.",
+        "fact": "In pretraining, nobody labeled answers: the text itself supplies the next word. Examples written by people and preference scores come later, in post-training."
+      }
+    ],
+    "check": {
+      "question": "A phone app sorts photos into groups of similar faces without knowing anyone's name. Then you name one group, and it starts recognizing that person in new photos. Which ways of learning show up at each stage?",
+      "answer": "Grouping without names is unsupervised learning: there is no right answer, only similarity. When you add the name, the group becomes a set of labeled examples, and recognizing the person in new photos is supervised learning."
+    },
+    "glossary": [
+      {
+        "term": "Symbolic AI",
+        "def": "AI made of rules, logic and search written by people; the program applies what was written."
+      },
+      {
+        "term": "Expert system",
+        "def": "A symbolic AI program with a base of rules written with experts and an engine that applies them."
+      },
+      {
+        "term": "Machine learning",
+        "def": "A form of AI in which the program adjusts numbers from examples to find a pattern, instead of receiving ready-made rules."
+      },
+      {
+        "term": "Supervised learning",
+        "def": "Learning from examples that come with the right answer, such as messages already marked \"scam\" or \"not a scam\"."
+      },
+      {
+        "term": "Unsupervised learning",
+        "def": "Learning without answers, by grouping or organizing examples according to what they have in common."
+      },
+      {
+        "term": "Reinforcement learning",
+        "def": "Learning by trying actions and receiving a score (reward), sometimes only after several steps."
+      },
+      {
+        "term": "Self-supervised",
+        "def": "Learning in which the answer comes from the data itself, such as the next word of a text."
+      }
+    ]
+  }
+}

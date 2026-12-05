@@ -1,0 +1,27 @@
+  <!-- the quick trail: every concept in journey order, for people with little time (no playing) -->
+  <dialog id="hg-quick" class="hg-modal hg-full hg-quick" aria-labelledby="hg-quick-title">
+    <div class="hg-modal-head"><h2 id="hg-quick-title" data-i18n="hgQuickTitle"></h2><button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button></div>
+    <p class="hz-note" data-i18n="hgQuickIntro"></p>
+    <div class="hg-quick-tools">
+      <label class="hz-check"><input type="checkbox" id="hg-quick-all"> <span data-i18n="hgQuickAll"></span></label>
+    </div>
+    <div class="hg-quick-bar">
+      <div class="hg-quick-group" role="group" aria-labelledby="hg-quick-g1">
+        <span id="hg-quick-g1" class="hz-label" data-i18n="hgQuickGroupWorlds"></span>
+        <button type="button" id="hg-quick-worlds-open" class="hz-btn hz-btn-small" data-i18n="hgQuickExpand" data-i18n-aria="aria-label:hgQuickExpandWorldsAria"></button>
+        <button type="button" id="hg-quick-worlds-close" class="hz-btn hz-btn-small" data-i18n="hgQuickCollapse" data-i18n-aria="aria-label:hgQuickCollapseWorldsAria"></button>
+      </div>
+      <div class="hg-quick-group" role="group" aria-labelledby="hg-quick-g2">
+        <span id="hg-quick-g2" class="hz-label" data-i18n="hgQuickGroupExtras"></span>
+        <button type="button" id="hg-quick-extras-open" class="hz-btn hz-btn-small" data-i18n="hgQuickExpand" data-i18n-aria="aria-label:hgQuickExpandExtrasAria"></button>
+        <button type="button" id="hg-quick-extras-close" class="hz-btn hz-btn-small" data-i18n="hgQuickCollapse" data-i18n-aria="aria-label:hgQuickCollapseExtrasAria"></button>
+      </div>
+    </div>
+    <p id="hg-quick-count" class="hz-lab-count" aria-live="polite"></p>
+    <div class="hg-quick-jump">
+      <label for="hg-quick-nav" class="hz-label" data-i18n="hgQuickNav"></label>
+      <select id="hg-quick-nav" class="hz-voice-select"></select>
+    </div>
+    <div id="hg-quick-body" class="hg-quick-body"></div>
+  </dialog>
+

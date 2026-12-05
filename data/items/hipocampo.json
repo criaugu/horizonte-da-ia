@@ -1,0 +1,83 @@
+{
+  "id": "hipocampo",
+  "order": 7050,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.2,
+      "y": 0.915,
+      "z": 0
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1037/0735-7044.100.2.147",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.03442",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.08560",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Hipocampo",
+      "aka": null,
+      "desc": "O hipocampo, no fundo de cada lado do cérebro, é essencial para gravar episódios novos — o que aconteceu, onde e quando. Ele não guarda uma \"foto\" completa: guarda uma espécie de índice que aponta para os pedaços da experiência espalhados pelo córtex (imagens, sons, emoções). Uma pista — um cheiro, um lugar — ativa o índice, que reacende o conjunto. Com o tempo e o sono, parte dessas memórias se consolida no córtex, de forma mais resumida."
+    },
+    "ai": {
+      "simple": {
+        "name": "A memória de longo prazo do assistente de IA (Memória do agente)",
+        "def": "A IA não guarda nada de uma conversa para outra. Para um assistente \"lembrar\", o programa em volta grava anotações sobre o que aconteceu (preferências, decisões, resultados) num arquivo ou banco de dados; numa conversa nova, busca as anotações ligadas ao assunto e as coloca na conversa. De tempos em tempos, junta muitas anotações num resumo.",
+        "why": "Nos dois casos, a memória funciona em três etapas: gravar episódios, reencontrá-los depois a partir de uma pista e, com o tempo, resumi-los no que importa.",
+        "gap": "O hipocampo grava e consolida sozinho, mudando as próprias conexões; a memória do assistente é um arquivo externo que só funciona se o programa decidir bem o que gravar e o que buscar — se a busca falha, a IA simplesmente não \"lembra\". E a lembrança humana se reconstrói e muda a cada uso, enquanto a anotação fica igual até alguém reescrevê-la."
+      },
+      "advanced": {
+        "name": "Memória de longo prazo do agente",
+        "def": "Armazenamento persistente fora dos pesos e da janela de contexto: o harness grava episódios (um fluxo de memória com observações e ações, com carimbo de tempo), recupera por pista — similaridade de embeddings ponderada por recência e importância — e consolida por resumos e reflexões de nível mais alto (Park et al. 2023). Variantes gerenciam a memória em camadas, com o próprio modelo paginando informação entre o contexto e o armazenamento externo (MemGPT, Packer et al. 2023).",
+        "why": "A teoria do índice hipocampal (Teyler e DiScenna 1986) propõe que o hipocampo armazena um índice das atividades neocorticais de uma experiência, não o conteúdo em si, e que uma pista parcial reativa o padrão completo. A memória do agente segue arquitetura parecida: chaves de busca compactas apontam para episódios, uma pista recupera o conjunto, e a consolidação por resumo lembra a transferência gradual para representações mais semânticas.",
+        "gap": "O índice hipocampal é associativo e endereçável por conteúdo por natureza, com completação e separação de padrões feitas em circuito, e a consolidação acontece offline (sono, replay) modificando o próprio substrato; a memória do agente depende de heurísticas explícitas de quando gravar, como indexar e o que resumir, falha em silêncio quando a recuperação não traz o item e nunca altera os pesos — a \"consolidação\" é só texto reescrito. Também não há reconsolidação: memórias desatualizadas persistem até serem editadas."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Hippocampus",
+      "aka": null,
+      "desc": "The hippocampus, deep on each side of the brain, is essential for recording new episodes — what happened, where and when. It doesn't keep a complete \"snapshot\": it keeps a kind of index pointing to the pieces of the experience scattered across the cortex (images, sounds, emotions). A cue — a smell, a place — activates the index, which rekindles the whole. Over time and with sleep, part of these memories is consolidated in the cortex in a more summarized form."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI assistant's long-term memory (Agent memory)",
+        "def": "The AI keeps nothing from one conversation to the next. For an assistant to \"remember\", the surrounding program writes notes about what happened (preferences, decisions, results) to a file or database; in a new conversation, it looks up the notes related to the topic and puts them into the conversation. Every so often, it merges many notes into a summary.",
+        "why": "In both cases, memory works in three steps: recording episodes, finding them again later from a cue and, over time, summarizing them down to what matters.",
+        "gap": "The hippocampus records and consolidates on its own, changing its own connections; the assistant's memory is an external file that only works if the program decides well what to write and what to look up — if the search fails, the AI simply doesn't \"remember\". And human memories are reconstructed and change with each use, while a note stays the same until someone rewrites it."
+      },
+      "advanced": {
+        "name": "Agent long-term memory",
+        "def": "Persistent storage outside the weights and the context window: the harness records episodes (a timestamped memory stream of observations and actions), retrieves by cue — embedding similarity weighted by recency and importance — and consolidates through summaries and higher-level reflections (Park et al. 2023). Variants manage memory in tiers, with the model itself paging information between context and external storage (MemGPT, Packer et al. 2023).",
+        "why": "Hippocampal indexing theory (Teyler and DiScenna 1986) proposes that the hippocampus stores an index of an experience's neocortical activity, not the content itself, and that a partial cue reactivates the full pattern. Agent memory follows a similar architecture: compact search keys point to episodes, a cue retrieves the whole, and consolidation by summary resembles the gradual transfer toward more semantic representations.",
+        "gap": "The hippocampal index is inherently associative and content-addressable, with pattern completion and separation done in circuitry, and consolidation happens offline (sleep, replay) by modifying the substrate itself; agent memory relies on explicit heuristics about when to write, how to index and what to summarize, fails silently when retrieval misses the item, and never changes the weights — \"consolidation\" is just rewritten text. There's no reconsolidation either: outdated memories persist until edited."
+      }
+    }
+  },
+  "related": [
+    "cerebro",
+    "memoria",
+    "tato-ativo",
+    "compactacao-de-contexto"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "pt": {
+    "mission": "Descubra o que são os seus pesos e monte a oficina que trabalha cada pedaço.",
+    "complete": "Agora cada andar da sua torre tem a sua oficina, a MLP.",
+    "intro": [
+      "Na torre, a atenção levou a cada pedaço informação dos outros pedaços da frase. Mas cada andar ainda tem uma segunda sala, vazia.",
+      "Nela, cada pedaço vai ser trabalhado sozinho, com contas muito simples. Essas contas se repetem em escala enorme e usam bilhões de números, os pesos. Você já viu esses números de passagem na torre.",
+      "Sua missão: descobrir o que são os seus pesos e montar a oficina que trabalha cada pedaço."
+    ],
+    "outro": [
+      "Pronto: cada andar da sua torre tem a atenção e a oficina, a MLP. Falta só a peça do alto da torre. Você a conhece no próximo mundo.",
+      "Só que todos os seus pesos ainda são números ao acaso. Você tem a estrutura, mas ainda não aprendeu nada. No próximo mundo, o treino ajusta esses pesos com os textos do seu corpus."
+    ]
+  },
+  "en": {
+    "mission": "Find out what your weights are and build the workshop that works on each piece.",
+    "complete": "Now every floor of your tower has its workshop, the MLP.",
+    "intro": [
+      "In the tower, attention carried information from the other pieces of the sentence to each piece. But every floor still has a second room, and it is empty.",
+      "There, each piece will be worked on alone, with very simple calculations. These calculations repeat on a huge scale and use billions of numbers, the weights. You already glimpsed them in the tower.",
+      "Your mission: find out what your weights are and build the workshop that works on each piece."
+    ],
+    "outro": [
+      "Done: every floor of your tower has attention and its workshop, the MLP. Only the piece at the top of the tower is missing. You meet it in the next world.",
+      "But all your weights are still random numbers. You have the structure, but you have not learned anything yet. In the next world, training adjusts these weights using the texts in your corpus."
+    ]
+  },
+  "elements": {
+    "pesos": {
+      "pt": {
+        "comoSeFosse": "É como uma vitamina de frutas. Cada fruta entra numa quantidade, e o sabor final depende de todas juntas.",
+        "comoE": "Seus pesos são números guardados dentro de você. Cada um multiplica um número que chega e define o quanto ele conta no resultado. Você tem bilhões deles, e é neles que vai ficar tudo o que aprender. Por enquanto, eles estão ao acaso: o treino vai ajustá-los, e durante o uso eles ficam fixos.",
+        "ponte": "Na vitamina, dá para dizer o que cada fruta faz. Já quase nenhum peso sozinho tem um significado claro. O que você aprender fica espalhado por muitos pesos ao mesmo tempo."
+      },
+      "en": {
+        "comoSeFosse": "It is like a fruit smoothie. Each fruit goes in at some amount, and the final taste depends on all of them together.",
+        "comoE": "Your weights are numbers stored inside you. Each one multiplies an incoming number and sets how much it counts in the result. You have billions of them, and everything you learn will be kept in them. For now they are random: training will adjust them, and during use they stay fixed.",
+        "ponte": "In a smoothie, you can say what each fruit does. Almost no single weight has a clear meaning. What you learn ends up spread across many weights at once."
+      }
+    },
+    "neuronio": {
+      "pt": {
+        "comoSeFosse": "É como a média da escola. Cada prova tem o seu peso, e você soma tudo. Depois uma regra decide o resultado, como a nota mínima para passar.",
+        "comoE": "Cada unidade sua multiplica cada número que chega pelo seu peso e soma tudo. Em geral, ela soma também o viés, um número extra dela (aqui, viés não é preconceito). O total passa por uma regra que decide quanto sinal segue. Essa unidade é o neurônio artificial, só inspirado no cérebro.",
+        "ponte": "Diferente da média da escola, ninguém escolheu esses pesos, e eles podem ser negativos. Eles começam ao acaso, e o treino os ajusta."
+      },
+      "en": {
+        "comoSeFosse": "It is like a school grade average. Each test has its own weight, and you add everything up. Then a rule decides the result, such as the minimum grade to pass.",
+        "comoE": "Each of your units multiplies every incoming number by its weight and adds everything up. Usually it also adds the bias, an extra number of its own (here, bias does not mean prejudice). The total goes through a rule that decides how much signal moves on. This unit is the artificial neuron, only inspired by the brain.",
+        "ponte": "Unlike a school average, nobody chose these weights, and they can be negative. They start out random, and training adjusts them."
+      }
+    },
+    "ativacao": {
+      "pt": {
+        "comoSeFosse": "É como uma porta que só abre para um lado. O que empurra a favor passa, e o que empurra contra fica parado.",
+        "comoE": "A regra no fim de cada unidade sua se chama ativação. A mais simples troca os números negativos por zero e deixa os positivos como estão: é a ReLU. Sem ativação, várias camadas empilhadas fariam o mesmo trabalho de uma só.",
+        "ponte": "Diferente de uma porta, que só deixa passar ou não, a regra deixa o valor positivo passar inteiro. Uma soma de 2 sai 2, e uma de 5 sai 5."
+      },
+      "en": {
+        "comoSeFosse": "It is like a door that only opens one way. What pushes the right way gets through, and what pushes the wrong way stays put.",
+        "comoE": "The rule at the end of each of your units is called the activation. The simplest one swaps negative numbers for zero and keeps positive ones. It is called ReLU. Without an activation, many stacked layers would do the work of a single one.",
+        "ponte": "Unlike a door, which either lets things through or not, the rule lets a positive value through whole. A sum of 2 comes out as 2, and a sum of 5 comes out as 5."
+      }
+    },
+    "mlp": {
+      "pt": {
+        "comoSeFosse": "É como passar as compras no caixa do mercado. Cada produto passa sozinho, e o código faz aparecer o preço e o nome.",
+        "comoE": "Depois da atenção, cada pedaço seu passa sozinho pela MLP, uma pequena rede de duas camadas. Ela alarga o vetor, em geral quatro vezes, acende só o que combina e volta ao tamanho original. Depois do treino, pesquisas indicam que boa parte das associações que você aprender fica guardada aqui.",
+        "ponte": "No caixa, cada código acha um registro exato. Aqui, muitos padrões acendem em parte ao mesmo tempo. Eles ficam sobrepostos nos mesmos neurônios."
+      },
+      "en": {
+        "comoSeFosse": "It is like scanning groceries at the supermarket checkout. Each product goes through alone, and its barcode brings up the price and the name.",
+        "comoE": "After attention, each of your pieces goes through the MLP alone, a small network with two layers. It widens the vector, usually four times, lights up only what fits, then shrinks back. After training, research suggests that many of the associations you learn are stored here.",
+        "ponte": "At the checkout, each barcode finds one exact record. Here, many patterns light up partly at the same time. They overlap in the same neurons."
+      }
+    },
+    "normalizacao": {
+      "pt": {
+        "comoSeFosse": "É como deixar todas as fotos de um álbum do mesmo tamanho. Cada foto cresce ou encolhe, mas o que ela mostra continua igual.",
+        "comoE": "Em muitos modelos, antes de cada atenção e MLP, você leva cada vetor a um tamanho padrão. Esse passo se chama normalização. Na RMSNorm, uma das versões, a proporção entre os números não muda. A escala estável deixa o treino mais estável.",
+        "ponte": "Diferente de redimensionar uma foto uma vez, essa conta se repete em cada andar, para cada pedaço. Ela age nos números que passam, nunca nos pesos."
+      },
+      "en": {
+        "comoSeFosse": "It is like making every photo in an album the same size. Each photo grows or shrinks, but what it shows stays the same.",
+        "comoE": "In many models, before every attention and every MLP, you bring each piece's vector to a standard size. This step is called normalization. In RMSNorm, one of the versions, the proportions between the numbers do not change. The steady scale makes training steadier.",
+        "ponte": "Unlike resizing a photo once, this calculation repeats on every floor, for every piece. It acts on the numbers passing through, never on the weights."
+      }
+    },
+    "especialistas": {
+      "pt": {
+        "comoSeFosse": "É como a secretaria da escola, que manda cada aluno só para algumas salas. As outras salas nem participam.",
+        "comoE": "Em alguns modelos, cada oficina vira várias MLPs menores, os especialistas. Um roteador manda cada pedaço seu a poucos deles. Isso é a mistura de especialistas (MoE). No Mixtral 8x7B, são 2 de 8. Só 13 dos 47 bilhões de pesos (parâmetros) trabalham em cada pedaço.",
+        "ponte": "Diferente da secretaria, ninguém define o assunto de cada especialista. Uma pequena rede ajustada no treino escolhe poucos, e não um só, e soma o que eles devolvem. No Mixtral, são dois, e a escolha não segue o tema do texto."
+      },
+      "en": {
+        "comoSeFosse": "It is like the school office, which sends each student to only a few rooms. The other rooms do not take part.",
+        "comoE": "In some models, each workshop becomes several smaller MLPs, the experts. A router sends each of your pieces to just a few. This is the mixture of experts (MoE). In Mixtral 8x7B, it is 2 out of 8. Only 13 of the 47 billion weights (parameters) work on each piece.",
+        "ponte": "Unlike the school office, nobody defines each expert's subject. A small network adjusted in training picks a few, not just one, and adds up what they return. In Mixtral it is two, and the choice does not follow the topic of the text."
+      }
+    }
+  }
+}

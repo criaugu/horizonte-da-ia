@@ -1,0 +1,79 @@
+{
+  "id": "memoria",
+  "order": 5030,
+  "layer": "inferencia",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.36,
+      "y": 0.92,
+      "z": -0.08
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.psych.55.090902.142050",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Memória de trabalho e memória de longo prazo",
+      "aka": null,
+      "desc": "Você segura um número de telefone na cabeça por alguns segundos, repetindo-o, e depois ele some — essa é a memória de trabalho, pequena e passageira. Já o que você sabe sobre o mundo e o que sabe fazer, como andar de bicicleta, fica guardado por anos na memória de longo prazo. Ela não é uma gravação fiel: cada vez que é relembrada, é reconstruída e pode mudar."
+    },
+    "ai": {
+      "simple": {
+        "name": "O que a IA lê agora vs. o que ela aprendeu antes (Janela de contexto e pesos)",
+        "def": "Tudo o que está na conversa atual fica numa área de leitura chamada janela de contexto, e a IA enxerga esse texto inteiro, palavra por palavra, sem esquecer nada até o limite — hoje, centenas de milhares de pedaços de texto ou mais. O que ela aprendeu no treino fica gravado nos pesos, os bilhões de números ajustados no treino, como conhecimento geral e habilidades. A IA consegue até aprender uma tarefa nova só com exemplos colocados na conversa, sem mudar os pesos.",
+        "why": "Nos dois casos há um espaço de trabalho, usado na hora, separado de um depósito durável onde ficam o conhecimento geral e o \"saber fazer\".",
+        "gap": "A memória de trabalho humana guarda só uns poucos itens e se apaga em segundos; a janela de contexto é enorme e literal: guarda cada palavra exatamente, sem desbotar, até atingir o limite — e aí o que fica de fora some de uma vez. E usar a IA não muda os pesos, enquanto relembrar algo pode mudar a sua lembrança."
+      },
+      "advanced": {
+        "name": "Janela de contexto vs. pesos (e aprendizado em contexto)",
+        "def": "Janela de contexto: a sequência de tokens que o modelo processa numa chamada, com acesso literal a todas as posições pela atenção (e seus vetores de chave e valor no KV cache), hoje da ordem de 10^5 a 10^6 tokens. Pesos: parâmetros fixados no treino, que codificam conhecimento factual generalizado e habilidades. O aprendizado em contexto (Brown et al. 2020) adapta o comportamento a partir de exemplos no prompt sem nenhuma atualização de gradiente.",
+        "why": "A divisão funcional lembra a da psicologia: um estado ativo e de curta duração, usado na tarefa atual, e um armazenamento durável que se comporta mais como memória semântica e procedural (o que se sabe e o que se sabe fazer) do que como memória episódica. O aprendizado em contexto se parece com a memória de trabalho no papel de manter regras da tarefa ativas sem consolidá-las.",
+        "gap": "A memória de trabalho humana tem capacidade de poucos itens, decai e depende de manutenção ativa; a janela de contexto é ordens de grandeza maior, literal e sem decaimento temporal — o limite é um corte rígido, e o que degrada é o uso das posições (ver efeito de posição serial), não a retenção. Na outra ponta, a memória de longo prazo pode ser reconsolidada a cada evocação (Dudai 2004), enquanto a inferência não altera os pesos; e não há via automática de consolidação do contexto para os pesos."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Working memory and long-term memory",
+      "aka": null,
+      "desc": "You hold a phone number in your head for a few seconds by repeating it, and then it's gone — that's working memory, small and fleeting. What you know about the world and what you know how to do, like riding a bike, stays stored for years in long-term memory. It isn't a faithful recording: each time it's recalled, it's reconstructed and can change."
+    },
+    "ai": {
+      "simple": {
+        "name": "What the AI reads now vs. what it learned before (Context window and weights)",
+        "def": "Everything in the current conversation sits in a reading area called the context window, and the AI sees that whole text, word for word, forgetting nothing up to the limit — today, hundreds of thousands of pieces of text or more. What it learned in training is stored in the weights, the billions of numbers adjusted during training, as general knowledge and skills. The AI can even learn a new task just from examples placed in the conversation, without changing its weights.",
+        "why": "In both cases there's a workspace, used on the spot, separate from a durable store holding general knowledge and \"know-how\".",
+        "gap": "Human working memory holds only a handful of items and fades within seconds; the context window is huge and literal: it keeps every word exactly, without fading, until it hits the limit — and then whatever falls outside vanishes at once. And using the AI doesn't change its weights, whereas recalling something can change your memory of it."
+      },
+      "advanced": {
+        "name": "Context window vs. weights (and in-context learning)",
+        "def": "Context window: the token sequence the model processes in one call, with literal access to every position through attention (and their key and value vectors in the KV cache), today on the order of 10^5 to 10^6 tokens. Weights: parameters fixed in training, encoding generalized factual knowledge and skills. In-context learning (Brown et al. 2020) adapts behavior from examples in the prompt without any gradient update.",
+        "why": "The functional split resembles psychology's: a short-lived active state used for the current task, and a durable store that behaves more like semantic and procedural memory (what one knows and knows how to do) than like episodic memory. In-context learning resembles working memory in keeping task rules active without consolidating them.",
+        "gap": "Human working memory holds a few items, decays and depends on active maintenance; the context window is orders of magnitude larger, literal and without temporal decay — the limit is a hard cutoff, and what degrades is the use of positions (see the serial position effect), not retention. At the other end, long-term memory can be reconsolidated at each retrieval (Dudai 2004), whereas inference doesn't alter the weights; and there's no automatic consolidation path from context into weights."
+      }
+    }
+  },
+  "related": [
+    "posicao-serial",
+    "hipocampo",
+    "tato-ativo",
+    "memoria-semantica"
+  ]
+}

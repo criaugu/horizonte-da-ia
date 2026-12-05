@@ -1,0 +1,18 @@
+{
+  "hgArchitecture": "Your architecture",
+  "hgArchCount": "{{n}} of {{m}} pieces",
+  "hgEncyclopedia": "Encyclopedia",
+  "hgEncCount": "{{n}} of {{m}} elements",
+  "hgFichaIdea": "The idea",
+  "hgFichaInside": "Inside",
+  "hgFichaMyths": "Common misconceptions",
+  "hgFichaSources": "Sources",
+  "hgFichaTrails": "In the tracks this game is based on",
+  "hgArchIntro": "You started as a single number. Each world you finish adds a piece to what you are. In real life a model is born all at once, with billions of random numbers; here you assemble yourself bit by bit to understand each part.",
+  "hgEncIntro": "Every element you talk to gets its own entry here. Click the name of an element you have already found to open its entry; the ones shown as ??? are still ahead on your path.",
+  "hgFichaInsideHint": "technical term, as specialists explain it",
+  "hgEncSearch": "Search the elements you have found",
+  "hgSearchFound": "{{n}} result(s)",
+  "hgSearchNone": "Nothing found for this search.",
+  "hgArchShort": "Architecture"
+}

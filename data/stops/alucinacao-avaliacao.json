@@ -1,0 +1,303 @@
+{
+  "id": "alucinacao-avaliacao",
+  "order": 210,
+  "scene": "safety-perimeter",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "calibracao",
+    "evals-benchmarks",
+    "reward-hacking"
+  ],
+  "mirror": "calibracao",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "ji-2023",
+      "url": "https://arxiv.org/abs/2202.03629",
+      "title": "Survey of Hallucination in Natural Language Generation",
+      "authors": "Ji, Z.; Lee, N.; Frieske, R.; Yu, T.; Su, D.; Xu, Y.; Ishii, E.; Bang, Y.; Chen, D.; Dai, W.; Chan, H. S.; Madotto, A.; Fung, P.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "nist-ai-600-1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)",
+      "authors": "National Institute of Standards and Technology (NIST)",
+      "year": 2024,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kadavath-2022",
+      "url": "https://arxiv.org/abs/2207.05221",
+      "title": "Language Models (Mostly) Know What They Know",
+      "authors": "Kadavath, S.; Conerly, T.; Askell, A.; Henighan, T.; Drain, D.; et al.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kalai-2025",
+      "url": "https://arxiv.org/abs/2509.04664",
+      "title": "Why Language Models Hallucinate",
+      "authors": "Kalai, A. T.; Nachum, O.; Vempala, S. S.; Zhang, E.",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lin-2022",
+      "url": "https://arxiv.org/abs/2109.07958",
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "authors": "Lin, S.; Hilton, J.; Evans, O.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "sainz-2023",
+      "url": "https://arxiv.org/abs/2310.18018",
+      "title": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
+      "authors": "Sainz, O.; Campos, J. A.; García-Ferrero, I.; Etxaniz, J.; Lopez de Lacalle, O.; Agirre, E.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "anthropic-reduce-hallucinations",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "title": "Reduce hallucinations",
+      "authors": "Anthropic",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "fleming-dolan-2012",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3318765/",
+      "title": "The neural basis of metacognitive ability",
+      "authors": "Fleming, S. M.; Dolan, R. J.",
+      "year": 2012,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Ji et al. (2023) definem alucinação como conteúdo gerado sem sentido ou infiel à fonte fornecida, e a dividem em intrínseca (contradiz a fonte) e extrínseca (não pode ser confirmada nem negada pela fonte).",
+      "en": "Ji et al. (2023) define hallucination as generated content that is nonsensical or unfaithful to the provided source, split into intrinsic (contradicts the source) and extrinsic (can be neither supported nor contradicted by the source).",
+      "sources": [
+        "ji-2023"
+      ]
+    },
+    {
+      "pt": "O perfil de IA generativa do NIST (2024) chama o fenômeno de confabulação: conteúdo errado ou falso apresentado com confiança, que decorre de os modelos gerarem saídas que aproximam a distribuição estatística dos dados de treino.",
+      "en": "NIST's generative AI profile (2024) calls the phenomenon confabulation: confidently stated but erroneous or false content, a result of models generating outputs that approximate the statistical distribution of their training data.",
+      "sources": [
+        "nist-ai-600-1"
+      ]
+    },
+    {
+      "pt": "Kadavath et al. (2022) observaram que modelos grandes são bem calibrados em perguntas de múltipla escolha e de verdadeiro ou falso, quando apresentadas no formato adequado, e que conseguem estimar a probabilidade de acertar uma pergunta, embora essa estimativa se calibre mal em tarefas novas.",
+      "en": "Kadavath et al. (2022) found that large models are well calibrated on multiple-choice and true/false questions presented in the right format, and can estimate the probability of answering a question correctly, although that estimate is poorly calibrated on new tasks.",
+      "sources": [
+        "kadavath-2022"
+      ]
+    },
+    {
+      "pt": "Kalai et al. (2025) argumentam que as alucinações persistem porque o treino e as avaliações premiam o chute em vez do reconhecimento da incerteza, e propõem mudar a pontuação dos benchmarks já existentes.",
+      "en": "Kalai et al. (2025) argue that hallucinations persist because training and evaluation reward guessing over acknowledging uncertainty, and propose changing how existing benchmarks are scored.",
+      "sources": [
+        "kalai-2025"
+      ]
+    },
+    {
+      "pt": "O TruthfulQA reúne 817 perguntas em 38 categorias, incluindo saúde, direito e finanças; no artigo original, o melhor modelo foi veraz em 58% das perguntas, contra 94% das pessoas.",
+      "en": "TruthfulQA has 817 questions across 38 categories, including health, law and finance; in the original paper the best model was truthful on 58% of questions, versus 94% for humans.",
+      "sources": [
+        "lin-2022"
+      ]
+    },
+    {
+      "pt": "A contaminação, quando o modelo foi treinado com a parte de teste de um benchmark, superestima o desempenho e pode levar a conclusões científicas incorretas (Sainz et al., 2023).",
+      "en": "Contamination, when a model was trained on a benchmark's test split, overestimates performance and can lead to wrong scientific conclusions (Sainz et al., 2023).",
+      "sources": [
+        "sainz-2023"
+      ]
+    },
+    {
+      "pt": "A documentação da Anthropic recomenda permitir que o modelo diga \"não sei\", ancorar a resposta em citações literais e verificar cada afirmação com uma fonte, e ressalta que essas técnicas reduzem as alucinações, mas não as eliminam.",
+      "en": "Anthropic's documentation recommends allowing the model to say \"I don't know\", grounding answers in direct quotes and verifying each claim against a source, and notes that these techniques reduce hallucinations but do not eliminate them.",
+      "sources": [
+        "anthropic-reduce-hallucinations"
+      ]
+    },
+    {
+      "pt": "Em pessoas, a precisão metacognitiva (o quanto a confiança acompanha o acerto) pode ser separada do desempenho na tarefa, varia entre indivíduos e depende em parte do córtex pré-frontal anterolateral (Fleming e Dolan, 2012).",
+      "en": "In people, metacognitive accuracy (how well confidence tracks being right) is dissociable from task performance, varies across individuals and depends in part on the rostrolateral prefrontal cortex (Fleming and Dolan, 2012).",
+      "sources": [
+        "fleming-dolan-2012"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Alucinação, avaliação e calibração",
+    "question": "Como saber se uma resposta bem escrita é verdadeira, e o quanto confiar nela?",
+    "takeaway": "Texto fluente não prova nada: só testes bem desenhados e uma confiança que acompanhe o acerto real dizem quando confiar e quando conferir.",
+    "phenomenon": "Na primeira bancada, respostas bem escritas passam por um gabarito, e algumas acendem em vermelho: estão erradas, embora soem tão seguras quanto as certas. Ao lado, um medidor compara a confiança anunciada em cada resposta com a taxa real de acerto. Quando a confiança fica abaixo de uma marca, a resposta é trocada por um \"não sei\", e uma luz âmbar registra a troca.",
+    "intuition": "O modelo gera uma continuação provável do texto, não necessariamente verdadeira. Por isso pode produzir frases fluentes e falsas: é o que se chama alucinação, nome técnico para conteúdo inventado apresentado como fato. Para encontrar esses erros, as equipes aplicam testes padronizados, como uma prova com gabarito. E medem a calibração, isto é, se a confiança declarada acompanha a frequência de acerto. Um sistema bem calibrado pode dizer \"não sei\" quando a chance de errar é alta.",
+    "everydayExample": "Pense numa prova de múltipla escolha em que errar e deixar em branco valem o mesmo zero. Chutar sempre compensa, então quem faz a prova chuta com cara de segurança. Se a prova passa a descontar ponto por erro, deixar em branco começa a valer a pena. Com a IA ocorre o mesmo: se a avaliação só premia acerto, o sistema é empurrado a arriscar em vez de admitir dúvida.",
+    "workedExample": {
+      "title": "Cem perguntas, duas formas de dar nota",
+      "illustrative": true,
+      "steps": [
+        "Um sistema responde a 100 perguntas sobre fatos e informa, para cada uma, uma confiança de 0% a 100% (valores ilustrativos).",
+        "Respondendo a todas, ele acerta 70 e erra 30. As 30 erradas têm a mesma fluência das certas: o texto, sozinho, não denuncia o erro.",
+        "Calibração: entre as respostas em que declarou cerca de 90% de confiança, só 60% estavam certas. O sistema está confiante demais nessa faixa.",
+        "Regra A, que só conta acertos: responder a tudo vale 70 pontos. Abster-se nas 20 respostas de menor confiança (15 erradas e 5 certas) vale 65. A regra premia o chute.",
+        "Regra B, em que cada erro tira 1 ponto: responder a tudo vale 70 menos 30, ou seja, 40. Abster-se nas mesmas 20 vale 65 menos 15, ou seja, 50. Agora dizer \"não sei\" compensa.",
+        "Se essas 100 perguntas já estavam nos dados de treino (contaminação), qualquer das notas mede memória do gabarito, e não capacidade."
+      ]
+    },
+    "technical": {
+      "term": "Alucinação (confabulação), avaliação, calibração e abstenção",
+      "def": "Alucinação: conteúdo gerado que contradiz a fonte fornecida (intrínseca) ou que ela não permite verificar (extrínseca), segundo Ji et al. (2023); o NIST AI 600-1 usa confabulação para conteúdo falso apresentado com confiança. Avaliação: medição em conjuntos de teste com métrica fixa (benchmarks) ou em evals de sistema, que testam o produto inteiro, com prompt, documentos recuperados e ferramentas; contaminação é a presença de itens de teste nos dados de treino, que infla a nota. Calibração: concordância entre a probabilidade declarada e a frequência empírica de acerto, medida por diagramas de confiabilidade ou pelo erro de calibração esperado (ECE). Abstenção: recusar a resposta abaixo de um limiar de confiança, trocando cobertura por precisão; seu valor depende de a pontuação penalizar erros."
+    },
+    "mirror": "A metacognição humana mostra que confiança e desempenho podem se separar: dá para errar com segurança e acertar duvidando. Esta parada usa essa separação para explicar por que a calibração precisa ser medida à parte da taxa de acerto.",
+    "limit": "O medidor da cena sugere que cada resposta traz um ponteiro de confiança confiável, consultado na hora. Na prática, calibração é uma estatística sobre muitas respostas, e a confiança que o sistema escreve em palavras pode divergir da probabilidade que ele de fato calcula. A bancada também só verifica o que alguém pensou em perguntar: passar nela não garante acerto em perguntas novas.",
+    "misconceptions": [
+      {
+        "myth": "Alucinação é um defeito raro que a próxima versão vai eliminar.",
+        "fact": "Ela decorre do modo de gerar texto (continuações prováveis) e de avaliações que premiam o chute. Busca de fontes, abstenção e verificação reduzem o problema, mas nenhuma técnica atual garante zero erro."
+      },
+      {
+        "myth": "Se a resposta soa segura e bem escrita, provavelmente está certa.",
+        "fact": "Fluência e acerto são coisas independentes. No TruthfulQA, modelos repetiram crenças falsas populares em linguagem convincente: o melhor modelo testado foi veraz em 58% das perguntas, e as pessoas, em 94%."
+      },
+      {
+        "myth": "Nota alta num benchmark garante que o sistema funciona no meu caso.",
+        "fact": "O benchmark mede o modelo numa tarefa fixa, às vezes contaminada. O produto inclui instruções, documentos e ferramentas, e precisa de avaliações próprias, montadas com casos reais do seu uso."
+      }
+    ],
+    "check": {
+      "question": "Dois sistemas acertam com a mesma frequência quando respondem. O A declara confiança alta só quando costuma acertar e diz \"não sei\" quando está incerto; o B declara 95% em tudo. Qual é mais seguro para apoiar uma decisão, e o que você mediria para comprovar?",
+      "answer": "O A, porque é mais bem calibrado: a confiança dele indica quando conferir, e a abstenção evita afirmações que provavelmente estariam erradas. Para comprovar, agrupe as respostas por faixa de confiança declarada e compare cada faixa com a taxa real de acerto. Conte também quantos erros as abstenções evitaram e quantos acertos se perderam."
+    },
+    "glossary": [
+      {
+        "term": "Alucinação",
+        "def": "Nome técnico para conteúdo falso ou sem apoio na fonte, gerado com aparência de fato. O NIST usa também \"confabulação\"."
+      },
+      {
+        "term": "Benchmark",
+        "def": "Conjunto padronizado de perguntas ou tarefas, com gabarito e métrica fixos, usado para comparar modelos."
+      },
+      {
+        "term": "Eval de sistema",
+        "def": "Avaliação do produto completo (instruções, documentos, ferramentas e modelo) com casos do uso real, e não só do modelo isolado."
+      },
+      {
+        "term": "Contaminação",
+        "def": "Presença de itens do teste nos dados de treino, o que infla a nota sem refletir capacidade."
+      },
+      {
+        "term": "Calibração",
+        "def": "Grau em que a confiança declarada acompanha a frequência real de acerto, medido sobre muitas respostas."
+      },
+      {
+        "term": "Abstenção",
+        "def": "Deixar de responder, ou dizer \"não sei\", quando a confiança fica abaixo de um limiar."
+      }
+    ]
+  },
+  "en": {
+    "title": "Hallucination, evaluation and calibration",
+    "question": "How can you tell whether a well-written answer is true, and how much to trust it?",
+    "takeaway": "Fluent text proves nothing: only well-designed tests and a confidence that tracks real accuracy tell you when to trust and when to check.",
+    "phenomenon": "At the first bench, well-written answers are checked against an answer key, and some light up red: they are wrong, even though they sound as sure as the right ones. Next to it, a meter compares the confidence stated for each answer with the real rate of correct answers. When confidence drops below a mark, the answer is replaced by \"I don't know\", and an amber light logs the swap.",
+    "intuition": "The model generates a likely continuation of the text, not necessarily a true one. That is why it can produce fluent but false sentences: this is called hallucination, the technical name for made-up content presented as fact. To catch these errors, teams run standardized tests, like an exam with an answer key. They also measure calibration, that is, whether stated confidence tracks how often the answers are right. A well-calibrated system can say \"I don't know\" when the chance of being wrong is high.",
+    "everydayExample": "Think of a multiple-choice exam where a wrong answer and a blank both score zero. Guessing always pays, so test-takers guess with a confident face. If the exam starts taking a point off for each wrong answer, leaving a blank becomes worthwhile. AI works the same way: if evaluation only rewards correct answers, the system is pushed to guess instead of admitting doubt.",
+    "workedExample": {
+      "title": "One hundred questions, two ways to score",
+      "illustrative": true,
+      "steps": [
+        "A system answers 100 factual questions and reports, for each one, a confidence from 0% to 100% (illustrative values).",
+        "Answering all of them, it gets 70 right and 30 wrong. The 30 wrong answers are as fluent as the right ones: the text alone does not reveal the error.",
+        "Calibration: among the answers where it stated about 90% confidence, only 60% were right. The system is overconfident in that range.",
+        "Rule A, which only counts correct answers: answering everything scores 70. Abstaining on the 20 lowest-confidence answers (15 wrong and 5 right) scores 65. The rule rewards guessing.",
+        "Rule B, where each wrong answer costs 1 point: answering everything scores 70 minus 30, that is, 40. Abstaining on the same 20 scores 65 minus 15, that is, 50. Now saying \"I don't know\" pays off.",
+        "If those 100 questions were already in the training data (contamination), either score measures memory of the answer key, not capability."
+      ]
+    },
+    "technical": {
+      "term": "Hallucination (confabulation), evaluation, calibration and abstention",
+      "def": "Hallucination: generated content that contradicts the provided source (intrinsic) or cannot be verified from it (extrinsic), following Ji et al. (2023); NIST AI 600-1 uses confabulation for confidently stated false content. Evaluation: measurement on test sets with a fixed metric (benchmarks) or through system evals, which test the whole product, including prompt, retrieved documents and tools; contamination is the presence of test items in the training data, which inflates scores. Calibration: agreement between stated probability and the empirical frequency of correct answers, measured with reliability diagrams or expected calibration error (ECE). Abstention: declining to answer below a confidence threshold, trading coverage for precision; its value depends on whether scoring penalizes errors."
+    },
+    "mirror": "Human metacognition shows that confidence and performance can come apart: you can be wrong while feeling sure, and right while doubting. This stop uses that separation to explain why calibration has to be measured separately from accuracy.",
+    "limit": "The meter in the scene suggests that each answer carries a reliable confidence needle, read on the spot. In practice, calibration is a statistic over many answers, and the confidence a system writes out in words can differ from the probability it actually computes. The bench also only checks what someone thought to ask: passing it does not guarantee correct answers to new questions.",
+    "misconceptions": [
+      {
+        "myth": "Hallucination is a rare bug that the next version will remove.",
+        "fact": "It follows from how text is generated (likely continuations) and from evaluations that reward guessing. Source retrieval, abstention and verification reduce the problem, but no current technique guarantees zero errors."
+      },
+      {
+        "myth": "If the answer sounds confident and well written, it is probably right.",
+        "fact": "Fluency and accuracy are independent. On TruthfulQA, models repeated popular misconceptions in convincing language: the best model tested was truthful on 58% of questions, compared with 94% for people."
+      },
+      {
+        "myth": "A high benchmark score guarantees the system works for my use case.",
+        "fact": "A benchmark measures the model on a fixed task, sometimes a contaminated one. The product includes instructions, documents and tools, and needs its own evaluations built from real cases of your use."
+      }
+    ],
+    "check": {
+      "question": "Two systems are right equally often when they answer. System A states high confidence only when it is usually right and says \"I don't know\" when uncertain; system B states 95% for everything. Which is safer to support a decision, and what would you measure to prove it?",
+      "answer": "A, because it is better calibrated: its confidence tells you when to double-check, and abstaining avoids claims that would probably be wrong. To prove it, group answers by stated confidence range and compare each range with the real rate of correct answers. Also count how many errors the abstentions prevented and how many correct answers were lost."
+    },
+    "glossary": [
+      {
+        "term": "Hallucination",
+        "def": "Technical name for false or unsupported content generated so that it looks like fact. NIST also uses \"confabulation\"."
+      },
+      {
+        "term": "Benchmark",
+        "def": "A standardized set of questions or tasks, with a fixed answer key and metric, used to compare models."
+      },
+      {
+        "term": "System eval",
+        "def": "Evaluation of the full product (instructions, documents, tools and model) with cases from real use, not just of the isolated model."
+      },
+      {
+        "term": "Contamination",
+        "def": "Test items present in the training data, which inflates scores without reflecting capability."
+      },
+      {
+        "term": "Calibration",
+        "def": "How well stated confidence tracks the real frequency of correct answers, measured over many answers."
+      },
+      {
+        "term": "Abstention",
+        "def": "Declining to answer, or saying \"I don't know\", when confidence falls below a threshold."
+      }
+    ]
+  }
+}

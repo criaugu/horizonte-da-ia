@@ -1,0 +1,85 @@
+{
+  "id": "poda-sinaptica",
+  "order": 4100,
+  "layer": "pos-treino",
+  "scale": "celular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.16,
+      "y": 0.958,
+      "z": -0.22
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/0006-8993(79)90349-4",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1803.03635",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1911.11134",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2301.00774",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Poda sináptica",
+      "aka": "Aparar conexões pouco usadas",
+      "desc": "Durante a infância e a adolescência, o cérebro elimina ativamente conexões entre neurônios que são pouco usadas e mantém as mais ativas. Entre 1 e 2 anos, a densidade de sinapses no córtex frontal chega a ficar cerca de 50% acima da média adulta. Ao mesmo tempo, conexões novas continuam se formando: a poda é parte de um equilíbrio entre criar e cortar, guiado pela experiência."
+    },
+    "ai": {
+      "simple": {
+        "name": "Cortar partes desnecessárias de uma IA (Pruning)",
+        "def": "É a técnica de remover conexões, neurônios ou até etapas inteiras (camadas) de uma IA, de modo automático, por uma regra que decide o que contribui pouco. A IA fica menor e mais rápido, com pouca perda de qualidade, e muitas vezes passa por um pequeno treino extra depois do corte para se recuperar.",
+        "why": "Nos dois casos, o sistema começa com conexões de sobra e depois remove as que contribuem pouco, ficando mais enxuto e eficiente sem perder o essencial.",
+        "gap": "O cérebro poda aos poucos, ao longo de anos, enquanto continua aprendendo e criando conexões novas, guiado pelo uso real. Na IA, o corte costuma acontecer em uma ou poucas rodadas depois do treino, por uma conta sobre os números do modelo, e não pelo uso que as pessoas fazem dele."
+      },
+      "advanced": {
+        "name": "Pruning (poda de rede neural)",
+        "def": "Técnica de compressão que zera pesos individuais (poda não estruturada) ou remove neurônios, cabeças de atenção e camadas (poda estruturada) por critérios de magnitude ou de sensibilidade da perda. Pode ser feita de uma vez após o treino (em LLMs, SparseGPT, Frantar e Alistarh, 2023), de forma iterativa com retreino, ou durante o próprio treino, mantendo a rede esparsa desde o início e reabrindo conexões (RigL, Evci et al., 2020).",
+        "why": "O princípio \"superdimensionar e depois remover o excesso\" é compartilhado. A hipótese do bilhete de loteria (Frankle e Carbin, 2019) mostra que redes densas contêm sub-redes esparsas treináveis: treina-se a rede, podam-se os pesos de menor magnitude, os pesos restantes voltam aos valores da inicialização original e a sub-rede é retreinada, alcançando a acurácia da rede completa. Métodos como RigL, que podam e fazem crescer conexões durante o treino, ficam ainda mais perto do equilíbrio biológico entre formação e eliminação.",
+        "gap": "A poda biológica é guiada por atividade e competição ao longo de anos (com participação da micróglia e de sinais do sistema complemento) e acontece junto com o aprendizado. Na IA, os critérios mais usados são estáticos (magnitude, gradiente) e a esparsidade não estruturada quase não acelera o hardware atual, que prefere padrões regulares; por isso, em LLMs, a compressão costuma vir mais da quantização e da destilação do que da poda."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Synaptic pruning",
+      "aka": "Trimming little-used connections",
+      "desc": "During childhood and adolescence, the brain actively eliminates connections between neurons that are rarely used and keeps the most active ones. Between ages 1 and 2, synaptic density in the frontal cortex peaks at about 50% above the adult average. At the same time, new connections keep forming: pruning is part of a balance between building and cutting, guided by experience."
+    },
+    "ai": {
+      "simple": {
+        "name": "Cutting unnecessary parts from an AI (Pruning)",
+        "def": "It's the technique of removing connections, neurons or even entire steps (layers) from an AI, automatically, by a rule that decides what contributes little. The AI becomes smaller and faster with little quality loss, and often gets a short extra training after the cut to recover.",
+        "why": "In both cases, the system starts with spare connections and later removes the ones that contribute little, becoming leaner and more efficient without losing what matters.",
+        "gap": "The brain prunes gradually, over years, while it keeps learning and building new connections, guided by real use. In AI, the cut usually happens in one or a few rounds after training, by a calculation on the model's numbers, not by how people use it."
+      },
+      "advanced": {
+        "name": "Pruning (neural network pruning)",
+        "def": "A compression technique that zeroes individual weights (unstructured pruning) or removes neurons, attention heads and layers (structured pruning) using magnitude or loss-sensitivity criteria. It can be done in one shot after training (for LLMs, SparseGPT, Frantar and Alistarh, 2023), iteratively with retraining, or during training itself, keeping the network sparse from the start and regrowing connections (RigL, Evci et al., 2020).",
+        "why": "The \"overparameterize, then remove the excess\" principle is shared. The lottery ticket hypothesis (Frankle and Carbin, 2019) shows that dense networks contain trainable sparse sub-networks: train the network, prune the smallest-magnitude weights, reset the remaining weights to their original initialization values and retrain, and the sub-network reaches the full network's accuracy. Methods like RigL, which prune and grow connections during training, come even closer to the biological balance between formation and elimination.",
+        "gap": "Biological pruning is driven by activity and competition over years (with involvement of microglia and complement-system signals) and happens alongside learning. In AI, the most common criteria are static (magnitude, gradient), and unstructured sparsity barely speeds up current hardware, which favors regular patterns; that is why, in LLMs, compression comes more from quantization and distillation than from pruning."
+      }
+    }
+  },
+  "related": [
+    "anticorpos-leite",
+    "quantizacao"
+  ]
+}

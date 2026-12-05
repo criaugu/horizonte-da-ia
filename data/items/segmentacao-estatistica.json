@@ -1,0 +1,77 @@
+{
+  "id": "segmentacao-estatistica",
+  "order": 1020,
+  "layer": "dados",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.3,
+      "y": 0.945,
+      "z": -0.2
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.274.5294.1926",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1508.07909",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Segmentação estatística da fala",
+      "aka": null,
+      "desc": "Na fala corrida quase não há pausas entre as palavras, e a maior parte do que um bebê ouve vem em frases, não em palavras soltas. Mesmo assim, por volta dos 8 meses ele já começa a descobrir onde uma palavra termina e a outra começa: percebe que, dentro de uma palavra, uma sílaba prevê muito bem a seguinte (\"bo\" costuma vir seguido de \"la\" em \"bola\"), enquanto na passagem de uma palavra para outra essa previsão é fraca."
+    },
+    "ai": {
+      "simple": {
+        "name": "Como o computador decide onde cortar o texto em pedaços (Tokenização)",
+        "def": "Antes de processar um texto, a IA o divide em pedaços menores, chamados tokens. O método mais comum (BPE) aprende onde cortar contando quais sequências de letras aparecem juntas com mais frequência num enorme volume de texto, e vai colando as mais comuns em pedaços maiores.",
+        "why": "Nos dois casos ninguém ensina a regra de corte: as unidades surgem das regularidades do próprio material. O que aparece junto com muita regularidade tende a virar uma unidade.",
+        "gap": "O bebê observa o quanto uma sílaba prevê a seguinte e usa também o ritmo e a entonação da fala; o BPE só conta quantas vezes cada par aparece num texto já escrito. Por isso o BPE cria muitos pedaços que não são palavras nem partes com sentido, enquanto o bebê tende a chegar a palavras de verdade."
+      },
+      "advanced": {
+        "name": "Aprendizado estatístico de fronteiras lexicais e tokenização por frequência (BPE)",
+        "def": "O Byte-Pair Encoding, herdado de um algoritmo de compressão de dados (Gage, 1994) e adaptado para subpalavras por Sennrich et al. (2016), constrói o vocabulário mesclando iterativamente o par adjacente mais frequente no corpus até atingir o tamanho desejado. As fronteiras emergem da estatística de co-ocorrência, sem regra gramatical prévia.",
+        "why": "Saffran, Aslin e Newport (1996) mostraram que bebês de 8 meses segmentam um fluxo contínuo de sílabas artificiais usando a probabilidade de transição (TP) entre sílabas: TP alta dentro da \"palavra\", baixa na fronteira. O princípio comum (unidades emergem de regularidades distribucionais, sem supervisão) é real; a estatística usada é que difere.",
+        "gap": "A TP é uma probabilidade condicional, P(B|A), e não equivale à frequência: um par frequente formado por sílabas muito comuns pode ter TP baixa. O BPE usa contagem bruta de pares, o que favorece fragmentos frequentes que não são morfemas, e roda uma única vez sobre texto estático; a segmentação infantil é incremental, usa prosódia e acento e é refinada por anos. Não houve inspiração histórica: o BPE veio da compressão de dados, não da psicolinguística."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Statistical speech segmentation",
+      "aka": null,
+      "desc": "Fluent speech has almost no pauses between words, and most of what a baby hears comes in sentences, not isolated words. Even so, by around 8 months the baby is starting to discover where one word ends and the next begins: within a word, one syllable predicts the next very well (\"ba\" is usually followed by \"by\" in \"baby\"), while across a word boundary that prediction is weak."
+    },
+    "ai": {
+      "simple": {
+        "name": "How a computer decides where to cut text into pieces (Tokenization)",
+        "def": "Before processing a text, the AI splits it into smaller pieces called tokens. The most common method (BPE) learns where to cut by counting which letter sequences appear together most often in a huge amount of text, and keeps gluing the most common ones into bigger pieces.",
+        "why": "In both cases nobody teaches the cutting rule: the units emerge from regularities in the material itself. What shows up together very regularly tends to become a unit.",
+        "gap": "The baby tracks how well one syllable predicts the next and also uses the rhythm and melody of speech; BPE only counts how many times each pair appears in already-written text. That is why BPE creates many pieces that are neither words nor meaningful parts, while the baby tends to arrive at real words."
+      },
+      "advanced": {
+        "name": "Statistical learning of word boundaries and frequency-based tokenization (BPE)",
+        "def": "Byte-Pair Encoding, inherited from a data-compression algorithm (Gage, 1994) and adapted to subwords by Sennrich et al. (2016), builds the vocabulary by iteratively merging the most frequent adjacent pair in the corpus until the target size is reached. Boundaries emerge from co-occurrence statistics, with no prior grammatical rule.",
+        "why": "Saffran, Aslin and Newport (1996) showed that 8-month-old infants segment a continuous stream of artificial syllables using the transitional probability (TP) between syllables: high TP inside a \"word\", low at the boundary. The shared principle (units emerge from distributional regularities, without supervision) is real; the statistic used is what differs.",
+        "gap": "TP is a conditional probability, P(B|A), and is not the same as frequency: a frequent pair made of very common syllables can have low TP. BPE uses raw pair counts, which favors frequent fragments that are not morphemes, and runs once over static text; infant segmentation is incremental, uses prosody and stress and is refined over years. There was no historical inspiration: BPE came from data compression, not psycholinguistics."
+      }
+    }
+  },
+  "related": [
+    "tokenizacao-bpe",
+    "impulso-nervoso"
+  ]
+}

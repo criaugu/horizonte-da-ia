@@ -1,0 +1,240 @@
+{
+  "id": "funcao-perda",
+  "order": 130,
+  "scene": "training-forge",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "dor",
+    "proximo-token",
+    "pecado-antigenico-original"
+  ],
+  "mirror": "dor",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "goodfellow-2016-cap6",
+      "url": "https://www.deeplearningbook.org/contents/mlp.html",
+      "title": "Deep Learning, chapter 6: Deep Feedforward Networks",
+      "authors": "Goodfellow, I.; Bengio, Y.; Courville, A.",
+      "year": 2016,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "radford-2018",
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "authors": "Radford, A.; Narasimhan, K.; Salimans, T.; Sutskever, I.",
+      "year": 2018,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-softmax",
+      "url": "https://pt.d2l.ai/chapter_linear-networks/softmax-regression.html",
+      "title": "Dive into Deep Learning (tradução em português), seção 3.4: Regressão Softmax",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-2023-modelos-linguagem",
+      "url": "https://d2l.ai/chapter_recurrent-neural-networks/language-model.html",
+      "title": "Dive into Deep Learning, section 9.3: Language Models",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J.",
+      "year": 2023,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "raja-2020",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7680716/",
+      "title": "The Revised IASP definition of pain: concepts, challenges, and compromises",
+      "authors": "Raja, S. N.; et al.; Vader, K.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A maioria das redes neurais modernas é treinada por máxima verossimilhança: a função de custo é a log-verossimilhança negativa, equivalente à entropia cruzada entre os dados de treino e a distribuição do modelo.",
+      "en": "Most modern neural networks are trained by maximum likelihood: the cost function is the negative log-likelihood, equivalent to the cross-entropy between the training data and the model distribution.",
+      "sources": [
+        "goodfellow-2016-cap6"
+      ]
+    },
+    {
+      "pt": "A perda de entropia cruzada é a soma, sobre as classes, de menos o rótulo vezes o logaritmo da probabilidade prevista; quando só a classe correta tem rótulo 1, ela se reduz a menos o logaritmo da probabilidade dessa classe.",
+      "en": "Cross-entropy loss is the sum over classes of minus the label times the log of the predicted probability; when only the correct class has label 1, it reduces to minus the log of that class's probability.",
+      "sources": [
+        "d2l-pt-softmax"
+      ]
+    },
+    {
+      "pt": "No pré-treino do GPT original, o objetivo é maximizar a soma dos logaritmos das probabilidades de cada token dado o contexto, o que é o mesmo que minimizar a perda de entropia cruzada.",
+      "en": "In the original GPT's pre-training, the objective is to maximize the sum of the log probabilities of each token given its context, which is the same as minimizing the cross-entropy loss.",
+      "sources": [
+        "radford-2018",
+        "goodfellow-2016-cap6"
+      ]
+    },
+    {
+      "pt": "A perplexidade é a exponencial da entropia cruzada média por token: vale 1 no melhor caso e se iguala ao tamanho do vocabulário quando o modelo distribui as chances por igual.",
+      "en": "Perplexity is the exponential of the average per-token cross-entropy: it is 1 in the best case and equals the vocabulary size when the model spreads probabilities evenly.",
+      "sources": [
+        "d2l-2023-modelos-linguagem"
+      ]
+    },
+    {
+      "pt": "Pela definição revisada da IASP, dor e nocicepção são fenômenos diferentes, e a dor não pode ser inferida só pela atividade dos neurônios sensoriais.",
+      "en": "Under the revised IASP definition, pain and nociception are different phenomena, and pain cannot be inferred solely from activity in sensory neurons.",
+      "sources": [
+        "raja-2020"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "A função de perda",
+    "question": "Como o treino mede o quanto uma previsão errou?",
+    "takeaway": "A perda é um número que cresce quanto menos chance o modelo deu ao token que de fato veio; treinar é tentar baixar esse número na média.",
+    "phenomenon": "Depois que a peça verdadeira é revelada, um medidor ao lado da bancada acende. Se a barra da peça certa era alta, o ponteiro quase não sai do zero; se era baixa, ele sobe com força. Ao fundo, uma linha registra a média do medidor e desce devagar ao longo de muitas rodadas.",
+    "intuition": "Para aprender, o sistema precisa de um placar de erro. A função de perda (a fórmula desse placar) olha só para a chance que o modelo deu à resposta certa. Chance alta gera perda pequena, chance baixa gera perda grande, e chance quase zero gera uma perda enorme. A perda não diz como consertar nada: ela só mede o tamanho do erro.",
+    "everydayExample": "Imagine um bolão em que cada pessoa distribui 100 fichas entre os resultados possíveis de um jogo. Depois da partida, quem pôs muitas fichas no resultado que aconteceu recebe uma penalidade pequena; quem pôs quase nenhuma recebe uma penalidade grande. Só contam as fichas no resultado real. Apostar quase tudo, com convicção, em um resultado errado é o que mais pesa, e a perda usada no treino, chamada entropia cruzada, funciona assim.",
+    "workedExample": {
+      "title": "Calculando a perda de uma previsão",
+      "illustrative": true,
+      "steps": [
+        "Volte à frase \"O gato subiu no ___\". O modelo deu 40% (0,40) de chance a \"telhado\", e o texto confirma que a palavra era \"telhado\" (valores ilustrativos).",
+        "A perda de entropia cruzada é o negativo do logaritmo natural dessa chance: −ln(0,40) ≈ 0,92.",
+        "Se o texto continuasse com \"carro\", que recebeu só 8%, a perda seria −ln(0,08) ≈ 2,53, quase três vezes maior.",
+        "Compare os extremos: com 90% na resposta certa, a perda cai para cerca de 0,11; com 1%, sobe para cerca de 4,61. Dar chance quase zero à resposta certa custa muito caro.",
+        "No treino, essas perdas viram uma média sobre milhões de posições, e é essa média que o treino tenta diminuir. A exponencial da média é a perplexidade, outra forma comum de relatar o mesmo resultado."
+      ]
+    },
+    "technical": {
+      "term": "Entropia cruzada (log-verossimilhança negativa)",
+      "def": "Para cada posição t, a perda é ℓ_t = −log p_θ(x_t | x_1, ..., x_{t−1}), em que p_θ é a probabilidade que o modelo, com parâmetros θ, atribuiu ao token observado. A perda de treino é a média de ℓ_t sobre os tokens do lote. Minimizá-la equivale a maximizar a verossimilhança dos dados e a minimizar a entropia cruzada entre a distribuição empírica e a do modelo (Goodfellow, Bengio e Courville, 2016). A perplexidade é exp(perda média). Os pesos não são ajustados com o valor da perda, e sim com o seu gradiente, obtido na retropropagação."
+    },
+    "mirror": "O verbete Dor separa o alarme de quem conserta, e isso ajuda aqui a ver a perda como aviso do tamanho do erro, e não como a correção. Vale acrescentar uma diferença de escala: a dor costuma apontar um evento localizado, enquanto a perda usada no treino é uma média sobre milhares ou milhões de posições, e nenhum erro isolado decide o ajuste.",
+    "limit": "O medidor da cena parece julgar certo ou errado, mas a perda é graduada: \"muro\" era plausível e ainda assim conta como erro se o texto dizia \"telhado\". A perda também não mede verdade nem utilidade, só o quanto o modelo antecipou aquele texto. Um texto com informação falsa, se for previsível, gera perda baixa.",
+    "misconceptions": [
+      {
+        "myth": "Perda baixa no treino significa que o modelo é bom.",
+        "fact": "Perda baixa nos dados de treino pode vir de decorar exemplos (sobreajuste). Por isso também se mede a perda em textos separados, que não foram usados no treino."
+      },
+      {
+        "myth": "A perda conta quantas palavras o modelo errou.",
+        "fact": "Ela não conta acertos: mede a chance dada à resposta certa. Dois modelos que apostariam na mesma palavra podem ter perdas diferentes, conforme a confiança da aposta."
+      },
+      {
+        "myth": "Quanto maior a perda, maior o ajuste dos pesos.",
+        "fact": "O ajuste depende do gradiente (quanto a perda muda quando cada peso varia) e do otimizador, não do valor da perda em si."
+      }
+    ],
+    "check": {
+      "question": "Dois modelos apostariam em \"telhado\" como palavra mais provável, e o texto diz \"telhado\". Um deu 45% a essa palavra e o outro, 90%. Qual tem perda menor, e por quê?",
+      "answer": "O que deu 90%. A perda é −ln da chance dada à resposta certa: −ln(0,90) ≈ 0,11, contra −ln(0,45) ≈ 0,80. Apostar na palavra certa não basta; conta também a confiança na resposta certa."
+    },
+    "glossary": [
+      {
+        "term": "Função de perda",
+        "def": "Fórmula que transforma o erro de uma previsão em um número que o treino tenta diminuir."
+      },
+      {
+        "term": "Entropia cruzada",
+        "def": "Perda que vale menos o logaritmo da probabilidade dada à resposta certa."
+      },
+      {
+        "term": "Logaritmo natural (ln)",
+        "def": "Função matemática; para números entre 0 e 1 ela dá valores negativos, cada vez maiores em módulo quanto mais perto de zero."
+      },
+      {
+        "term": "Perplexidade",
+        "def": "Exponencial da perda média; pode ser lida como o número efetivo de opções entre as quais o modelo ainda hesita."
+      },
+      {
+        "term": "Sobreajuste",
+        "def": "Quando o modelo se ajusta tanto aos dados de treino que vai pior em dados novos."
+      }
+    ]
+  },
+  "en": {
+    "title": "The loss function",
+    "question": "How does training measure how wrong a prediction was?",
+    "takeaway": "The loss is a number that grows the less probability the model gave to the token that actually came; training means trying to lower that number on average.",
+    "phenomenon": "Once the real piece is revealed, a gauge next to the workbench lights up. If the correct piece's bar was tall, the needle barely leaves zero; if it was short, the needle jumps. In the background, a line records the gauge's average and slowly descends over many rounds.",
+    "intuition": "To learn, the system needs an error score. The loss function (the formula for that score) looks only at the probability the model gave to the right answer. High probability gives a small loss, low probability gives a large loss, and a probability near zero gives a huge loss. The loss does not say how to fix anything: it only measures the size of the error.",
+    "everydayExample": "Imagine a betting pool where each person spreads 100 chips over the possible outcomes of a match. After the game, whoever put many chips on the outcome that happened gets a small penalty; whoever put almost none gets a large one. Only the chips on the real outcome count. Betting nearly everything, with conviction, on a wrong outcome weighs the most, and the loss used in training, called cross-entropy, works the same way.",
+    "workedExample": {
+      "title": "Computing the loss of one prediction",
+      "illustrative": true,
+      "steps": [
+        "Go back to \"The cat climbed onto the ___\". The model gave \"roof\" a 40% (0.40) probability, and the text confirms the word was \"roof\" (illustrative values).",
+        "Cross-entropy loss is the negative natural logarithm of that probability: −ln(0.40) ≈ 0.92.",
+        "If the text had continued with \"fence\", which got only 8%, the loss would be −ln(0.08) ≈ 2.53, almost three times larger.",
+        "Compare the extremes: with 90% on the right answer, the loss drops to about 0.11; with 1%, it rises to about 4.61. Giving the right answer almost no probability is very costly.",
+        "In training, these losses are averaged over millions of positions, and that average is what training tries to reduce. The exponential of the average is the perplexity, another common way of reporting the same result."
+      ]
+    },
+    "technical": {
+      "term": "Cross-entropy (negative log-likelihood)",
+      "def": "For each position t, the loss is ℓ_t = −log p_θ(x_t | x_1, ..., x_{t−1}), where p_θ is the probability the model, with parameters θ, assigned to the observed token. The training loss is the mean of ℓ_t over the tokens in the batch. Minimizing it is equivalent to maximizing the likelihood of the data and to minimizing the cross-entropy between the empirical distribution and the model's (Goodfellow, Bengio and Courville, 2016). Perplexity is exp(mean loss). The weights are not adjusted with the loss value itself but with its gradient, obtained by backpropagation."
+    },
+    "mirror": "The Pain entry separates the alarm from whoever does the fixing, which helps here to see the loss as a signal of how big the error is, not as the correction. One difference of scale is worth adding: pain usually points to a localized event, whereas the training loss is an average over thousands or millions of positions, and no single error decides the adjustment.",
+    "limit": "The scene's gauge seems to judge right or wrong, but the loss is graded: \"wall\" was plausible and still counts as an error if the text said \"roof\". The loss also does not measure truth or usefulness, only how well the model anticipated that text. A text containing false information, if predictable, yields a low loss.",
+    "misconceptions": [
+      {
+        "myth": "A low training loss means the model is good.",
+        "fact": "A low loss on the training data can come from memorizing examples (overfitting). That is why loss is also measured on held-out text that was not used for training."
+      },
+      {
+        "myth": "The loss counts how many words the model got wrong.",
+        "fact": "It does not count hits: it measures the probability given to the right answer. Two models that would bet on the same word can have different losses, depending on how confident the bet was."
+      },
+      {
+        "myth": "The higher the loss, the bigger the weight adjustment.",
+        "fact": "The adjustment depends on the gradient (how much the loss changes when each weight varies) and on the optimizer, not on the loss value itself."
+      }
+    ],
+    "check": {
+      "question": "Two models would bet on \"roof\" as the most likely word, and the text says \"roof\". One gave that word 45% and the other 90%. Which has the lower loss, and why?",
+      "answer": "The one that gave 90%. The loss is −ln of the probability given to the right answer: −ln(0.90) ≈ 0.11, versus −ln(0.45) ≈ 0.80. Betting on the right word is not enough; confidence in the right answer also counts."
+    },
+    "glossary": [
+      {
+        "term": "Loss function",
+        "def": "A formula that turns the error of a prediction into a number that training tries to reduce."
+      },
+      {
+        "term": "Cross-entropy",
+        "def": "A loss equal to minus the logarithm of the probability given to the right answer."
+      },
+      {
+        "term": "Natural logarithm (ln)",
+        "def": "A math function; for numbers between 0 and 1 it gives negative values, larger in magnitude the closer the number is to zero."
+      },
+      {
+        "term": "Perplexity",
+        "def": "The exponential of the mean loss; it can be read as the effective number of options the model is still hesitating between."
+      },
+      {
+        "term": "Overfitting",
+        "def": "When the model fits the training data so closely that it does worse on new data."
+      }
+    ]
+  }
+}

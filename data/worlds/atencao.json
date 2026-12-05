@@ -1,0 +1,194 @@
+{
+  "id": "atencao",
+  "kind": "world",
+  "layout": "side",
+  "order": 4,
+  "sound": "transformerTower",
+  "piece": "attention",
+  "theme": {
+    "sky": "#1a1030",
+    "skyLow": "#c76b4f",
+    "floor": "#5c6684",
+    "floorAlt": "#2b2350",
+    "wall": "#3d2f6b",
+    "wallLine": "#2b2350",
+    "accent": "#ffd76a"
+  },
+  "elements": [
+    {
+      "id": "atencao",
+      "type": "element",
+      "sprite": "lantern",
+      "level": "E",
+      "main": true,
+      "stop": "atencao",
+      "lab": "transformerTower",
+      "pt": {
+        "name": "A atenção",
+        "comoSeFosse": "É como misturar tintas para chegar a um tom: você põe um pouco de cada lata, mais das cores parecidas com o tom que procura, e o copo da mistura tem tamanho fixo.",
+        "comoE": "Para cada palavra, você compara o que ela procura com o que as outras oferecem e entrega a ela uma mistura das informações delas, com mais peso para as mais relevantes. Num modelo já treinado, em “A médica pegou o estetoscópio porque ela”, “ela” puxa de “médica” a maior parte da sua mistura. “Atenção” é um nome técnico: é uma conta de relevância, não foco consciente.",
+        "ponte": "Diferente de quando se misturam tintas, aqui não há uma quantidade fixa de cada cor: a parte de cada palavra é calculada na hora. Você compara o que esta palavra procura com o que ela mesma e cada palavra anterior oferecem, e refaz essa conta a cada frase nova. Todas entram com alguma parte, mesmo mínima."
+      },
+      "en": {
+        "name": "Attention",
+        "comoSeFosse": "It is like mixing paints to get a shade: a little from each tin, more of the colours closest to the one you want, and the mixing cup has a fixed size.",
+        "comoE": "For each word, you compare what it is looking for with what the others offer, and hand it a mix of their information, weighted towards the most relevant ones. In a trained model, in “The doctor picked up the stethoscope because she”, “she” draws most of its mix from “doctor”. “Attention” is a technical name: it is a relevance calculation, not conscious focus.",
+        "ponte": "Unlike mixing paints, there is no fixed amount of each colour here: each word's share is worked out on the spot. You compare what this word is looking for with what it and each earlier word offer, and you redo that calculation for every new sentence. They all get some share, however small."
+      },
+      "interaction": "No primeiro andar, a pessoa escolhe uma frase e vê quanto cada palavra anterior pesa para a palavra em foco, e “banco” se aproximar do grupo que a frase indica.",
+      "logic": "Abre a torre porque responde à pergunta que o mundo 3 deixou: como “banco” sai do meio do caminho. Os três passos seguintes abrem essa conta por dentro antes de subir os andares."
+    },
+    {
+      "id": "consulta-chave-valor",
+      "type": "element",
+      "sprite": "jar",
+      "level": "P",
+      "main": false,
+      "stop": "atencao",
+      "labPlan": {
+        "name": "Consulta × chave",
+        "mexe": "Muda a consulta de uma palavra e as chaves das outras.",
+        "responde": "As notas de compatibilidade e os pesos, que sempre somam 100%, mudam na hora."
+      },
+      "pt": {
+        "name": "Consulta, chave e valor",
+        "comoSeFosse": "É como procurar algo na despensa: você compara o que precisa com o rótulo de cada pote, mas o que vai para a panela é o que está dentro.",
+        "comoE": "A partir do vetor de cada pedaço, você calcula três versões: a consulta (o que procuro?), a chave (o que tenho?) e o valor (o que entrego?). A consulta de uma palavra é comparada com as chaves das outras, e cada comparação dá uma nota. Uma conta chamada softmax transforma as notas em proporções que somam 100%, e a palavra recebe os valores nessas proporções.",
+        "ponte": "Diferente da despensa, aqui não se pega um pote só: a palavra recebe um pouco do conteúdo de todos, na proporção das notas."
+      },
+      "en": {
+        "name": "Query, key and value",
+        "comoSeFosse": "It is like looking for something in the pantry: you compare what you need with each jar's label, but what goes into the pan is what is inside.",
+        "comoE": "From each piece’s vector, you compute three versions: the query (what am I looking for?), the key (what do I have?) and the value (what do I hand over?). One word’s query is compared with the others’ keys, and each comparison gives a score. A calculation called softmax turns the scores into proportions that add up to 100%, and the word receives the values in those proportions.",
+        "ponte": "Unlike the pantry, you never take just one jar: the word gets a little of every jar's contents, in proportion to the scores."
+      },
+      "interaction": "A pessoa vê cada palavra segurar três objetos: uma pergunta, uma etiqueta e um pote, e acompanha a pergunta de uma palavra sendo comparada com as etiquetas das outras.",
+      "logic": "Vem logo depois da atenção porque abre a conta que ela faz: de onde saem as notas e o que é misturado. Prepara as cabeças, que são várias dessas contas em paralelo."
+    },
+    {
+      "id": "cabecas",
+      "type": "element",
+      "sprite": "lanterns",
+      "level": "P",
+      "main": false,
+      "stop": "multicabeca-mascara",
+      "pt": {
+        "name": "As cabeças",
+        "comoSeFosse": "É como iluminar um palco com vários refletores ao mesmo tempo: cada um, com a sua cor e o seu ângulo, destaca uma parte da cena, e as luzes se somam numa iluminação só, que mostra a cena melhor do que um refletor sozinho.",
+        "comoE": "Em cada andar, você roda várias atenções em paralelo, as cabeças, cada uma com seus próprios pesos. Uma pode ligar cada palavra à anterior; outra, o verbo ao seu objeto. No fim, os resultados são juntados num só vetor; o GPT-3, por exemplo, usa 96 cabeças por andar.",
+        "ponte": "Diferente dos refletores, que alguém aponta para um ponto, ninguém aponta as cabeças: o que cada uma capta surge do treino, muitas captam quase o mesmo, e tudo é juntado num vetor só."
+      },
+      "en": {
+        "name": "The heads",
+        "comoSeFosse": "It is like lighting a stage with several spotlights at once: each one, with its own colour and angle, picks out part of the scene, and the beams add up into a single lighting that shows the scene better than one spotlight alone.",
+        "comoE": "On every floor, you run several attentions in parallel, the heads, each with its own weights. One may link each word to the previous one; another, a verb to its object. In the end, the results are joined into a single vector; GPT-3, for example, uses 96 heads per floor.",
+        "ponte": "Unlike spotlights, which someone aims at a spot, nobody aims the heads: what each one picks up emerges from training, many pick up almost the same thing, and it is all joined into a single vector."
+      },
+      "interaction": "A pessoa vê feixes de cores diferentes saírem das mesmas palavras, cada cor ligando um tipo de relação, e depois se juntarem num só fluxo.",
+      "logic": "Vem depois de consulta, chave e valor porque cada cabeça é essa mesma conta, com pesos próprios. Fica antes da máscara para que a regra da máscara valha para todas as cabeças de uma vez."
+    },
+    {
+      "id": "mascara",
+      "type": "element",
+      "sprite": "mask",
+      "level": "P",
+      "main": false,
+      "stop": "multicabeca-mascara",
+      "lab": "causalMask",
+      "pt": {
+        "name": "A máscara",
+        "comoSeFosse": "É como uma fila em que todos olham para a frente: cada pessoa vê quem está à frente dela e ninguém vê quem vem atrás, todos ao mesmo tempo.",
+        "comoE": "Ao calcular cada palavra, você só usa a própria palavra e as que vieram antes dela: as notas das que vêm depois são apagadas e viram peso zero. No treino, o texto inteiro já está ali; a máscara esconde o futuro de propósito, para você treinar a previsão da próxima palavra sem ver a resposta.",
+        "ponte": "Diferente da fila, em que bastaria virar o pescoço, aqui o que vem depois já está ali e é escondido de propósito: as notas das palavras seguintes são apagadas, e a parte delas vira zero para você treinar a previsão sem ver a resposta."
+      },
+      "en": {
+        "name": "The mask",
+        "comoSeFosse": "It is like a queue where everyone faces forward: each person sees who is ahead of them and nobody sees who is behind, all at the same time.",
+        "comoE": "When you compute each word, you only use the word itself and the ones that came before it: the scores of the ones that come after are wiped out and become zero weight. In training, the whole text is already there; the mask hides the future on purpose, so you practise predicting the next word without seeing the answer.",
+        "ponte": "Unlike a queue, where you could just turn around, here what comes next is already there and is hidden on purpose: the scores of later words are wiped out, so their share becomes zero so you practise predicting without seeing the answer."
+      },
+      "interaction": "A pessoa avança palavra por palavra e vê uma barreira de vidro fosco cobrir tudo o que vem depois da palavra em foco.",
+      "logic": "Fecha o que acontece dentro de um andar com a regra que vale para todas as cabeças: só o que veio antes conta. Prepara a subida, porque a mesma regra se repete em todos os andares."
+    },
+    {
+      "id": "camadas",
+      "type": "element",
+      "sprite": "tower",
+      "level": "E",
+      "main": true,
+      "stop": "bloco-transformer",
+      "pt": {
+        "name": "Os andares",
+        "comoSeFosse": "É como passar a mesma foto por vários filtros, um depois do outro: todos mexem em brilho, cor e contraste, cada um do seu jeito, e cada um trabalha sobre a foto como o anterior a deixou.",
+        "comoE": "Em cada andar, a atenção traz informação das outras palavras, e uma segunda sala, que você monta no próximo mundo, transforma cada pedaço. Depois do treino, andar após andar, o vetor de cada palavra vai se ajustando ao contexto; o GPT-3 tem 96 andares.",
+        "ponte": "Diferente dos filtros, que alguém escolhe olhando a foto, nenhum andar sabe o que está ajustando nem confere o resultado: a regulagem de cada um sai do treino."
+      },
+      "en": {
+        "name": "The floors",
+        "comoSeFosse": "It is like running the same photo through several filters, one after another: they all adjust brightness, colour and contrast, each in its own way, and each works on the photo as the previous one left it.",
+        "comoE": "On every floor, attention brings in information from the other words, and a second room, which you build in the next world, transforms each piece. After training, floor after floor, each word’s vector keeps adjusting to the context; GPT-3 has 96 floors.",
+        "ponte": "Unlike filters, which someone picks while looking at the photo, no floor knows what it is adjusting or checks the result: each floor's settings come from training."
+      },
+      "interaction": "A pessoa sobe a escada da torre, e a cada andar o ponto de “banco” se move um pouco mais para perto do grupo certo.",
+      "logic": "Vem depois de entender um andar inteiro (atenção, cabeças e máscara), porque subir é repetir esse andar muitas vezes. Prepara o corredor central, que explica como o que vem de baixo sobrevive à subida."
+    },
+    {
+      "id": "corredor-central",
+      "type": "element",
+      "sprite": "beam",
+      "level": "D",
+      "main": false,
+      "stop": "bloco-transformer",
+      "labPlan": {
+        "name": "O corredor central",
+        "mexe": "Liga e desliga os acréscimos de cada andar.",
+        "responde": "O vetor no topo é o de entrada mais a soma dos acréscimos ligados; sem nenhum, ele sobe intacto. Selo: acréscimos fixos e ilustrativos (num modelo real, desligar um andar muda o que os seguintes escrevem)."
+      },
+      "pt": {
+        "name": "O corredor central",
+        "comoSeFosse": "É como um documento compartilhado em que cada pessoa só acrescenta comentários, sem apagar nada: se alguém não tem o que dizer, o texto segue intacto.",
+        "comoE": "Cada pedaço tem uma trilha que sobe pelo centro da torre: o caminho residual. Em cada andar, a atenção e a MLP leem uma cópia dessa trilha e somam a ela um acréscimo, em vez de substituí-la. No topo, o vetor é o de entrada mais todos os acréscimos. Por isso dá para empilhar dezenas de andares sem perder o que entrou embaixo.",
+        "ponte": "Diferente dos comentários, os acréscimos não ficam separados: viram uma soma só, em que um andar pode reforçar ou até cancelar o que outro escreveu."
+      },
+      "en": {
+        "name": "The central corridor",
+        "comoSeFosse": "It is like a shared document where each person only adds comments and never deletes anything: if someone has nothing to say, the text goes on untouched.",
+        "comoE": "Each piece has a track that rises through the centre of the tower: the residual path. On every floor, attention and the MLP read a copy of that track and add something to it, instead of replacing it. At the top, the vector is the input one plus all the additions. That is why dozens of floors can be stacked without losing what came in at the bottom.",
+        "ponte": "Unlike comments, the additions do not stay separate: they become a single sum, in which one floor can reinforce or even cancel what another wrote."
+      },
+      "interaction": "No alto da torre, a pessoa vê o corredor de luz que sobe pelo centro e, em cada andar, um pequeno acréscimo se somando ao fluxo.",
+      "logic": "Aprofunda os andares mostrando o que liga um ao outro: cada andar soma em vez de substituir. Fecha a torre e deixa claro onde a MLP do mundo 5 vai escrever."
+    }
+  ],
+  "pt": {
+    "name": "A torre da atenção",
+    "mission": "Suba a torre e veja como, depois do treino, cada palavra vai ganhar o sentido que tem na frase.",
+    "complete": "Agora você tem a torre: em cada andar, cada palavra recebe uma mistura das outras.",
+    "chapter": "Capítulo 4",
+    "intro": [
+      "Você já transforma cada pedaço num ponto do mapa, com a marca do seu lugar na frase.",
+      "Mas cada ponto ainda está sozinho: “banco” tem o mesmo ponto em qualquer frase. Nesta torre, em cada andar, cada palavra recebe uma mistura das outras.",
+      "Sua missão: subir a torre e ver como, depois do treino, cada palavra vai ganhar o sentido que tem na frase."
+    ],
+    "outro": [
+      "Pronto: você tem a torre. Em cada andar, cada palavra recebe uma mistura das outras, e depois do treino essa mistura vai ajustar o vetor à frase.",
+      "Mas a atenção só mistura o que as palavras já trazem. Em cada andar falta a oficina que transforma cada pedaço por conta própria. No próximo mundo, você vai montá-la."
+    ]
+  },
+  "en": {
+    "name": "The tower of attention",
+    "mission": "Climb the tower and see how, after training, each word will take on the meaning it has in the sentence.",
+    "complete": "Now you have the tower: on every floor, each word receives a mix of the others.",
+    "chapter": "Chapter 4",
+    "intro": [
+      "You can already turn each piece into a point on the map, carrying the mark of its place in the sentence.",
+      "But each point is still on its own: “bank” has the same point in every sentence. In this tower, on every floor, each word receives a mix of the others.",
+      "Your mission: climb the tower and see how, after training, each word will take on the meaning it has in the sentence."
+    ],
+    "outro": [
+      "Done: you have the tower. On every floor, each word receives a mix of the others, and after training that mix will fit its vector to the sentence.",
+      "But attention only mixes what the words already carry. Each floor is still missing the workshop that transforms every piece on its own. In the next world, you will build it."
+    ]
+  },
+  "logic": "Vem depois do campo dos significados porque a atenção compara e mistura vetores que já têm a marca de posição; sem eles, não haveria o que consultar. Monta a torre de andares em que a MLP do mundo 5 vai ocupar a segunda oficina de cada andar."
+}

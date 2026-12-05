@@ -1,0 +1,69 @@
+/* Labs of the training forge (59-labs-training.js): bet the chips, walk down the mountain.
+   Every value is also written as text; colour never carries information alone (the word that came is
+   marked with an arrow and the words "the word that came"; "changed" is written next to what changed). */
+.hz-train-step { font-family: var(--hz-sans); font-size: 14px; font-weight: 600; color: var(--hz-primary); margin: 10px 0 0; }
+.hz-train-flag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--hz-primary); border-radius: 4px; font-family: var(--hz-sans); font-size: 11px; font-weight: 600; color: var(--hz-primary); }
+.hz-train-flag[hidden] { display: none; }
+.hz-train-out { font-size: 13px; color: var(--hz-ink); }
+
+/* ---------- bet the chips ---------- */
+.hz-loss-sentence { font-family: var(--hz-serif); font-size: 19px; color: #fff; }
+.hz-loss-blank { display: inline-block; min-width: 4ch; border-bottom: 2px dashed var(--hz-edge); color: var(--hz-muted); }
+.hz-loss-answer { background: transparent; color: #fff; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--hz-primary); }
+.hz-loss-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hz-loss-row { display: grid; grid-template-columns: minmax(7ch, 1fr) minmax(0, 2fr) 9ch; grid-template-areas: 'word range val' 'bar bar bar'; gap: 2px 8px; align-items: center; padding: 4px 6px; border: 1px solid transparent; border-radius: 8px; }
+.hz-loss-word { grid-area: word; font-family: var(--hz-mono); font-size: 13.5px; color: #fff; }
+.hz-loss-row .hz-range { grid-area: range; min-height: 28px; margin: 0; }
+.hz-loss-val { grid-area: val; font-family: var(--hz-mono); font-size: 12.5px; color: var(--hz-ink-dim); text-align: right; }
+.hz-loss-bar { grid-area: bar; height: 6px; border-radius: 3px; background: var(--hz-line); overflow: hidden; }
+.hz-loss-bar-fill { display: block; height: 100%; background: var(--hz-representation); }
+.hz-loss-came { display: none; font-family: var(--hz-sans); font-size: 11.5px; font-weight: 600; color: var(--hz-primary); }
+.hz-loss-row.is-answer { border-color: var(--hz-primary); }
+.hz-loss-row.is-answer .hz-loss-came { display: inline; }
+.hz-loss-row.is-answer .hz-loss-bar-fill { background: var(--hz-primary); }
+.hz-loss-meter { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hz-loss-meter[hidden] { display: none; }
+.hz-loss-meter.is-changed { border-color: var(--hz-primary); }
+.hz-loss-track { height: 12px; border-radius: 3px; background: var(--hz-line); overflow: hidden; }
+.hz-loss-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--hz-inference), var(--hz-learning) 55%, var(--hz-evaluation)); transition: width 0.2s ease; }
+.hz-loss-meter-text { font-family: var(--hz-mono); font-size: 12.5px; color: #fff; }
+.hz-loss-meter .hz-train-flag { justify-self: start; margin-left: 0; }
+.hz-loss-compare { margin: 0; padding-left: 22px; display: grid; gap: 2px; font-family: var(--hz-mono); font-size: 12.5px; color: var(--hz-ink-dim); }
+.hz-loss-compare .is-new { color: #fff; font-weight: 600; }
+.hz-loss-compare[hidden], .hz-train [hidden] { display: none; }
+
+/* ---------- walk down the mountain ---------- */
+.hz-wd-table-wrap { max-width: 100%; }
+.hz-wd-table { width: 100%; border-collapse: collapse; font-family: var(--hz-mono); font-size: 12.5px; }
+.hz-wd-table caption { text-align: left; padding-bottom: 4px; }
+.hz-wd-table th { font-family: var(--hz-sans); font-weight: 500; font-size: 11.5px; color: var(--hz-ink-dim); text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--hz-line-bright); }
+.hz-wd-table td { text-align: right; padding: 3px 6px; color: #fff; border-bottom: 1px solid var(--hz-line); }
+.hz-wd-rates { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hz-wd-rates legend { padding: 0; margin-bottom: 6px; }
+.hz-wd-svg { display: block; width: 100%; height: auto; max-height: 260px; background: #070b16; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hz-wd-svg text { fill: var(--hz-ink-dim); font-family: var(--hz-mono); font-size: 10px; }
+.hz-wd-svg text.is-name { fill: var(--hz-muted); font-size: 9.5px; }
+.hz-wd-axis { stroke: var(--hz-edge); stroke-width: 1; }
+.hz-wd-curve { fill: none; stroke: var(--hz-representation); stroke-width: 2; }
+.hz-wd-bottom { stroke: var(--hz-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.hz-wd-walk { stroke: var(--hz-primary); stroke-width: 1.5; }
+.hz-wd-dot { fill: var(--hz-primary); }
+.hz-wd-dot.is-now { fill: #fff; stroke: var(--hz-primary); stroke-width: 2; }
+.hz-wd-slope { stroke: var(--hz-evaluation); stroke-width: 2; stroke-dasharray: 5 3; }
+.hz-wd-step { stroke: var(--hz-inference); stroke-width: 2.5; }
+.hz-wd-head { fill: var(--hz-inference); }
+.hz-wd-now { font-family: var(--hz-mono); font-size: 14px; color: #fff; padding: 6px 8px; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hz-wd-now.is-changed { border-color: var(--hz-primary); }
+.hz-wd-grad, .hz-wd-next { font-size: 13.5px; color: var(--hz-ink); }
+.hz-wd-state { font-size: 14px; font-weight: 600; color: var(--hz-ink); }
+.hz-wd-hist { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 2px; font-family: var(--hz-mono); font-size: 12px; color: var(--hz-ink-dim); }
+.hz-wd-hist .is-now { color: #fff; font-weight: 600; }
+.hz-wd-hist .is-now::before { content: '\25B6  '; color: var(--hz-primary); }
+.hz-wd-hist .hz-wd-more { font-style: italic; color: var(--hz-muted); }
+
+@media (max-width: 420px) {
+  .hz-loss-row { grid-template-columns: 1fr 9ch; grid-template-areas: 'word val' 'range range' 'bar bar'; }
+  .hz-wd-table { font-size: 11.5px; }
+  .hz-wd-table th, .hz-wd-table td { padding: 3px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .hz-loss-fill { transition: none; } }

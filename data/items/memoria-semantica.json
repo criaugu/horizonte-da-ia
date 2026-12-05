@@ -1,0 +1,88 @@
+{
+  "id": "memoria-semantica",
+  "order": 2120,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.32,
+      "y": 0.905,
+      "z": 0.18
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nrn2277",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2012.14913",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2202.05262",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.14767",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Memória semântica",
+      "aka": "Memória de fatos",
+      "desc": "É o conhecimento geral que você tem sobre o mundo (que Paris é a capital da França, que gatos miam, o que é uma cadeira), sem lembrar quando nem onde aprendeu. Ela fica distribuída pelo córtex, e a parte da frente dos lobos temporais funciona como um ponto de convergência: quando essa região se degenera, na demência semântica, a pessoa vai perdendo o significado de palavras e objetos, mas mantém outras capacidades."
+    },
+    "ai": {
+      "simple": {
+        "name": "Onde a IA guarda boa parte dos fatos (Camada MLP)",
+        "def": "Em cada bloco da IA há uma parte, chamada MLP (uma pequena rede de neurônios artificiais em sequência), que trata cada pedaço de texto separadamente. Pesquisas mostram que muito do conhecimento factual, como \"a capital da França é Paris\", fica guardado nos números dessas partes: o pedaço de texto de entrada funciona como uma chave, e a MLP devolve a informação associada.",
+        "why": "Nos dois casos o conhecimento de fatos é guardado de forma distribuída, aprendido ao longo de muita exposição e recuperado quando algo funciona como pista, sem lembrança de onde veio.",
+        "gap": "Os fatos não ficam só na MLP: a parte de atenção também é necessária para buscar e montar a resposta. E os fatos ficam sobrepostos nos mesmos números, por isso corrigir um fato na IA sem afetar outros é difícil; uma pessoa aprende um fato novo numa única conversa, enquanto a IA só o grava nos seus números com um novo treino."
+      },
+      "advanced": {
+        "name": "MLP do bloco como memória chave-valor",
+        "def": "Subcamada aplicada a cada posição separadamente: projeta o residual stream para uma dimensão maior, aplica uma não linearidade (em geral com portão, como SwiGLU) e projeta de volta. Geva et al. (2021) mostraram que a primeira matriz funciona como um conjunto de chaves que detectam padrões de entrada e a segunda como valores que promovem distribuições sobre o vocabulário; Meng et al. (2022, ROME) localizaram associações factuais em MLPs de camadas intermediárias e as editaram diretamente.",
+        "why": "A memória semântica humana é conhecimento descontextualizado, consolidado ao longo de muita exposição e recuperado por pistas, com um hub no lobo temporal anterior (Patterson et al., 2007); as MLPs armazenam associações aprendidas no pré-treino, ativadas pelo conteúdo da posição atual, e devolvem a informação associada sem referência ao episódio de aprendizado.",
+        "gap": "A recuperação de fatos é um circuito: cabeças de atenção extraem o atributo da representação do sujeito e o levam à posição final (Geva et al., 2023). As MLPs também não guardam fatos isolados, e sim características em superposição (mais características do que neurônios), o que torna a edição local imprecisa. A memória semântica humana integra modalidades sensoriais e incorpora fatos novos rapidamente com ajuda do hipocampo; o modelo só os incorpora aos pesos por novo treino ou edição."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Semantic memory",
+      "aka": "Memory for facts",
+      "desc": "It is the general knowledge you have about the world (that Paris is the capital of France, that cats meow, what a chair is), without remembering when or where you learned it. It is distributed across the cortex, and the front part of the temporal lobes works as a convergence hub: when this region degenerates, in semantic dementia, a person gradually loses the meaning of words and objects while keeping other abilities."
+    },
+    "ai": {
+      "simple": {
+        "name": "Where the AI stores many of its facts (MLP layer)",
+        "def": "In each block of the AI there is a part called the MLP (a small network of artificial neurons in sequence) that handles each piece of text separately. Research shows that much factual knowledge, such as \"the capital of France is Paris\", is stored in the numbers of these parts: the incoming piece of text works as a key, and the MLP returns the associated information.",
+        "why": "In both cases knowledge of facts is stored in a distributed way, learned through a lot of exposure and retrieved when something acts as a cue, with no memory of where it came from.",
+        "gap": "Facts are not stored in the MLP alone: the attention part is also needed to look up and assemble the answer. And facts overlap in the same numbers, so correcting one fact in the AI without affecting others is hard; a person learns a new fact in a single conversation, whereas the AI only writes it into its numbers through new training."
+      },
+      "advanced": {
+        "name": "Block MLP as key-value memory",
+        "def": "A sublayer applied to each position separately: it projects the residual stream to a larger dimension, applies a nonlinearity (usually gated, such as SwiGLU) and projects back. Geva et al. (2021) showed that the first matrix works as a set of keys that detect input patterns and the second as values that promote distributions over the vocabulary; Meng et al. (2022, ROME) located factual associations in mid-layer MLPs and edited them directly.",
+        "why": "Human semantic memory is decontextualized knowledge, consolidated through extensive exposure and retrieved by cues, with a hub in the anterior temporal lobe (Patterson et al., 2007); MLPs store associations learned in pre-training, activated by the content at the current position, and return the associated information without reference to the learning episode.",
+        "gap": "Fact recall is a circuit: attention heads extract the attribute from the subject's representation and move it to the final position (Geva et al., 2023). MLPs also do not store isolated facts but features in superposition (more features than neurons), which makes local editing imprecise. Human semantic memory integrates sensory modalities and takes in new facts quickly with help from the hippocampus; the model only adds them to its weights through new training or editing."
+      }
+    }
+  },
+  "related": [
+    "coluna",
+    "mapa-semantico",
+    "ativacao-esparsa",
+    "memoria",
+    "interpretabilidade"
+  ]
+}

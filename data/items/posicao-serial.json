@@ -1,0 +1,81 @@
+{
+  "id": "posicao-serial",
+  "order": 5040,
+  "layer": "inferencia",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.2,
+      "y": 0.958,
+      "z": 0.32
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1037/h0045106",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2307.03172",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.17453",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Efeito de posição serial",
+      "aka": null,
+      "desc": "Peça para alguém decorar uma lista de 20 palavras lidas em voz alta: a pessoa vai lembrar bem melhor das primeiras (efeito de primazia) e das últimas (efeito de recência) do que das do meio — não porque as do meio sejam mais difíceis, mas pela posição delas na lista."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA aproveita pior o meio de textos muito longos (Perdido no meio)",
+        "def": "Quando você entrega à IA um texto muito grande para analisar, ela tende a usar melhor as informações do começo e do fim do que as que estão no meio — mesmo que todas estejam igualmente disponíveis para ela.",
+        "why": "Nos dois casos, a mesma informação, só por estar numa posição diferente da sequência, é usada com qualidade diferente: não é a informação que é confusa, é um efeito da posição.",
+        "gap": "No cérebro, a vantagem do fim da lista some se você distrair a pessoa antes de ela responder, porque a memória de curto prazo se esvazia. Na IA, o texto do meio continua inteiro na área de leitura; o problema é como ela distribui a atenção, e ainda não há consenso sobre a causa. Nos modelos mais novos, o efeito diminuiu bastante em buscas simples por um trecho, mas o uso de textos muito longos continua sendo um ponto fraco."
+      },
+      "advanced": {
+        "name": "Primazia e recência → \"Lost in the middle\"",
+        "def": "Liu et al. (2023) mostraram que a acurácia ao usar uma informação relevante cai quando ela está no meio de um contexto longo, comparada ao início ou ao fim — uma curva em U —, mesmo com acesso igual a todas as posições pela atenção.",
+        "why": "A curva de desempenho por posição — melhor nas pontas, pior no meio — tem o mesmo formato em U do efeito de posição serial clássico na recordação livre (Murdock 1962), documentado décadas antes dos modelos de linguagem.",
+        "gap": "Na memória humana, primazia e recência têm mecanismos distintos: ensaio e consolidação para os primeiros itens, um armazenamento de curto prazo ainda ativo para os últimos (a recência some com uma tarefa distratora). Em LLMs não há buffer que se esvazie, e a causa da curva não tem consenso: as propostas incluem o decaimento de longo alcance do RoPE, a concentração de atenção nos primeiros tokens (attention sinks, Xiao et al. 2023) e a distribuição dos dados de treino, em que a informação relevante tende a ficar no início ou perto do fim. Em modelos recentes o efeito diminuiu em recuperação simples (needle-in-a-haystack), mas tarefas que exigem combinar vários trechos ainda degradam com o comprimento."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Serial position effect",
+      "aka": null,
+      "desc": "Ask someone to memorize a list of 20 words read aloud: they'll remember the first ones (primacy effect) and the last ones (recency effect) much better than those in the middle — not because the middle ones are harder, but because of their position in the list."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI makes poorer use of the middle of very long texts (Lost in the middle)",
+        "def": "When you hand an AI a very long text to analyze, it tends to make better use of information at the beginning and the end than of information in the middle — even though all of it is equally available to it.",
+        "why": "In both cases, the same information, just by sitting at a different position in the sequence, gets used with different quality: it isn't that the information is confusing, it's an effect of position.",
+        "gap": "In the brain, the end-of-list advantage disappears if you distract the person before they answer, because short-term memory empties out. In the AI, the middle text is still fully there in the reading area; the problem is how it spreads its attention, and there's no consensus yet on the cause. In newer models, the effect has shrunk a lot for simple lookups of one passage, but using very long texts is still a weak spot."
+      },
+      "advanced": {
+        "name": "Primacy and recency → \"Lost in the middle\"",
+        "def": "Liu et al. (2023) showed that accuracy in using a relevant piece of information drops when it sits in the middle of a long context, compared with the beginning or end — a U-shaped curve — even with equal access to every position through attention.",
+        "why": "The performance-by-position curve — better at the ends, worse in the middle — has the same U shape as the classic serial position effect in free recall (Murdock 1962), documented decades before language models.",
+        "gap": "In human memory, primacy and recency have distinct mechanisms: rehearsal and consolidation for the first items, a still-active short-term store for the last ones (recency vanishes with a distractor task). LLMs have no buffer that empties, and the cause of the curve has no consensus: proposals include RoPE's long-range decay, attention concentrating on the first tokens (attention sinks, Xiao et al. 2023), and the training data distribution, where relevant information tends to sit at the start or near the end. In recent models the effect has shrunk for simple retrieval (needle-in-a-haystack), but tasks that require combining several passages still degrade with length."
+      }
+    }
+  },
+  "related": [
+    "memoria",
+    "atencao-seletiva"
+  ]
+}

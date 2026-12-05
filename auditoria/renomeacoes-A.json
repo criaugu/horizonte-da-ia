@@ -1,0 +1,12 @@
+{
+  "celula": "neuronio",
+  "expressao": "mapa-semantico",
+  "homeostase": "escalonamento-sinaptico",
+  "feixe": "vias-visuais",
+  "sinapse": "compreensao-incremental",
+  "propriocepcao": "celulas-de-grade",
+  "feedforward": "memoria-semantica",
+  "sistema-nervoso": { "novo": null, "fundido_em": "atencao-seletiva" },
+  "nervo": { "novo": null, "fundido_em": "atencao-seletiva" },
+  "articulacao": { "novo": null, "fundido_em": "coluna" }
+}

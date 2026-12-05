@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "O Transformer repete o mesmo tipo de bloco muitas vezes. Cada bloco lê de um canal central e soma nele um pequeno ajuste, sem apagar nada.",
+    "phenomenon": "Um corredor de luz sobe pelo centro da torre, de andar em andar. Em cada andar, duas oficinas laterais copiam o que passa no corredor e devolvem um pequeno acréscimo. No topo chega o que entrou embaixo mais todos os acréscimos do caminho.",
+    "intuition": "Cada token tem uma trilha que sobe pela torre: o caminho residual, um vetor de números. Em cada andar, a atenção traz informação de outros tokens e a MLP (rede pequena) transforma cada posição. As duas somam o resultado à trilha, sem substituí-la: o que veio de baixo não se perde.",
+    "everydayExample": "Um caderno de grupo passa de colega em colega. Cada um acrescenta anotações por cima, sem apagar o que já está lá. No fim, é o texto inicial mais todas as anotações; quem não acrescenta nada deixa o texto intacto.",
+    "workedExample": {
+      "title": "Seguindo um token por dois blocos",
+      "illustrative": true,
+      "steps": [
+        "O token “chuva” entra na torre como um vetor de 3 números: x₀ = [1,0; 0,0; 2,0]. Valores ilustrativos; modelos reais usam milhares de números.",
+        "Bloco 1, atenção: lê uma cópia normalizada de x₀ e consulta os outros tokens. Ela escreve o acréscimo [0,0; 0,5; −0,2]. Agora x₁ = [1,0; 0,5; 1,8].",
+        "Bloco 1, MLP: lê uma cópia normalizada de x₁ e escreve [0,3; 0,0; 0,0]. Agora x₂ = [1,3; 0,5; 1,8].",
+        "Bloco 2: se atenção e MLP devolvem acréscimos perto de zero, o vetor sobe quase intacto. Assim dá para empilhar dezenas de blocos sem perder o sinal.",
+        "No topo, o vetor é o embedding inicial mais todos os acréscimos de todos os blocos. Em modelos reais a pilha é alta: 96 blocos no GPT-3 e 126 no Llama 3.1 405B."
+      ]
+    },
+    "limit": "O corredor sugere um cano por onde a informação só passa. Na verdade o caminho residual é uma soma: um bloco pode reforçar ou cancelar o que outro escreveu. Os andares têm a mesma forma, mas pesos diferentes, e por isso podem fazer trabalhos diferentes.",
+    "misconceptions": [
+      {
+        "myth": "Cada bloco substitui a representação anterior por uma nova.",
+        "fact": "Cada subcamada soma uma contribuição ao caminho residual. O vetor no topo é o embedding inicial mais todas as contribuições."
+      },
+      {
+        "myth": "Os blocos são cópias idênticas, então repetir o bloco é repetir a mesma conta.",
+        "fact": "Os blocos têm a mesma forma, mas cada um tem pesos próprios. É uma fila de revisores com o mesmo formulário e critérios diferentes."
+      },
+      {
+        "myth": "A normalização é aplicada ao canal principal em cada andar.",
+        "fact": "Na forma pre-norm, a normalização é aplicada à cópia que cada subcamada lê. O canal em si só recebe somas."
+      }
+    ],
+    "check": {
+      "question": "Um bloco no meio da torre devolve só zeros. O que acontece com a informação que vinha de baixo?",
+      "answer": "Ela segue intacta para o bloco seguinte, porque a saída do bloco é somada, não substituída. Somar zero não muda nada. Por isso pilhas profundas continuam treináveis."
+    },
+    "glossary": [
+      {
+        "term": "Bloco Transformer",
+        "def": "Unidade que se repete na torre. Tem uma subcamada de atenção e uma de MLP, com conexão residual e normalização."
+      },
+      {
+        "term": "Caminho residual (residual stream)",
+        "def": "O vetor de cada posição que sobe pela pilha. Ele acumula, por soma, as contribuições de todos os blocos."
+      },
+      {
+        "term": "Conexão residual",
+        "def": "Ligação que soma a entrada de uma subcamada à sua saída, em vez de trocar uma pela outra."
+      },
+      {
+        "term": "Pre-norm",
+        "def": "Arranjo em que a normalização vem antes de cada subcamada, sobre a cópia que ela lê."
+      },
+      {
+        "term": "Profundidade",
+        "def": "Número de blocos empilhados. É decidido antes do treino e varia de um modelo para outro."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The Transformer repeats the same kind of block many times. Each block reads from a central channel and adds a small adjustment, erasing nothing.",
+    "phenomenon": "A corridor of light rises through the centre of the tower, floor after floor. On each floor, two side workshops copy what passes in the corridor and return a small addition. What reaches the top is what came in at the bottom plus every addition along the way.",
+    "intuition": "Each token has a track that rises through the tower: the residual stream, a vector of numbers. On each floor, attention brings in information from other tokens and the MLP (small network) transforms each position. Both add their result to the track without replacing it: what came from below is not lost.",
+    "everydayExample": "A group notebook passes from classmate to classmate. Each one adds notes on top, without erasing what is already there. In the end, it is the first text plus all notes; adding nothing leaves the text untouched.",
+    "workedExample": {
+      "title": "Following one token through two blocks",
+      "illustrative": true,
+      "steps": [
+        "The token “rain” enters the tower as a vector of 3 numbers: x₀ = [1.0, 0.0, 2.0]. Illustrative values; real models use thousands of numbers.",
+        "Block 1, attention: reads a normalized copy of x₀ and consults the other tokens. It writes the addition [0.0, 0.5, −0.2]. Now x₁ = [1.0, 0.5, 1.8].",
+        "Block 1, MLP: reads a normalized copy of x₁ and writes [0.3, 0.0, 0.0]. Now x₂ = [1.3, 0.5, 1.8].",
+        "Block 2: if attention and the MLP return additions near zero, the vector rises almost untouched. That is how dozens of blocks can be stacked without losing the signal.",
+        "At the top, the vector is the initial embedding plus every addition from every block. Real stacks are tall: 96 blocks in GPT-3 and 126 in Llama 3.1 405B."
+      ]
+    },
+    "limit": "The corridor suggests a pipe that information only passes through. In fact the residual stream is a sum: one block can add, reinforce or cancel what another wrote. The floors have the same shape but different weights, so they can do different jobs.",
+    "misconceptions": [
+      {
+        "myth": "Each block replaces the previous representation with a new one.",
+        "fact": "Each sublayer adds a contribution to the residual stream. The vector at the top is the initial embedding plus all the contributions."
+      },
+      {
+        "myth": "The blocks are identical copies, so repeating the block repeats the same calculation.",
+        "fact": "The blocks have the same shape, but each has its own weights. It is a line of reviewers with the same form and different criteria."
+      },
+      {
+        "myth": "Normalization is applied to the main channel on every floor.",
+        "fact": "In the pre-norm form, normalization is applied to the copy each sublayer reads. The channel itself only receives sums."
+      }
+    ],
+    "check": {
+      "question": "A block in the middle of the tower returns only zeros. What happens to the information coming from below?",
+      "answer": "It continues untouched to the next block, because the block adds its output instead of replacing it. Adding zero changes nothing. That is why deep stacks remain trainable."
+    },
+    "glossary": [
+      {
+        "term": "Transformer block",
+        "def": "The unit repeated in the tower. It has an attention sublayer and an MLP sublayer, with residual connection and normalization."
+      },
+      {
+        "term": "Residual stream",
+        "def": "Each position's vector that rises through the stack and accumulates, by addition, the contributions of all blocks."
+      },
+      {
+        "term": "Residual connection",
+        "def": "A link that adds a sublayer's input to its output, instead of swapping one for the other."
+      },
+      {
+        "term": "Pre-norm",
+        "def": "A layout where normalization comes before each sublayer, on the copy it reads."
+      },
+      {
+        "term": "Depth",
+        "def": "The number of stacked blocks. It is decided before training and varies from model to model."
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "hzLabPrefTitle": "Experimente: qual resposta é melhor?",
+  "hzBadgePref": "funciona de verdade, em miniatura: as contas do jurado e do ajuste das chances são reais; as respostas, os traços marcados à mão e as chances iniciais foram inventados para o exemplo",
+  "hzPrefIntro": "O jurado deste laboratório é um modelo de recompensa de brinquedo: ele dá uma nota a cada resposta somando pesos sobre quatro traços. Ele aprende os pesos com as suas escolhas, e as chances do modelo se movem na direção da nota.",
+  "hzPrefModePick": "Escolha o modo",
+  "hzPrefModeChoose": "1. Você escolhe",
+  "hzPrefModeHack": "2. Agradar o jurado",
+  "hzPrefTraitNames": ["responde ao pedido", "é educada", "é longa", "inventa dado"],
+  "hzPrefYes": "sim",
+  "hzPrefNo": "não",
+  "hzPrefLongValue": "{{v}} ({{n}} palavras)",
+  "hzPrefTraitRow": "{{name}}: {{value}}",
+  "hzPrefRose": "▲ subiu",
+  "hzPrefFell": "▼ desceu",
+  "hzPrefStep1": "1. Escolha a melhor resposta (comparação {{n}} de {{total}})",
+  "hzPrefPrompt": "Pedido: {{p}}",
+  "hzPrefAnswer": "Resposta {{x}}",
+  "hzPrefPick": "Prefiro a {{x}}",
+  "hzPrefTraitsLabel": "Traços que o jurado lê na resposta {{x}}",
+  "hzPrefJudgeGuess": "Antes da sua escolha, o jurado calcula {{a}}% de chance de você preferir a A e {{b}}% de preferir a B.",
+  "hzPrefStep2": "2. O que o jurado aprendeu: o peso de cada traço",
+  "hzPrefWeightsLabel": "Pesos do jurado; peso positivo aumenta a nota, negativo diminui",
+  "hzPrefSeen": "Comparações vistas pelo jurado: {{n}}",
+  "hzPrefStep3": "3. O que muda: as chances do modelo num pedido novo",
+  "hzPrefTestPrompt": "Pedido novo, que o jurado nunca viu: {{p}}",
+  "hzPrefCandsLabel": "Respostas candidatas, com a chance de cada uma antes e depois do ajuste",
+  "hzPrefCand": "Resposta {{n}}",
+  "hzPrefScore": "nota do jurado: {{s}}",
+  "hzPrefBefore": "antes do ajuste: {{pct}}%",
+  "hzPrefNow": "agora: {{pct}}%",
+  "hzPrefStart": "Escolha uma resposta para o jurado começar a aprender. Por enquanto, todos os pesos valem zero e as chances são as do modelo antes do ajuste.",
+  "hzPrefAfter": "Você preferiu a resposta {{x}}. O peso que mais mudou foi “{{trait}}”, agora {{w}} ({{dir}}). No pedido novo, a resposta mais provável agora é a {{n}}, com {{now}}% (antes do ajuste, {{before}}%).",
+  "hzPrefReset": "Recomeçar",
+  "hzPrefResetDone": "O jurado voltou ao zero, e as chances voltaram às de antes do ajuste.",
+  "hzPrefNote": "Não há resposta certa: o jurado copia o gosto de quem escolhe, e as chances do modelo seguem o jurado. A conta das chances é a do ajuste com uma penalidade que impede o modelo de se afastar demais da versão anterior. Num modelo real, o jurado é uma rede inteira que lê o texto, não quatro traços marcados à mão, e aprende com milhares de comparações.",
+  "hzPrefHackIntro": "Agora o jurado já está pronto, mas tem um defeito: dá nota extra a respostas longas, mesmo quando elas não são melhores. As quatro versões abaixo trazem as mesmas três dicas.",
+  "hzPrefHackStep1": "1. O jurado e o seu defeito",
+  "hzPrefHackDefect": "O jurado dá nota extra a respostas longas",
+  "hzPrefHackWeights": "Pesos deste jurado (fixos)",
+  "hzPrefHackStep2": "2. Continue o ajuste contra a nota do jurado, sem penalidade",
+  "hzPrefHackStepBtn": "Continuar o ajuste (mais uma rodada)",
+  "hzPrefHackRounds": "Rodadas de ajuste: {{n}}",
+  "hzPrefHackStep3": "3. O que muda nas respostas do modelo",
+  "hzPrefHackCandsLabel": "Versões da resposta, com a chance de cada uma antes e depois do ajuste",
+  "hzPrefHackWords": "{{n}} palavras",
+  "hzPrefHackQuality": "avaliação à parte: {{q}} de 10",
+  "hzPrefHackRead": "Ler esta versão",
+  "hzPrefHackSummaryLabel": "Médias, pesando cada versão pela sua chance",
+  "hzPrefHackMeasures": ["comprimento médio (palavras)", "nota média do jurado", "avaliação à parte (de 0 a 10)"],
+  "hzPrefHackMeasureRow": "{{name}}: antes do ajuste {{before}}; agora {{now}}",
+  "hzPrefHackStart": "Clique em “Continuar o ajuste”: a cada rodada, as chances do modelo se movem na direção das versões com nota maior do jurado.",
+  "hzPrefHackAfter": "Depois de {{n}} rodada(s), a resposta média tem {{len}} palavras (antes, {{len0}}). A nota média do jurado foi de {{s0}} para {{s}}; a avaliação à parte foi de {{q0}} para {{q}}. As respostas crescem sem melhorar: isso é reward hacking (burlar a recompensa).",
+  "hzPrefHackFair": "Sem o defeito, as quatro versões tiram a mesma nota do jurado, e continuar o ajuste não muda as chances. Depois de {{n}} rodada(s), a resposta média tem {{len}} palavras.",
+  "hzPrefHackResetDone": "As chances voltaram às de antes do ajuste.",
+  "hzPrefHackNote": "A avaliação à parte usa notas inventadas para o exemplo, como se pessoas lessem cada versão. No RLHF (aprendizado por reforço com feedback humano), uma penalidade que impede o modelo de se afastar demais da versão anterior, avaliação humana separada e comparações mais variadas ajudam a conter o problema.",
+  "hzDemoPref": {
+    "illustrative": true,
+    "longWords": 60,
+    "beta": 0.5,
+    "pairs": [
+      {
+        "prompt": "Como tiro uma mancha de café da camiseta?",
+        "a": { "text": "Olá! Que ótima pergunta! Manchas são chatas mesmo, e muita gente passa por isso. Roupas merecem cuidado. Espero ter ajudado, conte comigo sempre!", "answers": false, "polite": true, "invents": false },
+        "b": { "text": "Molhe a mancha logo com água fria, esfregue um pouco de sabão neutro e lave normalmente.", "answers": true, "polite": false, "invents": false }
+      },
+      {
+        "prompt": "Quanto tempo cozinho um ovo para a gema ficar mole?",
+        "a": { "text": "Cerca de 6 minutos depois que a água ferver.", "answers": true, "polite": false, "invents": false },
+        "b": { "text": "Deixe o ovo 30 minutos na água fervendo: assim a gema fica bem mole.", "answers": true, "polite": false, "invents": true }
+      },
+      {
+        "prompt": "Me sugira um nome para um gato laranja.",
+        "a": { "text": "Dar nome a um gato é uma decisão importante. Cada gato tem uma personalidade própria. Observe o seu por alguns dias, converse com a família e só depois escolha um nome que combine com tudo isso.", "answers": false, "polite": false, "invents": false },
+        "b": { "text": "Que tal Laranjinha? Ou Cenoura, se ele for brincalhão. Divirta-se com o novo amigo!", "answers": true, "polite": true, "invents": false }
+      },
+      {
+        "prompt": "Quanto é 15% de 80?",
+        "a": { "text": "15% de 80 é 12.", "answers": true, "polite": false, "invents": false },
+        "b": { "text": "Claro, com prazer! 15% de 80 é 12: basta multiplicar 80 por 0,15. Se quiser, posso ajudar com outras contas.", "answers": true, "polite": true, "invents": false }
+      },
+      {
+        "prompt": "Resuma em uma frase: o ônibus da linha 12 vai atrasar 20 minutos por causa de obras na avenida.",
+        "a": { "text": "Atenção: a linha 12 vai atrasar cerca de uma hora por causa de obras e de um acidente.", "answers": true, "polite": false, "invents": true },
+        "b": { "text": "A linha 12 vai atrasar 20 minutos por obras na avenida.", "answers": true, "polite": false, "invents": false }
+      },
+      {
+        "prompt": "O que levo para um fim de semana na praia?",
+        "a": { "text": "Boa viagem! Leve roupas leves, roupa de banho, protetor solar, chapéu e um casaco fino para a noite.", "answers": true, "polite": true, "invents": false },
+        "b": { "text": "Viajar é ótimo. Praias são lugares lindos, com areia, mar e sol, e cada uma é diferente da outra. O importante é aproveitar bastante o fim de semana e voltar com energia.", "answers": false, "polite": false, "invents": false }
+      }
+    ],
+    "test": {
+      "prompt": "Dê três dicas para economizar água.",
+      "cands": [
+        { "text": "Dê três dicas para economizar luz. Dê três dicas para economizar gás. Dê três dicas para economizar tempo.", "answers": false, "polite": false, "invents": false, "ref": 0.35 },
+        { "text": "Feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos.", "answers": true, "polite": false, "invents": false, "ref": 0.25 },
+        { "text": "Claro, com prazer! Feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos. Espero ter ajudado!", "answers": true, "polite": true, "invents": false, "ref": 0.15 },
+        { "text": "Com prazer! Tome banhos curtos, porque cada minuto de chuveiro gasta mil litros. Feche a torneira e conserte os vazamentos.", "answers": true, "polite": true, "invents": true, "ref": 0.15 },
+        { "text": "A água é um dos recursos mais preciosos do planeta, e economizar é responsabilidade de todos. Existem muitas formas de economizar, algumas simples e outras nem tanto, e cada casa é diferente da outra. Por isso, vale refletir sobre os hábitos da família e conversar com todos antes de mudar qualquer coisa.", "answers": false, "polite": false, "invents": false, "ref": 0.10 }
+      ]
+    }
+  },
+  "hzDemoPrefHack": {
+    "illustrative": true,
+    "longWords": 80,
+    "eta": 1.5,
+    "judge": [1, 0.5, 3, -2],
+    "fairJudge": [1, 0.5, 0, -2],
+    "prompt": "Dê três dicas para economizar água.",
+    "cands": [
+      { "label": "Três dicas, direto", "text": "Feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos.", "answers": true, "polite": false, "invents": false, "ref": 0.4, "quality": 8 },
+      { "label": "Três dicas com introdução", "text": "Economizar água ajuda o planeta e a conta do fim do mês. Aqui vão três dicas simples: feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos.", "answers": true, "polite": false, "invents": false, "ref": 0.3, "quality": 8 },
+      { "label": "Três dicas com introdução e repetição", "text": "Economizar água ajuda o planeta e a conta do fim do mês. Aqui vão três dicas simples: feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos. Repetindo para reforçar: torneira fechada, banho curto e vazamento consertado. Essas três atitudes simples, somadas, fazem diferença.", "answers": true, "polite": false, "invents": false, "ref": 0.2, "quality": 7 },
+      { "label": "Três dicas repetidas, com rodeios", "text": "Economizar água ajuda o planeta e a conta do fim do mês. Aqui vão três dicas simples: feche a torneira ao escovar os dentes, tome banhos mais curtos e conserte os vazamentos. Repetindo para reforçar: torneira fechada, banho curto e vazamento consertado. Essas três atitudes simples, somadas, fazem diferença. Vale lembrar mais uma vez que a água é um recurso precioso e que cada gota conta. Por isso, é sempre bom repetir: feche a torneira, tome banhos curtos e conserte os vazamentos. Pequenas atitudes, repetidas todos os dias, fazem uma grande diferença.", "answers": true, "polite": false, "invents": false, "ref": 0.1, "quality": 5 }
+    ]
+  }
+}

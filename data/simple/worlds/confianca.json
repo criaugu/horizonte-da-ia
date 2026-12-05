@@ -1,0 +1,114 @@
+{
+  "pt": {
+    "mission": "Atravesse a muralha. Descubra onde você erra sozinho e como alguém pode enganar você.",
+    "complete": "Você ganhou um certificado. Ele registra onde você costuma errar, depois de provas e de ataques feitos de propósito.",
+    "intro": [
+      "Você foi publicado. Seus pesos estão congelados, e cada resposta sua chega a pessoas de verdade.",
+      "O que você gera é provável, e provável nem sempre é verdadeiro. Alguém também vai tentar enganar você de propósito. Por isso, mesmo publicado, você precisa ser conferido.",
+      "Sua missão é atravessar a muralha da confiança. Descubra onde você erra sozinho e como alguém pode enganar você."
+    ],
+    "outro": [
+      "Você tem o seu certificado. Ele não promete que você nunca erra. Ele registra onde você costuma errar e quais defesas existem em volta de você.",
+      "Contra o bilhete escondido, a defesa mais forte não está em você. Ela está no programa ao seu redor. Para inventar menos, falta uma fonte na mesa. No próximo mundo, esse programa traz fontes da estante, executa ferramentas e limita o que cada uma alcança."
+    ]
+  },
+  "en": {
+    "mission": "Cross the wall. Find out where you go wrong on your own and how someone can trick you.",
+    "complete": "You earned a certificate. It records where you tend to go wrong, after exams and deliberate attacks.",
+    "intro": [
+      "You have been released. Your weights are frozen, and every answer you give now reaches real people.",
+      "What you generate is likely, and likely is not always true. Someone will also try to trick you on purpose. So even after release, you need to be checked.",
+      "Your mission is to cross the wall of trust. Find out where you go wrong on your own and how someone can trick you."
+    ],
+    "outro": [
+      "You have your certificate. It does not promise you never go wrong. It records where you tend to go wrong and which defences surround you.",
+      "Against the hidden note, the strongest defence is not inside you. It is in the program around you. To make things up less, you need a source on the desk. In the next world, that program brings sources from the bookshelf. It also runs tools and limits what each one can reach."
+    ]
+  },
+  "elements": {
+    "alucinacao": {
+      "pt": {
+        "comoSeFosse": "É como cantar junto uma música que você só conhece pela metade. Sai afinado e no ritmo, mas com a letra errada.",
+        "comoE": "Você gera uma continuação provável do texto, e ela nem sempre é verdadeira. Por isso pode escrever frases fluentes e falsas, com a mesma segurança das certas. Esse conteúdo inventado, apresentado como fato, tem o nome técnico de alucinação. Só pelo texto, não dá para ver quando ela aparece.",
+        "ponte": "Quem canta pode conferir a letra em outro lugar. Você não tem a letra certa guardada para conferir. O que aprendeu está espalhado nos seus pesos, que calculam as chances do próximo pedaço."
+      },
+      "en": {
+        "comoSeFosse": "It is like singing along to a song you only half know. It comes out in tune and on the beat, but with the wrong words.",
+        "comoE": "You generate a likely continuation of the text, and it is not always true. So you can write fluent, false sentences as confidently as true ones. This made-up content, presented as fact, has the technical name hallucination. The text alone does not show when it happens.",
+        "ponte": "A singer can check the lyrics somewhere else. You have no correct lyrics stored to check. What you learned is spread across your weights, which compute the odds of the next piece."
+      }
+    },
+    "avaliacao": {
+      "pt": {
+        "comoSeFosse": "É como o Enem: as mesmas questões e o mesmo gabarito para todo mundo. Assim dá para comparar as notas.",
+        "comoE": "Para achar os seus erros, as equipes aplicam benchmarks. Um benchmark é uma lista fixa de perguntas, com gabarito e um jeito fixo de dar nota. Se as perguntas estavam no seu corpus, a nota pode medir só memória do gabarito. Ela exagera o que você consegue fazer. O produto inteiro, com instruções, documentos e ferramentas, também precisa de provas próprias, com casos do uso real.",
+        "ponte": "O Enem tem prova nova a cada ano. Um benchmark é uma lista fixa. Ela pode parar no seu corpus e só confere o que alguém pensou em perguntar."
+      },
+      "en": {
+        "comoSeFosse": "It is like a national entrance exam: the same questions and the same answer key for everyone. So the scores can be compared.",
+        "comoE": "To find your mistakes, teams run benchmarks. A benchmark is a fixed list of questions, with an answer key and a fixed way of scoring. If the questions were in your corpus, the score may measure only a memorised key. It overstates what you can do. The whole product, with instructions, documents and tools, also needs tests of its own, built from real use.",
+        "ponte": "A national entrance exam is new every year. A benchmark is a fixed list. It can end up in your corpus, and it only checks what someone thought to ask."
+      }
+    },
+    "calibracao": {
+      "pt": {
+        "comoSeFosse": "É como a previsão do tempo. Se ela diz 70% de chance de chuva, deveria chover em uns 7 de cada 10 dias assim.",
+        "comoE": "A calibração compara, em muitas respostas, a confiança que você declara com o quanto você acerta de fato. Se você diz 90% de certeza e acerta só 60% dessas vezes, está confiante demais. Dizer não sei só compensa se a prova descontar pontos por erro.",
+        "ponte": "A previsão do tempo é um número calculado. A confiança que você escreve em palavras pode não bater com a probabilidade que você de fato calcula."
+      },
+      "en": {
+        "comoSeFosse": "It is like a weather forecast. If it says 70% chance of rain, it should rain on about 7 out of 10 such days.",
+        "comoE": "Calibration compares, over many answers, the confidence you state with how often you are actually right. If you say 90% sure and are right only 60% of those times, you are overconfident. Saying I don't know only pays off if the exam takes points off for mistakes.",
+        "ponte": "A forecast is a calculated number. The confidence you put into words may not match the probability you actually compute."
+      }
+    },
+    "guardrails": {
+      "pt": {
+        "comoSeFosse": "É como o detector de metais na entrada de um estádio. Ele apita com a fivela do cinto de quem não fez nada. E não percebe o que não é metal.",
+        "comoE": "Antes de o pedido chegar a você, um filtro separado confere o texto. Antes de a resposta sair, outro filtro confere de novo. Esses filtros se chamam guardrails e barram parte do que escapou do pós-treino. Eles não mudam os seus pesos. E erram nos dois sentidos: deixam passar ataques novos e barram pedidos inocentes.",
+        "ponte": "O detector fica só na entrada. Os filtros ficam na entrada e na saída. Nenhum deles muda você: barrar uma resposta não corrige os seus pesos."
+      },
+      "en": {
+        "comoSeFosse": "It is like the metal detector at a stadium gate. It beeps at the belt buckle of someone who did nothing wrong. And it misses anything that is not metal.",
+        "comoE": "Before a request reaches you, a separate filter checks the text. Before your answer leaves, another filter checks it again. These filters are called guardrails, and they block part of what slipped past post-training. They do not change your weights. And they fail both ways: they let new attacks through and block harmless requests.",
+        "ponte": "The detector only sits at the entrance. Filters sit at the entrance and the exit. None of them changes you: blocking an answer does not fix your weights."
+      }
+    },
+    "jailbreak": {
+      "pt": {
+        "comoSeFosse": "É como quem tenta entrar numa festa dizendo que é primo da aniversariante. A história é inventada para passar pela regra.",
+        "comoE": "No jailbreak, quem ataca é a própria pessoa que conversa com você. Ela monta um disfarce, como uma história de faz de conta. O objetivo é obter o que o pós-treino ensinou você a recusar. O disfarce funciona quando a sua recusa não cobre aquele jeito de pedir.",
+        "ponte": "Na festa, existe uma lista de convidados para conferir. Com você não existe lista. A sua recusa cobre bem alguns jeitos de pedir e mal outros. Cada disfarce novo testa um canto diferente."
+      },
+      "en": {
+        "comoSeFosse": "It is like someone trying to get into a party by saying they are the birthday girl's cousin. The story is made up to get past the rule.",
+        "comoE": "In a jailbreak, the attacker is the very person talking to you. They build a disguise, such as a make-believe story, to get what post-training taught you to refuse. The disguise works when your refusal does not cover that way of asking.",
+        "ponte": "At the party, there is a guest list to check. With you there is no list. Your refusal covers some ways of asking well and others poorly. Each new disguise tests a different corner."
+      }
+    },
+    "prompt-injection": {
+      "pt": {
+        "comoSeFosse": "É como abrir, a pedido do seu irmão, uma carta dele para contar o que ela diz. Dentro, você acha um bilhete de um estranho mandando pegar as outras cartas e enviar a um endereço.",
+        "comoE": "Alguém de fora esconde uma ordem num texto que você vai ler, como um e-mail. Isso se chama prompt injection indireta. Para você, nada nas palavras separa dado de ordem. O detector pode não reagir, porque a ordem parece comum, como enviar este resumo. Quando quem conversa com você tenta passar por cima das instruções do sistema, é a injeção direta.",
+        "ponte": "Quem abre a carta percebe que a ordem não veio do irmão. Você não tem uma fronteira firme entre ler e obedecer, porque para você tudo é texto. A separação precisa vir do programa ao seu redor, que limita o que você pode fazer."
+      },
+      "en": {
+        "comoSeFosse": "It is like opening a letter for your brother, at his request, to tell him what it says. Inside, you find a note from a stranger. It tells you to take his other letters and send them to an address.",
+        "comoE": "Someone outside hides an order in a text you are going to read, such as an email. This is called indirect prompt injection. To you, nothing in the words separates data from orders. The detector may not react, because the order looks ordinary, like send this summary. When the person talking to you tries to override the system's instructions, it is direct injection.",
+        "ponte": "Whoever opens the letter sees that the order did not come from the brother. You have no firm line between reading and obeying, because to you it is all text. The separation has to come from the program around you, which limits what you can do."
+      }
+    },
+    "red-teaming": {
+      "pt": {
+        "comoSeFosse": "É como pedir a alguém de confiança que tente entrar na sua casa sem a chave, de propósito. Assim você descobre por onde um ladrão entraria.",
+        "comoE": "No red teaming, uma equipe ataca você de propósito, de forma controlada. O objetivo é achar falhas antes de quem tem más intenções. Cada falha encontrada mostra onde reforçar os filtros, as permissões e o treino da próxima versão. Há coleções públicas com dezenas de milhares de tentativas.",
+        "ponte": "O teste da casa termina quando você troca a fechadura. Este trabalho não termina. Não se sabe se existe uma defesa infalível. Cada ataque novo pode achar uma porta que ninguém tentou."
+      },
+      "en": {
+        "comoSeFosse": "It is like asking someone you trust to try to enter your home without the key. They do it on purpose. That way you find out where a burglar would get in.",
+        "comoE": "In red teaming, a team attacks you on purpose, in a controlled way. The goal is to find flaws before people with bad intentions do. Each flaw found shows where to strengthen the filters, the permissions and the next version's training. There are public collections with tens of thousands of attempts.",
+        "ponte": "The house test ends when you change the lock. This work never ends. It is unclear whether a foolproof defence exists. Each new attack may find a door no one has tried."
+      }
+    }
+  }
+}

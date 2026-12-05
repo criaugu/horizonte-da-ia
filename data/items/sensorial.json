@@ -1,0 +1,82 @@
+{
+  "id": "sensorial",
+  "order": 5090,
+  "layer": "inferencia",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.12,
+      "y": 0.905,
+      "z": -0.25
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/415429a",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.11171",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1023/A:1007607513941",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Integração sensorial ponderada pela confiabilidade",
+      "aka": null,
+      "desc": "Para manter o equilíbrio, o cérebro junta a visão, o labirinto do ouvido interno e as sensações dos pés e das articulações. Ele não dá o mesmo voto a todos: confia mais no sentido que está mais confiável naquele momento. No teste de Romberg, o médico pede que a pessoa fique de pé, com os pés juntos, e feche os olhos; quem tem falha na sensação dos pés e das pernas passa a balançar muito, porque perdeu a visão que compensava a falha."
+    },
+    "ai": {
+      "simple": {
+        "name": "Perguntar várias vezes e combinar as respostas (Ensembling e autoconsistência)",
+        "def": "Em vez de confiar numa única resposta, faz-se a IA responder à mesma pergunta várias vezes — ou várias IAs responderem — e fica-se com a resposta mais frequente, ou dá-se mais peso às mais confiáveis.",
+        "why": "Nos dois casos, várias estimativas imperfeitas, combinadas, erram menos do que qualquer uma sozinha — sobretudo quando cada uma recebe peso conforme a sua confiabilidade.",
+        "gap": "Os sentidos erram por motivos diferentes (o olho se engana com pouca luz, o labirinto com um giro rápido), então um corrige o outro. Respostas repetidas da mesma IA tendem a errar juntas, porque vêm do mesmo treino: se ela aprendeu um fato errado, perguntar dez vezes só confirma o erro."
+      },
+      "advanced": {
+        "name": "Ensembling e autoconsistência (self-consistency)",
+        "def": "Ensembling combina saídas de vários modelos ou execuções. Na autoconsistência (Wang et al. 2022), amostram-se várias cadeias de raciocínio do mesmo modelo com temperatura acima de zero e escolhe-se a resposta final por voto majoritário; variantes ponderam os votos pela probabilidade ou por um verificador.",
+        "why": "Ernst e Banks (2002) mostraram que humanos combinam visão e tato de forma estatisticamente ótima: cada estimativa entra com peso inversamente proporcional à sua variância, e a estimativa combinada tem variância menor do que a de qualquer sentido isolado. O ensembling explora o mesmo princípio de redução de variância, e o voto ponderado por confiança se aproxima dessa regra.",
+        "gap": "A integração ótima supõe ruídos independentes entre os sentidos, e o cérebro estima a confiabilidade de cada canal momento a momento. Amostras do mesmo modelo têm erros fortemente correlacionados — vieses do pré-treino e fatos aprendidos errados se repetem em todas —, então o voto reduz a variância da amostragem, mas não o viés; a autoconsistência ajuda mais em raciocínio com resposta verificável do que em factualidade. E o voto majoritário simples pesa todas as amostras igualmente, sem a ponderação por confiabilidade."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Reliability-weighted sensory integration",
+      "aka": null,
+      "desc": "To keep your balance, the brain combines vision, the inner ear's labyrinth, and sensations from the feet and joints. It doesn't give everyone the same vote: it trusts whichever sense is most reliable at that moment. In the Romberg test, the doctor asks the person to stand with feet together and close their eyes; someone with impaired sensation in the feet and legs starts swaying a lot, because they've lost the vision that was compensating."
+    },
+    "ai": {
+      "simple": {
+        "name": "Asking several times and combining the answers (Ensembling and self-consistency)",
+        "def": "Instead of trusting a single answer, the AI is made to answer the same question several times — or several AIs answer it — and the most frequent answer is kept, or more weight is given to the most reliable ones.",
+        "why": "In both cases, several imperfect estimates, combined, err less than any one alone — especially when each is weighted by its reliability.",
+        "gap": "The senses fail for different reasons (the eye is fooled in dim light, the labyrinth by a quick spin), so one corrects the other. Repeated answers from the same AI tend to fail together, because they come from the same training: if it learned a wrong fact, asking ten times just confirms the error."
+      },
+      "advanced": {
+        "name": "Ensembling and self-consistency",
+        "def": "Ensembling combines outputs from several models or runs. In self-consistency (Wang et al. 2022), several reasoning chains are sampled from the same model at temperature above zero and the final answer is chosen by majority vote; variants weight votes by probability or by a verifier.",
+        "why": "Ernst and Banks (2002) showed that humans combine vision and touch in a statistically optimal way: each estimate is weighted inversely to its variance, and the combined estimate has lower variance than any single sense. Ensembling exploits the same variance-reduction principle, and confidence-weighted voting approximates that rule.",
+        "gap": "Optimal integration assumes independent noise across senses, and the brain estimates each channel's reliability moment to moment. Samples from the same model have strongly correlated errors — pretraining biases and wrongly learned facts recur in all of them — so voting reduces sampling variance but not bias; self-consistency helps more with reasoning that has a verifiable answer than with factuality. And plain majority voting weighs every sample equally, without reliability weighting."
+      }
+    }
+  },
+  "related": [
+    "confabulacao",
+    "fala-interna",
+    "multimodalidade"
+  ]
+}

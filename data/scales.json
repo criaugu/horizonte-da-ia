@@ -1,0 +1,8 @@
+[
+  { "id": "molecular", "pt": "Molecular", "en": "Molecular" },
+  { "id": "celular", "pt": "Celular", "en": "Cellular" },
+  { "id": "tecidual", "pt": "Tecidual", "en": "Tissue" },
+  { "id": "orgao", "pt": "Órgão", "en": "Organ" },
+  { "id": "sistema", "pt": "Sistema", "en": "System" },
+  { "id": "organismo", "pt": "Organismo", "en": "Organism" }
+]

@@ -1,0 +1,314 @@
+{
+  "id": "otimizador",
+  "order": 150,
+  "scene": "training-forge",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "sobrecarga",
+    "otimizador-gradiente",
+    "sangue"
+  ],
+  "mirror": "sobrecarga",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "kingma-ba-2014",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "authors": "Kingma, D. P.; Ba, J.",
+      "year": 2014,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-2023-adam",
+      "url": "https://d2l.ai/chapter_optimization/adam.html",
+      "title": "Dive into Deep Learning, section 12.10: Adam",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J.",
+      "year": 2023,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "loshchilov-hutter-2017",
+      "url": "https://arxiv.org/abs/1711.05101",
+      "title": "Decoupled Weight Decay Regularization",
+      "authors": "Loshchilov, I.; Hutter, F.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "sutskever-2013",
+      "url": "https://proceedings.mlr.press/v28/sutskever13.html",
+      "title": "On the importance of initialization and momentum in deep learning",
+      "authors": "Sutskever, I.; Martens, J.; Dahl, G.; Hinton, G.",
+      "year": 2013,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "goodfellow-2016-cap8",
+      "url": "https://www.deeplearningbook.org/contents/optimization.html",
+      "title": "Deep Learning, chapter 8: Optimization for Training Deep Models",
+      "authors": "Goodfellow, I.; Bengio, Y.; Courville, A.",
+      "year": 2016,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-gradiente-descendente",
+      "url": "https://pt.d2l.ai/chapter_optimization/gd.html",
+      "title": "Dive into Deep Learning (tradução em português), seção 11.3: Gradiente descendente",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-2023-cronograma",
+      "url": "https://d2l.ai/chapter_optimization/lr-scheduler.html",
+      "title": "Dive into Deep Learning, section 12.11: Learning Rate Scheduling",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J.",
+      "year": 2023,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "radford-2018",
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "authors": "Radford, A.; Narasimhan, K.; Salimans, T.; Sutskever, I.",
+      "year": 2018,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "acsm-2009",
+      "drawer": true,
+      "url": "https://doi.org/10.1249/MSS.0b013e3181915670",
+      "title": "American College of Sports Medicine position stand. Progression models in resistance training for healthy adults",
+      "authors": "American College of Sports Medicine",
+      "year": 2009,
+      "kind": "standard",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O Adam é um método de otimização de primeira ordem para objetivos estocásticos, baseado em estimativas adaptativas dos momentos de baixa ordem dos gradientes (médias do gradiente e do seu quadrado).",
+      "en": "Adam is a first-order optimization method for stochastic objectives, based on adaptive estimates of low-order moments of the gradients (averages of the gradient and of its square).",
+      "sources": [
+        "kingma-ba-2014"
+      ]
+    },
+    {
+      "pt": "No Adam, as médias móveis do gradiente e do seu quadrado recebem correção de viés, e valores típicos dos coeficientes são β1 = 0,9 e β2 = 0,999; há casos conhecidos em que o Adam pode divergir por mau controle da variância.",
+      "en": "In Adam, the moving averages of the gradient and of its square receive a bias correction, and typical coefficients are β1 = 0.9 and β2 = 0.999; there are known cases in which Adam can diverge because of poor variance control.",
+      "sources": [
+        "d2l-2023-adam",
+        "kingma-ba-2014"
+      ]
+    },
+    {
+      "pt": "No SGD, regularização L2 e decaimento de pesos são equivalentes, com o coeficiente ajustado pela taxa; no Adam não são, e o AdamW desacopla o decaimento de pesos da atualização baseada no gradiente.",
+      "en": "With SGD, L2 regularization and weight decay are equivalent once the coefficient is rescaled by the learning rate; with Adam they are not, and AdamW decouples weight decay from the gradient-based update.",
+      "sources": [
+        "loshchilov-hutter-2017"
+      ]
+    },
+    {
+      "pt": "Com boa inicialização, o SGD com momento bem ajustado consegue treinar redes profundas e recorrentes, lidando com problemas de curvatura sem métodos de segunda ordem.",
+      "en": "With good initialization, well-tuned SGD with momentum can train deep and recurrent networks, handling curvature issues without second-order methods.",
+      "sources": [
+        "sutskever-2013"
+      ]
+    },
+    {
+      "pt": "Com taxa de aprendizado alta demais, a curva de aprendizado mostra oscilações violentas e o custo muitas vezes aumenta; com taxa baixa demais, o aprendizado é lento e pode estacionar em um custo alto.",
+      "en": "With a learning rate that is too high, the learning curve shows violent oscillations and the cost often increases; with one that is too low, learning is slow and can get stuck at a high cost.",
+      "sources": [
+        "goodfellow-2016-cap8",
+        "d2l-pt-gradiente-descendente"
+      ]
+    },
+    {
+      "pt": "Um período de aquecimento, em que a taxa sobe até o valor máximo, pode evitar divergência no início; um cronograma cosseno reduz a taxa suavemente até valores muito pequenos no fim.",
+      "en": "A warmup period, during which the rate rises to its maximum, can prevent early divergence; a cosine schedule lowers the rate smoothly to very small values at the end.",
+      "sources": [
+        "d2l-2023-cronograma"
+      ]
+    },
+    {
+      "pt": "O GPT original foi treinado com Adam, taxa máxima de 2,5 × 10⁻⁴, aumento linear a partir de zero nas primeiras 2.000 atualizações e redução até zero em cronograma cosseno.",
+      "en": "The original GPT was trained with Adam, a maximum learning rate of 2.5 × 10⁻⁴, a linear increase from zero over the first 2,000 updates and annealing to zero with a cosine schedule.",
+      "sources": [
+        "radford-2018"
+      ]
+    },
+    {
+      "pt": "No treino de força, o ACSM recomenda aumentar a carga de 2% a 10% quando a pessoa consegue fazer uma ou duas repetições além da meta.",
+      "en": "In resistance training, the ACSM recommends a 2% to 10% load increase when the person can perform one or two repetitions beyond the target.",
+      "sources": [
+        "acsm-2009"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "O otimizador: do gradiente ao passo",
+    "question": "Depois de saber a direção do ajuste, quanto cada peso deve mudar?",
+    "takeaway": "O otimizador é a regra que transforma gradientes em mudanças reais nos pesos; a taxa de aprendizado define o tamanho desses passos, e errar nela deixa o treino instável ou lento.",
+    "phenomenon": "As setas deixadas pela retropropagação chegam a um regulador com um botão giratório. O regulador converte cada seta em um pequeno movimento das conexões, e a linha da perda, ao fundo, desce um degrau. Com o botão alto demais, os movimentos passam do ponto e a linha sobe e oscila; com o botão baixo demais, a linha quase não se mexe.",
+    "intuition": "O gradiente diz para que lado mudar cada peso; o otimizador decide quanto mudar. A regra mais simples dá um passo no sentido contrário ao gradiente, multiplicado por um número chamado taxa de aprendizado (o tamanho do passo). Passo grande demais passa do ponto e pode piorar o resultado. Passo pequeno demais funciona, mas leva muito mais tempo. Regras mais elaboradas lembram os passos anteriores e dão a cada peso um passo próprio.",
+    "everydayExample": "Pense em regular a temperatura do chuveiro. Você sente que a água está fria (o erro) e sabe que precisa girar para o lado quente (a direção). Se girar demais, a água fica quente demais e você gira de volta, num vaivém. Se girar muito pouco de cada vez, acerta, mas demora. A direção vem da sensação; quanto girar é uma regra sua, e essa regra é o otimizador.",
+    "workedExample": {
+      "title": "O mesmo gradiente, quatro tamanhos de passo",
+      "illustrative": true,
+      "steps": [
+        "Volte à rede da parada anterior: w2 = 0,5, gradiente de w2 = −4 e perda 2. Para simplificar, só w2 será ajustado: a saída é y = 2 × w2 e o alvo é 3 (valores ilustrativos).",
+        "A regra do SGD (descida do gradiente estocástica) é: novo peso = peso − taxa × gradiente. Com taxa 0,1: 0,5 − 0,1 × (−4) = 0,9. A saída vira 1,8 e a perda cai de 2 para 0,72.",
+        "Com taxa 0,01, o peso vai a 0,54, a saída a 1,08 e a perda a cerca de 1,84. Melhorou, mas pouco: seriam necessários muitos passos.",
+        "Com taxa 0,5, o peso salta para 2,5 e a saída para 5: o passo passou do alvo, a perda volta a 2 e o peso passa a oscilar entre 0,5 e 2,5. Com taxa 1,0, o peso vai a 4,5, a saída a 9 e a perda a 18: o treino diverge, e o erro cresce a cada passo.",
+        "Neste exemplo, a taxa 0,25 levaria a saída exatamente a 3. Em um modelo real, com bilhões de pesos e gradientes que mudam de um lote para outro, essa taxa ideal não é conhecida de antemão; por isso ela é escolhida por testes e segue um cronograma."
+      ]
+    },
+    "technical": {
+      "term": "Otimizador (SGD, momento, Adam e AdamW) e taxa de aprendizado",
+      "def": "O otimizador aplica θ ← θ − η·u, em que η é a taxa de aprendizado e u é calculado a partir do gradiente g do lote. No SGD, u = g. Com momento, u acumula uma média de gradientes passados, o que amortece oscilações e acelera em direções consistentes (Sutskever et al., 2013). O Adam mantém médias móveis de g e de g², com correção de viés, e usa u = m̂/(√v̂ + ε), de modo que cada parâmetro recebe um passo efetivo próprio (Kingma e Ba, 2014); valores típicos são β1 = 0,9 e β2 = 0,999. O AdamW aplica o decaimento de pesos (weight decay) separado da atualização adaptativa, porque no Adam ele não equivale à regularização L2 (Loshchilov e Hutter, 2017). Em LLMs, η costuma seguir um cronograma com aquecimento (warmup) e decaimento; o GPT original usou Adam com taxa máxima de 2,5 × 10⁻⁴, aquecimento linear nas primeiras 2.000 atualizações e decaimento cosseno até zero (Radford et al., 2018)."
+    },
+    "mirror": "O verbete Sobrecarga progressiva compara o cronograma da taxa de aprendizado com o aumento gradual da carga no treino físico. Nesta parada, o paralelo mostra uma regra que converte um sinal em um incremento dosado: o ACSM recomenda subir a carga de 2% a 10% quando a pessoa supera a meta em uma ou duas repetições, assim como o otimizador converte o gradiente em um passo limitado pela taxa.",
+    "limit": "O regulador da cena parece um único botão para tudo, mas otimizadores como o Adam dão a cada um dos bilhões de pesos um passo efetivo próprio, calculado a partir do histórico dos seus gradientes. A ideia de descer uma encosta só vale localmente: o gradiente descreve a inclinação no ponto atual e para aquele lote, e a superfície da perda tem bilhões de dimensões. Na sobrecarga progressiva, a regra muda a carga do exercício, e o músculo se adapta depois; no otimizador, a regra muda os próprios pesos, na hora.",
+    "misconceptions": [
+      {
+        "myth": "O gradiente já é a atualização dos pesos.",
+        "fact": "O gradiente só indica direção e sensibilidade. A atualização é decidida pelo otimizador, que aplica a taxa de aprendizado e, no Adam, médias e escalas próprias para cada peso."
+      },
+      {
+        "myth": "Taxa de aprendizado maior sempre faz o modelo aprender mais rápido.",
+        "fact": "Acima de certo ponto, os passos passam do alvo, a perda oscila ou dispara e o treino pode divergir. Abaixo de certo ponto, o treino fica lento ou estaciona com perda alta."
+      },
+      {
+        "myth": "O Adam dispensa escolher a taxa de aprendizado.",
+        "fact": "O Adam adapta a escala de cada peso, mas continua usando uma taxa global e, em LLMs, um cronograma com aquecimento e decaimento. Uma escolha ruim ainda causa instabilidade."
+      }
+    ],
+    "check": {
+      "question": "Dois treinos partem dos mesmos pesos e calculam exatamente os mesmos gradientes, mas um usa SGD e o outro, Adam. Os pesos ficam iguais depois do primeiro passo? Por quê?",
+      "answer": "Em geral, não. Os gradientes são iguais, mas a regra que os transforma em passo é diferente: o SGD multiplica cada gradiente pela taxa, enquanto o Adam o divide pelo tamanho típico dos gradientes daquele peso. Assim, pesos com gradientes muito diferentes podem receber passos de tamanho parecido no Adam."
+    },
+    "glossary": [
+      {
+        "term": "Otimizador",
+        "def": "Regra que transforma gradientes em mudanças nos pesos."
+      },
+      {
+        "term": "Taxa de aprendizado",
+        "def": "Número que define o tamanho do passo de cada atualização."
+      },
+      {
+        "term": "SGD (descida do gradiente estocástica)",
+        "def": "Regra básica que move cada peso no sentido contrário ao gradiente calculado em um lote de exemplos."
+      },
+      {
+        "term": "Momento",
+        "def": "Técnica que soma ao passo atual uma fração dos passos anteriores, para suavizar o caminho."
+      },
+      {
+        "term": "Adam e AdamW",
+        "def": "Otimizadores que ajustam o passo de cada peso com médias dos gradientes recentes; o AdamW aplica o decaimento de pesos em separado."
+      },
+      {
+        "term": "Aquecimento e cronograma",
+        "def": "Plano que começa com passos pequenos, sobe até a taxa máxima e depois a reduz ao longo do treino."
+      }
+    ]
+  },
+  "en": {
+    "title": "The optimizer: from gradient to step",
+    "question": "Once the direction of the adjustment is known, how much should each weight change?",
+    "takeaway": "The optimizer is the rule that turns gradients into actual changes to the weights; the learning rate sets the size of those steps, and getting it wrong makes training unstable or slow.",
+    "phenomenon": "The arrows left by backpropagation reach a regulator with a dial. The regulator turns each arrow into a small movement of the connections, and the loss line in the background drops a notch. With the dial set too high, the movements overshoot and the line climbs and oscillates; with the dial set too low, the line barely moves.",
+    "intuition": "The gradient says which way to change each weight; the optimizer decides how much. The simplest rule takes a step opposite to the gradient, multiplied by a number called the learning rate (the step size). A step that is too big overshoots and can make things worse. A step that is too small works, but takes much longer. More elaborate rules remember previous steps and give each weight its own step size.",
+    "everydayExample": "Think of adjusting the shower temperature. You feel the water is cold (the error) and know you need to turn toward hot (the direction). Turn too far and the water gets too hot, so you turn back, going back and forth. Turn only a tiny bit each time and you get there, but slowly. The direction comes from the feeling; how far to turn is your own rule, and that rule is the optimizer.",
+    "workedExample": {
+      "title": "Same gradient, four step sizes",
+      "illustrative": true,
+      "steps": [
+        "Go back to the network from the previous stop: w2 = 0.5, gradient of w2 = −4 and loss 2. To keep it simple, only w2 is adjusted: the output is y = 2 × w2 and the target is 3 (illustrative values).",
+        "The SGD (stochastic gradient descent) rule is: new weight = weight − rate × gradient. With rate 0.1: 0.5 − 0.1 × (−4) = 0.9. The output becomes 1.8 and the loss drops from 2 to 0.72.",
+        "With rate 0.01, the weight goes to 0.54, the output to 1.08 and the loss to about 1.84. It improved, but only a little: many steps would be needed.",
+        "With rate 0.5, the weight jumps to 2.5 and the output to 5: the step overshoots the target, the loss is back to 2 and the weight starts bouncing between 0.5 and 2.5. With rate 1.0, the weight goes to 4.5, the output to 9 and the loss to 18: training diverges, and the error grows with every step.",
+        "In this example, rate 0.25 would bring the output to exactly 3. In a real model, with billions of weights and gradients that change from batch to batch, that ideal rate is not known in advance; that is why it is chosen by experiment and follows a schedule."
+      ]
+    },
+    "technical": {
+      "term": "Optimizer (SGD, momentum, Adam and AdamW) and learning rate",
+      "def": "The optimizer applies θ ← θ − η·u, where η is the learning rate and u is computed from the batch gradient g. In SGD, u = g. With momentum, u accumulates an average of past gradients, which damps oscillations and speeds up along consistent directions (Sutskever et al., 2013). Adam keeps moving averages of g and g², with bias correction, and uses u = m̂/(√v̂ + ε), so each parameter gets its own effective step (Kingma and Ba, 2014); typical values are β1 = 0.9 and β2 = 0.999. AdamW applies weight decay separately from the adaptive update, because in Adam it is not equivalent to L2 regularization (Loshchilov and Hutter, 2017). In LLMs, η usually follows a schedule with warmup and decay; the original GPT used Adam with a maximum rate of 2.5 × 10⁻⁴, linear warmup over the first 2,000 updates and cosine decay to zero (Radford et al., 2018)."
+    },
+    "mirror": "The Progressive overload entry compares the learning-rate schedule with the gradual increase of load in physical training. At this stop, the parallel shows a rule that turns a signal into a measured increment: the ACSM recommends raising the load by 2% to 10% when the person beats the target by one or two repetitions, just as the optimizer turns the gradient into a step capped by the rate.",
+    "limit": "The scene's regulator looks like a single dial for everything, but optimizers such as Adam give each of billions of weights its own effective step, computed from the history of its gradients. The idea of walking down a slope only holds locally: the gradient describes the slope at the current point and for that batch, and the loss surface has billions of dimensions. In progressive overload, the rule changes the exercise load and the muscle adapts later; in the optimizer, the rule changes the weights themselves, immediately.",
+    "misconceptions": [
+      {
+        "myth": "The gradient already is the weight update.",
+        "fact": "The gradient only gives direction and sensitivity. The update is decided by the optimizer, which applies the learning rate and, in Adam, per-weight averages and scales."
+      },
+      {
+        "myth": "A higher learning rate always makes the model learn faster.",
+        "fact": "Beyond a certain point, steps overshoot, the loss oscillates or shoots up and training can diverge. Below a certain point, training is slow or stalls at a high loss."
+      },
+      {
+        "myth": "Adam removes the need to choose a learning rate.",
+        "fact": "Adam adapts each weight's scale, but it still uses a global rate and, in LLMs, a schedule with warmup and decay. A poor choice still causes instability."
+      }
+    ],
+    "check": {
+      "question": "Two training runs start from the same weights and compute exactly the same gradients, but one uses SGD and the other Adam. Are the weights the same after the first step? Why?",
+      "answer": "In general, no. The gradients are the same, but the rule that turns them into a step differs: SGD multiplies each gradient by the rate, while Adam divides it by the typical size of that weight's gradients. So in Adam, weights with very different gradients can receive steps of similar size."
+    },
+    "glossary": [
+      {
+        "term": "Optimizer",
+        "def": "The rule that turns gradients into changes to the weights."
+      },
+      {
+        "term": "Learning rate",
+        "def": "A number that sets the step size of each update."
+      },
+      {
+        "term": "SGD (stochastic gradient descent)",
+        "def": "The basic rule that moves each weight opposite to the gradient computed on a batch of examples."
+      },
+      {
+        "term": "Momentum",
+        "def": "A technique that adds a fraction of previous steps to the current one, to smooth the path."
+      },
+      {
+        "term": "Adam and AdamW",
+        "def": "Optimizers that set each weight's step using averages of recent gradients; AdamW applies weight decay separately."
+      },
+      {
+        "term": "Warmup and schedule",
+        "def": "A plan that starts with small steps, rises to the maximum rate and then lowers it over the course of training."
+      }
+    ]
+  }
+}

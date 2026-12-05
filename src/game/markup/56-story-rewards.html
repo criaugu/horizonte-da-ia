@@ -1,0 +1,47 @@
+  <dialog id="hg-story" class="hg-modal hg-story" aria-labelledby="hg-story-title">
+    <p id="hg-story-chapter" class="hg-eyebrow"></p>
+    <h2 id="hg-story-title" class="hg-reward-title"></h2>
+    <canvas id="hg-story-char" class="hg-reward-char" width="32" height="32" aria-hidden="true"></canvas>
+    <div id="hg-story-text" class="hg-story-body"></div>
+    <div class="hg-actions"><button type="button" id="hg-story-next" class="hz-btn hz-btn-primary" data-i18n="hgStoryContinue"></button></div>
+  </dialog>
+
+  <dialog id="hg-reward" class="hg-modal hg-reward" aria-labelledby="hg-reward-title">
+    <p id="hg-reward-chapter" class="hg-eyebrow"></p>
+    <h2 id="hg-reward-title" class="hg-reward-title"></h2>
+    <canvas id="hg-reward-char" class="hg-reward-char" width="32" height="32" aria-hidden="true"></canvas>
+    <div id="hg-reward-text" class="hg-story-body"></div>
+    <div class="hg-actions">
+      <button type="button" id="hg-reward-back" class="hz-btn hz-btn-primary" data-i18n="hgBackToVillage"></button>
+      <button type="button" id="hg-reward-stay" class="hz-btn" data-i18n="hgKeepExploring"></button>
+      <button type="button" id="hg-reward-challenge" class="hz-btn" aria-haspopup="dialog" data-i18n="hgChallengeBtn" hidden></button>
+    </div>
+  </dialog>
+
+  <!-- the world challenge (62-game/49-challenge.js): one check question per stop, "think, then look", no score -->
+  <dialog id="hg-challenge" class="hg-modal hg-challenge" aria-labelledby="hg-challenge-title">
+    <div class="hg-modal-head">
+      <h2 id="hg-challenge-title"></h2>
+      <button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <p class="hz-note" data-i18n="hgChallengeIntro"></p>
+    <div id="hg-challenge-body" class="hg-story-body"></div>
+  </dialog>
+
+  <dialog id="hg-finale" class="hg-modal hg-reward hg-finale" aria-labelledby="hg-finale-title">
+    <p id="hg-finale-chapter" class="hg-eyebrow"></p>
+    <h2 id="hg-finale-title" class="hg-reward-title"></h2>
+    <div class="hg-finale-pair">
+      <figure><canvas id="hg-finale-you" class="hg-reward-char" width="32" height="32" aria-hidden="true"></canvas><figcaption data-i18n="hgFinaleYou"></figcaption></figure>
+      <figure><canvas id="hg-finale-v2" class="hg-reward-char" width="32" height="32" aria-hidden="true"></canvas><figcaption data-i18n="hgFinaleV2"></figcaption></figure>
+    </div>
+    <div id="hg-finale-text" class="hg-story-body"></div>
+    <div class="hg-actions">
+      <button type="button" id="hg-finale-arch" class="hz-btn hz-btn-primary" data-i18n="hgFinaleArch"></button>
+      <button type="button" id="hg-finale-enc" class="hz-btn" data-i18n="hgFinaleEnc"></button>
+      <button type="button" id="hg-finale-restart" class="hz-btn" data-i18n="hgFinaleRestart"></button>
+      <button type="button" id="hg-finale-survey" class="hz-btn" aria-haspopup="dialog" data-i18n="hgSurveyOpen"></button>
+      <button type="button" id="hg-finale-stay" class="hz-btn" data-i18n="hgFinaleStay"></button>
+    </div>
+  </dialog>
+

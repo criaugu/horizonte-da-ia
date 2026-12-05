@@ -1,0 +1,83 @@
+{
+  "id": "cortex-motor",
+  "order": 7010,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.2,
+      "y": 0.963,
+      "z": 0.04
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.051508.135409",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2302.04761",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.03629",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Córtex motor",
+      "aka": null,
+      "desc": "O córtex motor, uma faixa no alto do cérebro, envia a ordem final de movimento pelos nervos até a medula e os músculos. A decisão de chutar a bola, porém, se forma antes, em áreas de planejamento à frente dele; quando o córtex motor dispara, traduz essa intenção em comandos detalhados — quais músculos, com que força. Ele não chuta a bola: dá a ordem que os músculos executam."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA pede para usar uma ferramenta (Chamada de ferramenta)",
+        "def": "No meio de uma tarefa, a IA pode, em vez de escrever texto comum, escrever um pedido num formato fixo — \"use a calculadora com estes números\" ou \"busque isto\". O programa em volta lê esse pedido, executa a ferramenta e devolve o resultado para ela.",
+        "why": "Nos dois casos, quem dá a ordem não executa: o comando sai num formato que outra parte entende e realiza.",
+        "gap": "O córtex motor está ligado por nervos que crescem com o corpo e é afinado pelo treino de movimentos; as ferramentas da IA são descritas e programadas por pessoas, e, se a ferramenta não existe ou a descrição está errada, o pedido não tem para onde ir. E a IA não sente o movimento: só fica sabendo do resultado quando o programa o devolve."
+      },
+      "advanced": {
+        "name": "Tool calling / function calling",
+        "def": "O modelo emite uma chamada estruturada — nome da ferramenta e argumentos em JSON, segundo um esquema declarado no contexto — em vez de texto livre; o harness valida, executa e insere o resultado no contexto como nova observação. A capacidade foi aprendida por autossupervisão (Toolformer, Schick et al. 2023), intercalada com raciocínio (ReAct, Yao et al. 2022) e hoje é treinada no pós-treino e em RL agêntico.",
+        "why": "Hierarquia do controle motor: a seleção da ação emerge da competição em redes pré-motoras e parietais (Cisek e Kalaska 2010), e o córtex motor primário especifica os parâmetros da execução. O modelo forma a decisão no seu processamento e a materializa num comando estruturado com parâmetros, que outra camada executa.",
+        "gap": "Na via corticoespinhal, especificação e execução são contínuas e têm retorno sensorial em tempo real (a propriocepção corrige o movimento em curso); a chamada de ferramenta é atômica, sem feedback durante a execução, e depende de um esquema escrito por desenvolvedores e de código externo. Além disso, o modelo pode emitir chamadas com argumentos malformados ou inventar ferramentas inexistentes, o que exige validação no harness."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Motor cortex",
+      "aka": null,
+      "desc": "The motor cortex, a strip at the top of the brain, sends the final movement command through the nerves to the spinal cord and muscles. The decision to kick the ball, however, forms earlier, in planning areas in front of it; when the motor cortex fires, it translates that intention into detailed commands — which muscles, how hard. It doesn't kick the ball: it gives the order the muscles carry out."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI asks to use a tool (Tool call)",
+        "def": "In the middle of a task, instead of writing ordinary text, the AI can write a request in a fixed format — \"use the calculator with these numbers\" or \"search for this\". The surrounding program reads that request, runs the tool and hands the result back to it.",
+        "why": "In both cases, whoever gives the order doesn't carry it out: the command goes out in a format another part understands and executes.",
+        "gap": "The motor cortex is wired through nerves that grow with the body and is tuned by movement practice; the AI's tools are described and programmed by people, and if the tool doesn't exist or its description is wrong, the request has nowhere to go. And the AI doesn't feel the movement: it only learns the result when the program hands it back."
+      },
+      "advanced": {
+        "name": "Tool calling / function calling",
+        "def": "The model emits a structured call — tool name and JSON arguments, following a schema declared in the context — instead of free text; the harness validates it, executes it and inserts the result into the context as a new observation. The ability was learned through self-supervision (Toolformer, Schick et al. 2023), interleaved with reasoning (ReAct, Yao et al. 2022), and is now trained in post-training and agentic RL.",
+        "why": "Motor control hierarchy: action selection emerges from competition in premotor and parietal networks (Cisek and Kalaska 2010), and primary motor cortex specifies the execution parameters. The model forms the decision in its processing and materializes it as a structured, parameterized command that another layer executes.",
+        "gap": "In the corticospinal pathway, specification and execution are continuous and have real-time sensory feedback (proprioception corrects movement in progress); a tool call is atomic, with no feedback during execution, and depends on a developer-written schema and external code. Also, the model may emit calls with malformed arguments or invent nonexistent tools, which requires validation in the harness."
+      }
+    }
+  },
+  "related": [
+    "cerebro",
+    "nervos-cranianos",
+    "talamo",
+    "pele"
+  ]
+}

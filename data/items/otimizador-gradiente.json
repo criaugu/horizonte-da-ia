@@ -1,0 +1,88 @@
+{
+  "id": "otimizador-gradiente",
+  "order": 3045,
+  "layer": "treino",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1412.6980",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1711.05101",
+      "side": "ai"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v28/sutskever13.html",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1609.04747",
+      "side": "ai"
+    },
+    {
+      "url": "https://d2l.ai/chapter_optimization/adam.html",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1016/S0166-2236(96)80018-X",
+      "side": "bio"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito. No cérebro, a própria facilidade com que uma sinapse muda pode ser alterada pela atividade anterior (a chamada metaplasticidade), o que lembra de longe um passo de aprendizado que se adapta. Mas não se conhece no corpo uma etapa que receba, para cada conexão, uma direção calculada a partir de um erro único e a converta em um passo de tamanho definido por uma regra. O tamanho do passo ao longo do tempo tem paralelo em Sobrecarga progressiva; a regra de atualização em si fica aqui."
+    },
+    "ai": {
+      "simple": {
+        "name": "A regra que transforma o erro em ajuste (Otimizador)",
+        "def": "Depois que o treino calcula, para cada peso (número interno ajustado no treino), para que lado ele deveria mudar para a IA errar menos, falta decidir quanto mudar. O otimizador é a regra que faz essa conversão. A mais simples multiplica a direção por um número fixo, a taxa de aprendizado (o tamanho do passo). Regras mais elaboradas lembram os passos anteriores e dão a cada peso um tamanho de passo próprio.",
+        "why": "Fica fora do corpo porque não há órgão nem processo conhecido que converta uma direção calculada em um passo dosado para cada conexão. O plano de quanto o passo cresce e diminui ao longo do treino tem paralelo em Sobrecarga progressiva; aqui fica a regra que faz cada ajuste.",
+        "gap": "O otimizador só enxerga a inclinação do erro no ponto atual e nos exemplos daquele momento: ele não sabe onde fica a melhor solução. Por isso pode oscilar, andar devagar ou sair do controle, e uma regra que funciona bem em uma IA pode falhar em outra. Escolher a regra e os seus números ainda depende muito de testes."
+      },
+      "advanced": {
+        "name": "Otimizador: SGD, momento, Adam e AdamW",
+        "def": "Regra de atualização θ_{t+1} = θ_t − η_t·u_t, em que u_t depende do gradiente g_t do minilote e do histórico. No SGD, u = g. Com momento, u acumula uma média exponencial de gradientes passados, o que reduz oscilações em direções de curvatura alta (Sutskever et al., 2013). No Adam, médias móveis de g e de g², com correção de viés, dão u = m̂/(√v̂ + ε), o que normaliza o passo de cada parâmetro (Kingma e Ba, 2014). O AdamW aplica o weight decay diretamente aos pesos, desacoplado da normalização adaptativa, porque no Adam a regularização L2 somada ao gradiente não equivale a weight decay (Loshchilov e Hutter, 2017). O gradiente vem da retropropagação; o cronograma de η_t é tratado em Sobrecarga progressiva.",
+        "why": "Auxiliar porque a regra de atualização (normalização por parâmetro, momento, correção de viés, decaimento desacoplado) é uma escolha de engenharia numérica sem correlato neural estabelecido. A metaplasticidade (Abraham e Bear, 1996), em que a história de atividade altera a capacidade de uma sinapse mudar depois, lembra a adaptação por parâmetro do Adam, mas não envolve o gradiente de uma perda global nem uma regra comum a todas as sinapses.",
+        "gap": "O resultado depende de hiperparâmetros (η, β1, β2, ε, weight decay, cronograma) e da interação com tamanho de lote, normalização e precisão numérica. Em problemas não convexos não há garantia de convergência, e há casos conhecidos em que o Adam diverge por mau controle da variância. Os estados do Adam (m e v) têm o mesmo tamanho dos parâmetros, o que soma duas cópias extras na memória do treino de modelos grandes."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose. In the brain, how easily a synapse changes can itself be altered by prior activity (so-called metaplasticity), which loosely resembles a learning step that adapts. But no stage is known in the body that receives, for each connection, a direction computed from a single error and converts it into a step whose size is set by a rule. The step size over time has a parallel in Progressive overload; the update rule itself lives here."
+    },
+    "ai": {
+      "simple": {
+        "name": "The rule that turns error into adjustment (Optimizer)",
+        "def": "Once training has worked out, for each weight (an internal number adjusted in training), which way it should change for the AI to be wrong less often, it still has to decide how much to change it. The optimizer is the rule that makes this conversion. The simplest one multiplies the direction by a fixed number, the learning rate (the step size). More elaborate rules remember previous steps and give each weight its own step size.",
+        "why": "It sits outside the body because no known organ or process turns a computed direction into a measured step for each connection. The plan for how the step grows and shrinks over training has a parallel in Progressive overload; this item holds the rule that makes each adjustment.",
+        "gap": "The optimizer only sees the slope of the error at the current point and for the examples at hand: it does not know where the best solution lies. That is why it can oscillate, move slowly or get out of control, and a rule that works well for one AI can fail for another. Choosing the rule and its numbers still relies heavily on experiments."
+      },
+      "advanced": {
+        "name": "Optimizer: SGD, momentum, Adam and AdamW",
+        "def": "Update rule θ_{t+1} = θ_t − η_t·u_t, where u_t depends on the minibatch gradient g_t and on history. In SGD, u = g. With momentum, u accumulates an exponential average of past gradients, which reduces oscillations along high-curvature directions (Sutskever et al., 2013). In Adam, moving averages of g and g², with bias correction, give u = m̂/(√v̂ + ε), which normalizes each parameter's step (Kingma and Ba, 2014). AdamW applies weight decay directly to the weights, decoupled from the adaptive normalization, because in Adam L2 regularization added to the gradient is not equivalent to weight decay (Loshchilov and Hutter, 2017). The gradient comes from backpropagation; the schedule for η_t is covered in Progressive overload.",
+        "why": "Auxiliary because the update rule (per-parameter normalization, momentum, bias correction, decoupled decay) is a numerical-engineering choice with no established neural correlate. Metaplasticity (Abraham and Bear, 1996), in which activity history changes a synapse's capacity to change later, resembles Adam's per-parameter adaptation, but it involves neither the gradient of a global loss nor a rule shared by all synapses.",
+        "gap": "Results depend on hyperparameters (η, β1, β2, ε, weight decay, schedule) and on their interaction with batch size, normalization and numerical precision. In non-convex problems there is no convergence guarantee, and there are known cases in which Adam diverges because of poor variance control. Adam's states (m and v) are the same size as the parameters, adding two extra copies to training memory for large models."
+      }
+    }
+  },
+  "related": [
+    "sobrecarga",
+    "sangue",
+    "dor"
+  ]
+}

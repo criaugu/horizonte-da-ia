@@ -1,0 +1,323 @@
+{
+  "id": "ciclo-agente-observabilidade",
+  "order": 240,
+  "scene": "agent-bridge",
+  "dimension": "system",
+  "essential": true,
+  "itemIds": [
+    "cerebro",
+    "auto-verificacao",
+    "tronco-encefalico",
+    "pele",
+    "observabilidade-agentes"
+  ],
+  "mirror": "cerebro",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "anthropic-agents-2024",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective agents",
+      "authors": "Schluntz, E.; Zhang, B. (Anthropic)",
+      "year": 2024,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "yao-2022",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "authors": "Yao, S.; Zhao, J.; Yu, D.; Du, N.; Shafran, I.; Narasimhan, K.; Cao, Y.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "hf-agents-course",
+      "url": "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure",
+      "title": "Understanding AI Agents through the Thought-Action-Observation Cycle (AI Agents Course, unidade 1)",
+      "authors": "Hugging Face (Burtenshaw, B.; Paniego, S.; et al.)",
+      "year": 2025,
+      "kind": "course",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "huang-2024",
+      "url": "https://arxiv.org/abs/2310.01798",
+      "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "authors": "Huang, J.; Chen, X.; Mishra, S.; Zheng, H. S.; Yu, A. W.; Song, X.; Zhou, D.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "otel-genai-agent-spans",
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+      "title": "Semantic Conventions for GenAI agent and framework spans",
+      "authors": "OpenTelemetry Authors",
+      "year": 2026,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "anthropic-multiagent-2025",
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "authors": "Hadfield, J.; Zhang, B.; Lien, K.; Scholz, F.; Fox, J.; Ford, D. (Anthropic)",
+      "year": 2025,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kapoor-2024",
+      "url": "https://arxiv.org/abs/2407.01502",
+      "title": "AI Agents That Matter",
+      "authors": "Kapoor, S.; Stroebl, B.; Siegel, Z. S.; Nadgir, N.; Narayanan, A.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "mcp-spec-2026",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "title": "Model Context Protocol Specification (2026-07-28): Tools",
+      "authors": "Model Context Protocol (especificação aberta)",
+      "year": 2026,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "fuster-2004",
+      "drawer": true,
+      "url": "https://doi.org/10.1016/j.tics.2004.02.004",
+      "title": "Upper processing stages of the perception–action cycle",
+      "authors": "Fuster, J. M.",
+      "year": 2004,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A Anthropic (2024) distingue workflows, em que modelos e ferramentas seguem caminhos de código predefinidos, de agentes, em que o modelo dirige dinamicamente o próprio processo e o uso de ferramentas; recomenda que o agente obtenha, a cada passo, a realidade do ambiente (por exemplo, resultados de ferramentas) e que se incluam condições de parada, como um número máximo de iterações.",
+      "en": "Anthropic (2024) distinguishes workflows, where models and tools follow predefined code paths, from agents, where the model dynamically directs its own process and tool use; it recommends that agents get ground truth from the environment at each step (such as tool results) and that stopping conditions, such as a maximum number of iterations, be included.",
+      "sources": [
+        "anthropic-agents-2024"
+      ]
+    },
+    {
+      "pt": "O ReAct (Yao et al., 2022) intercala raciocínio e ação: o raciocínio ajuda a formular, acompanhar e atualizar o plano, e a ação consulta fontes externas ou ambientes para obter informação nova.",
+      "en": "ReAct (Yao et al., 2022) interleaves reasoning and acting: reasoning helps form, track and update the plan, and acting queries external sources or environments for new information.",
+      "sources": [
+        "yao-2022"
+      ]
+    },
+    {
+      "pt": "O curso de agentes da Hugging Face descreve o trabalho do agente como um ciclo contínuo de pensar, agir e observar, que se repete até o objetivo ser cumprido.",
+      "en": "Hugging Face's agents course describes an agent's work as a continuous cycle of thinking, acting and observing, repeated until the objective is fulfilled.",
+      "sources": [
+        "hf-agents-course"
+      ]
+    },
+    {
+      "pt": "Huang et al. (2024) mostraram que, em tarefas de raciocínio, modelos de linguagem têm dificuldade de corrigir as próprias respostas sem feedback externo, e às vezes pioram depois de tentar.",
+      "en": "Huang et al. (2024) showed that, on reasoning tasks, language models struggle to correct their own answers without external feedback, and sometimes get worse after trying.",
+      "sources": [
+        "huang-2024"
+      ]
+    },
+    {
+      "pt": "As convenções semânticas de IA generativa do OpenTelemetry, em status de desenvolvimento em 2026, definem spans para invocar agentes, planejar e executar ferramentas, e atributos como o modelo requisitado e os tokens de entrada e de saída.",
+      "en": "OpenTelemetry's generative AI semantic conventions, in development status in 2026, define spans for invoking agents, planning and executing tools, and attributes such as the requested model and input and output tokens.",
+      "sources": [
+        "otel-genai-agent-spans"
+      ]
+    },
+    {
+      "pt": "A Anthropic (2025) relata que agentes mantêm estado ao longo de muitas chamadas de ferramenta, que os erros se acumulam e que um passo falho pode desviar toda a trajetória; o rastreamento completo em produção permitiu diagnosticar falhas, monitorando padrões de decisão sem monitorar o conteúdo das conversas.",
+      "en": "Anthropic (2025) reports that agents keep state across many tool calls, that errors compound and that one failed step can send the whole trajectory elsewhere; full production tracing let the team diagnose failures, monitoring decision patterns without monitoring conversation contents.",
+      "sources": [
+        "anthropic-multiagent-2025"
+      ]
+    },
+    {
+      "pt": "Kapoor et al. (2024) argumentam que avaliar agentes só por acurácia os torna desnecessariamente complexos e caros, e propõem otimizar acurácia e custo em conjunto.",
+      "en": "Kapoor et al. (2024) argue that evaluating agents on accuracy alone makes them needlessly complex and costly, and propose optimizing accuracy and cost jointly.",
+      "sources": [
+        "kapoor-2024"
+      ]
+    },
+    {
+      "pt": "A especificação do MCP recomenda que clientes peçam confirmação em operações sensíveis, imponham tempo-limite às chamadas de ferramenta e registrem o uso de ferramentas para fins de auditoria.",
+      "en": "The MCP specification recommends that clients ask for confirmation on sensitive operations, set timeouts on tool calls and log tool usage for audit purposes.",
+      "sources": [
+        "mcp-spec-2026"
+      ]
+    },
+    {
+      "pt": "Fuster (2004) descreve o ciclo percepção–ação e o papel hierárquico do córtex frontal na organização temporal do comportamento: áreas mais altas controlam ações que integram informação mais complexa e mais espalhada no tempo.",
+      "en": "Fuster (2004) describes the perception–action cycle and the hierarchical role of the frontal cortex in the temporal organization of behavior: higher areas control actions that integrate more complex information spread over longer periods.",
+      "sources": [
+        "fuster-2004"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "O ciclo do agente e a observabilidade",
+    "question": "O que transforma um modelo em agente, e como saber o que o agente fez?",
+    "takeaway": "Um agente é um modelo dentro de um ciclo (perceber, decidir, agir, observar, verificar e encerrar), com limites de autonomia definidos pelo programa e com cada passo registrado para que alguém possa revisar.",
+    "phenomenon": "A sonda percorre um anel de seis estações: recebe a missão, escolhe a próxima ação, aciona uma ferramenta, lê o resultado, confere o trabalho e decide se encerra. A cada volta, uma linha luminosa grava no chão o passo dado, quanto tempo levou e quanto custou. Num certo momento, um contador de voltas chega ao limite; a sonda para e chama uma pessoa, em vez de continuar tentando.",
+    "intuition": "Sozinho, o modelo só recebe texto e gera texto. Ele vira parte de um agente (sistema que cumpre tarefas usando ferramentas) quando um programa o coloca num ciclo. A cada volta, o programa mostra a situação, o modelo propõe a próxima ação, o programa executa e devolve o resultado. Depois vem a conferência, de preferência com um teste objetivo. O ciclo termina quando a tarefa está pronta ou quando atinge um limite: número de passos, custo, tempo ou uma ação que exige aprovação humana. A observabilidade (a capacidade de ver o que aconteceu por dentro) grava cada passo num rastro que pode ser revisto depois.",
+    "everydayExample": "Pense numa entrega por aplicativo. Quem entrega recebe o pedido, escolhe o caminho, segue, percebe uma rua fechada, confere o endereço e só encerra quando entrega ou quando o tempo máximo estoura e a central assume. O aplicativo registra cada trecho, horário e custo. Se algo dá errado, a central reconstrói o percurso pelo registro, sem depender da memória de ninguém.",
+    "workedExample": {
+      "title": "Um agente faz passar um teste que falhava",
+      "illustrative": true,
+      "steps": [
+        "Missão: \"Faça passar o teste de cálculo de idade do sistema de agendamento\". Limites definidos pelo programa: no máximo 10 passos, acesso só à pasta do projeto e nenhum acesso à internet.",
+        "Perceber e decidir: o modelo lê a mensagem de erro e propõe abrir o arquivo idade.py. O programa executa a leitura e devolve o conteúdo. No rastro: passo 1, ferramenta ler_arquivo, 0,4 segundo.",
+        "Agir e observar: o modelo propõe uma correção; o programa aplica e roda os testes. Um teste ainda falha, para quem nasceu em 29 de fevereiro (passos 2 e 3).",
+        "Verificar: a falha volta como observação, o modelo propõe outra correção e os testes passam (passos 4 e 5). O sinal veio de um verificador externo, não da opinião do modelo sobre o próprio trabalho.",
+        "Encerrar: o critério de parada foi atingido (testes passando) e o agente entrega um resumo. Se no passo 10 os testes ainda falhassem, o programa pararia e pediria ajuda a uma pessoa.",
+        "Auditar: o rastro mostra 5 passos, 5 chamadas de ferramenta (uma por passo), os tokens gastos e o tempo de cada etapa. Quem revisa vê o que foi alterado e em que ordem, sem precisar rodar tudo de novo."
+      ]
+    },
+    "technical": {
+      "term": "Ciclo do agente, critérios de parada, limites de autonomia e observabilidade (tracing)",
+      "def": "Agente: modelo mais harness, o código que monta o contexto, expõe ferramentas, executa as chamadas, aplica permissões e gerencia memória, operando em laço até um critério de parada. A Anthropic distingue workflows (caminhos de código predefinidos) de agentes (o modelo dirige dinamicamente o próprio processo); o ReAct intercala raciocínio, ação e observação. Critérios de parada e limites de autonomia: objetivo verificado por sinal externo, número máximo de iterações, orçamento de tokens ou de tempo, escopo de permissões e pontos de aprovação humana para ações de alto risco. Observabilidade: instrumentação que produz traces compostos de spans aninhados, um por operação (invocação do agente, planejamento, chamada ao modelo, execução de ferramenta), com atributos como modelo, tokens de entrada e saída, duração e tipo de erro; as convenções semânticas de GenAI do OpenTelemetry padronizam esses nomes e estão em status de desenvolvimento em 2026. A avaliação de agentes deve considerar custo junto com acurácia (Kapoor et al., 2024)."
+    },
+    "mirror": "No corpo, perceber e agir formam um ciclo: você vira a cabeça, enxerga melhor e corrige o gesto. Esta parada usa esse ciclo para mostrar que o agente depende de observar o efeito de cada ação, e não só de planejar bem antes de começar.",
+    "limit": "O anel da cena gira de forma suave e contínua, como o ciclo percepção–ação do corpo. O agente avança em passos separados, e o modelo não aprende nada entre eles: o que passa de uma volta para outra está no contexto ou na memória que o programa mantém. E a linha luminosa no chão sugere que o rastro explica as decisões; ela registra o que foi feito, quando e a que custo, mas não revela por que o modelo escolheu cada ação.",
+    "misconceptions": [
+      {
+        "myth": "Modelo e agente são a mesma coisa.",
+        "fact": "O modelo gera texto e propostas de ação. O agente é o modelo dentro de um programa que executa as ações, guarda o estado, aplica permissões e decide quando parar. O mesmo modelo pode render um agente bom ou ruim, conforme esse programa."
+      },
+      {
+        "myth": "Quanto mais autonomia, melhor o agente.",
+        "fact": "Os erros se acumulam ao longo dos passos, e um passo errado pode desviar toda a trajetória. Limites de passos e de custo, permissões estreitas e aprovação humana em ações arriscadas fazem parte de um agente bem projetado."
+      },
+      {
+        "myth": "Se o agente terminou e disse que deu certo, deu certo.",
+        "fact": "A autoavaliação do modelo é pouco confiável sem um sinal externo. O critério de parada deve ser verificável, como testes ou checagens, e o rastro permite conferir depois o que foi realmente feito."
+      }
+    ],
+    "check": {
+      "question": "Um agente de atendimento passou a custar o triplo por conversa, mas as respostas continuam corretas. Sem rastro, o que você não conseguiria descobrir? Com o rastro, o que procuraria?",
+      "answer": "Sem rastro, você vê só o custo total e a resposta final, não a trajetória. Com o rastro, procuraria quantos passos e chamadas de ferramenta cada conversa tem, se há repetições (o agente buscando a mesma coisa várias vezes ou girando até o limite), qual etapa concentra tokens e tempo, e se alguma ferramenta passou a falhar e a ser chamada de novo."
+    },
+    "glossary": [
+      {
+        "term": "Agente",
+        "def": "Sistema que cumpre tarefas: um modelo dentro de um programa que executa ações, guarda o estado e decide quando parar."
+      },
+      {
+        "term": "Harness",
+        "def": "O programa em volta do modelo: monta o contexto, oferece ferramentas, executa as chamadas e aplica as permissões."
+      },
+      {
+        "term": "Critério de parada",
+        "def": "Condição que encerra o ciclo: tarefa verificada como pronta, limite de passos, de custo ou de tempo, ou pedido de aprovação humana."
+      },
+      {
+        "term": "Trajetória",
+        "def": "A sequência completa de passos de uma execução: observações, ações propostas, chamadas de ferramenta e resultados."
+      },
+      {
+        "term": "Trace e span",
+        "def": "Registro estruturado de uma execução (trace), dividido em operações com início, fim e atributos (spans)."
+      },
+      {
+        "term": "Observabilidade",
+        "def": "Capacidade de entender o que um sistema fez a partir dos registros que ele emite, como traces, métricas e logs."
+      }
+    ]
+  },
+  "en": {
+    "title": "The agent loop and observability",
+    "question": "What turns a model into an agent, and how can you know what the agent did?",
+    "takeaway": "An agent is a model inside a loop (perceive, decide, act, observe, verify and finish), with autonomy limits set by the program and every step recorded so someone can review it.",
+    "phenomenon": "The probe travels around a ring of six stations: it receives the mission, chooses the next action, triggers a tool, reads the result, checks the work and decides whether to finish. On each lap, a line of light records on the floor the step taken, how long it took and how much it cost. At one point, a lap counter reaches its limit; the probe stops and calls a person instead of trying again.",
+    "intuition": "On its own, the model only takes in text and generates text. It becomes part of an agent (a system that carries out tasks using tools) when a program puts it in a loop. On each lap, the program shows the situation, the model proposes the next action, and the program executes it and returns the result. Then comes the check, ideally with an objective test. The loop ends when the task is done or when it hits a limit: number of steps, cost, time or an action that needs human approval. Observability (the ability to see what happened inside) records each step in a trace that can be reviewed later.",
+    "everydayExample": "Think of an app-based delivery. The courier gets the order, picks a route, sets off, notices a closed street, checks the address and only finishes when the package is delivered or when the time limit runs out and dispatch takes over. The app logs every leg, time and cost. If something goes wrong, dispatch rebuilds the route from the log, without relying on anyone's memory.",
+    "workedExample": {
+      "title": "An agent fixes a failing test",
+      "illustrative": true,
+      "steps": [
+        "Mission: \"Make the age-calculation test in the scheduling system pass\". Limits set by the program: at most 10 steps, access only to the project folder and no internet access.",
+        "Perceive and decide: the model reads the error message and proposes opening the file age.py. The program performs the read and returns the content. In the trace: step 1, tool read_file, 0.4 seconds.",
+        "Act and observe: the model proposes a fix; the program applies it and runs the tests. One test still fails, for people born on February 29 (steps 2 and 3).",
+        "Verify: the failure comes back as an observation, the model proposes another fix and the tests pass (steps 4 and 5). The signal came from an external checker, not from the model's opinion of its own work.",
+        "Finish: the stopping criterion is met (tests passing) and the agent delivers a summary. If the tests were still failing at step 10, the program would stop and ask a person for help.",
+        "Audit: the trace shows 5 steps, 5 tool calls (one per step), the tokens used and the time of each stage. A reviewer can see what was changed and in what order, without rerunning anything."
+      ]
+    },
+    "technical": {
+      "term": "Agent loop, stopping criteria, autonomy limits and observability (tracing)",
+      "def": "Agent: a model plus a harness, the code that builds the context, exposes tools, executes calls, enforces permissions and manages memory, running in a loop until a stopping criterion is met. Anthropic distinguishes workflows (predefined code paths) from agents (the model dynamically directs its own process); ReAct interleaves reasoning, acting and observing. Stopping criteria and autonomy limits: a goal verified by an external signal, a maximum number of iterations, a token or time budget, permission scope and human approval points for high-risk actions. Observability: instrumentation that produces traces made of nested spans, one per operation (agent invocation, planning, model call, tool execution), with attributes such as model, input and output tokens, duration and error type; OpenTelemetry's GenAI semantic conventions standardize these names and are in development status in 2026. Agent evaluation should weigh cost alongside accuracy (Kapoor et al., 2024)."
+    },
+    "mirror": "In the body, perceiving and acting form a loop: you turn your head, see better and correct the movement. This stop uses that loop to show that an agent depends on observing the effect of each action, not just on planning well before it starts.",
+    "limit": "The ring in the scene turns smoothly and continuously, like the body's perception–action cycle. The agent moves in separate steps, and the model learns nothing between them: whatever carries over from one lap to the next is in the context or in the memory the program keeps. And the line of light on the floor suggests that the trace explains the decisions; it records what was done, when and at what cost, but does not reveal why the model chose each action.",
+    "misconceptions": [
+      {
+        "myth": "A model and an agent are the same thing.",
+        "fact": "The model generates text and proposed actions. The agent is the model inside a program that executes actions, keeps state, enforces permissions and decides when to stop. The same model can make a good or a bad agent, depending on that program."
+      },
+      {
+        "myth": "The more autonomy, the better the agent.",
+        "fact": "Errors compound across steps, and one wrong step can derail the whole trajectory. Step and cost limits, narrow permissions and human approval for risky actions are part of a well-designed agent."
+      },
+      {
+        "myth": "If the agent finished and said it worked, it worked.",
+        "fact": "A model's self-assessment is unreliable without an external signal. The stopping criterion should be verifiable, such as tests or checks, and the trace lets you confirm later what was actually done."
+      }
+    ],
+    "check": {
+      "question": "A customer-service agent now costs three times as much per conversation, but its answers are still correct. Without a trace, what could you not find out? With a trace, what would you look for?",
+      "answer": "Without a trace, you only see the total cost and the final answer, not the trajectory. With a trace, you would look at how many steps and tool calls each conversation takes, whether there are repetitions (the agent fetching the same thing several times or looping until the limit), which stage concentrates tokens and time, and whether some tool started failing and being called again."
+    },
+    "glossary": [
+      {
+        "term": "Agent",
+        "def": "A system that carries out tasks: a model inside a program that executes actions, keeps state and decides when to stop."
+      },
+      {
+        "term": "Harness",
+        "def": "The program around the model: it builds the context, offers tools, executes calls and enforces permissions."
+      },
+      {
+        "term": "Stopping criterion",
+        "def": "A condition that ends the loop: task verified as done, a step, cost or time limit, or a request for human approval."
+      },
+      {
+        "term": "Trajectory",
+        "def": "The full sequence of steps in a run: observations, proposed actions, tool calls and results."
+      },
+      {
+        "term": "Trace and span",
+        "def": "A structured record of a run (trace), split into operations with a start, an end and attributes (spans)."
+      },
+      {
+        "term": "Observability",
+        "def": "The ability to understand what a system did from the records it emits, such as traces, metrics and logs."
+      }
+    ]
+  }
+}

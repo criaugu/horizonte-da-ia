@@ -1,0 +1,82 @@
+{
+  "id": "musculo",
+  "order": 2140,
+  "layer": "arquitetura",
+  "scale": "tecidual",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": 0.89,
+      "y": 0.69,
+      "z": 0.24
+    }
+  },
+  "bodySystem": "muscular",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1002/cphy.c100087",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1904.09751",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Músculo",
+      "aka": null,
+      "desc": "Sem o músculo, a decisão de pegar um copo fica só no cérebro: é ele que transforma o comando em movimento. O comando que chega pelo nervo diz quanta força fazer, e o músculo do braço, como o bíceps, converte esse sinal em contração, mais forte ou mais fraca conforme quantas fibras são acionadas e com que frequência."
+    },
+    "ai": {
+      "simple": {
+        "name": "A última etapa: das contas às chances de cada palavra (Camada de saída)",
+        "def": "No fim do processamento, a IA não \"escolhe\" uma palavra diretamente: ela dá uma nota a cada palavra possível do seu dicionário, e essas notas viram chances (por exemplo, 60% para \"azul\" e 20% para \"cinza\"). Uma etapa seguinte, o sorteio, escolhe qual palavra sai, de acordo com essas chances.",
+        "why": "Nos dois casos todo o processamento anterior só vira algo visível de fora nessa etapa final: o músculo converte comandos em movimento, a etapa final converte o que a IA calculou por dentro numa proposta de próxima palavra.",
+        "gap": "O músculo executa um movimento, cansa e pode falhar; a camada de saída só propõe chances, nunca cansa, e quem decide a palavra é o sorteio, que pode ser ajustado para ser mais previsível ou mais variado sem mudar nada na IA."
+      },
+      "advanced": {
+        "name": "Camada de saída (unembedding e logits)",
+        "def": "Projeção linear do último estado do residual stream (depois da normalização final) para um vetor de logits, com uma entrada por token do vocabulário; o softmax converte os logits numa distribuição de probabilidade. O token efetivamente emitido é escolhido por um procedimento de decodificação (greedy, amostragem com temperatura, top-p; Holtzman et al., 2020) que não faz parte da camada.",
+        "why": "O músculo é o efetor que torna observável a computação motora; a camada de saída é o ponto em que a representação interna se torna ação no espaço do vocabulário. Nos dois casos a saída é graduada: a força depende do recrutamento e da frequência de disparo das unidades motoras, e a distribuição sobre tokens atribui peso a todas as opções.",
+        "gap": "O músculo executa um único movimento, sujeito a fadiga e a limites metabólicos; a camada de saída produz sempre uma distribuição completa e válida, sem fadiga, e a escolha final depende de um amostrador externo cujos parâmetros mudam o comportamento sem alterar os pesos. Em muitos modelos, a matriz de saída compartilha pesos com a de embedding, o que não tem análogo no par nervo-músculo."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Muscle",
+      "aka": null,
+      "desc": "Without muscle, the decision to pick up a glass stays in the brain: muscle is what turns the command into movement. The command arriving through the nerve says how much force to apply, and an arm muscle, such as the biceps, converts that signal into contraction, stronger or weaker depending on how many fibers are activated and how often."
+    },
+    "ai": {
+      "simple": {
+        "name": "The last step: from calculations to the odds of each word (Output layer)",
+        "def": "At the end of processing, the AI does not \"choose\" a word directly: it gives a score to every possible word in its dictionary, and these scores become odds (for example, 60% for \"blue\" and 20% for \"gray\"). A following step, the draw, picks which word comes out, according to those odds.",
+        "why": "In both cases all the earlier processing only becomes visible from the outside at this final step: muscle turns commands into movement, and the final step turns what the AI calculated inside into a proposal for the next word.",
+        "gap": "Muscle carries out a movement, gets tired and can fail; the output layer only proposes odds, never tires, and the word is decided by the draw, which can be tuned to be more predictable or more varied without changing anything in the AI."
+      },
+      "advanced": {
+        "name": "Output layer (unembedding and logits)",
+        "def": "A linear projection of the final residual stream state (after the final normalization) to a vector of logits, with one entry per vocabulary token; the softmax turns the logits into a probability distribution. The token actually emitted is chosen by a decoding procedure (greedy, temperature sampling, top-p; Holtzman et al., 2020) that is not part of the layer.",
+        "why": "Muscle is the effector that makes motor computation observable; the output layer is the point where the internal representation becomes action in vocabulary space. In both cases the output is graded: force depends on the recruitment and firing rate of motor units, and the distribution over tokens assigns weight to every option.",
+        "gap": "Muscle carries out a single movement, subject to fatigue and metabolic limits; the output layer always produces a complete, valid distribution, without fatigue, and the final choice depends on an external sampler whose parameters change behavior without altering the weights. In many models the output matrix shares weights with the embedding matrix, which has no analogue in the nerve-muscle pair."
+      }
+    }
+  },
+  "related": [
+    "normalizacao-divisiva",
+    "sampling-temperatura",
+    "geracao-autoregressiva"
+  ]
+}

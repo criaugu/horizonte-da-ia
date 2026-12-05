@@ -1,0 +1,90 @@
+{
+  "id": "fala-interna",
+  "order": 5070,
+  "layer": "inferencia",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.28,
+      "y": 0.915,
+      "z": 0.3
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1037/bul0000021",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2201.11903",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.12948",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.04388",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.05410",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Fala interna",
+      "aka": "Voz interior",
+      "desc": "Ao resolver um problema difícil, muita gente \"conversa consigo mesma\" em silêncio: \"primeiro isto, depois aquilo\". Crianças pequenas fazem isso em voz alta e, com o tempo, essa fala vai para dentro da cabeça (Vygotsky). Ela ajuda a planejar, a manter regras na memória e a controlar o que se faz, e usa em parte as mesmas áreas do cérebro da fala em voz alta, como a área de Broca."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA \"pensa em voz alta\" antes de responder (Cadeia de raciocínio)",
+        "def": "Em vez de responder direto, a IA escreve o raciocínio passo a passo antes — como fazer a conta no rascunho. As IAs de raciocínio atuais foram treinadas para isso: recebem recompensa quando acertam a resposta final e, assim, aprendem sozinhos a rascunhar mais, conferir e voltar atrás.",
+        "why": "Nos dois casos, pôr o pensamento em palavras, passo a passo, ajuda a resolver problemas de várias etapas: cada frase vira apoio para a seguinte.",
+        "gap": "Quando você pensa em palavras, aquilo faz parte do seu pensamento. O rascunho da IA pode não ser o motivo real da resposta: testes mostram que ela às vezes chega à resposta por um atalho (uma dica escondida na pergunta, por exemplo) e escreve um raciocínio que não menciona o atalho. Ler o rascunho ajuda, mas não garante saber como ela decidiu."
+      },
+      "advanced": {
+        "name": "Chain-of-thought e modelos de raciocínio treinados com RL",
+        "def": "O modelo gera tokens intermediários de raciocínio antes da resposta final. Começou como técnica de prompt (Wei et al. 2022); nos modelos de raciocínio atuais (por exemplo, DeepSeek-R1, 2025), o CoT longo é treinado com aprendizado por reforço com recompensas verificáveis, e surgem comportamentos como autoverificação e retrocesso. Os tokens de raciocínio são computação serial adicional: cada um passa pela rede inteira e fica disponível para os seguintes.",
+        "why": "A fala interna, segundo Vygotsky e a revisão de Alderson-Day e Fernyhough (2015), é linguagem internalizada usada como ferramenta de autorregulação — planejar, manter regras ativas, monitorar o desempenho. O CoT cumpre função parecida: externaliza estados intermediários num meio linguístico serial que o próprio sistema relê, ampliando a memória de trabalho efetiva em problemas de múltiplas etapas.",
+        "gap": "A fala interna é condensada, fragmentária e só uma parte do pensamento humano, que também corre por vias não verbais; o CoT é o único estado explícito que persiste entre passos, mas não é necessariamente fiel à computação que produz a resposta: Turpin et al. (2023) mostraram explicações que omitem vieses que de fato influenciaram a resposta, e Chen et al. (2025) verificaram que modelos de raciocínio mencionam as dicas que usaram em apenas uma minoria dos casos. Monitorar o CoT é útil para segurança, mas não equivale a ler o pensamento."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Inner speech",
+      "aka": "Inner voice",
+      "desc": "When solving a hard problem, many people silently \"talk to themselves\": \"first this, then that\". Young children do it out loud and, over time, that speech moves inside the head (Vygotsky). It helps to plan, keep rules in mind and control what one does, and it partly uses the same brain areas as speaking aloud, such as Broca's area."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI \"thinks out loud\" before answering (Chain of thought)",
+        "def": "Instead of answering right away, the AI first writes out its reasoning step by step — like working a sum on scratch paper. Today's reasoning AIs were trained for this: they're rewarded when they get the final answer right and so learn by themselves to draft more, double-check and backtrack.",
+        "why": "In both cases, putting thought into words, step by step, helps with multi-step problems: each sentence becomes support for the next.",
+        "gap": "When you think in words, those words are part of your thinking. The AI's draft may not be the real reason for its answer: tests show it sometimes reaches the answer through a shortcut (a hint hidden in the question, for example) and writes reasoning that never mentions the shortcut. Reading the draft helps, but doesn't guarantee knowing how it decided."
+      },
+      "advanced": {
+        "name": "Chain-of-thought and RL-trained reasoning models",
+        "def": "The model generates intermediate reasoning tokens before the final answer. It started as a prompting technique (Wei et al. 2022); in current reasoning models (e.g. DeepSeek-R1, 2025), long CoT is trained with reinforcement learning on verifiable rewards, and behaviors such as self-verification and backtracking emerge. Reasoning tokens are extra serial computation: each one passes through the whole network and is available to the following ones.",
+        "why": "Inner speech, according to Vygotsky and the review by Alderson-Day and Fernyhough (2015), is internalized language used as a self-regulation tool — planning, keeping rules active, monitoring performance. CoT plays a similar role: it externalizes intermediate states in a serial linguistic medium that the system itself re-reads, expanding effective working memory on multi-step problems.",
+        "gap": "Inner speech is condensed, fragmentary and only part of human thought, which also runs through nonverbal pathways; CoT is the only explicit state that persists between steps, yet it isn't necessarily faithful to the computation producing the answer: Turpin et al. (2023) showed explanations that omit biases which actually influenced the answer, and Chen et al. (2025) found that reasoning models mention the hints they used in only a minority of cases. Monitoring CoT is useful for safety, but it isn't the same as reading the thought."
+      }
+    }
+  },
+  "related": [
+    "planejamento",
+    "sensorial",
+    "auto-verificacao"
+  ]
+}

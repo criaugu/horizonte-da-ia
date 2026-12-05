@@ -1,0 +1,43 @@
+{
+  "terms": [
+    {
+      "id": "cadeia-de-pensamento",
+      "source": "wei-2022",
+      "pt": {
+        "term": "Cadeia de pensamento",
+        "match": [
+          "cadeia de pensamento"
+        ],
+        "def": "Passos intermediários que o modelo gera antes da resposta final, como numa conta armada no papel. Cada passo entra no contexto e no cálculo dos tokens seguintes. O nome é técnico: os passos são texto gerado, podem conter erros e nem sempre mostram o que levou à resposta."
+      },
+      "en": {
+        "term": "Chain of thought",
+        "match": [
+          "chain of thought",
+          "chain-of-thought"
+        ],
+        "def": "Intermediate steps the model generates before the final answer, like a sum worked out on paper. Each step enters the context and the calculation of the following tokens. The name is technical: the steps are generated text, may contain mistakes and do not always show what led to the answer."
+      }
+    },
+    {
+      "id": "modelo-de-raciocinio",
+      "source": "deepseek-2025",
+      "pt": {
+        "term": "Modelo de raciocínio",
+        "match": [
+          "modelos de raciocínio",
+          "modelo de raciocínio"
+        ],
+        "def": "Modelo que passou, no pós-treino, por aprendizado por reforço para gerar uma cadeia de pensamento longa antes de responder. Costuma ir melhor em tarefas verificáveis, como matemática e programação, e gasta mais tokens e tempo por resposta."
+      },
+      "en": {
+        "term": "Reasoning model",
+        "match": [
+          "reasoning models",
+          "reasoning model"
+        ],
+        "def": "A model that went through reinforcement learning in post-training to generate a long chain of thought before answering. It tends to do better on verifiable tasks, such as maths and programming, and spends more tokens and time per answer."
+      }
+    }
+  ]
+}

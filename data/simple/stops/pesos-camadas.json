@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "Um modelo é uma pilha de camadas de contas simples. Tudo o que ele aprendeu fica guardado em bilhões de números, os pesos.",
+    "phenomenon": "Na base da torre, você vê uma parede de pequenos mostradores, cada um com um número. Os sinais passam por eles, são multiplicados e somados, e sobem para o andar de cima. Os mostradores não se mexem enquanto o sinal passa, e os andares se repetem até o alto.",
+    "intuition": "Por dentro, o modelo faz contas muito simples, repetidas em escala enorme. A peça menor é a unidade. Ela multiplica cada número que recebe por um peso, que diz quanto aquela entrada importa. Depois soma tudo e passa o total por uma regra que decide quanto sinal segue. Muitas unidades lado a lado formam uma camada, e camadas empilhadas formam a rede. O treino ajusta os pesos, e no uso eles ficam fixos. Por isso se diz que o modelo é, na prática, o seu conjunto de pesos. A mesma estrutura com outros pesos se comporta de outro jeito.",
+    "everydayExample": "Pense em uma vitamina de frutas. Cada fruta entra numa quantidade, e o sabor final vem de todas juntas. Com as mesmas frutas e o mesmo liquidificador, mudar só as quantidades muda o sabor. Os pesos são essas quantidades, só que são bilhões. Quem as ajusta é o treino, não uma pessoa.",
+    "workedExample": {
+      "title": "Uma unidade, uma camada e um modelo inteiro",
+      "illustrative": true,
+      "steps": [
+        "Uma unidade recebe as entradas 0,5, −1 e 2 (valores ilustrativos). Os pesos são 0,8, 0,3 e −0,5, e o viés é 0,1. A soma é 0,4 − 0,3 − 1,0 + 0,1 = −0,8.",
+        "A ativação ReLU troca números negativos por zero. Então −0,8 vira 0, e a unidade fica quieta para essa entrada.",
+        "Mude só o terceiro peso para +0,5. A soma vira 0,4 − 0,3 + 1,0 + 0,1 = 1,2, e a saída é 1,2. Mesma entrada, mesma regra, outro resultado: o que mudou foi um peso.",
+        "Uma camada são muitas unidades lado a lado. Numa matriz em que entram e saem 4.096 números (a largura do Llama 3.1 8B), há 4.096 × 4.096 pesos, cerca de 16,8 milhões.",
+        "Cada bloco Transformer tem cerca de 12·d² pesos, em que d é a largura. No GPT-3, com d = 12.288 e 96 blocos, a conta dá 12 × 96 × 12.288² ≈ 174 bilhões. É perto dos 175 bilhões divulgados. Os valores da unidade são ilustrativos; as dimensões dos modelos vêm das fontes."
+      ]
+    },
+    "limit": "Os mostradores sugerem que cada peso tem um significado próprio, como a quantidade de cada fruta na vitamina. Num modelo treinado, quase nenhum peso sozinho tem significado legível. A informação fica espalhada por muitos pesos, e cada peso participa de muitos comportamentos. Os pesos também não mudam enquanto você conversa com o modelo. O que muda a cada pergunta são as ativações, os números que passam pelos mostradores.",
+    "misconceptions": [
+      {
+        "myth": "O modelo guarda os textos de treino como um banco de dados que ele consulta.",
+        "fact": "Ele guarda pesos, números ajustados para prever bem aqueles textos. Dentro do modelo não há uma tabela de documentos para consultar. O que foi aprendido fica misturado nos pesos."
+      },
+      {
+        "myth": "O neurônio artificial é uma cópia fiel, só que mais simples, do neurônio do cérebro.",
+        "fact": "É uma soma com pesos seguida de uma regra. Foi inspirado no neurônio, mas não tem pulsos ao longo do tempo. Também não tem ramos que fazem contas próprias, nem estado guardado entre um uso e outro."
+      },
+      {
+        "myth": "Os pesos mudam enquanto você conversa com a IA, e é assim que ela acompanha a conversa.",
+        "fact": "Durante o uso, os pesos ficam fixos. A conversa entra como contexto e muda as ativações. Ajustar pesos é trabalho do treino."
+      }
+    ],
+    "check": {
+      "question": "Duas cópias de um programa com a mesma arquitetura e o mesmo número de camadas respondem de jeitos muito diferentes à mesma frase. O que, por dentro, explica a diferença?",
+      "answer": "Os valores dos pesos. A arquitetura define a forma das contas, e os pesos definem o resultado delas. Mesma forma com pesos diferentes é, na prática, outro modelo."
+    },
+    "glossary": [
+      {
+        "term": "Peso (parâmetro)",
+        "def": "Número interno, ajustado no treino, que multiplica um sinal e define o quanto ele influencia a etapa seguinte."
+      },
+      {
+        "term": "Viés",
+        "def": "Número somado ao resultado de uma unidade antes da ativação. Ele muda o ponto a partir do qual a unidade responde."
+      },
+      {
+        "term": "Função de ativação",
+        "def": "Regra aplicada à soma de uma unidade, como a ReLU, que troca negativos por zero. Ela não é só multiplicar e somar. Sem ela, empilhar camadas não adiantaria."
+      },
+      {
+        "term": "Camada",
+        "def": "Grupo de unidades que fazem a mesma forma de conta, ao mesmo tempo, sobre a mesma entrada."
+      },
+      {
+        "term": "Arquitetura",
+        "def": "A forma do modelo, decidida antes do treino: quantos blocos, de que largura e como se ligam. Os valores dos pesos não entram."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "A model is a stack of layers of simple calculations. Everything it has learned is stored in billions of numbers, the weights.",
+    "phenomenon": "At the base of the tower, you see a wall of small dials, each showing a number. Signals pass through them, get multiplied and added, and rise to the floor above. The dials do not move while the signal passes, and the floors repeat all the way up.",
+    "intuition": "Inside, the model does very simple calculations, repeated on a huge scale. The smallest piece is the unit. It multiplies each number it receives by a weight, which says how much that input matters. Then it adds everything up. The total goes through a rule that decides how much signal moves on. Many units side by side form a layer, and stacked layers form the network. Training adjusts the weights, and during use they stay fixed. That is why people say the model is, in practice, its set of weights: the same structure with other weights behaves differently.",
+    "everydayExample": "Think of a fruit smoothie. Each fruit goes in at some amount, and the final taste comes from all of them together. With the same fruits and the same blender, changing only the amounts changes the taste. The weights are those amounts, only there are billions of them, and training sets them, not a person.",
+    "workedExample": {
+      "title": "One unit, one layer and a whole model",
+      "illustrative": true,
+      "steps": [
+        "A unit receives the inputs 0.5, −1 and 2 (illustrative values). The weights are 0.8, 0.3 and −0.5, and the bias is 0.1. The sum is 0.4 − 0.3 − 1.0 + 0.1 = −0.8.",
+        "The ReLU activation swaps negative numbers for zero. So −0.8 becomes 0, and the unit stays quiet for this input.",
+        "Change only the third weight to +0.5. The sum becomes 0.4 − 0.3 + 1.0 + 0.1 = 1.2, and the output is 1.2. Same input, same rule, different result: what changed was one weight.",
+        "A layer is many units side by side. In a matrix where 4,096 numbers go in and out (the width of Llama 3.1 8B), there are 4,096 × 4,096 weights, about 16.8 million.",
+        "Each Transformer block has about 12·d² weights, where d is the width. For GPT-3, with d = 12,288 and 96 blocks, the calculation gives 12 × 96 × 12,288² ≈ 174 billion. That is close to the 175 billion reported. The unit's values are illustrative; the model dimensions come from the sources."
+      ]
+    },
+    "limit": "The dials suggest that each weight has a meaning of its own, like the amount of each fruit in the smoothie. In a trained model, almost no single weight has a readable meaning. The information is spread across many weights, and each weight takes part in many behaviors. The weights also do not change while you talk to the model. What changes with each question are the activations, the numbers passing through the dials.",
+    "misconceptions": [
+      {
+        "myth": "The model stores the training texts like a database that it looks things up in.",
+        "fact": "It stores weights, numbers adjusted to predict those texts well. Inside the model there is no table of documents to look up. What was learned is mixed into the weights."
+      },
+      {
+        "myth": "The artificial neuron is a faithful copy, only simpler, of the brain's neuron.",
+        "fact": "It is a weighted sum followed by a rule. It was inspired by the neuron, but it has no pulses over time. It also has no branches that compute on their own and no state kept between uses."
+      },
+      {
+        "myth": "The weights change while you chat with the AI, and that is how it follows the conversation.",
+        "fact": "During use, the weights stay fixed. The conversation enters as context and changes the activations. Adjusting weights is the job of training."
+      }
+    ],
+    "check": {
+      "question": "Two copies of a program with the same architecture and the same number of layers answer the same sentence in very different ways. What, on the inside, explains the difference?",
+      "answer": "The values of the weights. The architecture sets the shape of the calculations, and the weights set their result. The same shape with different weights is, in practice, a different model."
+    },
+    "glossary": [
+      {
+        "term": "Weight (parameter)",
+        "def": "An internal number, adjusted in training, that multiplies a signal. It sets how much the signal influences the next step."
+      },
+      {
+        "term": "Bias",
+        "def": "A number added to a unit's result before the activation. It shifts the point at which the unit starts to respond."
+      },
+      {
+        "term": "Activation function",
+        "def": "A rule applied to a unit's sum, like ReLU, which swaps negatives for zero. It is not just multiplying and adding. Without it, stacking layers would not help."
+      },
+      {
+        "term": "Layer",
+        "def": "A group of units that do the same kind of calculation, side by side, on the same input."
+      },
+      {
+        "term": "Architecture",
+        "def": "The shape of the model, decided before training: how many blocks, how wide, how they connect. The values of the weights are not part of it."
+      }
+    ]
+  }
+}

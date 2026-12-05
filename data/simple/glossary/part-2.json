@@ -1,0 +1,324 @@
+{
+  "terms": {
+    "residual-stream": {
+      "pt": {
+        "def": "Cada pedaço do texto leva uma trilha de números que atravessa todos os andares. Cada andar soma à trilha o que calculou."
+      },
+      "en": {
+        "def": "Each piece of text carries a track of numbers through every floor. Each floor adds what it calculated to the track."
+      }
+    },
+    "layernorm": {
+      "pt": {
+        "def": "Uma conta que ajusta os números de um vetor para uma escala parecida. Assim, nenhum fica grande ou pequeno demais."
+      },
+      "en": {
+        "def": "A calculation that rescales the numbers in a vector to a similar range. That way, none ends up too large or too small."
+      }
+    },
+    "pre-norm": {
+      "pt": {
+        "def": "Arranjo em que o ajuste de escala vem antes de cada etapa do andar. Isso deixa o treino mais estável."
+      },
+      "en": {
+        "def": "A layout where the rescaling step comes before each step of the floor. This makes training more stable."
+      }
+    },
+    "atencao-multicabeca": {
+      "pt": {
+        "def": "Várias atenções trabalham lado a lado no mesmo andar, cada uma com seus próprios números. Cada uma pode ligar um tipo diferente de relação entre as palavras. No fim, o andar junta os resultados."
+      },
+      "en": {
+        "def": "Several attentions work side by side on the same floor, each with its own numbers. Each can link a different kind of relation between words. At the end, the floor combines the results."
+      }
+    },
+    "softmax": {
+      "pt": {
+        "def": "Conta que transforma uma lista de notas em fatias de um total de 100%. A nota mais alta recebe a maior fatia."
+      },
+      "en": {
+        "def": "A calculation that turns a list of scores into shares of a 100% total. The highest score gets the biggest share."
+      }
+    },
+    "consulta": {
+      "pt": {
+        "def": "Na atenção, é a versão do vetor de uma palavra que representa “o que estou procurando”. O cálculo a compara com a chave de cada palavra para dar notas."
+      },
+      "en": {
+        "def": "In attention, this is the version of a word's vector that stands for “what I am looking for”. The calculation compares it with every word's key to produce scores."
+      }
+    },
+    "mascara-causal": {
+      "pt": {
+        "def": "Regra que cobre as palavras seguintes. Cada palavra só pode olhar para si e para as anteriores."
+      },
+      "en": {
+        "def": "A rule that covers the words that come next. Each word can only look at itself and the earlier ones."
+      }
+    },
+    "autorregressivo": {
+      "pt": {
+        "def": "Que gera um pedaço por vez. Cada novo pedaço é calculado a partir dos que já foram gerados."
+      },
+      "en": {
+        "def": "Describes generating one piece at a time. Each new piece is calculated from the pieces already generated."
+      }
+    },
+    "gqa": {
+      "pt": {
+        "def": "Truque para gastar menos memória ao gerar texto: grupos de cabeças compartilham as mesmas chaves e valores. A qualidade cai pouco."
+      },
+      "en": {
+        "def": "A trick to use less memory when generating text: groups of heads share the same keys and values. Quality drops only slightly."
+      }
+    },
+    "produto-escalar": {
+      "pt": {
+        "def": "Multiplicar dois vetores número a número e somar tudo. O resultado é um único número."
+      },
+      "en": {
+        "def": "Multiply two vectors number by number and add everything up. The result is a single number."
+      }
+    },
+    "vies": {
+      "pt": {
+        "def": "Número extra que a unidade soma ao resultado. O treino o ajusta, como faz com os pesos. Aqui, viés não quer dizer preconceito."
+      },
+      "en": {
+        "def": "An extra number the unit adds to its result. Training adjusts it, just as it does with the weights. Here, bias does not mean prejudice."
+      }
+    },
+    "relu": {
+      "pt": {
+        "def": "Função que troca os números negativos por zero. Os positivos ficam como estão."
+      },
+      "en": {
+        "def": "A function that replaces negative numbers with zero. Positive numbers stay as they are."
+      }
+    },
+    "parametros": {
+      "pt": {
+        "def": "Todos os números do modelo que o treino ajusta: pesos e vieses. Durante o uso, eles ficam fixos."
+      },
+      "en": {
+        "def": "All the model's numbers that training adjusts: weights and biases. During use, they stay fixed."
+      }
+    },
+    "swiglu": {
+      "pt": {
+        "def": "Função de ativação com curva suave. Uma parte do vetor regula quanto da outra parte passa, como um portão."
+      },
+      "en": {
+        "def": "An activation function with a smooth curve. One part of the vector controls how much of the other part passes, like a gate."
+      }
+    },
+    "rmsnorm": {
+      "pt": {
+        "def": "Versão mais simples do ajuste de escala. Divide os números do vetor pelo tamanho médio deles, sem subtrair a média."
+      },
+      "en": {
+        "def": "A simpler version of rescaling. It divides the vector's numbers by their average size, without subtracting the mean."
+      }
+    },
+    "mistura-especialistas": {
+      "pt": {
+        "def": "Variação em que a MLP de cada andar vira várias MLPs menores. Uma pequena rede aponta poucas delas para cada token. Os especialistas não são de assuntos: o treino define a divisão."
+      },
+      "en": {
+        "def": "A variation where each floor's MLP becomes several smaller MLPs. A small network picks a few of them for each token. The experts are not topic specialists: training sets the split."
+      }
+    },
+    "entropia-cruzada": {
+      "pt": {
+        "def": "Medida de erro usada no treino de modelos de linguagem. Quanto menos chance o modelo deu ao token que veio de fato, maior ela fica."
+      },
+      "en": {
+        "def": "An error measure used to train language models. The less probability the model gave the token that actually came, the larger it gets."
+      }
+    },
+    "perplexidade": {
+      "pt": {
+        "def": "Outra forma de mostrar a perda. Indica, em média, entre quantas opções o modelo fica dividido a cada token. Quanto menor, melhor."
+      },
+      "en": {
+        "def": "Another way to show the loss. On average, it tells how many options the model is split between at each token. Lower is better."
+      }
+    },
+    "gradiente": {
+      "pt": {
+        "def": "Para cada peso, uma seta mostra para onde a perda sobe, e com que força, se ele mudar um pouco. O ajuste vai no sentido contrário."
+      },
+      "en": {
+        "def": "For each weight, an arrow shows where the loss goes up, and how steeply, if it changes slightly. The adjustment goes the opposite way."
+      }
+    },
+    "lote": {
+      "pt": {
+        "def": "Grupo de exemplos processados de uma vez. No treino, a perda e o gradiente são calculados sobre um lote. No uso, um lote pode juntar pedidos de várias pessoas."
+      },
+      "en": {
+        "def": "A group of examples processed at once. In training, the loss and gradient are computed over a batch. In use, a batch can group requests from several people."
+      }
+    },
+    "regra-cadeia": {
+      "pt": {
+        "def": "Regra do cálculo que combina, etapa por etapa, quanto cada parte muda a seguinte. Por ela, a retropropagação vai da saída até a entrada."
+      },
+      "en": {
+        "def": "A rule from calculus that combines, step by step, how much each part changes the next. It lets backpropagation travel from output to input."
+      }
+    },
+    "otimizador": {
+      "pt": {
+        "def": "Algoritmo que usa as setas do gradiente para mudar os pesos. Ele define o tamanho de cada passo."
+      },
+      "en": {
+        "def": "The algorithm that uses the gradient arrows to change the weights. It sets the size of each step."
+      }
+    },
+    "taxa-aprendizado": {
+      "pt": {
+        "def": "Tamanho do passo de cada ajuste. Se for grande demais, a perda oscila ou dispara. Se for pequena demais, o treino fica lento."
+      },
+      "en": {
+        "def": "The size of each adjustment step. If too large, the loss swings or blows up. If too small, training is slow."
+      }
+    },
+    "momento": {
+      "pt": {
+        "def": "Jeito de dar passos que guarda um pouco da direção dos passos anteriores, como uma bola ganhando embalo. Reduz o vai e vem e acelera onde a direção se repete."
+      },
+      "en": {
+        "def": "A way of stepping that keeps some of the earlier steps' direction, like a ball picking up speed. It reduces zigzagging and speeds up where the direction repeats."
+      }
+    },
+    "adam": {
+      "pt": {
+        "def": "Otimizador muito usado. Ele acompanha a média das setas de cada peso e dá a cada peso um passo próprio."
+      },
+      "en": {
+        "def": "A widely used optimizer. It tracks the average of each weight's arrows and gives each weight its own step size."
+      }
+    },
+    "pos-treino": {
+      "pt": {
+        "def": "Etapas de treino que vêm depois do pré-treino, como o ajuste por instruções e o aprendizado com preferências. Elas dão ao modelo o jeito de assistente."
+      },
+      "en": {
+        "def": "Training stages that come after pretraining, such as instruction tuning and preference learning. They give the model its assistant behavior."
+      }
+    },
+    "sft": {
+      "pt": {
+        "def": "Continuar o treino de um modelo com pares de pedido e resposta exemplar. Assim, ele passa a responder no formato dos exemplos."
+      },
+      "en": {
+        "def": "Continuing a model's training with pairs of request and model answer. This way, it starts answering in the format of the examples."
+      }
+    },
+    "chat-template": {
+      "pt": {
+        "def": "Formato fixo que marca no texto quem fala em cada trecho, usando tokens especiais. Os papéis são sistema, quem usa e assistente."
+      },
+      "en": {
+        "def": "A fixed format that marks in the text who speaks in each part, using special tokens. The roles are system, user and assistant."
+      }
+    },
+    "zero-shot": {
+      "pt": {
+        "def": "Fazer uma tarefa só com a instrução. O pedido não traz nenhum exemplo resolvido."
+      },
+      "en": {
+        "def": "Doing a task from the instruction alone. The request includes no solved example."
+      }
+    },
+    "rlhf": {
+      "pt": {
+        "def": "Pessoas comparam respostas. Um modelo de recompensa aprende com essas comparações. O modelo principal é ajustado para tirar notas altas dele. Esse método se chama aprendizado por reforço com feedback humano."
+      },
+      "en": {
+        "def": "People compare answers. A reward model learns from those comparisons. The main model is adjusted to get high scores from it. This method is called reinforcement learning from human feedback."
+      }
+    },
+    "modelo-recompensa": {
+      "pt": {
+        "def": "Segundo modelo, treinado com comparações entre respostas, que dá uma nota a qualquer resposta. No jogo, é o jurado."
+      },
+      "en": {
+        "def": "A second model, trained on comparisons between answers, that gives a score to any answer. In the game, it is the judge."
+      }
+    },
+    "dpo": {
+      "pt": {
+        "def": "Cada par \"resposta A melhor que B\" ajusta o modelo diretamente. Não há modelo de recompensa separado. O nome completo é otimização direta de preferências."
+      },
+      "en": {
+        "def": "Each pair \"answer A is better than B\" adjusts the model directly. There is no separate reward model. The full name is direct preference optimization."
+      }
+    },
+    "rlaif": {
+      "pt": {
+        "def": "Método parecido com o RLHF, mas quem compara as respostas é outro modelo, guiado por princípios escritos. Não são pessoas. O nome completo é aprendizado por reforço com feedback de IA."
+      },
+      "en": {
+        "def": "A method like RLHF, but another model compares the answers, guided by written principles. It is not people. The full name is reinforcement learning from AI feedback."
+      }
+    },
+    "penalidade-kl": {
+      "pt": {
+        "def": "Custo que cresce quando o modelo ajustado se afasta demais da versão anterior. Ele ajuda a evitar que o ajuste só busque nota alta do jurado."
+      },
+      "en": {
+        "def": "A cost that grows when the tuned model drifts too far from the earlier version. It helps keep tuning from chasing only high scores from the judge."
+      }
+    },
+    "janela-contexto": {
+      "pt": {
+        "def": "Número máximo de tokens que o modelo processa de uma vez. Conta instruções, conversa, documentos e a própria resposta."
+      },
+      "en": {
+        "def": "The maximum number of tokens the model processes at once. It counts instructions, conversation, documents and the answer itself."
+      }
+    },
+    "system-prompt": {
+      "pt": {
+        "def": "Instruções que quem desenvolve o produto coloca antes da conversa. Valem para a conversa inteira, mas são texto como o resto."
+      },
+      "en": {
+        "def": "Instructions the product's developers place before the conversation. They apply to the whole conversation, but they are text like everything else."
+      }
+    },
+    "context-rot": {
+      "pt": {
+        "def": "O modelo usa pior a informação conforme o total de tokens no contexto cresce. Isso ocorre mesmo dentro do limite da janela."
+      },
+      "en": {
+        "def": "The model uses information worse as the total tokens in the context grow. This happens even within the window limit."
+      }
+    },
+    "curva-u": {
+      "pt": {
+        "def": "Padrão em que o modelo usa melhor a informação do começo e do fim de um contexto longo. A do meio é pior aproveitada."
+      },
+      "en": {
+        "def": "A pattern where the model uses information at the start and end of a long context better. The middle is used worse."
+      }
+    },
+    "regra-decodificacao": {
+      "pt": {
+        "def": "Regra que define o próximo token a partir das chances. Pode pegar sempre o mais provável ou sortear, com ou sem cortes."
+      },
+      "en": {
+        "def": "The rule that picks the next token from the probabilities. It can always take the most likely one or draw randomly, with or without cutoffs."
+      }
+    },
+    "decodificacao-gulosa": {
+      "pt": {
+        "def": "Regra que pega sempre o token mais provável, sem sorteio."
+      },
+      "en": {
+        "def": "A rule that always takes the most likely token, with no random draw."
+      }
+    }
+  }
+}

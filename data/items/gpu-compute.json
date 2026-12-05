@@ -1,0 +1,75 @@
+{
+  "id": "gpu-compute",
+  "order": 3080,
+  "layer": "treino",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2202.05924",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2009.06489",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1097/00004647-200110000-00001",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito: os chips que fazem as contas da IA são infraestrutura, e não há um órgão que seja só uma \"fonte de poder de processamento\" separada do tecido que processa. No cérebro, o mesmo tecido que pensa é o que gasta a energia."
+    },
+    "ai": {
+      "simple": {
+        "name": "A força bruta que faz a IA rodar (GPU / compute)",
+        "def": "São os chips especializados (GPUs, TPUs) que fazem as contas para treinar e usar uma IA. Eles fazem milhares de multiplicações ao mesmo tempo, e é essa capacidade que torna possível treinar modelos tão grandes.",
+        "why": "Não há ponto no corpo para isso porque o cérebro não tem uma peça separada que só forneça capacidade de cálculo: quem calcula e quem gasta a energia é o mesmo tecido. Fica como item auxiliar porque, sem esses chips, nada do resto existiria.",
+        "gap": "A quantidade de contas usada para treinar as maiores IAs cresceu muito mais rápido do que os chips melhoraram, e o custo em energia e dinheiro virou um limite real. O cérebro mostra que dá para fazer muito com pouca energia, mas também tem um teto: ele gasta cerca de um quinto da energia do corpo, e isso limita quantos neurônios podem estar ativos ao mesmo tempo."
+      },
+      "advanced": {
+        "name": "GPU / compute (infraestrutura de treino e inferência)",
+        "def": "Aceleradores de processamento paralelo massivo (GPUs, TPUs) otimizados para multiplicação de matrizes em baixa precisão (BF16, FP8), com memória de alta largura de banda e interconexões que permitem distribuir um treino por milhares de chips. O compute de treino dos maiores modelos dobrou a cada cerca de 6 meses desde 2010 (Sevilla et al., 2022).",
+        "why": "Incluído como auxiliar porque toda a stack depende de compute, mas não há órgão dedicado só a fornecer capacidade de cálculo: no cérebro, processamento e consumo de energia acontecem no mesmo tecido. O paralelo útil não é um órgão, e sim um limite de orçamento.",
+        "gap": "Compute não é neutro: as ideias que vencem em IA são em parte as que rodam bem no hardware disponível (a \"loteria do hardware\", Hooker, 2020), como a atenção densa em GPUs. Em inferência, o gargalo costuma ser largura de banda de memória, não cálculo. O cérebro opera sob restrição análoga e mais dura: o custo de sinalização (Attwell e Laughlin, 2001) favorece códigos esparsos, com poucos neurônios ativos de cada vez, enquanto um LLM denso ativa todos os pesos a cada token."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item deliberately has no point on the body: the chips that do the AI's math are infrastructure, and there is no organ that is just a \"source of processing power\" separate from the tissue that processes. In the brain, the same tissue that thinks is the one that spends the energy."
+    },
+    "ai": {
+      "simple": {
+        "name": "The raw power that makes AI run (GPU / compute)",
+        "def": "These are the specialized chips (GPUs, TPUs) that do the math to train and use an AI. They carry out thousands of multiplications at the same time, and that capacity is what makes it possible to train such large models.",
+        "why": "There is no point on the body for this because the brain has no separate part that only supplies computing capacity: the same tissue does the calculating and spends the energy. It stays as an auxiliary item because, without these chips, nothing else would exist.",
+        "gap": "The amount of math used to train the largest AIs has grown much faster than chips have improved, and the cost in energy and money has become a real limit. The brain shows you can do a lot with little energy, but it also has a ceiling: it uses about a fifth of the body's energy, and that limits how many neurons can be active at once."
+      },
+      "advanced": {
+        "name": "GPU / compute (training and inference infrastructure)",
+        "def": "Massively parallel accelerators (GPUs, TPUs) optimized for low-precision matrix multiplication (BF16, FP8), with high-bandwidth memory and interconnects that let one training run be spread across thousands of chips. Training compute for the largest models has doubled roughly every 6 months since 2010 (Sevilla et al., 2022).",
+        "why": "Included as auxiliary because the whole stack depends on compute, but there is no organ devoted solely to supplying computing capacity: in the brain, processing and energy use happen in the same tissue. The useful parallel is not an organ but a budget constraint.",
+        "gap": "Compute is not neutral: the ideas that win in AI are partly the ones that run well on available hardware (the \"hardware lottery\", Hooker, 2020), such as dense attention on GPUs. At inference, the bottleneck is often memory bandwidth rather than arithmetic. The brain works under an analogous and harsher constraint: the cost of signaling (Attwell and Laughlin, 2001) favors sparse codes, with few neurons active at a time, whereas a dense LLM activates all its weights for every token."
+      }
+    }
+  },
+  "related": [
+    "alometria",
+    "serving-inferencia"
+  ]
+}

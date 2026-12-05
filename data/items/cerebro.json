@@ -1,0 +1,86 @@
+{
+  "id": "cerebro",
+  "order": 7950,
+  "layer": "sistemas-agentes",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0,
+      "y": 0.978,
+      "z": 0
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/j.tics.2004.02.004",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.03629",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Cérebro e corpo (ciclo percepção–ação)",
+      "aka": null,
+      "desc": "O cérebro sozinho não faz nada: ele decide, mas quem enxerga, ouve, pega e anda é o corpo. A todo momento, o que você percebe orienta o que você faz, e o que você faz muda o que vai perceber — você vira a cabeça para ver melhor, estende a mão, sente o resultado e corrige. Esse ciclo contínuo entre perceber e agir é o que transforma pensamento em comportamento."
+    },
+    "ai": {
+      "simple": {
+        "name": "IA + o programa em volta dela = agente (Modelo + harness)",
+        "def": "Sozinha, uma IA de texto (o modelo) só lê texto e escreve texto. Para virar um agente — algo que cumpre tarefas —, ele é colocado dentro de um programa (chamado harness, algo como \"arreio\") que lhe entrega a tarefa, executa as ações que ele pede (buscar, rodar código, editar arquivos), devolve o resultado e repete esse ciclo até a tarefa acabar. O modelo decide; o programa executa.",
+        "why": "Nos dois casos, quem decide e quem age são partes diferentes, unidas por um ciclo: perceber, decidir, agir, ver o resultado e decidir de novo. As IAs atuais são, inclusive, treinados dentro desse ciclo, aprendendo com o sucesso ou o fracasso das tarefas.",
+        "gap": "Cérebro e corpo cresceram juntos e se ajustam sem parar; o programa em volta da IA é escrito por pessoas e pode ser trocado por outro, e a IA não aprende nada novo enquanto trabalha — o que ele \"lembra\" de uma tarefa para outra depende do que o programa guarda. E o ciclo da IA anda em passos separados, um de cada vez, enquanto o seu é contínuo."
+      },
+      "advanced": {
+        "name": "Agente = modelo + harness (loop de percepção e ação)",
+        "def": "Harness: o código que envolve o modelo — monta o contexto (system prompt, histórico, resultados de ferramentas), expõe as ferramentas, executa as chamadas que o modelo emite, aplica permissões e gerencia memória e compactação. O loop do agente: o modelo recebe a observação, emite texto ou chamadas de ferramenta, o harness executa e devolve o resultado como nova observação, até um critério de parada (ReAct, Yao et al. 2022). Modelos de 2025–2026 são treinados com RL dentro de harnesses (ambientes de código, navegador, terminal), de modo que política e ambiente de execução são coadaptados.",
+        "why": "Fuster (2004) descreve o ciclo percepção–ação: um fluxo circular de informação entre o ambiente e as hierarquias sensoriais posteriores e motoras frontais, com o córtex pré-frontal integrando, no topo, ações estendidas no tempo. O agente instancia um ciclo análogo: o modelo fecha o laço de decisão e o harness faz a interface sensório-motora com o ambiente digital. Quem decide é o modelo; o harness, como o corpo, executa e devolve as consequências.",
+        "gap": "No organismo, o ciclo é contínuo, paralelo e com aprendizado permanente — cada ação modifica sinapses; no agente, o laço é discreto (um passo por chamada), o modelo fica congelado durante a execução e toda a continuidade entre passos depende do contexto e da memória que o harness gerencia. O corpo também tem controle local próprio (reflexos, medula, cerebelo) que age sem esperar o cérebro; no harness, a autonomia local se resume a regras fixas (timeouts, permissões), e um harness ruim limita um modelo bom."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Brain and body (perception–action cycle)",
+      "aka": null,
+      "desc": "The brain alone does nothing: it decides, but the body is what sees, hears, grabs and walks. At every moment, what you perceive guides what you do, and what you do changes what you'll perceive — you turn your head to see better, reach out, feel the result and correct. That continuous cycle between perceiving and acting is what turns thought into behavior."
+    },
+    "ai": {
+      "simple": {
+        "name": "AI + the program around it = agent (Model + harness)",
+        "def": "On its own, an AI text model only reads text and writes text. To become an agent — something that gets tasks done — it's placed inside a program (called a harness) that gives it the task, carries out the actions it asks for (search, run code, edit files), hands back the result and repeats that cycle until the task is done. The model decides; the program executes.",
+        "why": "In both cases, what decides and what acts are different parts, joined by a cycle: perceive, decide, act, see the result and decide again. Today's AIs are even trained inside that cycle, learning from the success or failure of tasks.",
+        "gap": "Brain and body grew up together and adjust to each other constantly; the program around the AI is written by people and can be swapped for another, and the AI learns nothing new while it works — what it \"remembers\" from one task to the next depends on what the program stores. And the AI's cycle moves in separate steps, one at a time, while yours is continuous."
+      },
+      "advanced": {
+        "name": "Agent = model + harness (perception–action loop)",
+        "def": "Harness: the code wrapping the model — it assembles the context (system prompt, history, tool results), exposes tools, executes the calls the model emits, enforces permissions and manages memory and compaction. The agent loop: the model receives the observation, emits text or tool calls, the harness executes them and returns the result as a new observation, until a stopping criterion (ReAct, Yao et al. 2022). Models from 2025–2026 are trained with RL inside harnesses (coding, browser, terminal environments), so policy and execution environment are co-adapted.",
+        "why": "Fuster (2004) describes the perception–action cycle: a circular flow of information between the environment and the posterior sensory and frontal motor hierarchies, with prefrontal cortex integrating temporally extended actions at the top. The agent instantiates an analogous cycle: the model closes the decision loop and the harness provides the sensorimotor interface with the digital environment. The model decides; the harness, like the body, executes and returns the consequences.",
+        "gap": "In the organism, the cycle is continuous, parallel and involves permanent learning — every action modifies synapses; in the agent, the loop is discrete (one step per call), the model is frozen during execution and all continuity between steps depends on the context and memory the harness manages. The body also has its own local control (reflexes, spinal cord, cerebellum) that acts without waiting for the brain; in the harness, local autonomy boils down to fixed rules (timeouts, permissions), and a bad harness limits a good model."
+      }
+    }
+  },
+  "related": [
+    "cortex-motor",
+    "planejamento",
+    "hipocampo",
+    "tronco-encefalico",
+    "pele",
+    "colonia-multiagente",
+    "observabilidade-agentes"
+  ]
+}

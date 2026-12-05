@@ -1,0 +1,116 @@
+/* ---------- play ---------- */
+.hg-play { position: absolute; top: var(--hg-head); left: 0; right: 0; bottom: 0; }
+/* the world's bar: name, mission and the quick-access buttons, in a block of its own below the header (height: --hg-bar) */
+.hg-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 12px max(16px, env(safe-area-inset-left, 0px)); background: var(--hz-panel-solid); border-bottom: 1px solid var(--hz-edge); }
+.hg-where { min-width: 0; }
+.hg-world-name { font-family: var(--hz-serif); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); color: #fff; line-height: 1.15; }
+.hg-world-name:focus { outline: none; }
+.hg-mission { font-size: 14px; color: var(--hz-ink-dim); max-width: 60ch; }
+.hg-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.hg-main { position: absolute; top: var(--hg-bar); left: 0; right: 0; bottom: 0; }
+.hg-main:focus { outline: none; }
+.hg-stage { position: absolute; inset: 0; }
+.hg-stage:focus-visible { outline: 3px solid var(--hz-focus); outline-offset: -3px; }
+.hg-stage canvas { display: block; }
+.hg-prompt { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 4; }
+
+/* the element window takes the right side, under the header: the logo and the language/options buttons stay visible
+   even when the window is widened all the way to the left edge of the screen */
+.hg-dialog { position: fixed; top: var(--hg-head); right: 0; bottom: 0; z-index: 20; width: min(var(--hg-card-w, 440px), 100%); overflow-y: auto; scroll-padding-bottom: 96px; /* focused items never hide behind the sticky Continue bar (WCAG 2.4.11) */
+  background: var(--hz-panel-solid); border-left: 1px solid var(--hz-edge); box-shadow: var(--hz-shadow); padding: 22px 20px 28px; }
+.hg-dialog:focus { outline: none; }
+.hg-dialog .hz-card-close { position: absolute; top: 14px; right: 14px; }
+.hg-dialog-body { display: flex; flex-direction: column; gap: 14px; }
+.hg-dialog-title { font-family: var(--hz-serif); font-weight: 500; font-size: 28px; line-height: 1.15; color: #fff; padding-right: 44px; }
+.hg-dialog-title:focus { outline: none; }
+.hg-dialog-title:focus-visible { outline: 3px solid var(--hz-focus); }
+.hg-kicker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
+.hg-kicker .hz-tag { margin-left: 0; }
+.hg-main-tag { border-style: solid; border-color: var(--hz-primary); color: var(--hz-primary); }
+.hg-sec { display: flex; flex-direction: column; gap: 6px; }
+.hg-if { font-family: var(--hz-serif); font-style: italic; font-size: 18px; color: #fff; border-left: 3px solid var(--hz-primary); padding-left: 12px; }
+.hg-sec-bridge { border: 1px solid var(--hz-evaluation); border-left-width: 5px; border-radius: 8px; padding: 10px 12px; background: rgba(255, 138, 122, 0.08); }
+.hg-sign-text { font-size: 16px; }
+.hg-term { font-family: var(--hz-mono); color: var(--hz-representation); }
+.hg-lab:empty { display: none; }
+.hg-deep { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--hz-line); padding-top: 12px; }
+
+/* side panels (around you, settings) */
+.hg-panel { position: absolute; top: calc(var(--hg-bar) + 10px); right: 14px; z-index: 9; width: min(380px, calc(100vw - 28px)); max-height: calc(100% - var(--hg-bar) - 20px); overflow-y: auto;
+  background: var(--hz-panel-solid); border: 1px solid var(--hz-edge); border-radius: var(--hz-radius); padding: 14px 16px; display: grid; gap: 10px; box-shadow: var(--hz-shadow); }
+.hg-panel-title { font-family: var(--hz-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hz-ink-dim); }
+.hg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hg-list-item { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hg-list-name { font-weight: 600; }
+.hg-list-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* touch pad: only on touch screens or narrow windows */
+.hg-dpad { display: none; position: absolute; left: 14px; bottom: 14px; z-index: 6; grid-template-columns: 52px 52px 52px; grid-template-rows: 52px 52px 52px; gap: 4px; }
+.hg-pad { border: 1px solid var(--hz-edge); border-radius: 12px; background: rgba(11, 16, 32, 0.85); color: #fff; font-size: 18px; cursor: pointer; touch-action: none; }
+.hg-pad-up { grid-column: 2; grid-row: 1; } .hg-pad-left { grid-column: 1; grid-row: 2; } .hg-pad-right { grid-column: 3; grid-row: 2; } .hg-pad-down { grid-column: 2; grid-row: 3; }
+.hg-pad-a { position: fixed; right: 16px; bottom: 30px; width: auto; min-width: 88px; height: 64px; padding: 0 14px; font-family: var(--hz-mono); font-size: 13px; border-radius: 999px; background: var(--hz-primary); color: var(--hz-primary-ink); font-weight: 600; }
+@media (pointer: coarse), (max-width: 760px) {
+  .hg-dpad { display: grid; }
+  .hg-prompt { bottom: 192px; } /* above the direction pad (3 × 52px + gaps + margin) */
+}
+@media (max-width: 760px) {
+  .hg-top { flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 10px 10px; }
+  /* one scrollable row of tools, so the map keeps its space */
+  .hg-tools { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; }
+  .hg-tools .hz-tool { flex-shrink: 0; font-size: 11px; padding: 5px 9px; }
+  .hg-mission { font-size: 13px; }
+  .hg-dialog { top: auto; height: 62vh; border-left: 0; border-top: 1px solid var(--hz-edge); }
+}
+
+/* modals */
+.hg-modal { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 1px solid var(--hz-edge); border-radius: 14px;
+  background: var(--hz-panel-solid); color: var(--hz-ink); padding: 20px 22px; font-family: var(--hz-sans); }
+.hg-modal::backdrop { background: rgba(3, 5, 10, 0.72); }
+.hg-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.hg-modal-head h2 { font-family: var(--hz-serif); font-weight: 500; font-size: 26px; }
+.hg-modal-head .hz-card-close { position: static; }
+.hg-arch-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.hg-arch-piece { display: grid; grid-template-columns: 2ch 1fr auto; gap: 8px; align-items: baseline; padding: 6px 10px; border: 1px dashed var(--hz-line-bright); border-radius: 8px; color: var(--hz-ink-dim); }
+.hg-arch-piece.is-have { border-style: solid; border-color: var(--hz-primary); color: #fff; }
+.hg-arch-mark { color: var(--hz-primary); }
+.hg-enc-body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.hg-enc-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.hg-enc-entry { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px 12px; padding-left: 12px; border-left: 2px solid var(--hz-line-bright); }
+.hg-reward { text-align: center; }
+.hg-reward-title { font-family: var(--hz-serif); font-size: 26px; color: var(--hz-primary); margin-bottom: 8px; }
+.hg-reward-char { width: 96px; height: 96px; margin: 14px auto; display: block; }
+.hg-reward .hg-actions { justify-content: center; }
+
+@media (forced-colors: active) {
+  .hg-char:has(input:checked) { outline: 3px solid Highlight; }
+  .hg-arch-piece.is-have { border-color: Highlight; }
+}
+
+/* "Continue": in every window, and always at the bottom of the play area */
+.hg-prompt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; max-width: calc(100vw - 28px); }
+/* the "Press E" button floats over the scenery (16-bit soil is busy): solid panel, bright edge, shadow */
+#hg-prompt-btn { background: var(--hz-panel-solid); border-color: var(--hz-primary); color: var(--hz-ink); box-shadow: 0 2px 0 rgba(0, 0, 0, .55), 0 0 0 3px rgba(6, 9, 18, .55); }
+#hg-prompt-btn:hover { background: #17213f; }
+.hg-step-note { flex-basis: 100%; text-align: center; font-size: 13px; color: var(--hz-primary); }
+.hg-step-note:empty { display: none; }
+.hg-dialog-foot { display: flex; justify-content: flex-end; padding-top: 12px; border-top: 1px solid var(--hz-line); position: sticky; bottom: -28px; background: var(--hz-panel-solid); padding-bottom: 6px; }
+.hg-list-item.is-current { border: 2px solid var(--hz-primary); }
+.hg-locked { border-left: 3px solid var(--hz-learning); padding-left: 10px; }
+
+
+/* the guess before a lab: an optional question, never a test (62-game/48-guess.js) */
+.hg-guess { margin: 4px 0 10px; padding: 12px 14px; border: 1px dashed var(--hz-edge); border-radius: 10px; display: grid; gap: 6px; }
+.hg-guess legend { padding: 0 4px; }
+.hg-guess-q { margin: 0; font-weight: 600; }
+.hg-guess-opt { align-items: flex-start; }
+/* alvo de toque de 24 px no próprio botão (WCAG 2.5.8): com 18 px o axe reprova em navegadores cuja fonte deixa as opções mais juntas */
+.hg-guess-opt input { width: 24px; height: 24px; margin: 0; }
+.hg-guess-out:empty { display: none; }
+.hg-guess-out p { margin: 6px 0 0; }
+/* the world challenge (62-game/49-challenge.js) */
+.hg-challenge-q { font-family: var(--hz-serif); font-size: 20px; line-height: 1.4; margin: 6px 0 10px; }
+.hg-challenge-q:focus, .hg-challenge-done:focus { outline: none; }
+.hg-challenge-answer p { margin: 0 0 8px; }
+.hg-challenge .hg-reward-char { display: block; margin: 8px auto; }
+.hg-challenge > .hz-note { margin: 0 0 12px; }

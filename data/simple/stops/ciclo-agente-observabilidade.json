@@ -1,0 +1,128 @@
+{
+  "pt": {
+    "takeaway": "Um agente é um modelo dentro de um ciclo: perceber, decidir, agir, observar, verificar e encerrar. O programa define os limites de autonomia e registra cada passo, para alguém poder revisar.",
+    "phenomenon": "A sonda percorre um anel de seis estações. Ela recebe a missão e escolhe a próxima ação. Aciona uma ferramenta, lê o resultado, confere o trabalho e decide se encerra. A cada volta, uma linha luminosa grava no chão o passo dado, o tempo e o custo. Num certo momento, o contador de voltas chega ao limite. A sonda para e chama uma pessoa, em vez de continuar tentando.",
+    "intuition": "Sozinho, o modelo só recebe texto e gera texto. Ele vira parte de um agente quando um programa o coloca num ciclo. Um agente é um sistema que cumpre tarefas usando ferramentas. A cada volta, o programa mostra a situação e o modelo propõe a próxima ação. O programa executa e devolve o resultado. Depois vem a conferência, de preferência com um teste objetivo. O ciclo termina quando a tarefa está pronta ou bate num limite. O limite pode ser de passos, custo ou tempo, ou uma ação que exige aprovação de uma pessoa. A observabilidade grava cada passo num rastro que pode ser revisto depois.",
+    "everydayExample": "Pense numa entrega por aplicativo. Quem entrega recebe o pedido, escolhe o caminho e segue. Percebe uma rua fechada e confere o endereço. Só termina quando entrega ou quando o tempo máximo estoura e a central assume. O aplicativo registra cada trecho, horário e custo. Se algo dá errado, a central refaz o percurso pelo registro, sem depender da memória de ninguém.",
+    "workedExample": {
+      "title": "Um agente faz passar um teste que falhava",
+      "illustrative": true,
+      "steps": [
+        "A missão é: faça passar o teste de cálculo de idade do sistema de agendamento. O programa define os limites: no máximo 10 passos, acesso só à pasta do projeto e nenhuma internet.",
+        "O modelo lê a mensagem de erro e propõe abrir o arquivo idade.py. O programa faz a leitura e devolve o conteúdo. No rastro fica: passo 1, ferramenta ler_arquivo, 0,4 segundo.",
+        "O modelo propõe uma correção. O programa aplica e roda os testes. Um teste ainda falha, para quem nasceu em 29 de fevereiro (passos 2 e 3).",
+        "A falha volta como observação. O modelo propõe outra correção, e os testes passam (passos 4 e 5). O sinal veio de um verificador de fora, não da opinião do modelo sobre o próprio trabalho.",
+        "O critério de parada foi atingido: os testes passam. O agente entrega um resumo. Se no passo 10 os testes ainda falhassem, o programa pararia e pediria ajuda a uma pessoa.",
+        "O rastro mostra 5 passos e 5 chamadas de ferramenta, uma por passo. Mostra também os tokens gastos e o tempo de cada etapa. Quem revisa vê o que foi alterado e em que ordem, sem rodar tudo de novo."
+      ]
+    },
+    "limit": "O anel da cena gira de forma suave e contínua, como o ciclo do corpo entre perceber e agir. O agente avança em passos separados, e o modelo não aprende nada entre eles. O que passa de uma volta para outra está no contexto ou na memória que o programa mantém. E a linha luminosa no chão sugere que o rastro explica as decisões. Ela registra o que foi feito, quando e a que custo. Não mostra por que o modelo propôs cada ação.",
+    "misconceptions": [
+      {
+        "myth": "Modelo e agente são a mesma coisa.",
+        "fact": "O modelo gera texto e propostas de ação. O agente é o modelo dentro de um programa. Esse programa executa as ações, guarda o estado, aplica permissões e decide quando parar. O mesmo modelo pode render um agente bom ou ruim, conforme esse programa."
+      },
+      {
+        "myth": "Quanto mais autonomia, melhor o agente.",
+        "fact": "Os erros se acumulam ao longo dos passos, e um passo errado pode desviar tudo. Um agente bem projetado tem limites de passos e de custo. Tem também permissões estreitas e aprovação humana em ações arriscadas."
+      },
+      {
+        "myth": "Se o agente terminou e disse que deu certo, deu certo.",
+        "fact": "A avaliação do modelo sobre o próprio trabalho é pouco confiável sem um sinal de fora. O critério de parada deve ser verificável, como testes ou checagens. O rastro permite conferir depois o que foi feito de verdade."
+      }
+    ],
+    "check": {
+      "question": "Um agente de atendimento passou a custar o triplo por conversa, mas as respostas continuam corretas. Sem rastro, o que você não conseguiria descobrir? Com o rastro, o que procuraria?",
+      "answer": "Sem rastro, você vê só o custo total e a resposta final, não o caminho feito. Com o rastro, procuraria quantos passos e chamadas de ferramenta cada conversa tem. Veria se há repetições, como o agente buscando a mesma coisa várias vezes ou girando até o limite. Também olharia qual etapa concentra tokens e tempo. E veria se alguma ferramenta passou a falhar e a ser chamada de novo."
+    },
+    "glossary": [
+      {
+        "term": "Agente",
+        "def": "Sistema que cumpre tarefas. É um modelo dentro de um programa que executa ações, guarda o estado e decide quando parar."
+      },
+      {
+        "term": "Harness",
+        "def": "O programa em volta do modelo. Ele monta o contexto, oferece ferramentas, executa as chamadas e aplica as permissões."
+      },
+      {
+        "term": "Critério de parada",
+        "def": "Condição que encerra o ciclo. Pode ser tarefa verificada, limite de passos, custo ou tempo, ou pedido de aprovação humana."
+      },
+      {
+        "term": "Trajetória",
+        "def": "A sequência completa de passos de uma execução: observações, ações propostas, chamadas de ferramenta e resultados."
+      },
+      {
+        "term": "Trace e span",
+        "def": "O trace é o registro de uma execução. Ele se divide em spans, as operações com início, fim e atributos."
+      },
+      {
+        "term": "Observabilidade",
+        "def": "Poder entender o que um sistema fez a partir dos registros que ele emite. Exemplos: traces, métricas e logs."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "An agent is a model inside a cycle: perceive, decide, act, observe, verify and finish. The program sets the autonomy limits and records every step, so someone can review it.",
+    "phenomenon": "The probe travels around a ring of six stations. It receives the mission and chooses the next action. It triggers a tool, reads the result, checks the work and decides whether to finish. On each lap, a line of light records the step, the time and the cost. At one point, the lap counter reaches its limit. The probe stops and calls a person instead of trying again.",
+    "intuition": "On its own, the model only takes in text and generates text. It becomes part of an agent when a program puts it in a cycle. An agent is a system that carries out tasks using tools. On each lap, the program shows the situation and the model proposes the next action. The program runs it and returns the result. Then comes the check, ideally with an objective test. The cycle ends when the task is done or hits a limit. The limit can be steps, cost or time, or an action that needs a person's approval. Observability records each step in a trace that can be reviewed later.",
+    "everydayExample": "Think of a delivery by app. The courier gets the order, picks a route and sets off. They notice a closed street and check the address. They only finish when they deliver or when the time limit runs out and dispatch takes over. The app logs every leg, time and cost. If something goes wrong, dispatch rebuilds the route from the log, without relying on anyone's memory.",
+    "workedExample": {
+      "title": "An agent fixes a failing test",
+      "illustrative": true,
+      "steps": [
+        "The mission is: make the age-calculation test in the scheduling system pass. The program sets the limits: at most 10 steps, access only to the project folder and no internet.",
+        "The model reads the error message and proposes opening the file age.py. The program does the reading and returns the content. The trace shows: step 1, tool read_file, 0.4 seconds.",
+        "The model proposes a fix. The program applies it and runs the tests. One test still fails, for people born on February 29 (steps 2 and 3).",
+        "The failure comes back as an observation. The model proposes another fix, and the tests pass (steps 4 and 5). The signal came from an outside checker, not from the model's opinion of its own work.",
+        "The stopping criterion is met: the tests pass. The agent delivers a summary. If the tests still failed at step 10, the program would stop and ask a person for help.",
+        "The trace shows 5 steps and 5 tool calls, one per step. It also shows the tokens used and the time of each stage. A reviewer sees what was changed and in what order, without rerunning anything."
+      ]
+    },
+    "limit": "The ring in the scene turns smoothly and continuously, like the body's cycle between perceiving and acting. The agent moves in separate steps, and the model learns nothing between them. What carries over to the next lap sits in the context or in the program's memory. And the line of light on the floor suggests the trace explains the decisions. It records what was done, when and at what cost. It does not show why the model proposed each action.",
+    "misconceptions": [
+      {
+        "myth": "A model and an agent are the same thing.",
+        "fact": "The model generates text and proposed actions. The agent is the model inside a program. That program runs the actions, keeps state, enforces permissions and decides when to stop. The same model can make a good or a bad agent, depending on that program."
+      },
+      {
+        "myth": "The more autonomy, the better the agent.",
+        "fact": "Errors build up across steps, and one wrong step can derail everything. Step and cost limits, narrow permissions and human approval for risky actions are part of a well-designed agent."
+      },
+      {
+        "myth": "If the agent finished and said it worked, it worked.",
+        "fact": "A model's judgement of its own work is unreliable without an outside signal. The stopping criterion should be verifiable, such as tests or checks. The trace lets you confirm later what was really done."
+      }
+    ],
+    "check": {
+      "question": "A customer-service agent now costs three times as much per conversation, but its answers are still correct. Without a trace, what could you not find out? With a trace, what would you look for?",
+      "answer": "Without a trace, you only see the total cost and the final answer, not the path taken. With a trace, you would look at how many steps and tool calls each conversation has. You would see whether there are repeats. For example, the agent may fetch the same thing several times or loop until the limit. You would also check which stage concentrates tokens and time. And you would see whether a tool started failing and being called again."
+    },
+    "glossary": [
+      {
+        "term": "Agent",
+        "def": "A system that carries out tasks. It is a model inside a program that runs actions, keeps state and decides when to stop."
+      },
+      {
+        "term": "Harness",
+        "def": "The program around the model. It builds the context, offers tools, runs the calls and enforces permissions."
+      },
+      {
+        "term": "Stopping criterion",
+        "def": "A condition that ends the cycle. It can be a verified task, a step, cost or time limit, or a request for human approval."
+      },
+      {
+        "term": "Trajectory",
+        "def": "The full sequence of steps in a run: observations, proposed actions, tool calls and results."
+      },
+      {
+        "term": "Trace and span",
+        "def": "A trace is the record of one run. It is split into spans, the operations with a start, an end and attributes."
+      },
+      {
+        "term": "Observability",
+        "def": "Being able to understand what a system did from the records it emits. Examples are traces, metrics and logs."
+      }
+    ]
+  }
+}

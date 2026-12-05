@@ -1,0 +1,258 @@
+{
+  "id": "uso",
+  "kind": "world",
+  "layout": "side",
+  "order": 8,
+  "sound": "inferenceLine",
+  "piece": "published",
+  "theme": {
+    "sky": "#0b1a2e",
+    "skyLow": "#2d4f6f",
+    "floor": "#55606e",
+    "floorAlt": "#353d48",
+    "wall": "#3b3355",
+    "wallLine": "#2a2440",
+    "accent": "#4cc9f0"
+  },
+  "elements": [
+    {
+      "id": "pesos-congelados",
+      "type": "element",
+      "sprite": "ice-gear",
+      "level": "E",
+      "main": true,
+      "stop": "prompt-contexto",
+      "pt": {
+        "name": "Os pesos congelados",
+        "comoSeFosse": "É como a Constituição: quem a lê ou a aplica não muda o que está escrito nela; para mudar o texto, só com uma emenda, num processo à parte.",
+        "comoE": "Ao entrar na cidade, os seus pesos, os números ajustados no treino, congelam: o que alguém contar numa conversa não fica nos seus pesos para a próxima. Dentro da conversa, exemplos e correções na mesa mudam o que você responde, sem mudar os pesos; quando ela termina, a mesa é limpa. Conforme a política de quem publica você, conversas podem entrar no treino de uma versão futura, que será outra versão, com outros pesos.",
+        "ponte": "Diferente da Constituição, em que a emenda muda artigos que se podem ler, mudar os seus pesos exige mais treino, que mexe em milhões de números de uma vez e gera uma nova versão. E, numa conversa, exemplos e correções na mesa mudam a sua resposta sem mudar uma linha dos seus pesos."
+      },
+      "en": {
+        "name": "The frozen weights",
+        "comoSeFosse": "It is like a country's constitution: reading or applying it does not change what is written in it; changing the text takes an amendment, through a separate process.",
+        "comoE": "As you enter the city, your weights, the numbers tuned during training, freeze: what someone tells you in one conversation does not stay in your weights for the next. Within a conversation, examples and corrections on the desk change what you answer, without changing the weights; when it ends, the desk is cleared. Depending on the policy of whoever releases you, conversations may feed the training of a future version, which will be another version with other weights.",
+        "ponte": "Unlike a constitution, where an amendment changes articles anyone can read, changing your weights takes more training, which shifts millions of numbers at once and yields a new version. And, within a conversation, examples and corrections on your desk change your answer without changing a line of your weights."
+      },
+      "interaction": "Ao cruzar o portão da cidade, o painel dos seus pesos se cobre de gelo; dali em diante, conversar com as pessoas da cidade não muda nenhum número dele.",
+      "logic": "É o primeiro passo porque marca a passagem do mundo 7 para o uso: o aprendizado acabou. Separa os dois recursos com que você responde, os pesos fixos e o contexto, que os próximos elementos vão explorar."
+    },
+    {
+      "id": "prompt",
+      "type": "element",
+      "sprite": "pinned-note",
+      "level": "E",
+      "main": true,
+      "stop": "prompt-contexto",
+      "pt": {
+        "name": "O prompt",
+        "comoSeFosse": "É como o recado que a gerente deixa no balcão antes de abrir a loja: ele orienta como atender cada cliente que chegar depois.",
+        "comoE": "O prompt é o texto que a pessoa envia. Antes dele, quem desenvolve o produto costuma colocar o system prompt, instruções que valem para a conversa inteira. Para você, os dois são texto no contexto: tudo o que você consegue consultar naquela resposta.",
+        "ponte": "Diferente do recado da gerente, o system prompt não é uma trava: é texto na mesma mesa que o pedido, e por isso os produtos também usam filtros e permissões no programa ao seu redor."
+      },
+      "en": {
+        "name": "The prompt",
+        "comoSeFosse": "It is like the note the manager leaves on the counter before the shop opens: it guides how to serve every customer who comes in later.",
+        "comoE": "The prompt is the text the person sends. Before it, whoever builds the product usually places the system prompt, instructions that apply to the whole conversation. For you, both are text in the context: everything you can consult for that answer.",
+        "ponte": "Unlike the manager's note, the system prompt is not a lock: it is text on the same desk as the request, which is why products also use filters and permissions in the program around you."
+      },
+      "interaction": "No balcão, um bilhete da chefia já está preso antes de o primeiro cliente chegar; depois, cada pessoa entrega o seu pedido, e os dois papéis vão juntos para a sua mesa.",
+      "logic": "Vem logo depois dos pesos congelados porque mostra o único jeito de influenciar você agora: pelo texto que chega. Prepara a janela de contexto, que é o espaço onde todo esse texto cabe."
+    },
+    {
+      "id": "janela-contexto",
+      "type": "element",
+      "sprite": "full-desk",
+      "level": "E",
+      "main": true,
+      "stop": "prompt-contexto",
+      "lab": "contextDesk",
+      "pt": {
+        "name": "A janela de contexto",
+        "comoSeFosse": "É como uma mesa de trabalho de tamanho fixo: você só usa o que está em cima dela, e, quando ela enche, não cabe mais papel.",
+        "comoE": "A janela de contexto é o número máximo de tokens que você processa de uma vez. Nela entra tudo: system prompt, histórico da conversa, documentos, resultados de ferramentas e a própria resposta que você está gerando. Em 2026, há janelas de alguns milhares a um milhão de tokens ou mais.",
+        "ponte": "Diferente de uma mesa de verdade, não há gaveta nem chão: o que passa do limite não cabe, e o programa ao seu redor recusa o pedido, corta as mensagens mais antigas ou as resume."
+      },
+      "en": {
+        "name": "The context window",
+        "comoSeFosse": "It is like a desk of fixed size: you only use what is on it, and once it is full, no more paper fits.",
+        "comoE": "The context window is the maximum number of tokens you process at once. Everything goes into it: the system prompt, the conversation history, documents, tool results and the very answer you are generating. In 2026, windows range from a few thousand to a million tokens or more.",
+        "ponte": "Unlike a real desk, there is no drawer and no floor: whatever goes past the limit does not fit, and the program around you rejects the request, drops the oldest messages or summarises them."
+      },
+      "interaction": "Sobre a sua mesa de trabalho, de tamanho fixo, chegam o bilhete, a conversa, documentos e a sua própria resposta; quando a mesa enche, o próximo papel não cabe.",
+      "logic": "Depois de saber o que entra (o prompt), é preciso saber quanto cabe. A janela é o limite de tudo o que você consulta, e prepara o elemento seguinte, sobre como a posição na mesa muda o uso."
+    },
+    {
+      "id": "perdido-no-meio",
+      "type": "element",
+      "sprite": "paper-stack",
+      "level": "P",
+      "main": false,
+      "stop": "prompt-contexto",
+      "lab": "contextDesk",
+      "labMode": "pile",
+      "pt": {
+        "name": "O meio da mesa",
+        "comoSeFosse": "É como uma pasta grossa de folhas: a primeira e a última a gente acha logo, abrindo pela frente ou por trás; as do meio são as que passam despercebidas.",
+        "comoE": "Em contextos longos, você tende a usar melhor a informação do começo e do fim do texto e pior a do meio. Num estudo de 2023, com 20 documentos, um modelo acertou menos com a resposta no meio do que sem documento nenhum. E, quanto mais tokens na mesa, mais a precisão tende a cair.",
+        "ponte": "Diferente de quem folheia a pasta, você não procura página por página: o meio continua inteiro na sua mesa, e o que piora é o uso que você faz dele."
+      },
+      "en": {
+        "name": "The middle of the desk",
+        "comoSeFosse": "It is like a thick ring binder: you find the first and last pages right away, opening it from the front or the back; the ones in the middle are the ones that get missed.",
+        "comoE": "In long contexts, you tend to use information at the start and end of the text better than information in the middle. In a 2023 study with 20 documents, a model got fewer answers right with the answer in the middle than with no document at all. And the more tokens on the desk, the more accuracy tends to drop.",
+        "ponte": "Unlike someone leafing through the binder, you do not search page by page: the middle is still whole on your desk, and what gets worse is how you use it."
+      },
+      "interaction": "Uma pasta grossa aberta na mesa: as primeiras e as últimas folhas brilham, e as do meio ficam mais apagadas quando você monta a resposta. No laboratório, a curva é uma simulação ilustrativa, baseada num estudo de 2023.",
+      "logic": "Aprofunda a janela de contexto: caber na mesa não garante ser bem usado. Vem antes da geração para fechar tudo o que diz respeito à entrada antes de passar à saída."
+    },
+    {
+      "id": "geracao",
+      "type": "element",
+      "sprite": "token-belt",
+      "level": "E",
+      "main": true,
+      "stop": "geracao-passo-a-passo",
+      "lab": "inferenceLine",
+      "pt": {
+        "name": "Um token por vez",
+        "comoSeFosse": "É como a brincadeira de tocar sempre na primeira sugestão do teclado do celular: cada palavra entra no texto, e as sugestões seguintes mudam.",
+        "comoE": "Você não monta a resposta inteira de uma vez. A cada passo, calcula as chances de cada token vir a seguir; um é escolhido e colado no fim do texto, e o texto maior volta a passar por você. Por isso, uma resposta de 500 tokens exige cerca de dez vezes mais passos que uma de 50.",
+        "ponte": "Diferente do teclado, em que dá para apagar, você não volta atrás: cada token escolhido é definitivo, e só o programa ao seu redor pode descartar a resposta e gerar de novo."
+      },
+      "en": {
+        "name": "One token at a time",
+        "comoSeFosse": "It is like the game of always tapping the first suggestion on your phone keyboard: each word goes into the text, and the next suggestions change.",
+        "comoE": "You do not build the whole answer at once. At each step, you work out the odds of each token coming next; one is picked and added to the end of the text, and the longer text goes through you again. That is why a 500-token answer takes about ten times as many steps as a 50-token one.",
+        "ponte": "Unlike the keyboard, where you can delete, you never go back: each chosen token is final, and only the program around you can throw the answer away and generate again."
+      },
+      "interaction": "Na esteira da cidade, a sua resposta sai um bloquinho por vez; cada bloquinho volta para o começo da esteira junto com o texto, antes de sair o próximo.",
+      "logic": "Com a entrada pronta na mesa, começa a saída. Este passo usa a previsão do próximo token que você treinou no mundo 6, agora repetida em volta, e prepara o elemento seguinte, que mostra como cada token é escolhido."
+    },
+    {
+      "id": "temperatura",
+      "type": "element",
+      "sprite": "prize-wheel",
+      "level": "E",
+      "main": true,
+      "stop": "softmax-amostragem",
+      "lab": "inferenceLine",
+      "pt": {
+        "name": "O sorteio do token",
+        "comoSeFosse": "É como uma roleta de sorteio em que cada opção ocupa uma fatia do tamanho da sua chance.",
+        "comoE": "No fim de cada passo, você dá uma pontuação a cada token possível. O softmax, uma conta, transforma essas pontuações em chances que somam 100%, e uma regra escolhe: pegar sempre o mais provável ou sortear. A temperatura regula o sorteio: baixa, quase sempre sai o favorito; alta, opções improváveis aparecem mais.",
+        "ponte": "Diferente de uma roleta de prêmios, a sua é repintada a cada token, e a temperatura só redistribui as fatias: traz mais variedade e mais chance de erro, nunca opções novas."
+      },
+      "en": {
+        "name": "Drawing the token",
+        "comoSeFosse": "It is like a prize wheel where each option takes up a slice the size of its chance.",
+        "comoE": "At the end of each step, you give a score to every possible token. Softmax, a calculation, turns those scores into chances that add up to 100%, and a rule picks one: always take the most likely, or draw at random. Temperature tunes the draw: low, the favourite almost always comes up; high, unlikely options show up more often.",
+        "ponte": "Unlike a prize wheel, yours is repainted for every token, and temperature only reshapes the slices: it brings more variety and more chance of error, never new options."
+      },
+      "interaction": "No fim da esteira, uma roleta com uma fatia para cada token candidato; uma alavanca de temperatura engorda a fatia da favorita ou deixa as fatias mais parecidas antes de girar.",
+      "logic": "Abre o momento da escolha que o elemento anterior deixou em aberto (“um é escolhido”). Usa o mesmo laboratório, agora com foco no controle de temperatura, e prepara o corte das opções raras."
+    },
+    {
+      "id": "corte-opcoes",
+      "type": "element",
+      "sprite": "wheel-scissors",
+      "level": "P",
+      "main": false,
+      "stop": "softmax-amostragem",
+      "labPlan": {
+        "name": "Temperatura: top-k e top-p",
+        "mexe": "Depois de ajustar a temperatura, a pessoa escolhe quantas opções manter (top-k) ou que soma de chances manter (top-p).",
+        "responde": "A temperatura muda as fatias primeiro, e a interface diz isso; depois as fatias cortadas somem da roleta, e as restantes crescem para voltar a somar 100%."
+      },
+      "pt": {
+        "name": "O corte das opções raras",
+        "comoSeFosse": "É como tirar da roleta as fatias minúsculas antes de girar, para não sair uma opção sem sentido.",
+        "comoE": "Antes do sorteio, o top-k corta as suas opções e guarda sempre o mesmo número delas, as k mais prováveis. O top-p guarda o menor grupo cujas chances somadas passam de um valor, como 90%: pode ser um token só ou muitos, conforme as chances. Depois do corte, as chances que sobram são refeitas para somar 100%, e um token é sorteado.",
+        "ponte": "Diferente de uma roleta com poucas fatias, você distribui chances por dezenas ou centenas de milhares de tokens, e o corte tira uma cauda longa de opções improváveis."
+      },
+      "en": {
+        "name": "Cutting the rare options",
+        "comoSeFosse": "It is like removing the tiny slices from the wheel before spinning, so a nonsense option cannot come up.",
+        "comoE": "Before the draw, top-k trims your options and always keeps the same number of them, the k most likely. Top-p keeps the smallest group whose combined chances pass a value, such as 90%: that may be a single token or many, depending on the chances. After the cut, the remaining chances are rescaled to add up to 100%, and one token is drawn.",
+        "ponte": "Unlike a wheel with a few slices, you spread chances over tens or hundreds of thousands of tokens, and the cut removes a long tail of unlikely options."
+      },
+      "interaction": "Antes de girar a roleta, já com a temperatura aplicada, uma tesoura corta as fatias minúsculas; às vezes sobram três fatias, às vezes uma só.",
+      "logic": "Aprofunda o sorteio: depois de ver as chances, mostra como cortar as opções quase impossíveis antes de sortear. Fecha a parte da escolha do token e prepara o elemento seguinte, os passos antes da resposta, em que muitos tokens escolhidos assim formam um rascunho que volta para a mesa."
+    },
+    {
+      "id": "raciocinio",
+      "type": "element",
+      "sprite": "exam",
+      "level": "E",
+      "main": true,
+      "stop": "geracao-passo-a-passo",
+      "pt": {
+        "name": "Os passos antes da resposta",
+        "comoSeFosse": "É como armar uma conta de multiplicar grande no papel: você escreve cada resultado parcial e o “vai um”. Cada linha nova é feita olhando as que já estão escritas.",
+        "comoE": "Antes da resposta, você pode gerar passos intermediários: quando o pedido sugere (“vamos passo a passo”) ou quando o seu treino levou a isso. Cada passo gerado fica na mesa e entra no cálculo do token seguinte, o que ajuda sobretudo em matemática e lógica de vários passos; em outras perguntas, ajuda bem menos. Isso se chama cadeia de pensamento, um nome técnico: o que acontece é gerar mais texto e calcular a partir dele. Modelos de raciocínio passam, no pós-treino, por aprendizado por reforço que os leva a gerar passos longos. Cada passo a mais custa tokens e tempo.",
+        "ponte": "Diferente de quem arma a conta, que conhece a regra e confere cada linha, você gera os passos como qualquer outro texto: um passo errado não é apagado e entra no cálculo dos seguintes. E os passos nem sempre mostram o que levou à resposta: em testes com uma pista no pedido, a resposta seguia a pista, e na maioria das vezes os passos não a mencionavam."
+      },
+      "en": {
+        "name": "The steps before the answer",
+        "comoSeFosse": "It is like working out a long multiplication on paper: you write down each partial result and every carry. Each new line is worked out by looking at the ones already written.",
+        "comoE": "Before the answer, you may generate intermediate steps: when the request suggests it (“let's go step by step”) or when your training led you to. Each generated step stays on the desk and feeds into the next token, which helps mainly with maths and multi-step logic; on other questions, it helps much less. This is called chain of thought, a technical name: what happens is generating more text and computing from it. Reasoning models go through reinforcement learning in post-training that leads them to generate long steps. Every extra step costs tokens and time.",
+        "ponte": "Unlike someone doing the sum on paper, who knows the rule and checks each line, you generate the steps like any other text: a wrong step is not erased and feeds into the ones after it. And the steps do not always show what led to the answer: in tests with a hint in the request, the answer followed the hint, and most of the time the steps did not mention it."
+      },
+      "interaction": "Na esteira da cidade, a mesma pergunta sai de dois jeitos: direto, num bloquinho só, ou depois de uma fila de bloquinhos de rascunho que voltam para a mesa; um contador mostra os tokens gastos em cada caminho.",
+      "logic": "Vem depois do corte das opções porque usa a saída inteira: cada passo escrito é escolhido como qualquer token e volta para a mesa, e é por isso que um passo pode sair errado e contaminar os seguintes. Prepara o custo de atender muita gente, no próximo elemento (o copo do refil): passos longos multiplicam os ciclos de geração. Liga as três memórias: os passos estão na mesa (só desta resposta), não nos pesos. Teste da esquina: 0 verdadeira (a conta armada registra parciais e o vai um, e cada linha usa as anteriores). Reconhecível 3 (PT e EN; todo mundo aprendeu na escola). Mecanismo 3: “conta armada : cada linha escrita é relida para fazer a próxima :: cadeia de pensamento : cada token de passo volta ao contexto e entra no cálculo do seguinte”. Leva ao como é 2: a imagem convida a achar que os passos escritos são o cálculo real e conferido; a ponte quebra as duas coisas (o passo errado fica e contamina os seguintes; o caminho escrito nem sempre é o real), e o comoE marca “cadeia de pensamento” como nome técnico. Total 8/9. Sprite provisório: a folha de prova do mundo 1 (exam), até haver um desenho próprio da conta armada. Laboratório previsto (“Pense em voz alta”) fica no rascunho."
+    },
+    {
+      "id": "kv-cache",
+      "type": "element",
+      "sprite": "refill-cup",
+      "level": "D",
+      "main": false,
+      "stop": "serving-kv-cache",
+      "pt": {
+        "name": "O copo do refil",
+        "comoSeFosse": "É como o refil de refrigerante: o que já está no copo fica lá, você só completa com o novo, sem esvaziar e encher tudo de novo, e o copo tem tamanho fixo.",
+        "comoE": "A cada token, você consulta todo o texto anterior; para não refazer essas contas, o servidor as guarda no KV cache (as chaves e valores da atenção). Esse cache ocupa muito espaço na placa de vídeo e cresce com a conversa. Por isso, o servidor junta pedidos de várias pessoas em lotes e, por minutos ou, em alguns provedores, horas, reaproveita o cache quando vários pedidos começam com o mesmo texto.",
+        "ponte": "Diferente do refrigerante, o que fica no copo não se bebe: são contas já feitas, guardadas para não serem refeitas. Elas duram uma resposta (ou pouco tempo, para pedidos que começam igual), não são memória da conversa e não mudam os seus pesos."
+      },
+      "en": {
+        "name": "The refill cup",
+        "comoSeFosse": "It is like a soda refill: what is already in the cup stays there, you just top it up with the new, without emptying it and pouring everything again, and the cup has a fixed size.",
+        "comoE": "At every token, you consult all the text before it; to avoid redoing those calculations, the server keeps them in the KV cache (the attention's keys and values). This cache takes up a lot of space on the graphics card and grows with the conversation. That is why the server groups requests from many people into batches and, for minutes or, with some providers, hours, reuses the cache when many requests start with the same text.",
+        "ponte": "Unlike the soda, what stays in the cup is not for drinking: it is calculations already done, kept so they are not redone. They last for one answer (or a short while, for requests that start the same way), they are not a memory of the conversation, and they do not change your weights."
+      },
+      "interaction": "Na lanchonete da cidade, cada token já lido deixa a sua parte no copo; a cada passo, só se completa o novo, e os pedidos de várias pessoas disputam a mesma máquina.",
+      "logic": "Aprofunda a geração passo a passo, mas fica no fim de propósito: só depois de ver o ciclo completo de um token (gerar e escolher) e de ver que passos longos antes da resposta multiplicam esse ciclo faz sentido perguntar quanto custa repeti-lo para muita gente ao mesmo tempo. Reforça também que nada disso muda os seus pesos."
+    }
+  ],
+  "pt": {
+    "name": "A cidade do uso",
+    "mission": "Atenda um pedido do começo ao fim: da mesa de trabalho até o último token.",
+    "complete": "Você foi publicado: recebe o contexto, gera um token por vez, e cada um é escolhido a partir das chances que você calcula.",
+    "chapter": "Capítulo 8",
+    "intro": [
+      "Você tem o jeito de assistente. Chegou a hora de trabalhar: na cidade, muita gente faz pedidos ao mesmo tempo.",
+      "Ao passar pelo portão, seus pesos congelam. Daqui em diante, nada do que acontecer nas conversas muda os seus pesos.",
+      "Sua missão: atender um pedido do começo ao fim, da mesa de trabalho até o último token."
+    ],
+    "outro": [
+      "Pronto: você foi publicado. Recebe o contexto, gera um token por vez, e cada um é escolhido a partir das chances que você calcula.",
+      "Mas uma resposta fluente não é, só por isso, verdadeira. No próximo mundo, o que você gera vai ser conferido."
+    ]
+  },
+  "en": {
+    "name": "The city of use",
+    "mission": "Handle a request from start to finish: from the desk to the last token.",
+    "complete": "You have been released: you receive the context and generate one token at a time, each picked from the odds you compute.",
+    "chapter": "Chapter 8",
+    "intro": [
+      "You now behave like an assistant. It is time to work: in the city, lots of people make requests at the same time.",
+      "As you pass through the gate, your weights freeze. From now on, nothing that happens in a conversation changes your weights.",
+      "Your mission: handle a request from start to finish, from the desk to the last token."
+    ],
+    "outro": [
+      "Done: you have been released. You receive the context and generate one token at a time, each picked from the odds you compute.",
+      "But a fluent answer is not necessarily a true one. In the next world, what you generate will be checked."
+    ]
+  },
+  "logic": "Só depois do pós-treino os seus pesos estão prontos para congelar: daqui em diante nada muda neles, e tudo o que varia de uma resposta para outra vem do texto que você recebe e de como cada token é escolhido. Este mundo usa tudo o que você montou (tokens, atenção, camadas, pesos) numa resposta de verdade. Prepara o mundo 9: uma vez publicado, o que você gera é fluente, mas precisa ser conferido, e o system prompt não é uma trava."
+}

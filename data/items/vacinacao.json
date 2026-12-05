@@ -1,0 +1,89 @@
+{
+  "id": "vacinacao",
+  "order": 6070,
+  "layer": "avaliacao-seguranca",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": 0.75,
+      "y": 0.76,
+      "z": 0.15
+    }
+  },
+  "bodySystem": "imune",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/ni.2039",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.06083",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1805.12152",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2402.04249",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2209.07858",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Vacinação e memória imunológica",
+      "aka": null,
+      "desc": "Uma vacina, aplicada muitas vezes no músculo do ombro, apresenta ao corpo uma versão inofensiva de um invasor. O sistema imunológico reage, e parte das células que aprenderam a reconhecê-lo fica guardada como memória: num encontro real, a resposta é mais rápida e mais forte. Mas a proteção vale para o que foi apresentado — vírus que mudam a superfície, como o da gripe, escapam, e por isso a vacina precisa ser atualizada."
+    },
+    "ai": {
+      "simple": {
+        "name": "Treinar a IA com ataques de mentira (Treino adversarial e red teaming)",
+        "def": "Equipes tentam enganar a IA de propósito — o chamado red teaming —, procurando pedidos que a façam errar ou desrespeitar regras de segurança. Os casos encontrados são usados para treinar a IA de novo, para que ela resista àquele tipo de ataque.",
+        "why": "Nos dois casos, o sistema é exposto de forma controlada à ameaça para criar resistência antes do ataque real.",
+        "gap": "A vacina não deixa o corpo pior em outras tarefas; na IA, mais resistência a ataques costuma ter um preço — o modelo pode ficar menos preciso ou passar a recusar pedidos inocentes. E, como na gripe, ataques novos e diferentes dos treinados continuam passando, então o trabalho nunca termina."
+      },
+      "advanced": {
+        "name": "Treino adversarial e red teaming",
+        "def": "O red teaming, manual ou automatizado, busca entradas que provocam falhas — jailbreaks, comportamentos nocivos (Ganguli et al. 2022) —, e os exemplos encontrados entram no treino (ajuste supervisionado ou RL com recusas) ou em classificadores. Em visão computacional, o treino adversarial clássico minimiza a perda no pior caso dentro de uma vizinhança da entrada (Madry et al. 2018). Benchmarks como o HarmBench padronizam a medição de ataques automatizados e de recusa robusta.",
+        "why": "Mesmo princípio de imunização por exposição controlada: apresentar amostras representativas da ameaça, sem o dano real, para que o sistema generalize a resposta a encontros futuros. Assim como a imunidade é específica aos antígenos apresentados, a robustez adquirida é específica à família de ataques vista no treino.",
+        "gap": "Na memória imunológica, a especificidade é a do antígeno e a resposta não prejudica outras funções; em redes neurais há um trade-off documentado entre robustez e acurácia (Tsipras et al. 2019) e, em LLMs, entre robustez e recusas excessivas. O escape de variantes é mais grave: o atacante é adaptativo e procura ativamente ataques fora da distribuição treinada, e a robustez pode se degradar com ajustes finos posteriores, ao contrário de células de memória que podem persistir por décadas."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Vaccination and immunological memory",
+      "aka": null,
+      "desc": "A vaccine, often given in the shoulder muscle, presents the body with a harmless version of an invader. The immune system reacts, and some of the cells that learned to recognize it are kept as memory: in a real encounter, the response is faster and stronger. But protection covers what was presented — viruses that change their surface, like flu, escape, which is why the vaccine has to be updated."
+    },
+    "ai": {
+      "simple": {
+        "name": "Training the AI with mock attacks (Adversarial training and red teaming)",
+        "def": "Teams deliberately try to trick the AI — so-called red teaming — looking for requests that make it fail or break safety rules. The cases they find are used to train the AI again, so it resists that kind of attack.",
+        "why": "In both cases, the system is exposed to the threat in a controlled way to build resistance before the real attack.",
+        "gap": "A vaccine doesn't make the body worse at other things; in AI, more resistance to attacks usually comes at a price — the model may become less accurate or start refusing innocent requests. And, as with flu, new attacks unlike the trained ones keep getting through, so the work is never done."
+      },
+      "advanced": {
+        "name": "Adversarial training and red teaming",
+        "def": "Red teaming, manual or automated, searches for inputs that trigger failures — jailbreaks, harmful behaviors (Ganguli et al. 2022) — and the examples found go into training (supervised fine-tuning or RL with refusals) or into classifiers. In computer vision, classic adversarial training minimizes worst-case loss within a neighborhood of the input (Madry et al. 2018). Benchmarks such as HarmBench standardize the measurement of automated attacks and robust refusal.",
+        "why": "Same principle of immunization through controlled exposure: present representative samples of the threat, without the real harm, so the system generalizes its response to future encounters. Just as immunity is specific to the antigens presented, acquired robustness is specific to the family of attacks seen in training.",
+        "gap": "In immunological memory, specificity is to the antigen and the response doesn't impair other functions; in neural networks there's a documented robustness-accuracy trade-off (Tsipras et al. 2019) and, in LLMs, a robustness versus over-refusal trade-off. Variant escape is worse: the attacker is adaptive and actively seeks attacks outside the trained distribution, and robustness can degrade with later fine-tuning, unlike memory cells that can persist for decades."
+      }
+    }
+  },
+  "related": [
+    "mimetismo-molecular",
+    "imunologico"
+  ]
+}

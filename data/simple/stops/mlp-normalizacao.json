@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "A MLP trabalha cada posição sozinha e guarda boa parte das associações aprendidas. A normalização mantém os números numa escala estável para as contas seguintes.",
+    "phenomenon": "Depois dos feixes, cada trilha passa sozinha por uma oficina. O sinal entra por um funil que ajusta o seu tamanho. Depois se espalha numa sala larga, onde muitas lâmpadas acendem ou ficam apagadas. Depois ele volta estreito para o corredor e deixa ali um acréscimo. As oficinas das trilhas vizinhas são iguais e não trocam nada entre si.",
+    "intuition": "A atenção trouxe informação de outras palavras. Agora cada posição trabalha sobre o que recebeu. Esse é o papel da MLP, uma pequena rede de duas camadas. Ela alarga o vetor, deixa passar só os padrões que reconhece e volta ao tamanho original. Pesquisas indicam que boa parte das associações aprendidas fica guardada nessas MLPs. Um exemplo é “a capital da França é Paris”. Antes de cada atenção e de cada MLP, a normalização leva o vetor a um tamanho padrão. Sem ela, os números poderiam crescer ou encolher demais ao longo de dezenas de andares.",
+    "everydayExample": "Imagine uma turma com cadernos de tamanhos diferentes. Primeiro, você iguala o tamanho de todos sem mudar o que está escrito: isso é a normalização. Depois, cada caderno passa por uma tabela de correspondências. Se aparece “capital da França”, a tabela acrescenta “Paris”. Cada caderno é tratado sozinho, sem consultar os outros, e isso é a MLP.",
+    "workedExample": {
+      "title": "Uma posição passando pela oficina",
+      "illustrative": true,
+      "steps": [
+        "Uma posição chega com o vetor [3; 4; 0; 0], de 4 números (valores ilustrativos). A RMSNorm divide tudo pela raiz da média dos quadrados: √((9 + 16 + 0 + 0) / 4) = 2,5. O vetor vira [1,2; 1,6; 0; 0].",
+        "Se o vetor chegasse dez vezes maior, [30; 40; 0; 0], o resultado seria o mesmo. Na RMSNorm, a normalização tira o tamanho e mantém a direção. A LayerNorm também subtrai a média antes.",
+        "A MLP multiplica o vetor normalizado por uma primeira matriz. O vetor se alarga para 16 números, quatro vezes mais. É a mesma proporção do Transformer original, que vai de 512 para 2.048.",
+        "A ativação ReLU zera os valores negativos. Suponha que só 3 dos 16 fiquem acesos. Cada um funciona como uma chave que reconheceu um padrão.",
+        "A segunda matriz soma os valores ligados às chaves acesas e devolve 4 números. Eles são somados ao caminho residual da mesma posição. Nenhuma informação de outras posições entrou aqui: isso é trabalho da atenção."
+      ]
+    },
+    "limit": "A oficina sugere gavetas, uma para cada fato. Na prática, as MLPs guardam muitas características sobrepostas nos mesmos neurônios. Recuperar um fato também depende da atenção, que leva a informação até a posição certa. A normalização não corrige aos poucos, como um termostato. É uma conta instantânea, refeita a cada token. Ela age nos números que passam, nunca nos pesos.",
+    "misconceptions": [
+      {
+        "myth": "A MLP mistura informação entre as palavras, como a atenção.",
+        "fact": "Ela trabalha em cada posição separadamente, com os mesmos pesos. Só a atenção leva informação de uma posição a outra."
+      },
+      {
+        "myth": "Cada fato fica guardado num neurônio, um por fato.",
+        "fact": "Os fatos ficam espalhados e sobrepostos. Editar um fato pode afetar outros, e recuperá-lo depende também da atenção."
+      },
+      {
+        "myth": "A normalização é um detalhe técnico sem efeito no resultado.",
+        "fact": "Ela mantém a escala dos vetores estável ao longo da pilha. Mudar a posição dela no bloco, antes ou depois da subcamada, muda a estabilidade do treino."
+      }
+    ],
+    "check": {
+      "question": "Duas frases diferentes terminam com a mesma palavra. Na MLP de um bloco intermediário, as duas posições finais passam pelos mesmos pesos. Por que a saída da MLP pode ser diferente nos dois casos?",
+      "answer": "Porque a entrada da MLP já não é só a palavra. A atenção dos blocos anteriores somou ao vetor informação do resto da frase. A MLP aplica a mesma função, mas a vetores diferentes."
+    },
+    "glossary": [
+      {
+        "term": "MLP (rede feed-forward)",
+        "def": "Pequena rede de duas camadas aplicada a cada posição separadamente. Ela alarga o vetor, aplica uma ativação e volta ao tamanho original."
+      },
+      {
+        "term": "Dimensão interna (d_ff)",
+        "def": "A largura da camada do meio da MLP. Em geral, é cerca de quatro vezes a largura do caminho residual."
+      },
+      {
+        "term": "LayerNorm",
+        "def": "Normalização que subtrai a média dos números de um vetor e divide pelo desvio-padrão. Depois aplica um ganho aprendido."
+      },
+      {
+        "term": "RMSNorm",
+        "def": "Versão mais simples da LayerNorm: só divide pela raiz da média dos quadrados, sem subtrair a média."
+      },
+      {
+        "term": "Mistura de especialistas (MoE)",
+        "def": "Arranjo em que a MLP vira várias MLPs menores, e um roteador manda cada token para poucas delas."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The MLP works on each position alone and stores much of what is learned as associations. Normalization keeps the numbers on a steady scale for the next calculations.",
+    "phenomenon": "After the beams, each track goes alone through a workshop. The signal enters a funnel that adjusts its size. Then it spreads into a wide room, where many lamps light up or stay dark. Then it narrows back into the corridor and leaves an addition there. The workshops of neighboring tracks are identical and exchange nothing.",
+    "intuition": "Attention brought in information from other words. Now each position works on what it received. That is the job of the MLP, a small network with two layers. It widens the vector, lets through only the patterns it recognizes and returns to the original size. Research suggests that much of what is learned as associations is stored in these MLPs. One example is “the capital of France is Paris”. Before every attention and every MLP, normalization brings the vector to a standard size. Without it, the numbers could grow or shrink too much across dozens of floors.",
+    "everydayExample": "Imagine a class with notebooks of different sizes. First, you make them all the same size without changing what is written: that is normalization. Then each notebook goes through a lookup table. If “capital of France” appears, the table adds “Paris”. Each notebook is handled alone, without consulting the others, and that is the MLP.",
+    "workedExample": {
+      "title": "One position going through the workshop",
+      "illustrative": true,
+      "steps": [
+        "A position arrives with the vector [3, 4, 0, 0], with 4 numbers (illustrative values). RMSNorm divides everything by the root of the mean of the squares: √((9 + 16 + 0 + 0) / 4) = 2.5. The vector becomes [1.2, 1.6, 0, 0].",
+        "If the vector had arrived ten times larger, [30, 40, 0, 0], the result would be the same. In RMSNorm, normalization removes the size and keeps the direction. LayerNorm also subtracts the mean first.",
+        "The MLP multiplies the normalized vector by a first matrix. The vector widens to 16 numbers, four times more. This is the same ratio as in the original Transformer, which goes from 512 to 2,048.",
+        "The ReLU activation zeroes the negative values. Suppose only 3 of the 16 stay lit. Each one works like a key that recognized a pattern.",
+        "The second matrix adds the values linked to the lit keys and returns 4 numbers. They are added to the residual stream of the same position. No information from other positions came in here: that is attention's job."
+      ]
+    },
+    "limit": "The workshop suggests drawers, one for each fact. In practice, MLPs store many overlapping features in the same neurons. Retrieving a fact also depends on attention, which carries the information to the right position. Normalization does not correct things slowly, like a thermostat. It is an instant calculation, redone at every token. It acts on the numbers passing through, never on the weights.",
+    "misconceptions": [
+      {
+        "myth": "The MLP mixes information between words, like attention.",
+        "fact": "It works on each position separately, with the same weights. Only attention carries information from one position to another."
+      },
+      {
+        "myth": "Each fact is stored in one neuron, one per fact.",
+        "fact": "Facts are spread out and overlapping. Editing one fact can affect others, and retrieving it also depends on attention."
+      },
+      {
+        "myth": "Normalization is a technical detail with no effect on the result.",
+        "fact": "It keeps the scale of the vectors steady along the stack. Moving it inside the block, before or after the sublayer, changes how stable training is."
+      }
+    ],
+    "check": {
+      "question": "Two different sentences end with the same word. In the MLP of a middle block, both final positions go through the same weights. Why can the MLP's output differ in the two cases?",
+      "answer": "Because the MLP's input is no longer just the word. Attention in earlier blocks added information from the rest of the sentence to the vector. The MLP applies the same function, but to different vectors."
+    },
+    "glossary": [
+      {
+        "term": "MLP (feed-forward network)",
+        "def": "A small two-layer network applied to each position separately. It widens the vector, applies an activation and returns to the original size."
+      },
+      {
+        "term": "Inner dimension (d_ff)",
+        "def": "The width of the MLP's middle layer, usually about four times the width of the residual stream."
+      },
+      {
+        "term": "LayerNorm",
+        "def": "Normalization that subtracts the mean of a vector's numbers and divides by the standard deviation. Then it applies a learned gain."
+      },
+      {
+        "term": "RMSNorm",
+        "def": "A simpler version of LayerNorm. It only divides by the root of the mean of the squares, with no mean subtraction."
+      },
+      {
+        "term": "Mixture of experts (MoE)",
+        "def": "A setup in which the MLP becomes several smaller MLPs. A router sends each token to a few of them."
+      }
+    ]
+  }
+}

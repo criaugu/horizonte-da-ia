@@ -1,0 +1,82 @@
+{
+  "id": "talamo",
+  "order": 7080,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.05,
+      "y": 0.93,
+      "z": 0
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/s41593-017-0020-1",
+      "side": "bio"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.18665",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Tálamo",
+      "aka": null,
+      "desc": "O tálamo, no centro do cérebro, é a estação por onde passam quase todos os sinais dos sentidos (o olfato é a exceção) antes de chegar ao córtex. Ele não é um simples repassador: filtra e regula o que passa, conforme o estado de alerta e a atenção, e conversa nos dois sentidos com o córtex — as conexões que voltam do córtex para o tálamo são até mais numerosas do que as que vão. Também ajuda a manter e a trocar o foco entre tarefas."
+    },
+    "ai": {
+      "simple": {
+        "name": "Decidir para onde mandar cada pedido (Roteamento)",
+        "def": "Num sistema de IA, um componente decide qual caminho cada pedido segue: uma IA mais simples e barata para perguntas fáceis, uma mais forte para as difíceis, ou um fluxo específico (atendimento, reembolso, suporte técnico).",
+        "why": "Nos dois casos há uma estação central que não resolve a tarefa sozinha, mas regula o que segue para onde — e isso muda o resultado final.",
+        "gap": "O tálamo conversa o tempo todo com o córtex e ajusta o que deixa passar conforme o que o córtex está fazendo; o roteador (o componente que escolhe o caminho) geralmente decide uma vez, no começo, olhando só o pedido. E escolher qual ferramenta usar no meio de uma tarefa é outra coisa: quem decide isso é a própria IA, não o roteador."
+      },
+      "advanced": {
+        "name": "Roteamento entre modelos e fluxos",
+        "def": "Classificação da entrada para despachá-la a um modelo ou fluxo especializado: roteamento por custo e qualidade entre modelos (RouteLLM, Ong et al. 2024, aprende com dados de preferência quando o modelo menor basta) ou o padrão de workflow de routing (Anthropic, 2024). Distingue-se da escolha de ferramenta (tool calling), feita pelo próprio modelo durante o loop do agente, e do roteador interno do MoE, que opera por token dentro da rede.",
+        "why": "O tálamo é um portão regulado: os núcleos relé transmitem a entrada sensorial com ganho modulado pelo núcleo reticular e por projeções corticais, e o tálamo de ordem superior regula a comunicação entre áreas corticais conforme a demanda da tarefa (Halassa e Kastner 2017). O roteador também controla qual processamento a entrada recebe, sem executar ele mesmo a tarefa principal.",
+        "gap": "O tálamo opera em laço fechado e contínuo com o córtex — a saída cortical reconfigura o portão momento a momento — e modula ganho, não só destino; o roteador típico é feedforward e de disparo único, decide antes do processamento e não recebe retorno do modelo escolhido. O paralelo mais próximo de gating contínuo por token é o roteador do MoE, que fica dentro da rede, não no sistema."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Thalamus",
+      "aka": null,
+      "desc": "The thalamus, at the center of the brain, is the station almost every sensory signal passes through (smell is the exception) before reaching the cortex. It's not a mere relay: it filters and regulates what gets through, according to alertness and attention, and talks both ways with the cortex — the connections running back from cortex to thalamus even outnumber those going up. It also helps hold and switch focus between tasks."
+    },
+    "ai": {
+      "simple": {
+        "name": "Deciding where to send each request (Routing)",
+        "def": "In an AI system, a component decides which path each request takes: a simpler, cheaper AI for easy questions, a stronger one for hard ones, or a specific flow (customer service, refunds, tech support).",
+        "why": "In both cases there's a central station that doesn't solve the task itself but regulates what goes where — and that changes the final result.",
+        "gap": "The thalamus talks constantly with the cortex and adjusts what it lets through according to what the cortex is doing; the router (the component that picks the path) usually decides once, at the start, looking only at the request. And choosing which tool to use in the middle of a task is something else: the AI itself decides that, not the router."
+      },
+      "advanced": {
+        "name": "Routing across models and flows",
+        "def": "Classifying the input to dispatch it to a specialized model or flow: cost/quality routing between models (RouteLLM, Ong et al. 2024, learns from preference data when the smaller model suffices) or the routing workflow pattern (Anthropic, 2024). It's distinct from tool selection (tool calling), done by the model itself during the agent loop, and from MoE's internal router, which operates per token inside the network.",
+        "why": "The thalamus is a regulated gate: relay nuclei pass sensory input with gain modulated by the reticular nucleus and cortical projections, and higher-order thalamus regulates communication between cortical areas according to task demands (Halassa and Kastner 2017). The router likewise controls what processing the input receives without performing the main task itself.",
+        "gap": "The thalamus works in a continuous closed loop with the cortex — cortical output reconfigures the gate moment to moment — and modulates gain, not just destination; a typical router is feedforward and one-shot, decides before processing and gets no feedback from the chosen model. The closest parallel to continuous per-token gating is MoE's router, which lives inside the network, not in the system."
+      }
+    }
+  },
+  "related": [
+    "ativacao-esparsa",
+    "cortex-motor",
+    "colonia-multiagente"
+  ]
+}

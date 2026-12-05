@@ -1,0 +1,26 @@
+{
+  "curadoria": {
+    "pt": {
+      "question": "Se você ligar só o filtro que tira os textos repetidos, o que muda no que o modelo completa?",
+      "options": ["Nada: repetir um texto não faz diferença", "Ele deixa de completar com a frase repetida", "Ele esquece todas as frases"],
+      "reveal": "Sem as cópias, “compre já o…” deixa de virar “sabão” e passa a ser completado por outra palavra do corpus; as outras respostas ficam iguais. Cada filtro muda só o que dependia dos textos que ele tirou."
+    },
+    "en": {
+      "question": "If you turn on only the filter that removes repeated texts, what changes in what the model completes?",
+      "options": ["Nothing: repeating a text makes no difference", "It stops completing with the repeated phrase", "It forgets every sentence"],
+      "reveal": "Without the copies, “buy now the…” no longer continues with “cheapest” and gets another word from the corpus instead; the other answers stay the same. Each filter only changes what depended on the texts it removed."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você tirar os textos repetidos, o que muda no modelo?",
+        "options": ["Nada muda", "Ele para de repetir a frase repetida", "Ele esquece tudo"],
+        "reveal": "Sem as cópias, “compre já o…” não vira mais “sabão”. As outras respostas ficam iguais. Cada filtro muda só o que dependia do texto tirado."
+      },
+      "en": {
+        "question": "If you remove the repeated texts, what changes in the model?",
+        "options": ["Nothing changes", "It stops repeating the repeated phrase", "It forgets everything"],
+        "reveal": "Without the copies, “buy now the…” gets a different ending. The other answers stay the same. Each filter only changes what depended on the removed text."
+      }
+    }
+  }
+}

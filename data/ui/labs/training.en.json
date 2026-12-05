@@ -1,0 +1,165 @@
+{
+  "hzLabLossTitle": "Try it: bet the chips",
+  "hzBadgeLossBet": "the calculation is real (cross-entropy); the sentences and the candidate words are made-up examples",
+  "hzLossIntro": "Before you see the next word, spread 100 chips across the candidates. Then reveal it: the loss measures how many chips you had put on the word that actually came.",
+  "hzLossStep1": "1. The sentence",
+  "hzLossBlank": "___",
+  "hzLossHidden": "hidden word",
+  "hzLossRound": "Sentence {{n}} of {{total}}",
+  "hzLossStep2": "2. Your chips",
+  "hzLossChipsHint": "When you move one word, the others adjust so the total stays 100. Every word keeps at least 1 chip.",
+  "hzLossChipsValue": "{{n}} chips",
+  "hzLossChipsOne": "1 chip",
+  "hzLossSum": "Total: {{n}} chips",
+  "hzLossEven": "Split evenly",
+  "hzLossReveal": "Reveal the next word",
+  "hzLossNext": "Another sentence",
+  "hzLossCame": "the word that came",
+  "hzLossStep3": "3. The loss",
+  "hzLossBeforeReveal": "The loss appears when you reveal the word.",
+  "hzLossChipsNow": "Your chips: {{list}}.",
+  "hzLossResult": "The word that came was “{{w}}”. You had {{c}} chips on it, or {{p}} of the 100: loss = −ln({{p}}) ≈ {{l}}, {{band}}.",
+  "hzLossMeterLabel": "Loss meter: {{l}} on a scale from 0 to {{max}}",
+  "hzLossBands": [
+    "small",
+    "medium",
+    "large",
+    "huge"
+  ],
+  "hzLossChanged": "changed",
+  "hzLossCompare": "To compare (bets on this sentence)",
+  "hzLossCompareItem": "{{c}} chips on “{{w}}” → loss {{l}}",
+  "hzLossCompareNew": "(the latest)",
+  "hzLossAfterHint": "The word is out: move the chips and watch the loss change right away. Every new bet goes into the list to compare.",
+  "hzLossOnlyRight": "Only the chips on the word that came count. Since the total is always 100, every chip on another word is one chip fewer on the right one.",
+  "hzLossNote": "Why at least 1 chip? With 0 chips on the word that came, the loss would be −ln(0), which is infinite. A real model never gives exactly 0% either: softmax always leaves a little chance for each of the tens of thousands of options in the vocabulary. With 1 chip, the loss already reaches about 4.61.",
+  "hzDemoLossBet": {
+    "illustrative": true,
+    "total": 100,
+    "min": 1,
+    "bands": [
+      0.5,
+      1.5,
+      3
+    ],
+    "rounds": [
+      {
+        "context": "Today the sky is",
+        "words": [
+          "blue",
+          "cloudy",
+          "clear",
+          "grey",
+          "purple"
+        ],
+        "answer": 1
+      },
+      {
+        "context": "The cat climbed onto the",
+        "words": [
+          "roof",
+          "wall",
+          "sofa",
+          "car"
+        ],
+        "answer": 0
+      },
+      {
+        "context": "I like",
+        "words": [
+          "coffee",
+          "rain",
+          "reading",
+          "music"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "hzLabWdTitle": "Try it: walk down the mountain",
+  "hzBadgeWdToy": "really works, in miniature: the loss, the gradient and the steps are really calculated; the three examples are made up",
+  "hzWdIntro": "A minimal model with a single weight: output = weight × input. The loss measures, on average, how far the outputs miss on the three examples below. Drawn for every value of the weight, it is shaped like a valley. Training means walking down to the bottom.",
+  "hzWdStep1": "1. The examples and the weight",
+  "hzWdTableCaption": "The three examples with the current weight, {{w}}",
+  "hzWdColX": "input",
+  "hzWdColY": "right answer",
+  "hzWdColOut": "output (weight × input)",
+  "hzWdColErr": "error (output − right)",
+  "hzWdWeightLabel": "Move the weight yourself:",
+  "hzWdWeightValue": "weight {{w}}",
+  "hzWdStep2": "2. The size of the step",
+  "hzWdRateLegend": "Learning rate (the size of each step)",
+  "hzWdRateBtn": "{{label}} ({{r}})",
+  "hzWdStepOne": "Take one step",
+  "hzWdStepFive": "Take 5 steps",
+  "hzWdReset": "Start over",
+  "hzWdStep3": "3. The path on the curve",
+  "hzWdSvgLabel": "Curve of the loss for every value of the weight, with the current point and the steps taken. The same numbers are written just below.",
+  "hzWdAxisW": "weight",
+  "hzWdAxisL": "loss",
+  "hzWdNow": "Weight {{w}} · loss {{l}}",
+  "hzWdChanged": "changed",
+  "hzWdRule": "The gradient points to where the loss goes up. The step goes the opposite way: new weight = weight − rate × gradient.",
+  "hzWdGradNeg": "Gradient: {{g}}. Negative: if the weight grew a little, the loss would go down. The size of the number says how much the loss would change.",
+  "hzWdGradPos": "Gradient: {{g}}. Positive: if the weight grew a little, the loss would go up. The size of the number says how much the loss would change.",
+  "hzWdGradZero": "Gradient: {{g}}, almost zero. The weight is at the bottom of the valley: moving the weight a little barely changes the loss.",
+  "hzWdNext": "Next step at rate {{r}}: −{{r}} × ({{g}}) = {{d}}. The weight would go from {{w}} to {{w2}}.",
+  "hzWdStateStart": "No step yet. Pick a rate and take a step.",
+  "hzWdStateSlow": "Still going down, without passing the bottom. With steps this size, getting there takes a while.",
+  "hzWdStateDescending": "Going down, without passing the bottom: each step takes the weight closer to it.",
+  "hzWdStateArrived": "Close to the bottom of the valley: the loss barely goes down any more.",
+  "hzWdStateOscillate": "The step went past the bottom and landed on the other side of the valley: the weight swings back and forth.",
+  "hzWdStateDiverge": "Each step lands farther from the bottom: the loss shoots up. Training diverges.",
+  "hzWdOffChart": "The weight has left the drawing ({{w}}).",
+  "hzWdStopped": "Stopped here: the numbers grew too large. Start over or pick another rate.",
+  "hzWdMaxSteps": "Reached the limit of {{n}} steps. Start over to try another rate.",
+  "hzWdStepped": "Step {{n}}, rate {{r}}: weight {{w}}, loss {{l}}. {{state}}",
+  "hzWdMoved": "You set the weight to {{w}}: loss {{l}}. {{grad}}",
+  "hzWdRatePicked": "Rate {{r}} picked. {{next}}",
+  "hzWdResetDone": "Back to the start: weight {{w}}, loss {{l}}.",
+  "hzWdBottom": "The bottom of the valley is at weight {{w}}, with loss {{l}}. It is not zero: no weight makes all three outputs exactly right.",
+  "hzWdHistLabel": "The steps taken",
+  "hzWdHistStart": "Start: weight {{w}} · loss {{l}}",
+  "hzWdHistItem": "Step {{n}}: weight {{w}} · loss {{l}}",
+  "hzWdHistMore": "({{n}} more steps before these)",
+  "hzWdNote": "A real model has billions of weights, and the valley becomes a surface with billions of dimensions. Backpropagation works out the arrow of each weight, the gradient, without changing any of them; the optimizer decides the step. Common optimizers, such as Adam, give each weight its own step.",
+  "hzDemoDescent": {
+    "illustrative": true,
+    "points": [
+      {
+        "x": 1,
+        "y": 1.6
+      },
+      {
+        "x": 2,
+        "y": 2.9
+      },
+      {
+        "x": 3,
+        "y": 4.6
+      }
+    ],
+    "start": 0.2,
+    "min": -1,
+    "max": 4,
+    "maxSteps": 40,
+    "rates": [
+      {
+        "r": 0.02,
+        "label": "small"
+      },
+      {
+        "r": 0.15,
+        "label": "good"
+      },
+      {
+        "r": 0.4,
+        "label": "large"
+      },
+      {
+        "r": 0.5,
+        "label": "too large"
+      }
+    ]
+  }
+}

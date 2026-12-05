@@ -1,0 +1,88 @@
+{
+  "id": "imunologico",
+  "order": 4060,
+  "layer": "pos-treino",
+  "scale": "sistema",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": 0,
+      "y": 0.775,
+      "z": 0.3
+    }
+  },
+  "bodySystem": "imune",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/j.jaci.2009.09.017",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.02155",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.08073",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2308.01263",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Imunidade adaptativa (aprender o que é próprio e o que é estranho)",
+      "aka": "Sistema imunológico",
+      "desc": "No timo, um órgão pequeno atrás do osso do peito, as células de defesa chamadas linfócitos T passam por uma \"escola\": as que reagem forte demais ao próprio corpo são eliminadas, e as que toleram o próprio e reconhecem o estranho seguem adiante. Ao longo da vida, o sistema aprende com cada infecção. Quando a calibragem falha para mais, ele ataca o que é inofensivo (alergia) ou o próprio corpo (doença autoimune); quando falha para menos, deixa o invasor passar."
+    },
+    "ai": {
+      "simple": {
+        "name": "Treino de segurança: aprender o que recusar (alinhamento)",
+        "def": "Depois de aprender a conversar, a IA passa por um treino para separar pedidos perigosos, que ela deve recusar, dos pedidos normais, que ela deve atender bem. Pessoas, ou outra IA seguindo uma lista de princípios por escrito, comparam respostas e indicam quais são melhores, e a IA é ajustada para preferir essas respostas.",
+        "why": "Nos dois casos, a defesa não vem pronta: ela é aprendida a partir de exemplos, e o difícil é a calibragem. Um sistema bom reage ao que é realmente perigoso e deixa passar o resto. Quando a IA recusa um pedido inofensivo, como \"como matar um processo travado no computador\", ela erra como uma alergia: reage a algo sem perigo só porque parece ameaçador.",
+        "gap": "O sistema imunológico continua aprendendo a vida toda, a cada nova infecção, e \"próprio\" e \"estranho\" são definidos pelas moléculas. A IA é treinada uma vez e depois fica fixa, e o que é \"perigoso\" é uma decisão das pessoas que a treinam, que pode mudar de uma empresa ou cultura para outra."
+      },
+      "advanced": {
+        "name": "Alinhamento de segurança (RLHF, RLAIF e recusas)",
+        "def": "Pós-treino que ensina o modelo a recusar pedidos nocivos e atender os legítimos. No RLHF (Ouyang et al., 2022), um modelo de recompensa treinado em preferências humanas só atribui nota e fica congelado; o PPO ajusta a política para maximizar essa nota, com penalidade KL em relação ao modelo SFT para não se afastar demais dele. Variantes: DPO otimiza a política direto nas preferências, sem RM explícito; RLAIF e Constitutional AI (Bai et al., 2022) usam um modelo guiado por princípios escritos para gerar as preferências.",
+        "why": "Os dois resolvem um problema de discriminação com custo assimétrico de erro: tolerar o próprio (pedidos benignos) e reagir ao estranho (pedidos nocivos), aprendendo o limite a partir de exemplos. Os dois têm os mesmos dois modos de falha: falso negativo (infecção que escapa; jailbreak) e falso positivo (alergia ou autoimunidade; recusa excessiva, medida por testes como o XSTest, Röttger et al., 2023, em que modelos recusam pedidos seguros só por conterem palavras como \"matar\").",
+        "gap": "A tolerância imune é construída em boa parte por eliminação de clones autorreativos (seleção negativa no timo) e continua se adaptando por toda a vida, com memória específica por patógeno. O alinhamento não elimina capacidades: reajusta a distribuição de saída, e o conhecimento nocivo continua nos pesos, o que explica por que jailbreaks e um pequeno fine-tuning podem desfazê-lo. E \"próprio × estranho\" é molecular, enquanto \"aceitável × nocivo\" é uma escolha normativa, contestável e dependente da política de quem treina."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Adaptive immunity (learning what is self and what is foreign)",
+      "aka": "Immune system",
+      "desc": "In the thymus, a small organ behind the breastbone, the defense cells called T lymphocytes go through a \"school\": those that react too strongly to the body itself are eliminated, and those that tolerate self and recognize the foreign move on. Throughout life, the system learns from each infection. When calibration errs on the high side, it attacks what is harmless (allergy) or the body itself (autoimmune disease); when it errs on the low side, it lets the invader through."
+    },
+    "ai": {
+      "simple": {
+        "name": "Safety training: learning what to refuse (alignment)",
+        "def": "After learning to converse, the AI goes through training to tell dangerous requests, which it should refuse, from normal ones, which it should answer well. People, or another AI following a written list of principles, compare answers and indicate which are better, and the AI is adjusted to prefer those answers.",
+        "why": "In both cases, the defense doesn't come ready-made: it is learned from examples, and the hard part is calibration. A good system reacts to what is truly dangerous and lets the rest through. When the AI refuses a harmless request, such as \"how to kill a frozen process on my computer\", it errs like an allergy: it reacts to something safe just because it looks threatening.",
+        "gap": "The immune system keeps learning throughout life, with each new infection, and \"self\" and \"foreign\" are defined by molecules. The AI is trained once and then stays fixed, and what counts as \"dangerous\" is a decision by the people who train it, which can change from one company or culture to another."
+      },
+      "advanced": {
+        "name": "Safety alignment (RLHF, RLAIF and refusals)",
+        "def": "Post-training that teaches the model to refuse harmful requests and serve legitimate ones. In RLHF (Ouyang et al., 2022), a reward model trained on human preferences only assigns scores and stays frozen; PPO adjusts the policy to maximize that score, with a KL penalty relative to the SFT model so it doesn't drift too far from it. Variants: DPO optimizes the policy directly on preferences, without an explicit RM; RLAIF and Constitutional AI (Bai et al., 2022) use a model guided by written principles to generate the preferences.",
+        "why": "Both solve a discrimination problem with asymmetric error costs: tolerate self (benign requests) and react to the foreign (harmful requests), learning the boundary from examples. Both have the same two failure modes: false negatives (an infection that escapes; a jailbreak) and false positives (allergy or autoimmunity; over-refusal, measured by tests such as XSTest, Röttger et al., 2023, where models refuse safe requests just because they contain words like \"kill\").",
+        "gap": "Immune tolerance is built largely by eliminating self-reactive clones (negative selection in the thymus) and keeps adapting throughout life, with pathogen-specific memory. Alignment does not eliminate capabilities: it reshapes the output distribution, and harmful knowledge remains in the weights, which explains why jailbreaks and a small fine-tune can undo it. And \"self vs. foreign\" is molecular, whereas \"acceptable vs. harmful\" is a normative choice, contestable and dependent on the trainer's policy."
+      }
+    }
+  },
+  "related": [
+    "mimetismo-molecular",
+    "aprendizagem-imitacao",
+    "estriado-ventral",
+    "dopamina",
+    "vacinacao"
+  ]
+}

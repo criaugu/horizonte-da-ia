@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "O trabalho do treino cresce com o número de pesos vezes o número de tokens. Mais pesos, dados e contas baixam a perda de um jeito previsível. Mas cada ganho custa mais, e essa regra medida não garante habilidades novas.",
+    "phenomenon": "Na saída da forja, o mesmo ciclo se repete numa parede de fornalhas. Todas trabalham ao mesmo tempo. Um contador de contas sobe sem parar. Ao lado, a linha da perda desce rápido no começo. Depois desce cada vez mais devagar, sem nunca tocar o chão.",
+    "intuition": "Cada token passa por todos os pesos, na ida e na volta: cerca de seis contas por peso. Com bilhões de pesos e trilhões de tokens, milhares de chips trabalham juntos por meses. Quando modelo, dados e contas crescem, a perda cai numa curva previsível. Mas a curva fica plana, e cada queda nova custa mais. Essa regra medida se chama lei de escala, e fala da perda, não de habilidades.",
+    "everydayExample": "Pense em completar um álbum de figurinhas. Os primeiros pacotes enchem páginas inteiras, porque quase tudo é novo. Com o álbum mais cheio, você compra muitos pacotes para cada figurinha nova. Dá para prever quantos pacotes faltam, mas não qual figurinha vai sair. No treino, mais contas também baixam a perda cada vez mais devagar.",
+    "workedExample": {
+      "title": "A conta de um treino de verdade: Llama 3 405B",
+      "illustrative": false,
+      "steps": [
+        "O maior Llama 3 tem 405 bilhões de pesos. Ele treinou com 15,6 trilhões de tokens (Grattafiori et al., 2024).",
+        "Cada token custa cerca de 6 contas por peso (Kaplan et al., 2020). Então são cerca de 2,4 trilhões de contas por token.",
+        "Vezes 15,6 trilhões de tokens, dá cerca de 3,8 × 10²⁵ contas. É o mesmo número que o artigo informa. Até 16 mil chips trabalharam juntos.",
+        "O Chinchilla usou cerca de 20 tokens para cada peso. O Llama 3 405B usou cerca de 38. A proporção certa muda com os dados e com o tipo de modelo.",
+        "Os modelos Llama 3 menores treinaram por bem mais tempo do que o ponto ótimo. Gasta-se mais no treino para ter um modelo menor. Depois, ele sai mais barato de usar."
+      ]
+    },
+    "limit": "O álbum segue uma regra que ninguém escolheu; as leis de escala vêm de treinos feitos por pessoas. Elas mudam com os dados e o tipo de modelo, e dois estudos famosos discordaram. A curva prevê a perda média, não as tarefas que o modelo fará bem. Ela só vale na faixa que foi medida. E o gasto não acaba no treino: cada resposta também gasta energia.",
+    "misconceptions": [
+      {
+        "myth": "As leis de escala são uma lei da natureza: basta aumentar o modelo para ele ficar mais capaz.",
+        "fact": "Elas são regras medidas em treinos de verdade. Mostram como cai a perda média. Não garantem habilidades novas e podem mudar com outros dados."
+      },
+      {
+        "myth": "Para melhorar, o que importa é aumentar o número de parâmetros.",
+        "fact": "Com as mesmas contas, pesos e tokens devem crescer na mesma proporção. O Chinchilla era quatro vezes menor que o Gopher. Treinou com quatro vezes mais dados e foi melhor."
+      },
+      {
+        "myth": "Dobrar a computação reduz a perda pela metade.",
+        "fact": "Cada dobra tira só um pedaço pequeno da perda. E uma parte da perda nunca cai, por maior que seja o treino."
+      }
+    ],
+    "check": {
+      "question": "Uma equipe tem um orçamento fixo de computação e pode treinar um modelo grande com poucos tokens ou um modelo menor com mais tokens. Segundo Hoffmann et al. (2022), qual tende a ter perda menor? E isso garante que ele fará melhor uma tarefa específica?",
+      "answer": "Tende a ter perda menor a divisão em que pesos e tokens crescem juntos. Na época, isso queria dizer um modelo menor com mais tokens, como o Chinchilla. Mas a lei de escala prevê a perda média. O desempenho numa tarefa precisa ser medido."
+    },
+    "glossary": [
+      {
+        "term": "Leis de escala",
+        "def": "Curvas medidas que mostram como a perda cai quando o modelo, os dados e as contas crescem."
+      },
+      {
+        "term": "Computação (FLOPs)",
+        "def": "Total de contas com números decimais feitas no treino. Mede o tamanho do esforço."
+      },
+      {
+        "term": "Lei de potência",
+        "def": "Regra em que multiplicar uma coisa multiplica a outra por um valor fixo. A curva vai ficando plana."
+      },
+      {
+        "term": "Retornos decrescentes",
+        "def": "Cada aumento igual no esforço traz um ganho menor que o anterior."
+      },
+      {
+        "term": "Chinchilla",
+        "def": "Modelo de 2022 que mostrou isto: com as mesmas contas, modelo e dados devem crescer juntos."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The work of training grows with the number of weights times the number of tokens. More weights, data and calculations lower the loss in a predictable way. But each gain costs more, and this measured rule does not promise new abilities.",
+    "phenomenon": "At the forge's exit, the same cycle repeats across a wall of furnaces. They all work at the same time. A counter of calculations keeps going up. Next to it, the loss line falls fast at first. Then it falls more and more slowly, never touching the floor.",
+    "intuition": "Each token goes through all the weights, forward and back: about six calculations per weight. With billions of weights and trillions of tokens, thousands of chips work together for months. When model, data and calculations grow, the loss falls along a predictable curve. But the curve flattens, and each new drop costs more. This measured rule is called a scaling law, and it is about the loss, not abilities.",
+    "everydayExample": "Think of filling a sticker album. The first packs fill whole pages, because almost everything is new. As the album fills up, you buy many packs for each new sticker. You can predict how many packs are left, but not which sticker will come out. In training, more calculations also lower the loss more and more slowly.",
+    "workedExample": {
+      "title": "The arithmetic of a real training run: Llama 3 405B",
+      "illustrative": false,
+      "steps": [
+        "The largest Llama 3 has 405 billion weights. It trained on 15.6 trillion tokens (Grattafiori et al., 2024).",
+        "Each token costs about 6 calculations per weight (Kaplan et al., 2020). So that is about 2.4 trillion calculations per token.",
+        "Times 15.6 trillion tokens, that is about 3.8 × 10²⁵ calculations. It is the same figure the paper reports. Up to 16 thousand chips worked together.",
+        "Chinchilla used about 20 tokens for each weight. Llama 3 405B used about 38. The right ratio changes with the data and the kind of model.",
+        "The smaller Llama 3 models trained much longer than the optimal point. More is spent on training to get a smaller model. Later, it is cheaper to use."
+      ]
+    },
+    "limit": "The album follows a rule nobody chose; scaling laws come from training runs people carried out. They change with the data and the kind of model, and two famous studies disagreed. The curve predicts the average loss, not the tasks the model will do well. It only holds in the range that was measured. And the cost does not end with training: every answer also uses energy.",
+    "misconceptions": [
+      {
+        "myth": "Scaling laws are a law of nature: just make the model bigger and it becomes more capable.",
+        "fact": "They are rules measured in real training runs. They show how the average loss falls. They do not promise new abilities and may change with other data."
+      },
+      {
+        "myth": "To improve, what matters is increasing the number of parameters.",
+        "fact": "With the same calculations, weights and tokens should grow in the same proportion. Chinchilla was four times smaller than Gopher. It trained on four times more data and did better."
+      },
+      {
+        "myth": "Doubling compute halves the loss.",
+        "fact": "Each doubling removes only a small piece of the loss. And one part of the loss never falls, however big the training run."
+      }
+    ],
+    "check": {
+      "question": "A team has a fixed compute budget and can train a large model on few tokens or a smaller model on more tokens. According to Hoffmann et al. (2022), which tends to have the lower loss? And does that guarantee it will do better at a specific task?",
+      "answer": "The split in which weights and tokens grow together tends to have the lower loss. At the time, that meant a smaller model on more tokens, like Chinchilla. But the scaling law predicts the average loss. Performance at a task has to be measured."
+    },
+    "glossary": [
+      {
+        "term": "Scaling laws",
+        "def": "Measured curves that show how the loss falls as the model, the data and the calculations grow."
+      },
+      {
+        "term": "Compute (FLOPs)",
+        "def": "The total number of calculations with decimal numbers done in training. It measures the size of the effort."
+      },
+      {
+        "term": "Power law",
+        "def": "A rule in which multiplying one thing multiplies the other by a fixed amount. The curve gets flatter."
+      },
+      {
+        "term": "Diminishing returns",
+        "def": "Each equal increase in effort brings a smaller gain than the one before."
+      },
+      {
+        "term": "Chinchilla",
+        "def": "A 2022 model that showed this: with the same calculations, model and data should grow together."
+      }
+    ]
+  }
+}

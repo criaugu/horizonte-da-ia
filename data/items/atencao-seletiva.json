@@ -1,0 +1,89 @@
+{
+  "id": "atencao-seletiva",
+  "order": 2090,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.1,
+      "y": 0.955,
+      "z": 0.3
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1121/1.1907229",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1146/annurev.ne.18.030195.001205",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2008.02217",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Atenção seletiva",
+      "aka": "Efeito coquetel",
+      "desc": "Numa festa barulhenta, você consegue acompanhar a conversa de uma pessoa e deixar as outras em segundo plano; e, se alguém do outro lado da sala diz o seu nome, você percebe na hora. O cérebro não processa tudo por igual: os estímulos competem entre si, e o que é relevante para o seu objetivo do momento ganha força enquanto o resto é atenuado. Regiões da frente e do alto do cérebro enviam esse favorecimento para as áreas dos sentidos."
+    },
+    "ai": {
+      "simple": {
+        "name": "Como a IA decide em que prestar atenção (Mecanismo de atenção)",
+        "def": "Para entender cada palavra, a IA consulta todas as outras palavras do texto e dá a cada uma uma nota de relevância: em \"o menino chutou a bola porque ela estava parada\", para entender \"ela\", a palavra \"bola\" recebe nota alta. Depois, junta as informações das palavras mais relevantes, na proporção das notas. Essa consulta é refeita para cada palavra, a cada novo texto.",
+        "why": "Nos dois casos há muito mais informação disponível do que é útil, e o sistema escolhe na hora o que amplificar e o que atenuar, conforme o que está procurando naquele momento.",
+        "gap": "A atenção humana tem capacidade bem limitada: acompanhamos poucas coisas de cada vez. A IA pode dar notas a milhares de palavras ao mesmo tempo, sem cansar. Por outro lado, ela não tem um objetivo próprio guiando o foco: o que orienta a busca vem do próprio texto e do que ela aprendeu no treino."
+      },
+      "advanced": {
+        "name": "Atenção por produto escalar (Q, K, V)",
+        "def": "Cada token gera, por projeções aprendidas, uma consulta q, uma chave k e um valor v. O peso da atenção do token i para o token j é softmax(q_i · k_j / √d) sobre todos os j permitidos, e a saída é a soma dos valores v_j ponderada por esses pesos. É uma busca por conteúdo: tokens cuja chave combina com a consulta recebem mais peso, e a matriz de pesos é recalculada para cada entrada.",
+        "why": "Na teoria da competição enviesada (Desimone e Duncan, 1995), estímulos competem por representação, e sinais de cima para baixo, vindos do córtex pré-frontal e parietal, enviesam a competição em favor do que é relevante para a tarefa; o efeito coquetel (Cherry, 1953) é o exemplo cotidiano. Na atenção do Transformer, a consulta faz o papel desse viés e o softmax implementa a competição: aumentar o peso de um token reduz o dos outros. Ramsauer et al. (2020) mostraram que essa operação equivale à atualização de uma rede de Hopfield moderna, ou seja, a uma recuperação associativa por conteúdo.",
+        "gap": "A atenção biológica é um recurso de capacidade limitada, guiado por objetivos e sustentado no tempo, que modula o ganho neural; a atenção do Transformer não tem gargalo de capacidade (todas as posições são consideradas, com custo que cresce com o quadrado do comprimento), não tem objetivo próprio e é inteiramente determinada pelas projeções aprendidas e pelo contexto. O mecanismo veio da tradução automática e só tomou o nome emprestado da psicologia; não foi construído para modelar a atenção biológica."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Selective attention",
+      "aka": "Cocktail party effect",
+      "desc": "At a noisy party, you can follow one person's conversation and push the others into the background; and if someone across the room says your name, you notice immediately. The brain does not process everything equally: stimuli compete with one another, and whatever is relevant to your current goal gains strength while the rest is toned down. Regions at the front and top of the brain send this bias to the sensory areas."
+    },
+    "ai": {
+      "simple": {
+        "name": "How the AI decides what to pay attention to (Attention mechanism)",
+        "def": "To understand each word, the AI consults every other word in the text and gives each one a relevance score: in \"the trophy didn't fit in the suitcase because it was too big\", to understand \"it\", the word \"trophy\" gets a high score. It then combines information from the most relevant words, in proportion to their scores. This lookup is redone for every word, for every new text.",
+        "why": "In both cases there is far more information available than is useful, and the system chooses on the spot what to amplify and what to tone down, depending on what it is looking for at that moment.",
+        "gap": "Human attention has very limited capacity: we follow only a few things at a time. The AI can score thousands of words at once, without tiring. On the other hand, it has no goal of its own guiding its focus: what steers the search comes from the text itself and from what it learned in training."
+      },
+      "advanced": {
+        "name": "Scaled dot-product attention (Q, K, V)",
+        "def": "Each token produces, through learned projections, a query q, a key k and a value v. The attention weight from token i to token j is softmax(q_i · k_j / √d) over all allowed j, and the output is the sum of the values v_j weighted by those weights. It is a content-based lookup: tokens whose key matches the query get more weight, and the weight matrix is recomputed for every input.",
+        "why": "In biased competition theory (Desimone and Duncan, 1995), stimuli compete for representation, and top-down signals from prefrontal and parietal cortex bias the competition in favor of what is relevant to the task; the cocktail party effect (Cherry, 1953) is the everyday example. In Transformer attention, the query plays the role of that bias and the softmax implements the competition: raising one token's weight lowers the others'. Ramsauer et al. (2020) showed that this operation is equivalent to the update of a modern Hopfield network, that is, to content-addressable associative retrieval.",
+        "gap": "Biological attention is a limited-capacity resource, goal-driven and sustained over time, that modulates neural gain; Transformer attention has no capacity bottleneck (all positions are considered, at a cost that grows with the square of the length), has no goal of its own and is entirely determined by the learned projections and the context. The mechanism came from machine translation and only borrowed its name from psychology; it was not built to model biological attention."
+      }
+    }
+  },
+  "related": [
+    "vias-visuais",
+    "compreensao-incremental",
+    "celulas-de-grade",
+    "coluna",
+    "posicao-serial",
+    "normalizacao-divisiva"
+  ]
+}

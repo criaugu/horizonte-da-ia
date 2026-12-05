@@ -1,0 +1,120 @@
+{
+  "pt": {
+    "takeaway": "Cada token vira um vetor, uma lista de números aprendida no treino. Tokens usados de modo parecido acabam com vetores próximos.",
+    "phenomenon": "Os pedaços numerados saem do portal e se espalham por um campo escuro. Cada um ocupa um ponto, e pontos de sentido parecido formam constelações. Ao tocar um ponto, linhas finas o ligam aos vizinhos mais próximos.",
+    "intuition": "O modelo guarda para cada token um vetor, uma lista de centenas ou milhares de números. Esses números são as coordenadas do token num espaço. Eles começam aleatórios; o treino os ajusta, e tokens em contextos parecidos, como “café” e “chá”, terminam perto.",
+    "everydayExample": "Você vê “colhi jabuticaba no pé” e “fiz geleia de jabuticaba”. Ela aparece onde aparecem “pitanga” e “goiaba”, e você a põe no grupo das frutas. Os embeddings são aprendidos assim: pelo uso vizinho, não por definição.",
+    "workedExample": {
+      "title": "Vizinhos num espaço de três números",
+      "illustrative": true,
+      "steps": [
+        "Imagine vetores com só 3 números. Café = (0,9; 0,1; 0,3), chá = (0,8; 0,2; 0,3) e bicicleta = (0,1; 0,9; 0,7). Valores ilustrativos; modelos reais usam centenas ou milhares de números.",
+        "Para medir semelhança, usa-se o cosseno do ângulo entre dois vetores. Perto de 1, a direção é a mesma; perto de 0, não há relação.",
+        "Café e chá: o produto 0,9×0,8 + 0,1×0,2 + 0,3×0,3 dá 0,83. Dividido pelos comprimentos (0,954 × 0,877), o cosseno fica em cerca de 0,99.",
+        "Café e bicicleta: o produto 0,09 + 0,09 + 0,21 dá 0,39. Dividido pelos comprimentos (0,954 × 1,145), o cosseno fica em cerca de 0,36.",
+        "Resultado: café fica bem mais perto de chá (0,99) do que de bicicleta (0,36). Num modelo real, 100 mil tokens com 4 mil números cada somam 400 milhões de números ajustados.",
+        "A linha de “manga” é a mesma para a fruta e para a parte da camisa. Separar os sentidos é trabalho das camadas seguintes, que olham o contexto."
+      ]
+    },
+    "limit": "O espaço real tem centenas ou milhares de dimensões, e qualquer imagem em 3D distorce as distâncias. Perto indica uso parecido, não significado igual, e herda os vieses do texto. O vetor de entrada é igual em qualquer frase: “manga” fruta e “manga” da camisa não se distinguem.",
+    "misconceptions": [
+      {
+        "myth": "Especialistas definiram à mão os números de cada vetor.",
+        "fact": "Eles começam aleatórios. O treino os ajusta a partir de como os tokens aparecem nos textos."
+      },
+      {
+        "myth": "O embedding de uma palavra já resolve o sentido dela na frase.",
+        "fact": "O vetor de entrada é o mesmo em qualquer frase. As camadas seguintes combinam cada token com os vizinhos e constroem o sentido no contexto."
+      },
+      {
+        "myth": "Como são só números, os embeddings são neutros.",
+        "fact": "Eles refletem e podem ampliar vieses do texto, como ligar profissões a um gênero (Jurafsky e Martin, 2026)."
+      }
+    ],
+    "check": {
+      "question": "“Café” e “chá” ficam perto no mapa, e ninguém escreveu essa regra. De onde vem a proximidade?",
+      "answer": "Do treino. Os vetores começam aleatórios e são ajustados para ajudar a prever texto. Como “café” e “chá” aparecem em contextos parecidos, como “xícara de…”, recebem ajustes parecidos e ficam perto."
+    },
+    "glossary": [
+      {
+        "term": "Vetor",
+        "def": "Lista ordenada de números. Pode ser vista como um ponto ou uma direção num espaço."
+      },
+      {
+        "term": "Embedding",
+        "def": "Vetor aprendido que representa um token. É a linha do token na matriz de embeddings."
+      },
+      {
+        "term": "Dimensão",
+        "def": "Cada posição do vetor. Modelos de linguagem usam centenas ou milhares."
+      },
+      {
+        "term": "Similaridade por cosseno",
+        "def": "Mede o quanto dois vetores apontam para o mesmo lado: 1 é mesma direção, 0 é sem relação."
+      },
+      {
+        "term": "Hipótese distribucional",
+        "def": "Ideia de que palavras usadas em contextos parecidos tendem a ter significados parecidos."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Each token becomes a vector, a list of numbers learned in training. Tokens used in similar ways end up with nearby vectors.",
+    "phenomenon": "The numbered pieces leave the gate and spread across a dark field. Each one takes a point, and points with similar meaning form constellations. When you touch a point, thin lines link it to its closest neighbours.",
+    "intuition": "For each token, the model keeps a vector, a list of hundreds or thousands of numbers. Those numbers are the token's coordinates in a space. They start random; training adjusts them, and tokens in similar contexts, like “coffee” and “tea”, end up close.",
+    "everydayExample": "You read “I picked a kumquat off the tree” and “she made kumquat jam”. It shows up where “apricot” and “plum” do, so you put it with the fruits. Embeddings are learned this way: by neighbouring use, not by definition.",
+    "workedExample": {
+      "title": "Neighbours in a space of three numbers",
+      "illustrative": true,
+      "steps": [
+        "Imagine vectors with only 3 numbers. Coffee = (0.9, 0.1, 0.3), tea = (0.8, 0.2, 0.3) and bicycle = (0.1, 0.9, 0.7). Illustrative values; real models use hundreds or thousands of numbers.",
+        "To measure similarity, we use the cosine of the angle between two vectors. Near 1, the direction is the same; near 0, there is no relation.",
+        "Coffee and tea: the product 0.9×0.8 + 0.1×0.2 + 0.3×0.3 gives 0.83. Divided by the lengths (0.954 × 0.877), the cosine is about 0.99.",
+        "Coffee and bicycle: the product 0.09 + 0.09 + 0.21 gives 0.39. Divided by the lengths (0.954 × 1.145), the cosine is about 0.36.",
+        "Result: coffee sits much closer to tea (0.99) than to bicycle (0.36). In a real model, 100 thousand tokens with 4 thousand numbers each make 400 million adjusted numbers.",
+        "The row for “bank” is the same for the river bank and the money bank. Telling the meanings apart is the job of the next layers, which look at the context."
+      ]
+    },
+    "limit": "The real space has hundreds or thousands of dimensions, and any 3D picture distorts distances. Close signals similar use, not equal meaning, and it inherits the biases of the text. The input vector is the same in every sentence: both senses of “bank” share it.",
+    "misconceptions": [
+      {
+        "myth": "Experts set the numbers of each vector by hand.",
+        "fact": "They start random. Training adjusts them based on how tokens appear in texts."
+      },
+      {
+        "myth": "A word's embedding already settles its meaning in the sentence.",
+        "fact": "The input vector is the same in every sentence. The next layers combine each token with its neighbours and build the meaning in context."
+      },
+      {
+        "myth": "Since they are only numbers, embeddings are neutral.",
+        "fact": "They reflect and can amplify biases from the text, like linking jobs to a gender (Jurafsky and Martin, 2026)."
+      }
+    ],
+    "check": {
+      "question": "“Coffee” and “tea” sit close on the map, and nobody wrote that rule. Where does the closeness come from?",
+      "answer": "From training. Vectors start random and are adjusted to help predict text. Because “coffee” and “tea” appear in similar contexts, they get similar adjustments and end up close."
+    },
+    "glossary": [
+      {
+        "term": "Vector",
+        "def": "An ordered list of numbers. It can be seen as a point or a direction in a space."
+      },
+      {
+        "term": "Embedding",
+        "def": "A learned vector that represents a token. It is the token's row in the embedding matrix."
+      },
+      {
+        "term": "Dimension",
+        "def": "Each position in the vector. Language models use hundreds or thousands."
+      },
+      {
+        "term": "Cosine similarity",
+        "def": "Measures how much two vectors point the same way: 1 is the same direction, 0 is no relation."
+      },
+      {
+        "term": "Distributional hypothesis",
+        "def": "The idea that words used in similar contexts tend to have similar meanings."
+      }
+    ]
+  }
+}

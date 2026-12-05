@@ -1,0 +1,86 @@
+{
+  "id": "retina-cnn",
+  "order": 2170,
+  "layer": "arquitetura",
+  "scale": "orgao",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.16,
+      "y": 0.925,
+      "z": 0.5
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "solid",
+  "role": "peripheral",
+  "historical": true,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1113/jphysiol.1962.sp006837",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1007/BF00344251",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1162/neco.1989.1.4.541",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.11929",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Retina e córtex visual",
+      "aka": null,
+      "desc": "O olho e o cérebro processam uma imagem em etapas. Na retina e no córtex visual primário (V1), na parte de trás da cabeça, cada célula responde só a um pedacinho do campo de visão: algumas a pontos de luz, outras a bordas com uma inclinação específica. Etapas seguintes juntam essas bordas em formas e, mais adiante, reconhecem objetos inteiros."
+    },
+    "ai": {
+      "simple": {
+        "name": "A rede que olha a imagem em pedaços (Rede neural convolucional)",
+        "def": "É um tipo de IA feito para entender imagens. Ela passa pequenos filtros por cima de cada trecho da imagem, procurando o mesmo padrão (uma borda, uma mancha de cor) em todos os lugares, e vai juntando esses detalhes em formas cada vez mais complexas, como um rosto ou um carro.",
+        "why": "Não é coincidência: essa IA foi criada com inspiração no funcionamento do córtex visual. Nos dois casos, primeiro se detectam detalhes pequenos e locais, depois eles são juntados em formas maiores, e a resposta tolera pequenos deslocamentos do objeto.",
+        "gap": "No cérebro a informação também desce das etapas mais altas para as mais baixas: o que você espera ver muda o que você vê. A rede clássica só processa de baixo para cima, numa única passada. Além disso, hoje muitas IAs de imagem usam outro desenho, o Transformer (o mesmo desenho dos assistentes de texto, baseado em atenção), que corta a imagem em quadradinhos."
+      },
+      "advanced": {
+        "name": "Rede neural convolucional (CNN)",
+        "def": "Arquitetura que aplica filtros de pesos compartilhados sobre campos receptivos locais (convolução), intercalados com operações de agregação (pooling) que dão tolerância a deslocamentos, empilhados de modo que o campo receptivo efetivo e a abstração crescem com a profundidade. Em visão, os Vision Transformers (Dosovitskiy et al., 2021), que tratam a imagem como sequência de patches, hoje dividem espaço com as CNNs, inclusive como codificadores visuais de modelos multimodais.",
+        "why": "Inspiração histórica direta: Hubel e Wiesel (1962) descreveram células simples (seletivas a bordas orientadas numa posição) e células complexas (mesma seletividade, com tolerância à posição). O Neocognitron (Fukushima, 1980) traduziu isso em camadas S, de filtragem, equivalentes à convolução, e camadas C, de agregação, equivalentes ao pooling; LeCun et al. (1989) treinaram uma arquitetura desse tipo com retropropagação, origem da CNN moderna.",
+        "gap": "O córtex visual tem conexões de retroalimentação, de cima para baixo e laterais, tão numerosas quanto as ascendentes, usadas para atenção, expectativa e preenchimento de contornos; a CNN clássica é puramente ascendente, numa única passada. O compartilhamento literal de pesos também não existe na biologia (cada neurônio tem seu próprio campo receptivo), e a retina tem resolução muito maior no centro (fóvea) do que na periferia, ao contrário da grade uniforme da convolução."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Retina and visual cortex",
+      "aka": null,
+      "desc": "The eye and the brain process an image in stages. In the retina and the primary visual cortex (V1), at the back of the head, each cell responds to only a small patch of the visual field: some to spots of light, others to edges with a specific tilt. Later stages combine these edges into shapes and, further on, recognize whole objects."
+    },
+    "ai": {
+      "simple": {
+        "name": "The network that looks at an image in pieces (Convolutional neural network)",
+        "def": "It is a kind of AI built to understand images. It slides small filters over each patch of the image, looking for the same pattern (an edge, a patch of color) everywhere, and gradually combines these details into more and more complex shapes, such as a face or a car.",
+        "why": "This is no coincidence: this AI was created with inspiration from how the visual cortex works. In both cases, small local details are detected first, then combined into larger shapes, and the response tolerates small shifts of the object.",
+        "gap": "In the brain, information also flows down from higher stages to lower ones: what you expect to see changes what you see. The classic network only processes from the bottom up, in a single pass. Also, many image AIs today use another design, the Transformer (the same design as text assistants, built on attention), which cuts the image into small squares."
+      },
+      "advanced": {
+        "name": "Convolutional neural network (CNN)",
+        "def": "An architecture that applies shared-weight filters over local receptive fields (convolution), interleaved with aggregation operations (pooling) that provide tolerance to shifts, stacked so that the effective receptive field and abstraction grow with depth. In vision, Vision Transformers (Dosovitskiy et al., 2021), which treat the image as a sequence of patches, now share the field with CNNs, including as the visual encoders of multimodal models.",
+        "why": "Direct historical inspiration: Hubel and Wiesel (1962) described simple cells (selective for oriented edges at one position) and complex cells (same selectivity, with tolerance to position). The Neocognitron (Fukushima, 1980) translated this into S layers, for filtering, equivalent to convolution, and C layers, for aggregation, equivalent to pooling; LeCun et al. (1989) trained an architecture of this kind with backpropagation, the origin of the modern CNN.",
+        "gap": "The visual cortex has feedback connections, top-down and lateral, as numerous as the feedforward ones, used for attention, expectation and contour completion; the classic CNN is purely feedforward, in a single pass. Literal weight sharing also does not exist in biology (each neuron has its own receptive field), and the retina has much higher resolution at the center (fovea) than in the periphery, unlike the uniform grid of convolution."
+      }
+    }
+  },
+  "related": [
+    "vias-visuais",
+    "multimodalidade",
+    "coclea-audio"
+  ]
+}

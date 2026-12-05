@@ -1,0 +1,86 @@
+{
+  "id": "epigenetica",
+  "order": 4020,
+  "layer": "pos-treino",
+  "scale": "molecular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "core",
+    "pos": {
+      "x": 0.15,
+      "y": 0.52,
+      "z": 0.25
+    }
+  },
+  "bodySystem": "celular",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1073/pnas.0500398102",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.cell.2014.02.045",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2106.09685",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1902.00751",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Epigenética",
+      "aka": null,
+      "desc": "São marcas químicas presas ao DNA e às proteínas em que ele se enrola, que ligam, desligam ou regulam genes sem mudar a sequência do DNA. Gêmeos idênticos nascem com marcas muito parecidas, mas elas vão se diferenciando com a idade e com o modo de vida, um dos motivos pelos quais gêmeos podem ficar diferentes. Muitas marcas são estáveis e passam para as células-filhas, mas podem ser revertidas. Se elas passam de pais para filhos em humanos ainda é debatido."
+    },
+    "ai": {
+      "simple": {
+        "name": "Um ajuste leve por cima de um modelo pronto (LoRA e adaptadores)",
+        "def": "Em vez de mexer em todos os bilhões de números de uma IA já treinada para ensinar a ela uma tarefa ou um estilo novo, guarda-se um pequeno conjunto de ajustes extras por cima. O modelo original fica intacto, e o ajuste pode ser ligado, desligado ou trocado por outro, como pôr e tirar uma lente.",
+        "why": "Nos dois casos a base (o DNA; os números originais da IA) não muda: uma camada fina de marcas por cima muda o comportamento, dura enquanto estiver lá e pode ser removida.",
+        "gap": "As marcas epigenéticas agem gene a gene, ligando e desligando partes da receita, e mudam com o ambiente e a idade; o ajuste da IA é um pequeno conjunto de números que altera um pouco o modelo inteiro, criado de propósito num treino curto, e não muda mais sozinho depois disso."
+      },
+      "advanced": {
+        "name": "Ajuste fino eficiente em parâmetros (LoRA, adapters)",
+        "def": "Técnicas que congelam os pesos pré-treinados e treinam poucos parâmetros extras. Na LoRA (Hu et al., 2021), a atualização de uma matriz de pesos é restrita a um produto de baixo posto, W + BA, com B e A estreitos; os adapters (Houlsby et al., 2019) inserem pequenos módulos entre as camadas. O resultado é um arquivo muito menor que o modelo, que pode ser fundido aos pesos, desligado ou trocado por outro sobre a mesma base.",
+        "why": "O paralelo é funcional: a epigenética regula a expressão de um genoma fixo por meio de marcas persistentes, transmitidas às células-filhas e reversíveis (metilação do DNA, modificação de histonas); a LoRA modula o comportamento de pesos-base fixos com uma camada leve, persistente e removível. Fraga et al. (2005) mostraram que gêmeos monozigóticos acumulam diferenças epigenéticas com a idade: mesma base, perfis divergentes, como várias LoRAs sobre o mesmo modelo.",
+        "gap": "A marca epigenética é local e combinatória (sítio a sítio no genoma, específica de cada tipo celular) e responde continuamente ao ambiente; a LoRA é uma perturbação densa de baixo posto que afeta todas as entradas que passam pela matriz e é estática após o treino. A herança transgeracional, bem documentada em plantas e em alguns animais, é controversa em humanos (Heard e Martienssen, 2014), e não há equivalente a ela nos adaptadores."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Epigenetics",
+      "aka": null,
+      "desc": "These are chemical marks attached to DNA and to the proteins it wraps around, which switch genes on, off or up and down without changing the DNA sequence. Identical twins are born with very similar marks, but these drift apart with age and lifestyle, one of the reasons twins can become different. Many marks are stable and pass on to daughter cells, but they can be reversed. Whether they pass from parents to children in humans is still debated."
+    },
+    "ai": {
+      "simple": {
+        "name": "A light adjustment on top of a finished model (LoRA and adapters)",
+        "def": "Instead of changing all of the billions of numbers in an already trained AI to teach it a new task or style, a small set of extra adjustments is stored on top. The original model stays intact, and the adjustment can be switched on, off or swapped for another, like putting on and taking off a lens.",
+        "why": "In both cases the base (the DNA; the AI's original numbers) does not change: a thin layer of marks on top changes the behavior, lasts while it is there and can be removed.",
+        "gap": "Epigenetic marks act gene by gene, switching parts of the recipe on and off, and change with environment and age; the AI's adjustment is a small set of numbers that slightly alters the whole model, created on purpose in a short training run, and does not change on its own afterward."
+      },
+      "advanced": {
+        "name": "Parameter-efficient fine-tuning (LoRA, adapters)",
+        "def": "Techniques that freeze the pre-trained weights and train a few extra parameters. In LoRA (Hu et al., 2021), the update to a weight matrix is restricted to a low-rank product, W + BA, with narrow B and A; adapters (Houlsby et al., 2019) insert small modules between layers. The result is a file much smaller than the model, which can be merged into the weights, switched off or swapped for another on the same base.",
+        "why": "The parallel is functional: epigenetics regulates the expression of a fixed genome through marks that are persistent, passed on to daughter cells and reversible (DNA methylation, histone modification); LoRA modulates the behavior of fixed base weights with a light, persistent, removable layer. Fraga et al. (2005) showed that monozygotic twins accumulate epigenetic differences with age: same base, diverging profiles, like several LoRAs on the same model.",
+        "gap": "An epigenetic mark is local and combinatorial (site by site in the genome, specific to each cell type) and responds continuously to the environment; LoRA is a dense low-rank perturbation that affects every input passing through the matrix and is static after training. Transgenerational inheritance, well documented in plants and some animals, is controversial in humans (Heard and Martienssen, 2014), and adapters have no equivalent of it."
+      }
+    }
+  },
+  "related": [
+    "dna",
+    "sinapse-forca",
+    "hipertrofia"
+  ]
+}

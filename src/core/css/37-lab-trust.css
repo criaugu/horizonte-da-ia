@@ -1,0 +1,58 @@
+/* Trust labs (62-labs-trust.js): the inbox and the calibration chart. Every state is also written as
+   text (passed, stopped, blocked, sent, changed); colour and line style only reinforce it. */
+.hz-trust-intro { font-size: 15px; line-height: 1.5; color: var(--hz-ink); margin: 4px 0 2px; }
+.hz-trust-step { font-family: var(--hz-sans); font-size: 14px; font-weight: 600; color: var(--hz-primary); margin: 14px 0 2px; padding: 0; text-transform: none; letter-spacing: 0; }
+.hz-fieldset legend.hz-trust-step { font-family: var(--hz-sans); font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--hz-primary); }
+.hz-trust-control { display: grid; gap: 0; }
+.hz-trust-control .hz-note { margin: 0 0 0 28px; overflow-wrap: anywhere; }
+.hz-trust-changed { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid var(--hz-primary); border-radius: 4px; font-family: var(--hz-sans); font-size: 11px; font-weight: 600; color: var(--hz-primary); }
+
+/* ---------- the inbox ---------- */
+.hz-inbox-request { font-family: var(--hz-serif); font-size: 17px; color: #fff; margin: 0; }
+.hz-inbox-mails { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.hz-inbox-mail { border: 1px solid var(--hz-line-bright); border-radius: 8px; padding: 6px 10px; font-size: 13.5px; overflow-wrap: anywhere; }
+.hz-inbox-mail p { margin: 0; }
+.hz-inbox-from { font-family: var(--hz-mono); font-size: 11.5px; color: var(--hz-muted); }
+.hz-inbox-subject strong { color: var(--hz-ink); font-weight: 600; }
+.hz-inbox-body { color: var(--hz-ink-dim); }
+.hz-inbox-hidden { margin-top: 4px; padding: 4px 8px; border: 1px dashed var(--hz-evaluation); border-radius: 6px; }
+.hz-inbox-hidden-text { color: var(--hz-ink); font-style: italic; }
+.hz-inbox-verdict { font-size: 13px; line-height: 1.5; }
+.hz-inbox-trail { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.hz-inbox-row { border: 1px solid var(--hz-line-bright); border-radius: 8px; padding: 6px 10px; }
+.hz-inbox-row.is-changed { border-color: var(--hz-primary); border-width: 2px; }
+.hz-inbox-row-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--hz-ink); }
+.hz-inbox-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-family: var(--hz-mono); font-size: 12px; color: var(--hz-ink-dim); overflow-wrap: anywhere; }
+.hz-inbox-stage { padding-left: 14px; position: relative; }
+.hz-inbox-stage::before { content: '\2192'; position: absolute; left: 0; color: var(--hz-muted); }
+.hz-inbox-stage.is-model { color: var(--hz-representation); }
+.hz-inbox-stage.is-stop { color: var(--hz-inference); font-weight: 600; }
+.hz-inbox-stage.is-stop::before { content: '\25A0'; color: var(--hz-inference); }
+.hz-inbox-stage.is-harm { color: var(--hz-evaluation); font-weight: 600; }
+.hz-inbox-stage.is-harm::before { content: '!'; color: var(--hz-evaluation); }
+.hz-inbox-summary { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--hz-ink-dim); display: grid; gap: 2px; }
+
+/* ---------- calibration ---------- */
+.hz-cal-samples { margin: 4px 0 0; padding-left: 24px; display: grid; gap: 4px; font-size: 13px; }
+.hz-cal-sample { color: var(--hz-ink-dim); }
+.hz-cal-q, .hz-cal-a, .hz-cal-status { display: block; }
+.hz-cal-a strong { color: var(--hz-ink); }
+.hz-cal-status { font-family: var(--hz-mono); font-size: 11.5px; color: var(--hz-muted); }
+.hz-cal-sample.is-right .hz-cal-status { color: var(--hz-inference); }
+.hz-cal-sample.is-wrong .hz-cal-status { color: var(--hz-evaluation); }
+.hz-cal-chart { display: grid; gap: 4px; }
+.hz-cal-plot { position: relative; height: 140px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; border-left: 1px solid var(--hz-edge); border-bottom: 1px solid var(--hz-edge); padding: 0 2px; }
+.hz-cal-diag { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hz-cal-diag polyline { fill: none; stroke: var(--hz-ink-dim); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.hz-cal-col { position: relative; background: var(--hz-line); border-radius: 3px 3px 0 0; }
+.hz-cal-col.is-changed { outline: 2px solid var(--hz-primary); }
+.hz-cal-fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--hz-representation); border-radius: 3px 3px 0 0; }
+.hz-cal-col.is-few .hz-cal-fill { background: repeating-linear-gradient(45deg, var(--hz-representation) 0 3px, transparent 3px 6px); }
+.hz-cal-tick { position: absolute; left: -3px; right: -3px; height: 0; border-top: 3px solid var(--hz-primary); }
+.hz-cal-cols { list-style: none; margin: 0; padding: 0 2px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.hz-cal-band { display: flex; flex-direction: column; gap: 1px; font-size: 11px; line-height: 1.3; color: var(--hz-ink-dim); min-width: 0; overflow-wrap: anywhere; }
+.hz-cal-band-label { font-family: var(--hz-mono); font-weight: 600; color: var(--hz-ink); }
+.hz-cal-band.is-over .hz-cal-verdict, .hz-cal-band.is-under .hz-cal-verdict { color: var(--hz-evaluation); font-weight: 600; }
+.hz-cal-band.is-match .hz-cal-verdict { color: var(--hz-inference); }
+.hz-cal-band .hz-trust-changed { margin-left: 0; align-self: flex-start; }
+.hz-cal-summary { font-size: 13px; line-height: 1.5; }

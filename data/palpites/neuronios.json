@@ -1,0 +1,98 @@
+{
+  "pesos": {
+    "pt": {
+      "question": "Se você girar só o peso 3, de -0,5 até 0,5, o que acontece com a saída?",
+      "options": ["Nada: um peso só não faz diferença", "A saída sai do zero e cresce", "As entradas mudam junto"],
+      "reveal": "As entradas ficam iguais, mas a soma passa de negativa a positiva, e a saída sai do zero. Mudou só um número: é nos pesos que o resultado se decide."
+    },
+    "en": {
+      "question": "If you turn only weight 3, from -0.5 up to 0.5, what happens to the output?",
+      "options": ["Nothing: one weight makes no difference", "The output leaves zero and grows", "The inputs change too"],
+      "reveal": "The inputs stay the same, but the sum goes from negative to positive, and the output leaves zero. Only one number changed: the weights are where the result is decided."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você girar só o peso 3 para cima, o que acontece?",
+        "options": ["Nada muda", "A saída sai do zero", "As entradas mudam"],
+        "reveal": "As entradas ficam iguais. A soma fica positiva, e a saída sai do zero. Um peso só já muda o resultado."
+      },
+      "en": {
+        "question": "If you turn only weight 3 up, what happens?",
+        "options": ["Nothing changes", "The output leaves zero", "The inputs change"],
+        "reveal": "The inputs stay the same. The sum turns positive, and the output leaves zero. One weight alone changes the result."
+      }
+    }
+  },
+  "neuronio": {
+    "pt": {
+      "question": "Se você baixar o viés, o que acontece com a conta da unidade?",
+      "options": ["Muda só o produto da última entrada", "A soma toda desce, com os mesmos produtos", "Os pesos mudam junto"],
+      "reveal": "Os produtos de cada entrada pelo seu peso ficam iguais; o viés se soma ao total, e a soma desce. Com a soma negativa e o corte seco (ReLU), a saída fica em zero."
+    },
+    "en": {
+      "question": "If you lower the bias, what happens to the unit’s sum?",
+      "options": ["Only the last input’s product changes", "The whole sum drops, same products", "The weights change too"],
+      "reveal": "The products of each input times its weight stay the same; the bias is added to the total, and the sum drops. With a negative sum and the hard cut (ReLU), the output stays at zero."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você baixar o viés, o que muda na conta?",
+        "options": ["Muda só uma entrada", "A soma toda desce", "Os pesos mudam"],
+        "reveal": "As multiplicações ficam iguais. O viés entra na soma, e a soma desce. Se a soma fica negativa, a ReLU deixa a saída em zero."
+      },
+      "en": {
+        "question": "If you lower the bias, what changes in the sum?",
+        "options": ["Only one input changes", "The whole sum drops", "The weights change"],
+        "reveal": "The multiplications stay the same. The bias goes into the sum, and the sum drops. If the sum turns negative, ReLU keeps the output at zero."
+      }
+    }
+  },
+  "ativacao": {
+    "pt": {
+      "question": "Com a soma negativa, se você trocar o corte seco (ReLU) pela curva suave (GELU), o que sai?",
+      "options": ["Zero, do mesmo jeito", "Um valor pequeno, perto de zero", "A soma negativa inteira"],
+      "reveal": "A soma continua a mesma: o corte seco devolve zero, e a curva suave deixa sair um valor negativo pequeno, perto de zero. Com a soma positiva, as duas deixam passar um número parecido com a soma."
+    },
+    "en": {
+      "question": "With a negative sum, if you swap the hard cut (ReLU) for the smooth curve (GELU), what comes out?",
+      "options": ["Zero, just the same", "A small value, close to zero", "The whole negative sum"],
+      "reveal": "The sum stays the same: the hard cut gives zero, and the smooth curve lets out a small negative value, close to zero. With a positive sum, both let through a number close to the sum."
+    },
+    "simple": {
+      "pt": {
+        "question": "Com a soma negativa, o que a curva suave (GELU) deixa sair?",
+        "options": ["Zero", "Um valor pequeno, perto de zero", "A soma inteira"],
+        "reveal": "A ReLU troca o negativo por zero. A GELU deixa sair um valor pequeno, perto de zero. Com a soma positiva, as duas deixam o número passar."
+      },
+      "en": {
+        "question": "With a negative sum, what does the smooth curve (GELU) let out?",
+        "options": ["Zero", "A small value, near zero", "The whole sum"],
+        "reveal": "ReLU turns the negative into zero. GELU lets out a small value, near zero. With a positive sum, both let the number through."
+      }
+    }
+  },
+  "normalizacao": {
+    "pt": {
+      "question": "Se você multiplicar o vetor que entra no funil por 100, o que sai do outro lado?",
+      "options": ["Um vetor 100 vezes maior", "O mesmo vetor de antes", "Um vetor menor que o de antes"],
+      "reveal": "A entrada fica cem vezes maior, mas as saídas da LayerNorm e da RMSNorm não mudam: a média e o desvio crescem junto com a entrada, e a divisão dá o mesmo resultado."
+    },
+    "en": {
+      "question": "If you multiply the vector going into the funnel by 100, what comes out the other side?",
+      "options": ["A vector 100 times bigger", "The same vector as before", "A smaller vector than before"],
+      "reveal": "The input becomes a hundred times bigger, but the LayerNorm and RMSNorm outputs do not change: the mean and the spread grow along with the input, and the division gives the same result."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se o vetor que entra ficar 100 vezes maior, o que sai?",
+        "options": ["Sai 100 vezes maior", "Sai igual ao de antes", "Sai menor"],
+        "reveal": "A entrada cresce muito, mas a saída fica igual. A conta divide tudo por um número que cresce junto."
+      },
+      "en": {
+        "question": "If the incoming vector becomes 100 times bigger, what comes out?",
+        "options": ["It comes out 100 times bigger", "It comes out the same", "It comes out smaller"],
+        "reveal": "The input grows a lot, but the output stays the same. The sum divides everything by a number that grows along with it."
+      }
+    }
+  }
+}

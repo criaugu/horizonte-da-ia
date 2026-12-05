@@ -1,0 +1,82 @@
+{
+  "id": "ativacao-esparsa",
+  "order": 2150,
+  "layer": "arquitetura",
+  "scale": "tecidual",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0,
+      "y": 0.96,
+      "z": -0.25
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/S0960-9822(03)00135-0",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1701.06538",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2401.04088",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Ativação esparsa do córtex",
+      "aka": null,
+      "desc": "O cérebro tem cerca de 86 bilhões de neurônios, mas a cada instante só uma pequena fração do córtex está disparando com força. Não é preguiça: cada disparo custa energia, e o cérebro já consome cerca de 20% da energia do corpo. Estimativas desse custo indicam que menos de 1% dos neurônios do córtex consegue estar muito ativo ao mesmo tempo, e a informação é codificada por poucos neurônios ativos de cada vez."
+    },
+    "ai": {
+      "simple": {
+        "name": "Só uma parte da IA trabalha em cada pedaço de texto (Mistura de especialistas, MoE)",
+        "def": "Algumas IAs grandes são divididas em muitos blocos internos chamados \"especialistas\". Para cada pedaço de texto (uma palavra ou parte dela), um seletor interno escolhe poucos blocos — por exemplo, 2 de 8 — e só eles fazem a conta. Assim a IA pode ter muitos números internos (o que ela aprendeu no treino), mas usar só uma fração deles a cada passo.",
+        "why": "Nos dois casos, o sistema tem muito mais capacidade do que usa a cada instante, e ativar só uma parte é o que torna o custo (energia no cérebro, computação na IA) suportável.",
+        "gap": "Apesar do nome, os \"especialistas\" não são especialistas em assuntos: estudos mostram que o seletor não manda biologia para um e matemática para outro; ele agrupa por padrões de escrita difíceis de interpretar. E a escolha é refeita a cada pedaço de texto e em cada etapa de processamento (cada camada), enquanto no córtex as regiões têm funções relativamente estáveis."
+      },
+      "advanced": {
+        "name": "Mixture-of-Experts (MoE) esparso",
+        "def": "Substitui o MLP de cada bloco por N experts e um roteador (gating) que, para cada token e em cada camada, seleciona os top-k — por exemplo, 2 de 8 no Mixtral; arquiteturas recentes usam dezenas a centenas de experts menores, às vezes com experts compartilhados. O total de parâmetros cresce sem crescer o custo por token: o Mixtral 8x7B tem cerca de 47 bilhões de parâmetros e usa cerca de 13 bilhões por token. Exige perdas auxiliares de balanceamento de carga para evitar o colapso do roteamento.",
+        "why": "Lennie (2003) estimou, a partir do custo energético de um potencial de ação, que menos de 1% dos neurônios corticais pode estar substancialmente ativo ao mesmo tempo, o que obriga códigos esparsos e alocação flexível de recursos. O MoE resolve o mesmo problema de orçamento — capacidade total grande, computação ativa pequena — com ativação condicional: só uma fração dos parâmetros participa de cada token (Shazeer et al. 2017).",
+        "gap": "A esparsidade cortical é de neurônios individuais e emerge de inibição e de limiares, sem roteador central; no MoE, ela é em blocos grandes e decidida explicitamente por um roteador aprendido, a cada token e camada. Os experts não mostram especialização temática clara — no Mixtral, a atribuição é parecida entre domínios e segue mais a sintaxe —, ao contrário da organização funcional do córtex. E todos os parâmetros precisam ficar carregados na memória: o MoE economiza computação, não memória, enquanto no cérebro boa parte do custo energético está na própria atividade de sinalização."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Sparse cortical activation",
+      "aka": null,
+      "desc": "The brain has about 86 billion neurons, but at any moment only a small fraction of the cortex is firing strongly. It isn't laziness: every spike costs energy, and the brain already uses about 20% of the body's energy. Estimates of that cost suggest fewer than 1% of cortical neurons can be highly active at the same time, and information is encoded by a few active neurons at a time."
+    },
+    "ai": {
+      "simple": {
+        "name": "Only part of the AI works on each piece of text (Mixture of experts, MoE)",
+        "def": "Some large AIs are split into many internal blocks called \"experts\". For each piece of text (a word or part of one), an internal selector picks a few blocks — say, 2 out of 8 — and only they do the computation. That way the AI can hold a lot of internal numbers (what it learned in training) but use only a fraction of them at each step.",
+        "why": "In both cases, the system has far more capacity than it uses at any moment, and activating only part of it is what keeps the cost (energy in the brain, computation in the AI) affordable.",
+        "gap": "Despite the name, the \"experts\" aren't experts in subjects: studies show the selector doesn't send biology to one and math to another; it groups by writing patterns that are hard to interpret. And the choice is redone for every piece of text and at every processing stage (every layer), while in the cortex regions have relatively stable functions."
+      },
+      "advanced": {
+        "name": "Sparse Mixture-of-Experts (MoE)",
+        "def": "Replaces each block's MLP with N experts and a router (gating) that, for each token and at each layer, selects the top-k — e.g. 2 of 8 in Mixtral; recent architectures use tens to hundreds of smaller experts, sometimes with shared experts. Total parameter count grows without growing per-token cost: Mixtral 8x7B has about 47 billion parameters and uses about 13 billion per token. It requires auxiliary load-balancing losses to prevent routing collapse.",
+        "why": "Lennie (2003) estimated, from the energy cost of an action potential, that fewer than 1% of cortical neurons can be substantially active at once, which forces sparse codes and flexible resource allocation. MoE solves the same budget problem — large total capacity, small active computation — through conditional activation: only a fraction of the parameters takes part in each token (Shazeer et al. 2017).",
+        "gap": "Cortical sparsity is at the level of individual neurons and emerges from inhibition and thresholds, with no central router; in MoE it's in large blocks and explicitly decided by a learned router, per token and per layer. Experts show no clear topical specialization — in Mixtral, assignment is similar across domains and follows syntax more — unlike the cortex's functional organization. And all parameters must stay loaded in memory: MoE saves compute, not memory, whereas in the brain much of the energy cost lies in signaling activity itself."
+      }
+    }
+  },
+  "related": [
+    "talamo",
+    "colonia-multiagente",
+    "memoria-semantica"
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "id": "vila",
+  "kind": "hub",
+  "order": 0,
+  "sound": "overlook",
+  "layout": "side",
+  "theme": {
+    "sky": "#0e1a3a",
+    "skyLow": "#f2b766",
+    "floor": "#c9a66b",
+    "floorAlt": "#6b4a2a",
+    "wall": "#1f5e33",
+    "wallLine": "#2f7a45",
+    "accent": "#f5e1a4"
+  },
+  "worlds": [
+    {
+      "id": "dados",
+      "order": 1,
+      "pt": {
+        "name": "O vale dos dados"
+      },
+      "en": {
+        "name": "The data valley"
+      }
+    },
+    {
+      "id": "tokens",
+      "order": 2,
+      "pt": {
+        "name": "O mundo dos tokens"
+      },
+      "en": {
+        "name": "The world of tokens"
+      }
+    },
+    {
+      "id": "significados",
+      "order": 3,
+      "pt": {
+        "name": "O campo dos significados"
+      },
+      "en": {
+        "name": "The field of meanings"
+      }
+    },
+    {
+      "id": "atencao",
+      "order": 4,
+      "pt": {
+        "name": "A torre da atenção"
+      },
+      "en": {
+        "name": "The attention tower"
+      }
+    },
+    {
+      "id": "neuronios",
+      "order": 5,
+      "pt": {
+        "name": "A oficina dos neurônios"
+      },
+      "en": {
+        "name": "The neuron workshop"
+      }
+    },
+    {
+      "id": "treino",
+      "order": 6,
+      "pt": {
+        "name": "A forja do treino"
+      },
+      "en": {
+        "name": "The training forge"
+      }
+    },
+    {
+      "id": "pos-treino",
+      "order": 7,
+      "pt": {
+        "name": "A escola do pós-treino"
+      },
+      "en": {
+        "name": "The post-training school"
+      }
+    },
+    {
+      "id": "uso",
+      "order": 8,
+      "pt": {
+        "name": "A cidade do uso"
+      },
+      "en": {
+        "name": "The city of use"
+      }
+    },
+    {
+      "id": "confianca",
+      "order": 9,
+      "pt": {
+        "name": "A muralha da confiança"
+      },
+      "en": {
+        "name": "The wall of trust"
+      }
+    },
+    {
+      "id": "agentes",
+      "order": 10,
+      "pt": {
+        "name": "A fronteira dos agentes"
+      },
+      "en": {
+        "name": "The agents' frontier"
+      }
+    },
+    {
+      "id": "feira",
+      "order": 11,
+      "pt": {
+        "name": "A feira dos modelos"
+      },
+      "en": {
+        "name": "The model fair"
+      }
+    }
+  ],
+  "elements": [
+    {
+      "id": "placa-boas-vindas",
+      "type": "sign",
+      "sprite": "sign",
+      "pt": {
+        "name": "Placa de boas-vindas",
+        "text": "Você acabou de nascer: é a menor partícula de uma IA, um único número, ainda aleatório. Ainda não sabe nada. Cada portal ao longo da estrada leva a um mundo, e a jornada segue em ordem: em cada mundo, converse com os elementos, experimente e ganhe uma peça. Peça por peça, você se monta. O primeiro passo é criar o seu corpus, no vale dos dados. No fim da estrada, depois do último mundo e da feira dos modelos, fica o horizonte."
+      },
+      "en": {
+        "name": "Welcome sign",
+        "text": "You have just been born: you are the smallest part of an AI, a single number, still random. You know nothing yet. Each portal along the road leads to a world, and the journey goes in order: in each world, talk to the elements, try things out and win a piece. Piece by piece, you put yourself together. The first step is to build your corpus, in the data valley. At the end of the road, after the last world and the model fair, lies the horizon."
+      },
+      "interaction": "Ler a placa de boas-vindas no começo da estrada.",
+      "logic": "Antes de qualquer mundo, a pessoa precisa saber quem ela é no jogo (um modelo recém-nascido) e como a jornada funciona."
+    },
+    {
+      "id": "portal-dados",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "dados",
+      "pt": {
+        "name": "Portal 1"
+      },
+      "en": {
+        "name": "Portal 1"
+      }
+    },
+    {
+      "id": "portal-tokens",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "tokens",
+      "pt": {
+        "name": "Portal 2"
+      },
+      "en": {
+        "name": "Portal 2"
+      }
+    },
+    {
+      "id": "portal-significados",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "significados",
+      "pt": {
+        "name": "Portal 3"
+      },
+      "en": {
+        "name": "Portal 3"
+      }
+    },
+    {
+      "id": "portal-atencao",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "atencao",
+      "pt": {
+        "name": "Portal 4"
+      },
+      "en": {
+        "name": "Portal 4"
+      }
+    },
+    {
+      "id": "portal-neuronios",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "neuronios",
+      "pt": {
+        "name": "Portal 5"
+      },
+      "en": {
+        "name": "Portal 5"
+      }
+    },
+    {
+      "id": "portal-treino",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "treino",
+      "pt": {
+        "name": "Portal 6"
+      },
+      "en": {
+        "name": "Portal 6"
+      }
+    },
+    {
+      "id": "portal-pos-treino",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "pos-treino",
+      "pt": {
+        "name": "Portal 7"
+      },
+      "en": {
+        "name": "Portal 7"
+      }
+    },
+    {
+      "id": "portal-uso",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "uso",
+      "pt": {
+        "name": "Portal 8"
+      },
+      "en": {
+        "name": "Portal 8"
+      }
+    },
+    {
+      "id": "portal-confianca",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "confianca",
+      "pt": {
+        "name": "Portal 9"
+      },
+      "en": {
+        "name": "Portal 9"
+      }
+    },
+    {
+      "id": "portal-agentes",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "agentes",
+      "pt": {
+        "name": "Portal 10"
+      },
+      "en": {
+        "name": "Portal 10"
+      }
+    },
+    {
+      "id": "portal-feira",
+      "type": "portal",
+      "sprite": "portal",
+      "to": "feira",
+      "pt": {
+        "name": "Portal 11"
+      },
+      "en": {
+        "name": "Portal 11"
+      }
+    },
+    {
+      "id": "horizonte",
+      "type": "horizon",
+      "sprite": "horizon",
+      "pt": {
+        "name": "O horizonte",
+        "chapter": "O fim da jornada",
+        "story": [
+          "Você voltou à vila com as dez peças: o corpus, o tokenizador, os vetores, a torre da atenção, as oficinas, os pesos treinados, o jeito de assistente, a publicação, o certificado e as ferramentas.",
+          "Desde a cidade do uso, uma coisa não mudou: os seus pesos. Cada conversa usou você, mas nenhuma mudou os seus pesos. O que o programa anotou, às vezes a seu pedido, ficou no caderno, fora de você.",
+          "Então como um modelo evolui? Não é trabalhando. As pessoas que cuidam de você juntam dados novos (conforme a política de quem publica você, até conversas), corrigem o que as provas e os ataques mostraram e treinam de novo: do zero ou a partir de uma cópia dos seus pesos.",
+          "O resultado é outro modelo: a versão 2, com outros pesos. Se for treinada do zero, nasce como você nasceu, da menor partícula; se partir da cópia, começa de onde você parou e refaz só parte do caminho. Você, a versão publicada, continua igual.",
+          "Você não vira a versão 2. Mas agora sabe como ela é feita, peça por peça."
+        ]
+      },
+      "en": {
+        "name": "The horizon",
+        "chapter": "The end of the journey",
+        "story": [
+          "You have come back to the village with all ten pieces: the corpus, the tokenizer, the vectors, the attention tower, the workshops, the trained weights, the assistant behaviour, the release, the certificate and the tools.",
+          "Since the city of use, one thing has not changed: your weights. Every conversation used you, but none of them changed your weights. What the program noted down, sometimes at your request, stayed in the notebook, outside you.",
+          "So how does a model evolve? Not by working. The people who look after you gather new data (depending on the policy of whoever releases you, even conversations), fix what the tests and the attacks revealed, and train again: from scratch, or starting from a copy of your weights.",
+          "The result is another model: version 2, with other weights. If it is trained from scratch, it is born the way you were, from the smallest particle; if it starts from the copy, it picks up where you left off and redoes only part of the road. You, the released version, stay the same.",
+          "You do not become version 2. But now you know how it is made, piece by piece."
+        ]
+      },
+      "interaction": "No fim da estrada da vila, depois do décimo portal e da feira dos modelos, o horizonte: a cena final mostra você completo ao lado de uma partícula nova, a versão 2.",
+      "logic": "Fecha a narrativa da §4: a evolução real de um modelo é uma nova versão, treinada de novo; trabalhar não muda os pesos. Só se abre depois dos 10 mundos e da feira dos modelos (portal 11), que não dá peça."
+    }
+  ],
+  "pt": {
+    "name": "A vila central",
+    "mission": "Leia a placa e entre no primeiro portal aberto.",
+    "chapter": "O começo",
+    "intro": [
+      "Esta é a vila central, o seu ponto de partida.",
+      "A estrada segue para a direita. Ao longo dela, dez portais levam aos mundos, e eles se abrem um de cada vez, em ordem: não dá para pular etapas. Depois do décimo, vêm a feira dos modelos e, no fim, o horizonte.",
+      "Leia a placa e siga para o primeiro portal: o vale dos dados."
+    ]
+  },
+  "en": {
+    "name": "The central village",
+    "mission": "Read the sign and enter the first open portal.",
+    "chapter": "The beginning",
+    "intro": [
+      "This is the central village, your starting point.",
+      "The road runs to the right. Along it, ten portals lead to the worlds, and they open one at a time, in order: no skipping steps. After the tenth come the model fair and, at the very end, the horizon.",
+      "Read the sign and head for the first portal: the data valley."
+    ]
+  },
+  "logic": "O ponto de partida: você nasce como a menor partícula, sem saber nada. A estrada mostra os 10 mundos em ordem, depois a feira dos modelos, e a placa explica a regra do jogo (um mundo por vez, sem pular)."
+}

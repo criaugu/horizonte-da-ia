@@ -1,0 +1,120 @@
+{
+  "pt": {
+    "takeaway": "A imagem é cortada em quadrados, os retalhos. Cada retalho vira uma lista de números e entra na fila, como os tokens. A imagem não vira texto.",
+    "phenomenon": "Ao lado do portal, uma foto em pixel art entra numa moldura quadriculada. A moldura corta a foto em quadrados iguais. Eles saem em fila, cada um com a sua posição acesa. O corte não olha o desenho: um quadrado leva metade de uma árvore e um pedaço do céu.",
+    "intuition": "O modelo recebe uma fila de listas de números. Para entrar, a imagem é cortada em quadrados iguais, os retalhos. As cores de cada retalho passam por uma conta aprendida no treino. Essa conta se chama projeção e devolve uma lista do tamanho das listas dos tokens. Em modelos que leem imagem e texto, mais uma projeção junta essas listas às do texto.",
+    "everydayExample": "Pense em mandar por mensagem um desenho feito em papel quadriculado. Você descreve quadrado por quadrado, linha por linha: “1: azul; 2: azul; 3: verde…”. Quem recebe refaz o desenho, porque a ordem diz onde fica cada quadrado. O desenho não virou uma história: virou uma fila de números, cada um no seu lugar.",
+    "workedExample": {
+      "title": "Uma foto de 224 × 224 pixels num ViT-B/16",
+      "illustrative": false,
+      "steps": [
+        "A foto tem 224 × 224 pixels, os pontinhos da imagem. Cada pixel tem 3 números de cor. É o tamanho usado no treino do ViT (Dosovitskiy et al., 2021).",
+        "Os retalhos têm 16 × 16 pixels. Cabem 14 por linha e 14 por coluna. São 14 × 14 = 196 retalhos.",
+        "Cada retalho tem 16 × 16 × 3 = 768 números de cor. Uma conta aprendida, a projeção, troca esses números por uma lista nova. No ViT-Base, essa lista também tem 768 números, por coincidência.",
+        "Cada lista ganha também a sua posição, de 1 a 196, na ordem de leitura. O ViT põe mais uma lista na frente, usada para classificar a foto. A fila fica com 197 listas.",
+        "Com retalhos de 32 × 32, a mesma foto daria só 49 retalhos. A fila fica quatro vezes menor e a conta fica mais barata. Mas cada retalho cobre um pedaço maior da foto.",
+        "No LLaVA, que lê imagem e texto, as listas passam por mais uma projeção. Elas ficam do tamanho das listas das palavras. Depois entram na fila ao lado dos tokens da pergunta (Liu et al., 2023)."
+      ]
+    },
+    "limit": "Na cena, a foto é pequena e a fila é arrumada. Na vida real, foto maior dá mais retalhos, e cada foto custa mais. A fila também esconde que a grade tinha linhas e colunas: isso precisa ser aprendido. E alguns modelos, como o Chameleon, trocam a imagem por tokens de um vocabulário de imagens.",
+    "misconceptions": [
+      {
+        "myth": "O modelo transforma a imagem em texto e depois lê esse texto.",
+        "fact": "No LLaVA, os retalhos viram listas de números. Elas entram direto na fila, ao lado dos tokens. Não passam por palavras."
+      },
+      {
+        "myth": "Cada retalho vira um ID de vocabulário, como um token de texto.",
+        "fact": "No ViT e no LLaVA, não: as cores viram uma lista de números. Alguns modelos, como o Chameleon, usam um vocabulário de imagens. Mas esses tokens vêm de um programa treinado só para isso."
+      },
+      {
+        "myth": "O corte respeita o que há na imagem: um retalho para o rosto, outro para a árvore.",
+        "fact": "A grade é fixa e não olha o desenho, como o tokenizador não olha o sentido. Uma bola pode ficar em vários retalhos. Juntar as partes é trabalho das camadas seguintes."
+      },
+      {
+        "myth": "Desde o começo, a posição de cada retalho já diz quem fica logo abaixo de quem.",
+        "fact": "No ViT, as posições começam sem saber nada da grade. Só com o treino retalhos vizinhos ganham posições parecidas (Dosovitskiy et al., 2021)."
+      }
+    ],
+    "check": {
+      "question": "Uma foto de 224 × 224 pixels é cortada em retalhos de 16 × 16. Se a mesma foto for usada com 448 × 448 pixels e o mesmo tamanho de retalho, o que acontece com o número de retalhos, e por quê?",
+      "answer": "Passa de 196 para 784, quatro vezes mais. Dobrar o lado dobra os retalhos de cada linha e de cada coluna. A fila fica mais longa e a conta mais cara, mas a imagem não vira texto."
+    },
+    "glossary": [
+      {
+        "term": "Retalho (patch)",
+        "def": "Quadrado de tamanho fixo cortado de uma imagem, como 16 × 16 pixels. Vira uma lista de números na fila."
+      },
+      {
+        "term": "Projeção",
+        "def": "Conta aprendida no treino. Ela troca uma lista de números por outra, de outro tamanho."
+      },
+      {
+        "term": "Codificador de imagem",
+        "def": "Parte treinada que transforma uma imagem em listas de números, em geral uma por retalho."
+      },
+      {
+        "term": "Modelo de visão e linguagem",
+        "def": "Modelo que recebe imagem e texto na mesma fila e gera texto a partir dos dois."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The image is cut into squares, the patches. Each patch becomes a list of numbers and joins the queue, like tokens. The image does not become text.",
+    "phenomenon": "Beside the gate, a pixel-art photo goes into a squared frame. The frame cuts the photo into equal squares. They come out in a line, each with its position lit up. The cut ignores the drawing: one square carries half a tree and a piece of sky.",
+    "intuition": "The model receives a queue of lists of numbers. To get in, the image is cut into equal squares, the patches. The colours of each patch go through a calculation learned in training. This calculation is called a projection and returns a list the size of the token lists. In models that read image and text, one more projection joins these lists to the text ones.",
+    "everydayExample": "Think of texting someone a drawing made on squared paper. You describe it square by square, row by row: “1: blue; 2: blue; 3: green…”. The other person redraws it, because the order says where each square goes. The drawing did not become a story: it became a line of numbers, each in its place.",
+    "workedExample": {
+      "title": "A 224 × 224 pixel photo in a ViT-B/16",
+      "illustrative": false,
+      "steps": [
+        "The photo is 224 × 224 pixels, the dots of the image. Each pixel has 3 colour numbers. This is the size used to train ViT (Dosovitskiy et al., 2021).",
+        "The patches are 16 × 16 pixels. 14 fit in each row and 14 in each column. That makes 14 × 14 = 196 patches.",
+        "Each patch has 16 × 16 × 3 = 768 colour numbers. A learned calculation, the projection, swaps these numbers for a new list. In ViT-Base, that list also has 768 numbers, by coincidence.",
+        "Each list also gets its position, from 1 to 196, in reading order. ViT puts one more list in front, used to classify the photo. The queue ends up with 197 lists.",
+        "With 32 × 32 patches, the same photo would give only 49 patches. The queue is four times shorter and the calculation is cheaper. But each patch covers a bigger part of the photo.",
+        "In LLaVA, which reads image and text, the lists go through one more projection. They become the size of the word lists. Then they join the queue next to the tokens of the question (Liu et al., 2023)."
+      ]
+    },
+    "limit": "In the scene, the photo is small and the line is tidy. In real life, a bigger photo gives more patches, and each photo costs more. The line also hides that the grid had rows and columns: that has to be learned. And some models, such as Chameleon, swap the image for tokens from an image vocabulary.",
+    "misconceptions": [
+      {
+        "myth": "The model turns the image into text and then reads that text.",
+        "fact": "In LLaVA, the patches become lists of numbers. They go straight into the queue, next to the tokens. They do not pass through words."
+      },
+      {
+        "myth": "Each patch becomes a vocabulary ID, like a text token.",
+        "fact": "In ViT and LLaVA, no: the colours become a list of numbers. Some models, such as Chameleon, use an image vocabulary. But those tokens come from a program trained just for that."
+      },
+      {
+        "myth": "The cut follows what is in the image: one patch for the face, another for the tree.",
+        "fact": "The grid is fixed and ignores the drawing, as the tokenizer ignores meaning. A ball can end up in several patches. Putting the parts together is the job of the later layers."
+      },
+      {
+        "myth": "From the start, each patch's position already tells which patch sits right below which.",
+        "fact": "In ViT, the positions start knowing nothing about the grid. Only with training do neighbouring patches get similar positions (Dosovitskiy et al., 2021)."
+      }
+    ],
+    "check": {
+      "question": "A 224 × 224 pixel photo is cut into 16 × 16 patches. If the same photo is used at 448 × 448 pixels with the same patch size, what happens to the number of patches, and why?",
+      "answer": "It goes from 196 to 784, four times as many. Doubling the side doubles the patches in each row and each column. The queue gets longer and the calculation costs more, but the image does not become text."
+    },
+    "glossary": [
+      {
+        "term": "Patch",
+        "def": "A fixed-size square cut from an image, such as 16 × 16 pixels. It becomes one list of numbers in the queue."
+      },
+      {
+        "term": "Projection",
+        "def": "A calculation learned in training. It swaps one list of numbers for another, of a different size."
+      },
+      {
+        "term": "Image encoder",
+        "def": "A trained part that turns an image into lists of numbers, usually one per patch."
+      },
+      {
+        "term": "Vision-language model",
+        "def": "A model that takes image and text in the same queue and generates text from both."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+  <!-- OPENING: a short animated story that explains the game, before any question (skippable) -->
+  <main id="hg-intro" class="hg-intro" tabindex="-1" aria-labelledby="hg-intro-title" hidden>
+    <div class="hg-intro-inner">
+      <canvas id="hg-intro-canvas" class="hg-intro-canvas" width="160" height="60" aria-hidden="true"></canvas>
+      <div class="hg-intro-copy">
+        <p class="hg-eyebrow"><span data-i18n="hgIntroLabel"></span> · <span id="hg-intro-count"></span></p>
+        <h1 id="hg-intro-title" class="hg-intro-title" tabindex="-1"></h1>
+        <p id="hg-intro-text" class="hg-story-text"></p>
+        <div class="hg-progress" aria-hidden="true"><div id="hg-intro-bar" class="hg-progress-bar"></div></div>
+        <div class="hg-actions">
+          <button type="button" id="hg-intro-next" class="hz-btn hz-btn-primary" data-i18n="hgNextBtn"></button>
+          <button type="button" id="hg-intro-skip" class="hz-btn" data-i18n="hgIntroSkip"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+

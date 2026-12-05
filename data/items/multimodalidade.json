@@ -1,0 +1,95 @@
+{
+  "id": "multimodalidade",
+  "order": 2160,
+  "layer": "arquitetura",
+  "scale": "orgao",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.1,
+      "y": 0.905,
+      "z": -0.16
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nrn2331",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/264746a0",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2010.11929",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.08485",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2312.11805",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2405.09818",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Integração multissensorial (colículo superior)",
+      "aka": null,
+      "desc": "Quando você vê alguém falar numa sala barulhenta, entende melhor do que só ouvindo, porque o cérebro junta o que vê e o que ouve. Isso começa em estruturas como o colículo superior, no teto do tronco do cérebro, onde há neurônios que respondem a vários sentidos ao mesmo tempo; um estímulo de luz e um de som no mesmo lugar geram uma resposta maior do que a soma das partes. Regiões do córtex também fazem essa junção. O efeito McGurk mostra a fusão: ao ver lábios dizendo \"ga\" com o áudio \"ba\", muita gente ouve \"da\", um som que não estava em nenhum dos dois."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA que lê texto, imagem e som juntos (Modelos multimodais)",
+        "def": "Uma imagem é cortada em quadradinhos, e cada quadradinho vira uma lista de números; o som também vira números. Esses números passam por uma etapa que os traduz para o mesmo formato usado pelas palavras. Assim, texto, imagem e áudio entram misturados na mesma sequência e a IA os processa juntos, o que permite, por exemplo, responder perguntas sobre uma foto.",
+        "why": "Nos dois casos, informações de sentidos diferentes são combinadas num só lugar para dar uma interpretação única, melhor do que cada fonte sozinha.",
+        "gap": "No cérebro, a fusão é ajustada a cada momento pela confiança em cada sentido (num ambiente escuro, dá mais peso ao som) e está ligada à ação e à atenção. Na IA, a mistura costuma ser fixada no treino, por alinhamento dos formatos, e ela não ajusta sozinha o quanto confia em cada fonte. Além disso, alguns sistemas convertem tudo em texto no meio do caminho, perdendo detalhes como tom de voz."
+      },
+      "advanced": {
+        "name": "Modelos multimodais: encoders de modalidade projetados no espaço de embeddings",
+        "def": "Um encoder por modalidade (por exemplo, um Vision Transformer que divide a imagem em patches, ou um encoder de áudio sobre espectrogramas) produz vetores que um projetor (camada linear ou MLP, ou ainda um módulo de atenção cruzada) mapeia para o espaço de embeddings dos tokens de texto; o Transformer processa a sequência mista com atenção conjunta (Dosovitskiy et al., 2021; Liu et al., 2023). Em modelos nativamente multimodais, as modalidades são treinadas juntas desde o início, como no Gemini (2023) e no Chameleon (2024), que tokenizam imagens e texto numa sequência única. O alinhamento entre texto e imagem também pode vir de pré-treino contrastivo (Radford et al., 2021).",
+        "why": "Stein e Stanford (2008) descrevem neurônios multissensoriais do colículo superior com integração superaditiva: respostas a estímulos combinados e coincidentes no espaço e no tempo maiores do que a soma das respostas isoladas, com maior ganho quando cada estímulo sozinho é fraco. O efeito McGurk (McGurk e MacDonald, 1976) mostra que o cérebro funde visão e audição num percepto novo. No modelo, a atenção sobre tokens de modalidades diferentes faz papel parecido de combinação conjunta.",
+        "gap": "A integração biológica é ponderada pela confiabilidade de cada canal, estimada a cada momento, e é acoplada a orientação, atenção e ação; o colículo superior comanda movimentos de olhos e cabeça. No modelo, a fusão é em geral estática, fixada pelo alinhamento de embeddings no treino, sem ponderação explícita por confiabilidade; em pipelines em cascata, a modalidade é convertida em texto (legenda, transcrição) e perde informação, como entonação ou detalhes visuais finos."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Multisensory integration (superior colliculus)",
+      "aka": null,
+      "desc": "When you watch someone speak in a noisy room, you understand better than by hearing alone, because the brain combines what you see and what you hear. This begins in structures such as the superior colliculus, on the roof of the brainstem, where there are neurons that respond to several senses at once; a light and a sound in the same place produce a larger response than the sum of the parts. Regions of the cortex also perform this merging. The McGurk effect shows the fusion: when you watch lips saying \"ga\" with the audio \"ba\", many people hear \"da\", a sound that was in neither."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI that reads text, images and sound together (Multimodal models)",
+        "def": "An image is cut into small squares, and each square becomes a list of numbers; sound also becomes numbers. These numbers go through a step that translates them into the same format used for words. This way, text, image and audio enter mixed in the same sequence and the AI processes them together, which makes it possible, for example, to answer questions about a photo.",
+        "why": "In both cases, information from different senses is combined in one place to give a single interpretation, better than each source alone.",
+        "gap": "In the brain, fusion is adjusted moment by moment according to how much each sense is trusted (in a dark place, it gives sound more weight) and is tied to action and attention. In the AI, the mix is usually fixed during training, by aligning the formats, and it does not adjust on its own how much it trusts each source. Also, some systems convert everything to text midway, losing details such as tone of voice."
+      },
+      "advanced": {
+        "name": "Multimodal models: modality encoders projected into the embedding space",
+        "def": "One encoder per modality (for example, a Vision Transformer that splits the image into patches, or an audio encoder over spectrograms) produces vectors that a projector (linear layer or MLP, or a cross-attention module) maps into the text token embedding space; the Transformer processes the mixed sequence with joint attention (Dosovitskiy et al., 2021; Liu et al., 2023). In natively multimodal models, modalities are trained together from the start, as in Gemini (2023) and Chameleon (2024), which tokenize images and text into a single sequence. Text-image alignment can also come from contrastive pre-training (Radford et al., 2021).",
+        "why": "Stein and Stanford (2008) describe multisensory neurons in the superior colliculus with superadditive integration: responses to combined stimuli that coincide in space and time larger than the sum of the individual responses, with the greatest gain when each stimulus alone is weak. The McGurk effect (McGurk and MacDonald, 1976) shows that the brain fuses vision and hearing into a new percept. In the model, attention across tokens of different modalities plays a similar joint-combination role.",
+        "gap": "Biological integration is weighted by the reliability of each channel, estimated moment by moment, and is coupled to orienting, attention and action; the superior colliculus drives eye and head movements. In the model, fusion is generally static, fixed by embedding alignment during training, without explicit reliability weighting; in cascaded pipelines, a modality is converted to text (caption, transcript) and loses information such as intonation or fine visual detail."
+      }
+    }
+  },
+  "related": [
+    "mapa-semantico",
+    "retina-cnn",
+    "coclea-audio",
+    "sensorial"
+  ]
+}

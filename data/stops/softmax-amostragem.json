@@ -1,0 +1,293 @@
+{
+  "id": "softmax-amostragem",
+  "order": 200,
+  "scene": "inference-line",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "sampling-temperatura",
+    "normalizacao-divisiva",
+    "sensorial"
+  ],
+  "mirror": "sampling-temperatura",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "holtzman-2019",
+      "url": "https://arxiv.org/abs/1904.09751",
+      "title": "The Curious Case of Neural Text Degeneration",
+      "authors": "Holtzman, A.; Buys, J.; Du, L.; Forbes, M.; Choi, Y.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "fan-2018",
+      "url": "https://arxiv.org/abs/1805.04833",
+      "title": "Hierarchical Neural Story Generation",
+      "authors": "Fan, A.; Lewis, M.; Dauphin, Y.",
+      "year": 2018,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "vonplaten-2020",
+      "url": "https://huggingface.co/blog/how-to-generate",
+      "title": "How to generate text: using different decoding methods for language generation with Transformers",
+      "authors": "von Platen, P.",
+      "year": 2020,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-2021",
+      "url": "https://pt.d2l.ai/chapter_linear-networks/softmax-regression.html",
+      "title": "Regressão Softmax (Dive into Deep Learning, tradução em português)",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "he-2025",
+      "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+      "title": "Defeating Nondeterminism in LLM Inference",
+      "authors": "He, H.; Thinking Machines Lab",
+      "year": 2025,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "aston-jones-2005",
+      "drawer": true,
+      "url": "https://doi.org/10.1146/annurev.neuro.28.061604.135709",
+      "title": "An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance",
+      "authors": "Aston-Jones, G.; Cohen, J. D.",
+      "year": 2005,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "carandini-2012",
+      "drawer": true,
+      "url": "https://doi.org/10.1038/nrn3136",
+      "title": "Normalization as a canonical neural computation",
+      "authors": "Carandini, M.; Heeger, D. J.",
+      "year": 2012,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O softmax primeiro aplica a exponencial a cada logit, o que garante valores positivos, e depois divide pela soma, de modo que as saídas somam 1.",
+      "en": "Softmax first exponentiates each logit, which guarantees positive values, and then divides by the sum, so the outputs add up to 1.",
+      "sources": [
+        "d2l-pt-2021"
+      ]
+    },
+    {
+      "pt": "A temperatura reajusta a distribuição do softmax: valores baixos aumentam a chance das palavras prováveis e reduzem a das improváveis, e, com temperatura tendendo a zero, a amostragem se aproxima da busca gulosa.",
+      "en": "Temperature reshapes the softmax distribution: low values raise the chance of likely words and lower that of unlikely ones, and as temperature approaches zero, sampling approaches greedy search.",
+      "sources": [
+        "vonplaten-2020"
+      ]
+    },
+    {
+      "pt": "A amostragem top-k, usada por Fan et al. (2018), sorteia só entre os k tokens mais prováveis e redistribui a probabilidade entre eles; como k é fixo, ela não se adapta à forma da distribuição.",
+      "en": "Top-k sampling, used by Fan et al. (2018), samples only among the k most likely tokens and redistributes the probability among them; since k is fixed, it does not adapt to the shape of the distribution.",
+      "sources": [
+        "vonplaten-2020",
+        "fan-2018"
+      ]
+    },
+    {
+      "pt": "A amostragem por núcleo (top-p) sorteia a partir do menor conjunto de tokens cuja probabilidade acumulada passa de p, cortando a cauda pouco confiável da distribuição sem sacrificar fluência.",
+      "en": "Nucleus (top-p) sampling draws from the smallest set of tokens whose cumulative probability exceeds p, cutting off the unreliable tail of the distribution without sacrificing fluency.",
+      "sources": [
+        "holtzman-2019",
+        "vonplaten-2020"
+      ]
+    },
+    {
+      "pt": "Decodificar só pela maior probabilidade tende a gerar texto sem graça e estranhamente repetitivo, e a qualidade do texto depende fortemente da estratégia de decodificação, mesmo com o mesmo modelo.",
+      "en": "Decoding purely by highest likelihood tends to produce bland and strangely repetitive text, and text quality depends strongly on the decoding strategy, even with the same model.",
+      "sources": [
+        "holtzman-2019"
+      ]
+    },
+    {
+      "pt": "Em temperatura 0, a escolha gulosa é determinística só na teoria: num teste com 1.000 gerações do mesmo pedido, houve 80 respostas diferentes, porque o tamanho do lote no servidor muda os cálculos numéricos.",
+      "en": "At temperature 0, greedy choice is deterministic only in theory: in a test with 1,000 generations of the same request there were 80 distinct answers, because the server's batch size changes the numerical computations.",
+      "sources": [
+        "he-2025"
+      ]
+    },
+    {
+      "pt": "Aston-Jones e Cohen (2005) propõem que o locus coeruleus regula o ganho das redes corticais, alternando entre um modo que favorece aproveitar a tarefa atual e outro que favorece explorar alternativas.",
+      "en": "Aston-Jones and Cohen (2005) propose that the locus coeruleus regulates the gain of cortical networks, switching between a mode that favors exploiting the current task and one that favors exploring alternatives.",
+      "sources": [
+        "aston-jones-2005"
+      ]
+    },
+    {
+      "pt": "Carandini e Heeger descrevem a normalização como uma computação neural canônica, em que a resposta de cada neurônio é dividida pela atividade somada de um conjunto de neurônios, forma semelhante à do softmax.",
+      "en": "Carandini and Heeger describe normalization as a canonical neural computation in which each neuron's response is divided by the summed activity of a pool of neurons, a form similar to softmax.",
+      "sources": [
+        "carandini-2012"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Softmax e amostragem: como um token é escolhido",
+    "question": "Se o modelo calcula chances para dezenas de milhares de tokens, como se decide qual deles entra no texto?",
+    "takeaway": "O softmax transforma as pontuações do modelo em probabilidades, e uma regra de amostragem, ajustada por controles como a temperatura, escolhe o token a partir delas.",
+    "phenomenon": "Na saída da linha aparece um leque de barras, uma por token candidato, com alturas proporcionais às chances. Um controle de temperatura deixa o leque mais pontiagudo, com uma barra dominante, ou mais achatado, com muitas barras parecidas. Uma moldura corta as barras mais baixas antes do sorteio, e a barra sorteada segue para o fim do texto.",
+    "intuition": "No fim de cada passo, o modelo dá uma pontuação a cada token possível. O softmax (uma conta que transforma pontuações em porcentagens que somam 100%) diz a chance de cada um. Depois, uma regra escolhe: pegar sempre o mais provável, ou sortear de acordo com as chances. A temperatura regula esse sorteio: baixa, quase sempre sai o favorito; alta, opções menos prováveis aparecem mais.",
+    "everydayExample": "Pense numa roleta de sorteio em que cada opção ocupa uma fatia do tamanho da sua chance. Temperatura baixa é como engordar a fatia do favorito até ela ocupar quase toda a roleta; temperatura alta deixa as fatias mais parecidas. O top-k e o top-p retiram da roleta as fatias minúsculas antes de girar, para que não saia uma opção sem sentido.",
+    "workedExample": {
+      "title": "“O céu está ___”: das notas da camada de saída ao token escolhido",
+      "illustrative": true,
+      "steps": [
+        "Continuando a parada da camada de saída: para “O céu está”, as notas (logits) ilustrativas são azul 3,5; nublado 3,0; verde −1,0; mesa −3,0. (Vocabulário de brinquedo com 4 tokens; um modelo real dá nota a dezenas de milhares.)",
+        "Softmax com temperatura 1: azul 61,8%; nublado 37,5%; verde 0,7%; mesa 0,1%. A ordem das notas não muda; o softmax só as transforma em chances que somam 100%.",
+        "Temperatura 0,2 (as notas são divididas por 0,2 antes do softmax): azul 92,4%; nublado 7,6%; verde e mesa ficam praticamente em 0%. Quase sempre sai “azul”.",
+        "Temperatura 2: azul 52,0%; nublado 40,5%; verde 5,5%; mesa 2,0%. Agora a continuação sem sentido “O céu está mesa” sai cerca de 1 vez a cada 50, contra cerca de 1 a cada 1.000 na temperatura 1.",
+        "Top-k = 2, com temperatura 1: só azul e nublado entram no sorteio, com as chances redistribuídas para 62,2% e 37,8%. Top-p = 0,9: ficam os mesmos dois nas temperaturas 1 e 2, porque juntos passam de 90%; na temperatura 0,2, “azul” sozinho (92,4%) já basta."
+      ]
+    },
+    "technical": {
+      "term": "Softmax, temperatura, top-k e top-p (nucleus sampling)",
+      "def": "O softmax converte o vetor de logits z em probabilidades, p_i = exp(z_i / T) / Σ_j exp(z_j / T), em que T é a temperatura: T abaixo de 1 concentra a massa de probabilidade, T acima de 1 a espalha, e T tendendo a 0 equivale à decodificação gulosa (argmax). O top-k mantém só os k tokens mais prováveis (usado por Fan et al., 2018); o top-p, ou nucleus sampling (Holtzman et al., 2019), mantém o menor conjunto cuja probabilidade acumulada passa de p, de modo que o tamanho do conjunto se adapta à forma da distribuição. Depois do corte, as probabilidades são renormalizadas e um token é sorteado. O softmax produz a distribuição; quem escolhe é a regra de decodificação."
+    },
+    "mirror": "O espelho é o locus coeruleus, que regula o ganho do córtex e desloca o comportamento entre aproveitar o que já funciona e explorar alternativas. A temperatura faz papel parecido: um único botão global que muda o quanto a escolha é previsível, sem mudar o que o modelo representa.",
+    "limit": "O leque da cena tem poucas barras; um modelo real espalha a probabilidade por um vocabulário de dezenas ou centenas de milhares de tokens, e a cauda longa de opções improváveis, invisível na cena, é justamente o que top-k e top-p cortam. Além disso, temperatura 0 não garante sempre a mesma resposta: em servidores reais, o tamanho do lote de pedidos muda os cálculos numéricos e, às vezes, o token escolhido.",
+    "misconceptions": [
+      {
+        "myth": "O softmax escolhe o token.",
+        "fact": "O softmax só produz as probabilidades. Quem escolhe é a regra de decodificação: pegar o mais provável ou sortear, com temperatura, top-k ou top-p."
+      },
+      {
+        "myth": "Temperatura alta deixa a IA mais criativa e mais inteligente.",
+        "fact": "Temperatura alta só achata a distribuição: aumenta a variedade e também a chance de erros e incoerências. Ela não acrescenta conhecimento ao modelo."
+      },
+      {
+        "myth": "Com temperatura 0, a resposta é sempre idêntica.",
+        "fact": "Na teoria, sim; na prática, muitos serviços não são determinísticos. Um teste com 1.000 gerações em temperatura 0 obteve 80 respostas diferentes, por variações numéricas ligadas ao tamanho do lote (He, 2025)."
+      }
+    ],
+    "check": {
+      "question": "Com a mesma distribuição, o top-k = 3 sempre mantém três opções, mas o top-p = 0,9 pode manter uma só ou dez. Por quê?",
+      "answer": "Porque o top-p depende da forma da distribuição. Se um token já tem 92% de chance, ele sozinho passa de 90%; se as chances estão espalhadas, são precisos muitos tokens para somar 90%. O top-k ignora essa forma e corta sempre no mesmo número."
+    },
+    "glossary": [
+      {
+        "term": "Logit",
+        "def": "Pontuação bruta que o modelo dá a cada token antes de virar probabilidade."
+      },
+      {
+        "term": "Softmax",
+        "def": "Conta que transforma pontuações em probabilidades positivas que somam 1."
+      },
+      {
+        "term": "Temperatura",
+        "def": "Número que divide os logits antes do softmax: baixo concentra as chances, alto as espalha."
+      },
+      {
+        "term": "Top-k",
+        "def": "Regra que sorteia só entre os k tokens mais prováveis."
+      },
+      {
+        "term": "Top-p (nucleus)",
+        "def": "Regra que sorteia só entre os tokens mais prováveis até somar a probabilidade p."
+      },
+      {
+        "term": "Decodificação gulosa",
+        "def": "Escolher sempre o token mais provável, sem sorteio."
+      }
+    ]
+  },
+  "en": {
+    "title": "Softmax and sampling: how a token is chosen",
+    "question": "If the model computes chances for tens of thousands of tokens, how is it decided which one goes into the text?",
+    "takeaway": "Softmax turns the model's scores into probabilities, and a sampling rule, tuned by controls such as temperature, picks the token from them.",
+    "phenomenon": "At the output of the line a fan of bars appears, one per candidate token, with heights proportional to their chances. A temperature control makes the fan spikier, with one dominant bar, or flatter, with many similar bars. A frame cuts off the lowest bars before the draw, and the drawn bar moves on to the end of the text.",
+    "intuition": "At the end of each step, the model gives a score to every possible token. Softmax (a calculation that turns scores into percentages adding up to 100%) gives the chance of each one. Then a rule chooses: always take the most likely one, or draw according to the chances. Temperature controls that draw: low, the favorite almost always wins; high, less likely options show up more.",
+    "everydayExample": "Think of a prize wheel where each option takes up a slice the size of its chance. Low temperature is like fattening the favorite's slice until it covers almost the whole wheel; high temperature makes the slices more alike. Top-k and top-p remove the tiny slices from the wheel before spinning, so that a nonsensical option does not come up.",
+    "workedExample": {
+      "title": "“The sky is ___”: from the output layer's scores to the chosen token",
+      "illustrative": true,
+      "steps": [
+        "Picking up from the output layer stop: for “The sky is”, the illustrative scores (logits) are blue 3.5; cloudy 3.0; green −1.0; table −3.0. (A toy vocabulary of 4 tokens; a real model scores tens of thousands.)",
+        "Softmax at temperature 1: blue 61.8%; cloudy 37.5%; green 0.7%; table 0.1%. The order of the scores does not change; softmax only turns them into chances that add up to 100%.",
+        "Temperature 0.2 (scores are divided by 0.2 before softmax): blue 92.4%; cloudy 7.6%; green and table are practically at 0%. “blue” almost always wins.",
+        "Temperature 2: blue 52.0%; cloudy 40.5%; green 5.5%; table 2.0%. Now the nonsensical continuation “The sky is table” comes up about 1 time in 50, versus about 1 in 1,000 at temperature 1.",
+        "Top-k = 2, at temperature 1: only blue and cloudy enter the draw, with their chances redistributed to 62.2% and 37.8%. Top-p = 0.9: the same two remain at temperatures 1 and 2, because together they exceed 90%; at temperature 0.2, “blue” alone (92.4%) is enough."
+      ]
+    },
+    "technical": {
+      "term": "Softmax, temperature, top-k and top-p (nucleus sampling)",
+      "def": "Softmax converts the logit vector z into probabilities, p_i = exp(z_i / T) / Σ_j exp(z_j / T), where T is the temperature: T below 1 concentrates the probability mass, T above 1 spreads it, and T approaching 0 is equivalent to greedy decoding (argmax). Top-k keeps only the k most likely tokens (used by Fan et al., 2018); top-p, or nucleus sampling (Holtzman et al., 2019), keeps the smallest set whose cumulative probability exceeds p, so the size of the set adapts to the shape of the distribution. After truncation, the probabilities are renormalized and a token is drawn. Softmax produces the distribution; the decoding rule makes the choice."
+    },
+    "mirror": "The mirror is the locus coeruleus, which regulates cortical gain and shifts behavior between exploiting what already works and exploring alternatives. Temperature plays a similar role: a single global knob that changes how predictable the choice is, without changing what the model represents.",
+    "limit": "The fan in the scene has only a few bars; a real model spreads probability over a vocabulary of tens or hundreds of thousands of tokens, and the long tail of unlikely options, invisible in the scene, is exactly what top-k and top-p cut off. Also, temperature 0 does not always guarantee the same answer: on real servers, the size of the batch of requests changes the numerical computations and, sometimes, the chosen token.",
+    "misconceptions": [
+      {
+        "myth": "Softmax chooses the token.",
+        "fact": "Softmax only produces the probabilities. The decoding rule makes the choice: take the most likely token or draw one, with temperature, top-k or top-p."
+      },
+      {
+        "myth": "High temperature makes the AI more creative and more intelligent.",
+        "fact": "High temperature only flattens the distribution: it increases variety and also the chance of errors and incoherence. It adds no knowledge to the model."
+      },
+      {
+        "myth": "At temperature 0, the answer is always identical.",
+        "fact": "In theory, yes; in practice, many services are not deterministic. A test with 1,000 generations at temperature 0 produced 80 distinct answers, due to numerical variations tied to batch size (He, 2025)."
+      }
+    ],
+    "check": {
+      "question": "With the same distribution, top-k = 3 always keeps three options, but top-p = 0.9 may keep just one or ten. Why?",
+      "answer": "Because top-p depends on the shape of the distribution. If one token already has a 92% chance, it alone exceeds 90%; if the chances are spread out, many tokens are needed to reach 90%. Top-k ignores that shape and always cuts at the same number."
+    },
+    "glossary": [
+      {
+        "term": "Logit",
+        "def": "The raw score the model gives each token before it becomes a probability."
+      },
+      {
+        "term": "Softmax",
+        "def": "A calculation that turns scores into positive probabilities adding up to 1."
+      },
+      {
+        "term": "Temperature",
+        "def": "A number that divides the logits before softmax: low concentrates the chances, high spreads them."
+      },
+      {
+        "term": "Top-k",
+        "def": "A rule that draws only among the k most likely tokens."
+      },
+      {
+        "term": "Top-p (nucleus)",
+        "def": "A rule that draws only among the most likely tokens until their probabilities add up to p."
+      },
+      {
+        "term": "Greedy decoding",
+        "def": "Always picking the most likely token, with no draw."
+      }
+    ]
+  }
+}

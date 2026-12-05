@@ -1,0 +1,186 @@
+{
+  "id": "feira",
+  "kind": "world",
+  "layout": "side",
+  "order": 11,
+  "extra": true,
+  "sound": "horizonReframed",
+  "theme": {
+    "sky": "#0a0818",
+    "skyLow": "#5a2f5e",
+    "floor": "#6b5a44",
+    "floorAlt": "#2a2233",
+    "wall": "#130e24",
+    "wallLine": "#1a1430",
+    "accent": "#ffb347"
+  },
+  "elements": [
+    {
+      "id": "regras",
+      "type": "element",
+      "sprite": "fair-rules",
+      "level": "E",
+      "main": true,
+      "stop": "regras-e-aprendizado",
+      "lab": "rulesVsExamples",
+      "labMode": "rules",
+      "pt": {
+        "name": "A barraca das regras",
+        "comoSeFosse": "É como o guia de problemas que vem com o roteador de internet: se a luz está vermelha, reinicie; se continuar, confira o cabo. Alguém escreveu cada linha, e o que o guia não prevê, ele não resolve.",
+        "comoE": "Nesta barraca, ninguém treinou nada: pessoas escreveram regras do tipo “se isto, então aquilo”, e um programa as aplica e encadeia. Um sistema especialista guarda regras escritas com a ajuda de especialistas; outros sistemas usam lógica ou buscam entre muitos caminhos possíveis, como o Deep Blue, que jogava xadrez por busca. Diferente de você, ele não aprendeu com exemplos, e, num sistema de regras, cada passo fica registrado e pode ser conferido. Isso também é IA, a chamada IA simbólica, e fica ao lado do aprendizado de máquina, não abaixo dele.",
+        "ponte": "Diferente do guia, que uma pessoa lê e interpreta com bom senso, o sistema aplica as regras ao pé da letra e encadeia muitas delas sozinho; num caso que ninguém previu, ele não tem para onde ir."
+      },
+      "en": {
+        "name": "The rules stall",
+        "comoSeFosse": "It is like the troubleshooting guide that comes with your internet router: if the light is red, restart it; if it stays red, check the cable. Someone wrote every line, and what the guide does not cover, it cannot fix.",
+        "comoE": "At this stall, nobody trained anything: people wrote rules of the form “if this, then that”, and a program applies and chains them. An expert system holds rules written with help from specialists; other systems use logic or search through many possible paths, like Deep Blue, which played chess by search. Unlike you, it did not learn from examples, and, in a rule system, every step is recorded and can be checked. This is AI too, called symbolic AI, and it sits beside machine learning, not beneath it.",
+        "ponte": "Unlike the guide, which a person reads and interprets with common sense, the system applies the rules to the letter and chains many of them on its own; faced with a case nobody foresaw, it has nowhere to go."
+      },
+      "interaction": "Na primeira barraca, um sistema com crachá de IA separa frutas seguindo um quadro de regras “se…, então…” escrito por uma feirante. No laboratório “Regras ou exemplos?”, você escreve regras e vê o sistema aplicá-las ao pé da letra, inclusive num caso que nenhuma regra previu.",
+      "logic": "Abre a feira porque é o contraste mais forte com você: aqui nada foi aprendido, cada regra foi escrita por alguém. Prepara a barraca vizinha, que resolve o mesmo problema com exemplos; as duas dividem o laboratório “Regras ou exemplos?” e formam a missão. Teste da esquina: critério 0 ok (os guias de solução de problemas de roteadores trazem de fato linhas “se…, então…” encadeadas, e não cobrem defeitos imprevistos). 1 reconhecível em PT e EN = 3. 2 mecanismo = 3 (linha do guia : condição e ação escritas por alguém :: regra de sistema especialista; “se continuar” : uma regra leva a outra :: encadeamento; defeito fora do guia : sem saída :: fragilidade fora do previsto). 3 leva ao como é = 2 (convida a imaginar uma lista curta lida por uma pessoa; a ponte corrige: o programa aplica ao pé da letra e encadeia sozinho). Total 8/9. Evitei o manual da máquina de lavar, já usado na estante do mundo 10 com outro sentido."
+    },
+    {
+      "id": "aprendizado-maquina",
+      "type": "element",
+      "sprite": "fair-melon",
+      "level": "E",
+      "main": true,
+      "stop": "regras-e-aprendizado",
+      "lab": "rulesVsExamples",
+      "labMode": "examples",
+      "pt": {
+        "name": "A barraca dos exemplos",
+        "comoSeFosse": "É como aprender a escolher melancia: depois de abrir muitas, a pessoa percebe que as de som oco e mancha amarela costumam estar doces, sem que ninguém tenha escrito essa regra.",
+        "comoE": "Nesta barraca, ninguém escreveu as regras. Pessoas juntaram muitos exemplos já com a resposta, como mensagens marcadas “golpe” ou “não é golpe”, e um algoritmo achou o padrão que separa os dois grupos. Árvores de decisão (uma sequência de perguntas), florestas aleatórias (muitas árvores que votam), SVM (máquina de vetores de suporte, que traça entre os grupos a fronteira com mais folga) e Naive Bayes (que conta palavras) são exemplos clássicos. Aqui os exemplos vêm com a resposta; você também é aprendizado de máquina (as redes neurais, como as da oficina, são um tipo dele), mas aprendeu de outro jeito, como mostra a próxima barraca.",
+        "ponte": "Diferente de quem escolhe melancia, o sistema não sabe o que é doce: só acha a combinação de medidas que separa os exemplos marcados, e, se os exemplos forem parciais, o padrão também será."
+      },
+      "en": {
+        "name": "The examples stall",
+        "comoSeFosse": "It is like learning to pick a watermelon: after cutting open lots of them, you notice that the ones that sound hollow and have a yellow patch tend to be sweet, without anyone ever writing that rule down.",
+        "comoE": "At this stall, nobody wrote the rules. People gathered lots of examples that already had the answer, such as messages marked “scam” or “not a scam”, and an algorithm found the pattern that separates the two groups. Decision trees (a sequence of questions), random forests (many trees that vote), SVMs (support vector machines, which draw the boundary with the widest gap between the groups) and Naive Bayes (which counts words) are classic examples. Here the examples come with the answer; you are machine learning too (neural networks, like the ones in the workshop, are one kind of it), but you learned another way, as the next stall shows.",
+        "ponte": "Unlike someone picking watermelons, the system has no idea what sweet is: it only finds the combination of measurements that separates the labelled examples, and if the examples are skewed, so is the pattern."
+      },
+      "interaction": "Na barraca vizinha, ninguém escreve regras: uma pessoa mostra exemplos já marcados, e o sistema com crachá de IA, um modelo que conta palavras, acha sozinho as que separam os grupos. No laboratório “Regras ou exemplos?”, você escolhe os exemplos e vê o padrão aprendido mudar a cada exemplo novo.",
+      "logic": "Vem logo depois das regras porque resolve o mesmo problema pelo caminho oposto: em vez de regras escritas, exemplos com resposta. É aqui que você se reconhece (as redes neurais estão dentro do aprendizado de máquina), o que prepara a barraca seguinte, sobre os jeitos de aprender. Teste da esquina: critério 0 ok (escolher melancia por som e pela mancha do chão é saber de experiência, não regra escrita, e “costumam” mantém a cautela). 1 reconhecível em PT e EN = 3 (bater na melancia é hábito comum nos dois idiomas). 2 mecanismo = 3 (melancias abertas : exemplos com resposta :: dados rotulados; som e mancha : atributos medidos :: variáveis de entrada; “oco e amarela, então doce” : padrão induzido :: árvore de decisão, ou as palavras que mais pesam no Naive Bayes do laboratório). 3 leva ao como é = 2 (convida a achar que o sistema entende a causa; a ponte nega e acrescenta o risco de exemplos parciais). Total 8/9. A feira (feira livre) combina com o cenário."
+    },
+    {
+      "id": "jeitos-de-aprender",
+      "type": "element",
+      "sprite": "fair-baskets",
+      "level": "P",
+      "main": false,
+      "stop": "regras-e-aprendizado",
+      "pt": {
+        "name": "Os três jeitos de aprender",
+        "comoSeFosse": "É como aprender a separar a roupa para lavar: alguém diz em que monte vai cada peça; ou você junta sozinho as peças parecidas, sem nome para os montes; ou você tenta e só descobre depois da lavagem, pela roupa manchada ou não, se deu certo.",
+        "comoE": "No aprendizado supervisionado, cada exemplo vem com a resposta certa. No não supervisionado, não vem resposta, e o sistema procura estrutura nos dados: por exemplo, agrupa o que é parecido. No aprendizado por reforço, ele tenta ações e recebe uma nota, a recompensa. No seu pré-treino, ninguém marcou respostas: o próprio texto dava a palavra seguinte, por isso ele se chama autossupervisionado. Na escola do pós-treino, você recebeu exemplos de resposta (supervisionado) e as notas do jurado (reforço).",
+        "ponte": "Diferente da roupa, em que você escolhe um jeito, um modelo como você passa por mais de um, em etapas; e autossupervisionado não quer dizer sem resposta: a resposta existia, só que ninguém precisou escrevê-la."
+      },
+      "en": {
+        "name": "The three ways to learn",
+        "comoSeFosse": "It is like learning to sort laundry: someone tells you which pile each item goes in; or you group similar items yourself, with no names for the piles; or you just try and only find out after the wash, from whether anything got stained, if it worked.",
+        "comoE": "In supervised learning, each example comes with the right answer. In unsupervised learning, no answer comes, and the system looks for structure in the data: for example, it groups what is similar. In reinforcement learning, it tries actions and gets a score, the reward. In your pre-training, nobody marked any answers: the text itself gave the next word, which is why it is called self-supervised. At the post-training school, you got example answers (supervised) and the judge's scores (reinforcement).",
+        "ponte": "Unlike laundry, where you pick one way, a model like you goes through more than one, in stages; and self-supervised does not mean there was no answer: the answer was there, nobody just had to write it."
+      },
+      "interaction": "Três cestos de roupa lado a lado: um com etiqueta em cada peça, um com montes separados por cor e sem etiquetas, e um que só mostra, depois da lavagem, se algo manchou. Uma placa aponta qual jeito você viveu na forja do treino e na escola do pós-treino.",
+      "logic": "Aprofunda a barraca dos exemplos: depois de saber que se aprende com exemplos, a pergunta é que tipo de resposta acompanha cada exemplo. Liga a feira à sua própria história (mundo 6 autossupervisionado; mundo 7 supervisionado e por reforço) antes de passar às outras arquiteturas. Teste da esquina: critério 0 ok (as três situações acontecem de fato com quem aprende a lavar roupa; a mancha só aparece depois da lavagem, como uma recompensa atrasada). 1 reconhecível em PT e EN = 3. 2 mecanismo = 3 (monte indicado : resposta dada :: rótulo, supervisionado; montes por semelhança sem nome : agrupamento :: não supervisionado; resultado da lavagem : nota depois da ação :: recompensa, reforço). 3 leva ao como é = 2 (três relações num objeto só pesam na leitura, e a analogia não tem um caso autossupervisionado; a ponte cobre o equívoco de que “auto” é “sem resposta”). Total 8/9."
+    },
+    {
+      "id": "redes-convolucionais",
+      "type": "element",
+      "sprite": "fair-grid",
+      "level": "P",
+      "main": false,
+      "stop": "outras-arquiteturas",
+      "pt": {
+        "name": "A barraca das imagens",
+        "comoSeFosse": "É como procurar uma palavra num caça-palavras: você passa o mesmo formato de letras por cada pedaço da grade e marca os lugares onde ele encaixa.",
+        "comoE": "Esta barraca trabalha com imagens, que chegam como uma grade de números, alguns para cada ponto (pixel). Uma rede convolucional passa pequenos filtros pela grade inteira, o mesmo filtro em cada posição (na prática, todas as posições são calculadas ao mesmo tempo), e marca onde aparece um padrão, como uma borda. Em redes treinadas, as camadas seguintes respondem a combinações desses padrões, como texturas e partes de objetos. Como você, ela é uma rede neural de muitas camadas, ou seja, aprendizado profundo; o que muda é o jeito de ligar as contas, feito para pontos vizinhos.",
+        "ponte": "Diferente do caça-palavras, ninguém escolhe a palavra: os filtros começam aleatórios e o treino ajusta que padrões eles procuram, e “achar” é só um número alto naquele ponto da grade."
+      },
+      "en": {
+        "name": "The image stall",
+        "comoSeFosse": "It is like a word search: you carry the same pattern of letters across every part of the grid and mark the spots where it fits.",
+        "comoE": "This stall works with images, which arrive as a grid of numbers, a few for each dot (pixel). A convolutional network slides small filters across the whole grid, the same filter at every position (in practice, all positions are computed at once), and marks where a pattern shows up, such as an edge. In trained networks, the next layers respond to combinations of those patterns, such as textures and parts of objects. Like you, it is a neural network with many layers, in other words deep learning; what changes is how the sums are wired, built for neighbouring dots.",
+        "ponte": "Unlike a word search, nobody picks the word: the filters start out random and training adjusts which patterns they look for, and “finding” is just a high number at that spot on the grid."
+      },
+      "interaction": "Uma moldura pequena desliza sobre uma foto em pixel art e acende os pontos onde aparece uma borda; na camada seguinte, as bordas acesas se juntam num contorno. Simulação ilustrativa: o filtro de borda foi escolhido à mão; numa rede real, os filtros são aprendidos e todas as posições são calculadas ao mesmo tempo.",
+      "logic": "Primeira barraca de outra arquitetura: depois de situar o aprendizado de máquina e os jeitos de aprender, mostra que redes neurais não são todas como você. Vem antes da difusão porque processar imagens vem antes de gerá-las. Teste da esquina: critério 0 ok (no caça-palavras, quem procura leva de fato o mesmo padrão por toda a grade e marca onde ele encaixa). 1 reconhecível em PT e EN = 3. 2 mecanismo = 3 (palavra procurada : padrão pequeno e fixo :: filtro; o mesmo padrão em toda posição : deslizar e compartilhar o filtro :: convolução; marcar onde encaixa : mapa de onde o padrão aparece). 3 leva ao como é = 2 (a analogia não tem camadas, que ficam no como é, e convida a pensar que alguém escolheu o padrão; a ponte corrige). Total 8/9. Evitei “enxerga”: a rede calcula sobre números de pixels."
+    },
+    {
+      "id": "difusao",
+      "type": "element",
+      "sprite": "fair-easel",
+      "level": "P",
+      "main": false,
+      "stop": "outras-arquiteturas",
+      "pt": {
+        "name": "A barraca do chuvisco",
+        "comoSeFosse": "É como ver um bicho numa nuvem: a forma não estava lá; quem olha completa o borrão com o que já viu de bichos, e outra nuvem daria outro bicho.",
+        "comoE": "Esta barraca gera imagens. No treino, imagens reais recebem ruído aos poucos: valores aleatórios, como o chuvisco da TV, em geral numa versão comprimida da imagem. O modelo de difusão aprende a estimar o ruído que foi posto. Para gerar, ele parte de puro ruído e, em muitos passos, tira um pouco do ruído que estima, até sobrar uma imagem. Nos geradores de imagem a partir de texto, o pedido, convertido em números, entra em cada passo. Como você, é IA generativa; diferente de você, que escreve um token depois do outro, ele mexe na imagem inteira a cada passo.",
+        "ponte": "Diferente de quem olha a nuvem, que não muda nada nela, o modelo altera a imagem de verdade a cada passo, e não por imaginação: ele calcula que parte da imagem é ruído e a retira."
+      },
+      "en": {
+        "name": "The static stall",
+        "comoSeFosse": "It is like spotting an animal in a cloud: the shape was not there; whoever looks fills in the blur with the animals they have seen, and another cloud would give another animal.",
+        "comoE": "This stall generates images. In training, real images get noise added bit by bit: random values, like TV static, often in a compressed version of the image. The diffusion model learns to estimate the noise that was added. To generate, it starts from pure noise and, over many steps, removes a little of the noise it estimates, until an image is left. In text-to-image generators, the prompt, turned into numbers, enters every step. Like you, it is generative AI; unlike you, who write one token after another, it works on the whole image at every step.",
+        "ponte": "Unlike someone looking at a cloud, who changes nothing in it, the model really alters the image at every step, and not by imagining: it calculates which part of the image is noise and takes it out."
+      },
+      "interaction": "Um quadro começa só com chuvisco; a cada toque, um pouco do chuvisco some e uma imagem nova aparece aos poucos. Com outro chuvisco inicial e o mesmo pedido, sai outra imagem. Simulação ilustrativa: a imagem já está pronta no jogo; num modelo real ela é calculada passo a passo.",
+      "logic": "Vem depois da barraca das imagens: a outra processa imagens, esta gera. Fecha as arquiteturas com algo que, como você, é IA generativa, mas gera de outro jeito, antes da pergunta em aberto da AGI. Teste da esquina: critério 0 ok (ver formas em nuvens acontece com quase todo mundo, a forma não está na nuvem, e nuvens diferentes sugerem formas diferentes). 1 reconhecível em PT e EN = 3. 2 mecanismo = 2 (nuvem sem forma : ruído inicial; o que já viu de bichos : o que o modelo aprendeu de imagens; outra nuvem, outro bicho : outro ruído inicial, outra imagem; o passo a passo de tirar ruído não está na nuvem e fica no como é). 3 leva ao como é = 3 (afasta a ideia de uma imagem pronta escondida ou recuperada, e a ponte quebra no ponto certo: a imagem muda de fato e por cálculo). Total 8/9. Rejeitada: a foto instantânea que vai aparecendo (6/9: só parecença de processo, e sugere uma imagem que já existia)."
+    },
+    {
+      "id": "agi",
+      "type": "element",
+      "sprite": "fair-question",
+      "level": "P",
+      "main": false,
+      "stop": "agi",
+      "pt": {
+        "name": "A barraca vazia",
+        "comoSeFosse": "É como discutir quando alguém “sabe cozinhar”: fritar um ovo basta? E um almoço para dez pessoas? Cada um põe a linha num lugar, e ninguém combinou qual é a prova.",
+        "comoE": "AGI (inteligência artificial geral) é o nome de uma ideia, não de um produto: um sistema capaz de dar conta de uma faixa ampla de tarefas, no nível de pessoas ou acima. Não há definição combinada: grupos de pesquisa propõem critérios e testes diferentes, e discordam entre si. Por isso, é tema de pesquisa e de avaliação, não um próximo nível com data marcada. Se modelos como você são um passo nessa direção também está em discussão.",
+        "ponte": "Diferente de cozinhar, em que um almoço pronto encerra a dúvida, aqui não há prova combinada para dizer que ela chegou, e as fontes não preveem se nem quando."
+      },
+      "en": {
+        "name": "The empty stall",
+        "comoSeFosse": "It is like arguing about when someone “can cook”: is frying an egg enough? What about dinner for ten? Everyone draws the line somewhere else, and nobody has agreed on the test.",
+        "comoE": "AGI (artificial general intelligence) is the name of an idea, not of a product: a system able to handle a broad range of tasks at the level of people or beyond. There is no agreed definition: research groups propose different criteria and tests, and they disagree with one another. That is why it is a subject of research and evaluation, not a next level with a set date. Whether models like you are a step in that direction is also under debate.",
+        "ponte": "Unlike cooking, where a finished meal settles the question, here there is no agreed test to say it has arrived, and the sources do not forecast whether or when."
+      },
+      "interaction": "A última barraca está vazia, sem personagem e sem crachá de IA: só uma placa com um ponto de interrogação e várias réguas penduradas, cada uma com a linha de chegada num lugar diferente.",
+      "logic": "Fecha a feira porque não é uma barraca como as outras: não há um sistema para mostrar, só uma pergunta. Depois de ver tipos de IA que existem, a pessoa chega à ideia mais citada e menos definida, e sai dela para o horizonte, onde o que muda é uma versão nova, não um “próximo nível”. Teste da esquina: critério 0 ok (as pessoas discordam de fato sobre quando alguém sabe cozinhar, e não há prova combinada). 1 reconhecível em PT e EN = 3. 2 mecanismo = 3 (“saber cozinhar” : categoria sem fronteira combinada :: AGI sem definição; cada pessoa escolhe os pratos que contam : cada grupo propõe critérios e testes). 3 leva ao como é = 2 (cozinhar se aprende com prática, o que convida a pensar que basta mais do mesmo; a ponte lembra que não há prova combinada e que as fontes não fazem previsão). Total 8/9. Rejeitada: a linha de chegada de uma corrida (reforça “está chegando” e a ideia de níveis). Na barraca não há personagem: pela regra da §5, o crachá de IA marca modelos, e aqui não há modelo para mostrar."
+    }
+  ],
+  "pt": {
+    "name": "A feira dos modelos",
+    "mission": "Compare as duas primeiras barracas: um sistema com regras escritas por pessoas e um que aprende com exemplos.",
+    "complete": "Você conheceu outros tipos de IA: sistemas que seguem regras escritas por pessoas e sistemas que aprendem com exemplos, como você.",
+    "chapter": "A feira dos modelos",
+    "intro": [
+      "Você já está montado, publicado e com ferramentas. Antes do horizonte, a estrada passa por uma feira.",
+      "Em cada barraca, um tipo de IA diferente de você: uns mais antigos, outros mais novos, e alguns que nem aprendem. Nenhum está acima ou abaixo dos outros: são jeitos diferentes de fazer um programa resolver problemas, e vários se sobrepõem.",
+      "Sua missão: visitar as duas primeiras barracas e descobrir a diferença entre escrever regras e aprender com exemplos."
+    ],
+    "outro": [
+      "Pronto: você viu que IA não é um tipo só. Há regras escritas por pessoas e há aprendizado com exemplos; dentro dele, as redes neurais, como você, a rede das imagens e o modelo que tira ruído. A AGI continua sendo uma pergunta, não uma barraca.",
+      "Nenhum desses vizinhos mudou você: seus pesos continuam os mesmos desde a cidade do uso. No horizonte, você vai ver como um modelo evolui de verdade: nasce uma versão nova, treinada de novo, e o que as provas e os ataques acharam em você ajuda a prepará-la."
+    ]
+  },
+  "en": {
+    "name": "The model fair",
+    "mission": "Compare the first two stalls: a system with rules written by people and one that learns from examples.",
+    "complete": "You met other kinds of AI: systems that follow rules written by people and systems that learn from examples, like you.",
+    "chapter": "The model fair",
+    "intro": [
+      "You are already put together, released and equipped with tools. Before the horizon, the road passes through a fair.",
+      "Each stall holds a kind of AI that is different from you: some older, some newer, and some that do not learn at all. None of them is above or below the others: they are different ways of getting a program to solve problems, and several of them overlap.",
+      "Your mission: visit the first two stalls and find out the difference between writing rules and learning from examples."
+    ],
+    "outro": [
+      "Done: you have seen that AI is not just one kind of thing. There are rules written by people, and there is learning from examples; inside it are neural networks, like you, the image network and the model that removes noise. AGI is still a question, not a stall.",
+      "None of these neighbours changed you: your weights have stayed the same since the city of use. On the horizon, you will see how a model really evolves: a new version is born, trained again, and what the tests and attacks found in you helps prepare it."
+    ]
+  },
+  "logic": "Vem depois do mundo 10 e antes do horizonte (§4, “Conhecer outros”): você já está completo e publicado, e só agora dá para se comparar com outros tipos de IA. Não dá peça. Começa pelo contraste mais forte (regras escritas × exemplos), que forma a missão; passa pelos jeitos de aprender, que ligam a feira à sua própria história (mundos 6 e 7); visita duas arquiteturas vizinhas (imagens e difusão) e termina na AGI, uma pergunta em aberto, que leva ao horizonte sem sugerir “próximo nível”. Hierarquia cuidada: IA simbólica ao lado do aprendizado de máquina; redes neurais dentro dele; você é aprendizado profundo e IA generativa. Os sistemas das barracas usam o crachá de IA (§5); a barraca da AGI fica vazia. Vale para todas as trilhas (briefing de 22/10); a §5 e a §6 da proposta v4 ainda a descrevem como opcional da trilha Por dentro."
+}

@@ -1,0 +1,254 @@
+{
+  "id": "horizonte-da-ia",
+  "defaultMode": "journey",
+  "dimensions": [
+    {
+      "id": "model",
+      "pt": { "name": "Interior do modelo", "question": "Do que o modelo é feito?" },
+      "en": { "name": "Inside the model", "question": "What is the model made of?" }
+    },
+    {
+      "id": "lifecycle",
+      "pt": { "name": "Ciclo de vida", "question": "Como o modelo é criado e usado?" },
+      "en": { "name": "Lifecycle", "question": "How is the model created and used?" }
+    },
+    {
+      "id": "system",
+      "pt": { "name": "Sistema ao redor", "question": "Como o modelo vira um produto ou agente?" },
+      "en": { "name": "Surrounding system", "question": "How does the model become a product or an agent?" }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "overlook",
+      "chapter": 0,
+      "dimension": null,
+      "visual": "overlook",
+      "camera": { "position": [0, 40, 50], "lookAt": [0, 0, -200] },
+      "stops": [],
+      "itemIds": [],
+      "pt": {
+        "title": "O mirante",
+        "question": "O que existe por trás de uma resposta de IA?",
+        "takeaway": "Você vai percorrer um sistema inteiro, não apenas um cérebro digital.",
+        "phenomenon": "Diante de você se estende um horizonte escuro com regiões ligadas por fluxos de luz: uma nebulosa de dados, um portal, um campo de pontos, uma torre, uma forja, uma câmara, uma linha de montagem, um perímetro de inspeção e uma ponte de comando."
+      },
+      "en": {
+        "title": "The overlook",
+        "question": "What lies behind an AI answer?",
+        "takeaway": "You are about to travel through a whole system, not just a digital brain.",
+        "phenomenon": "A dark horizon stretches out in front of you, with regions linked by streams of light: a data nebula, a gate, a field of points, a tower, a forge, a chamber, an assembly line, an inspection perimeter and a command bridge."
+      }
+    },
+    {
+      "id": "data-nebula",
+      "chapter": 1,
+      "dimension": "lifecycle",
+      "visual": "dataNebula",
+      "camera": { "position": [11, 1.7, -51], "lookAt": [11, 1.6, -60] },
+      "stops": ["corpus-curadoria"],
+      "itemIds": ["curadoria-dados", "nutricao", "dados-sinteticos", "periodo-critico", "multimodalidade"],
+      "pt": {
+        "title": "A nascente dos dados",
+        "question": "De onde vem o que a IA aprende?",
+        "takeaway": "O aprendizado começa pelos exemplos, e a origem e a qualidade deles importam.",
+        "phenomenon": "Correntes de texto, imagem e som chegam de direções diferentes: algumas limpas, outras repetidas ou turvas. Um filtro separa, limpa e organiza esse material antes que ele siga adiante."
+      },
+      "en": {
+        "title": "The data spring",
+        "question": "Where does what an AI learns come from?",
+        "takeaway": "Learning starts with examples, and where they come from and how good they are matters.",
+        "phenomenon": "Streams of text, images and sound arrive from different directions: some clean, others repeated or murky. A filter sorts, cleans and organizes this material before it moves on."
+      }
+    },
+    {
+      "id": "token-gate",
+      "chapter": 2,
+      "dimension": "model",
+      "visual": "tokenGate",
+      "camera": { "position": [16, 1.7, -111], "lookAt": [16, 1.6, -120] },
+      "stops": ["tokenizacao", "token", "imagens-em-retalhos"],
+      "itemIds": ["segmentacao-estatistica", "tokenizacao-bpe", "impulso-nervoso"],
+      "pt": {
+        "title": "O portal de segmentação",
+        "question": "Como uma frase entra no modelo?",
+        "takeaway": "Antes de processar linguagem, o sistema a divide em pedaços numerados que pode manipular.",
+        "phenomenon": "Uma frase inteira se aproxima de um portal. Do outro lado, ela sai partida em pedaços, e cada pedaço carrega um número."
+      },
+      "en": {
+        "title": "The segmentation gate",
+        "question": "How does a sentence enter the model?",
+        "takeaway": "Before processing language, the system splits it into numbered pieces it can work with.",
+        "phenomenon": "A whole sentence approaches a gate. On the other side it comes out split into pieces, and each piece carries a number."
+      }
+    },
+    {
+      "id": "semantic-field",
+      "chapter": 3,
+      "dimension": "model",
+      "visual": "semanticField",
+      "camera": { "position": [11, 1.7, -171], "lookAt": [11, 1.6, -180] },
+      "stops": ["embeddings", "posicao"],
+      "itemIds": ["mapa-semantico", "celulas-de-grade"],
+      "pt": {
+        "title": "O campo de significados",
+        "question": "Como números passam a carregar significado?",
+        "takeaway": "O modelo transforma cada pedaço em uma lista de números (um vetor) e acrescenta a informação de posição.",
+        "phenomenon": "Os pedaços numerados se espalham por um campo. Os de sentido parecido se agrupam em constelações, e a ordem da frase desenha uma trilha entre eles."
+      },
+      "en": {
+        "title": "The field of meanings",
+        "question": "How do numbers come to carry meaning?",
+        "takeaway": "The model turns each piece into a list of numbers (a vector) and adds information about position.",
+        "phenomenon": "The numbered pieces spread across a field. Pieces with similar meanings gather into constellations, and the order of the sentence draws a trail between them."
+      }
+    },
+    {
+      "id": "transformer-tower",
+      "chapter": 4,
+      "dimension": "model",
+      "visual": "transformerTower",
+      "camera": { "position": [-1, 1.7, -231], "lookAt": [-1, 1.6, -240] },
+      "stops": ["pesos-camadas", "bloco-transformer", "atencao", "multicabeca-mascara", "mlp-normalizacao", "camada-saida"],
+      "itemIds": ["dna", "esqueleto", "neuronio", "sinapse-forca", "tecido", "coluna", "atencao-seletiva", "vias-visuais", "compreensao-incremental", "memoria-semantica", "escalonamento-sinaptico", "musculo", "ativacao-esparsa"],
+      "pt": {
+        "title": "A torre Transformer",
+        "question": "O que acontece dentro do modelo?",
+        "takeaway": "Um Transformer refina as representações em blocos repetidos de atenção e transformação.",
+        "phenomenon": "Você entra em uma torre de andares iguais. Em cada andar, feixes de luz ligam os pedaços uns aos outros, uma barreira impede olhar para a frente, um corredor central preserva o que veio de baixo e uma oficina transforma cada posição."
+      },
+      "en": {
+        "title": "The Transformer tower",
+        "question": "What happens inside the model?",
+        "takeaway": "A Transformer refines representations through repeated blocks of attention and transformation.",
+        "phenomenon": "You step into a tower of identical floors. On each floor, beams of light link the pieces to one another, a barrier blocks the view ahead, a central corridor carries forward what came from below and a workshop transforms each position."
+      }
+    },
+    {
+      "id": "training-forge",
+      "chapter": 5,
+      "dimension": "lifecycle",
+      "visual": "trainingForge",
+      "camera": { "position": [-12, 1.7, -291], "lookAt": [-12, 1.6, -300] },
+      "stops": ["previsao-proximo-token", "funcao-perda", "retropropagacao", "otimizador", "escala-computacao"],
+      "itemIds": ["proximo-token", "dor", "sangue", "sobrecarga", "pecado-antigenico-original", "liberacao-sinaptica", "alometria", "gpu-compute", "otimizador-gradiente"],
+      "pt": {
+        "title": "A forja do aprendizado",
+        "question": "Como o modelo aprende?",
+        "takeaway": "Treinar é repetir muitas vezes: prever, medir o erro e ajustar os pesos.",
+        "phenomenon": "O sistema arrisca a próxima peça, compara com a peça verdadeira, mede a distância entre as duas e envia correções de volta pela estrutura. Um regulador define o tamanho de cada ajuste."
+      },
+      "en": {
+        "title": "The learning forge",
+        "question": "How does the model learn?",
+        "takeaway": "Training means repeating, many times over: predict, measure the error and adjust the weights.",
+        "phenomenon": "The system guesses the next piece, compares it with the real one, measures the distance between them and sends corrections back through the structure. A regulator sets the size of each adjustment."
+      }
+    },
+    {
+      "id": "alignment-chamber",
+      "chapter": 6,
+      "dimension": "lifecycle",
+      "visual": "alignmentChamber",
+      "camera": { "position": [-16, 1.7, -351], "lookAt": [-16, 1.6, -360] },
+      "stops": ["ajuste-instrucoes", "preferencias-alinhamento"],
+      "itemIds": ["hipertrofia", "epigenetica", "aprendizagem-imitacao", "dopamina", "estriado-ventral", "imunologico", "interferencia-retroativa", "sono-replay", "anticorpos-leite", "poda-sinaptica", "quantizacao"],
+      "pt": {
+        "title": "A câmara de preparação",
+        "question": "Como um modelo que prevê texto vira um assistente?",
+        "takeaway": "Prever texto é a base; seguir instruções e se comportar como assistente exige pós-treino.",
+        "phenomenon": "O modelo recebe demonstrações de boas respostas, comparações entre respostas e sinais de recompensa. Algumas partes são ajustadas, comprimidas ou especializadas."
+      },
+      "en": {
+        "title": "The preparation chamber",
+        "question": "How does a model that predicts text become an assistant?",
+        "takeaway": "Predicting text is the foundation; following instructions and behaving like an assistant requires post-training.",
+        "phenomenon": "The model receives demonstrations of good answers, comparisons between answers and reward signals. Some parts are adjusted, compressed or specialized."
+      }
+    },
+    {
+      "id": "inference-line",
+      "chapter": 7,
+      "dimension": "lifecycle",
+      "visual": "inferenceLine",
+      "camera": { "position": [-10, 1.7, -411], "lookAt": [-10, 1.6, -420] },
+      "stops": ["geracao-passo-a-passo", "prompt-contexto", "softmax-amostragem", "serving-kv-cache"],
+      "itemIds": ["geracao-autoregressiva", "system-prompt", "memoria", "posicao-serial", "normalizacao-divisiva", "sampling-temperatura", "fala-interna", "confabulacao", "sensorial", "serving-inferencia"],
+      "pt": {
+        "title": "A linha de inferência",
+        "question": "Como a resposta é produzida?",
+        "takeaway": "Durante o uso, o modelo gera uma continuação por vez, com base no contexto disponível.",
+        "phenomenon": "Instruções e contexto entram por um lado. Na saída aparecem várias opções, cada uma com sua chance; uma é escolhida, anexada ao texto e devolvida à entrada. O ciclo se repete até a resposta ficar pronta."
+      },
+      "en": {
+        "title": "The inference line",
+        "question": "How is the answer produced?",
+        "takeaway": "When in use, the model generates one continuation at a time, based on the context available.",
+        "phenomenon": "Instructions and context enter on one side. At the output several options appear, each with its own chance; one is chosen, appended to the text and fed back to the input. The cycle repeats until the answer is complete."
+      }
+    },
+    {
+      "id": "safety-perimeter",
+      "chapter": 8,
+      "dimension": "lifecycle",
+      "visual": "safetyPerimeter",
+      "camera": { "position": [2, 1.7, -471], "lookAt": [2, 1.6, -480] },
+      "stops": ["alucinacao-avaliacao", "guardrails-ataques"],
+      "itemIds": ["evals-benchmarks", "calibracao", "interpretabilidade", "figado", "mimetismo-molecular", "infeccao-viral", "vacinacao", "reward-hacking"],
+      "pt": {
+        "title": "O perímetro de avaliação e segurança",
+        "question": "Como saber se a resposta é confiável e segura?",
+        "takeaway": "Segurança não é um filtro mágico: combina treino, avaliação, desenho do sistema, monitoramento e limites de operação.",
+        "phenomenon": "Respostas passam por bancadas de teste, medidores de confiança, filtros e ataques simulados. Algumas falhas escapam e são registradas para estudo."
+      },
+      "en": {
+        "title": "The evaluation and safety perimeter",
+        "question": "How do we know whether an answer is reliable and safe?",
+        "takeaway": "Safety is not a magic filter: it combines training, evaluation, system design, monitoring and operating limits.",
+        "phenomenon": "Answers pass through test benches, confidence meters, filters and simulated attacks. Some failures slip through and are logged for study."
+      }
+    },
+    {
+      "id": "agent-bridge",
+      "chapter": 9,
+      "dimension": "system",
+      "visual": "agentBridge",
+      "camera": { "position": [13, 1.7, -531], "lookAt": [13, 1.6, -540] },
+      "stops": ["rag-ferramentas-memoria", "ciclo-agente-observabilidade"],
+      "itemIds": ["cortex-motor", "tato-ativo", "nervos-cranianos", "planejamento", "hipocampo", "compactacao-de-contexto", "auto-verificacao", "talamo", "pele", "tronco-encefalico", "colonia-multiagente", "cerebro", "observabilidade-agentes"],
+      "pt": {
+        "title": "A ponte dos agentes",
+        "question": "Como uma IA passa de responder para agir?",
+        "takeaway": "O modelo produz decisões e linguagem; o programa ao redor fornece estado, ferramentas, permissões e um ciclo de execução.",
+        "phenomenon": "Uma sonda recebe uma missão, traça um plano, consulta registros, busca informação, aciona ferramentas, recebe os resultados, confere o trabalho e decide se continua ou para."
+      },
+      "en": {
+        "title": "The agent bridge",
+        "question": "How does an AI go from answering to acting?",
+        "takeaway": "The model produces decisions and language; the program around it provides state, tools, permissions and an execution loop.",
+        "phenomenon": "A probe receives a mission, draws up a plan, checks its records, searches for information, triggers tools, receives the results, reviews the work and decides whether to continue or stop."
+      }
+    },
+    {
+      "id": "horizon-reframed",
+      "chapter": 10,
+      "dimension": null,
+      "visual": "horizonReframed",
+      "camera": { "position": [0, 40, 50], "lookAt": [0, 0, -200] },
+      "stops": ["regras-e-aprendizado", "outras-arquiteturas", "agi"],
+      "itemIds": [],
+      "pt": {
+        "title": "O horizonte reenquadrado",
+        "question": "O que, afinal, chamamos de IA?",
+        "takeaway": "Modelo, ciclo de vida e sistema ao redor formam juntos o que chamamos de IA.",
+        "phenomenon": "Você volta ao mirante. Os mesmos fluxos continuam visíveis, mas agora cada região tem nome e função."
+      },
+      "en": {
+        "title": "The horizon, reframed",
+        "question": "So what do we actually call AI?",
+        "takeaway": "The model, its lifecycle and the surrounding system together make up what we call AI.",
+        "phenomenon": "You are back at the overlook. The same streams are still visible, but now every region has a name and a role."
+      }
+    }
+  ]
+}

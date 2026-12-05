@@ -1,0 +1,126 @@
+{
+  "pt": {
+    "takeaway": "O softmax transforma as pontuações do modelo em probabilidades. Depois, uma regra de amostragem, ajustada por controles como a temperatura, define o token que sai.",
+    "phenomenon": "Na saída da linha aparece um leque de barras, uma por token candidato. A altura de cada barra é proporcional à chance. Um controle de temperatura deixa o leque pontiagudo, com uma barra dominante, ou achatado, com muitas barras parecidas. Uma moldura corta as barras mais baixas antes do sorteio. A barra sorteada segue para o fim do texto.",
+    "intuition": "No fim de cada passo, o modelo dá uma pontuação a cada token possível. O softmax, uma conta que transforma pontuações em porcentagens que somam 100%, dá a chance de cada um. Depois, uma regra pega sempre o mais provável ou sorteia de acordo com as chances. A temperatura regula o sorteio: baixa, sai quase sempre o favorito; alta, opções menos prováveis aparecem mais.",
+    "everydayExample": "Pense numa roleta de feira em que cada opção ocupa uma fatia do tamanho da sua chance. Temperatura baixa engorda a fatia do favorito até ela cobrir quase a roleta toda. Temperatura alta deixa as fatias mais parecidas. O top-k e o top-p tiram da roleta as fatias minúsculas antes de girar. Assim, não sai uma opção sem sentido.",
+    "workedExample": {
+      "title": "“O céu está ___”: das notas da camada de saída ao token escolhido",
+      "illustrative": true,
+      "steps": [
+        "Para “O céu está”, as notas (logits) ilustrativas são azul 3,5; nublado 3,0; verde −1,0; mesa −3,0. Vocabulário de brinquedo com 4 tokens: um modelo real dá nota a dezenas de milhares.",
+        "Softmax com temperatura 1: azul 61,8%; nublado 37,5%; verde 0,7%; mesa 0,1%. A ordem das notas não muda. O softmax só as transforma em chances que somam 100%.",
+        "Temperatura 0,2 (notas ÷ 0,2 antes do softmax): azul 92,4%; nublado 7,6%; verde e mesa ficam praticamente em 0%. Quase sempre sai “azul”.",
+        "Temperatura 2: azul 52,0%; nublado 40,5%; verde 5,5%; mesa 2,0%. Agora “O céu está mesa” sai cerca de 1 vez em 50. Na temperatura 1, era 1 em 1.000.",
+        "Top-k = 2, com temperatura 1: só azul e nublado entram no sorteio, com chances de 62,2% e 37,8%. Top-p = 0,9: ficam os mesmos dois nas temperaturas 1 e 2, porque juntos passam de 90%. Na temperatura 0,2, “azul” sozinho (92,4%) já basta."
+      ]
+    },
+    "limit": "O leque da cena tem poucas barras. Um modelo real espalha a probabilidade por dezenas ou centenas de milhares de tokens. A cauda longa de opções improváveis, invisível na cena, é justamente o que top-k e top-p cortam. Além disso, temperatura 0 não garante sempre a mesma resposta. Em servidores reais, o tamanho do lote muda os cálculos numéricos e, às vezes, o token que sai.",
+    "misconceptions": [
+      {
+        "myth": "O softmax escolhe o token.",
+        "fact": "O softmax só produz as probabilidades. Quem define o token é a regra de decodificação. Ela pega o mais provável ou sorteia, com temperatura, top-k ou top-p."
+      },
+      {
+        "myth": "Temperatura alta deixa a IA mais criativa e mais inteligente.",
+        "fact": "Temperatura alta só achata a distribuição. Aumenta a variedade e também a chance de erros e incoerências. Não acrescenta conhecimento ao modelo."
+      },
+      {
+        "myth": "Com temperatura 0, a resposta é sempre idêntica.",
+        "fact": "Na teoria, sim. Na prática, muitos serviços não são determinísticos. Um teste com 1.000 gerações em temperatura 0 deu 80 respostas diferentes. A causa foram variações numéricas ligadas ao tamanho do lote (He, 2025)."
+      }
+    ],
+    "check": {
+      "question": "Com a mesma distribuição, o top-k = 3 sempre mantém três opções, mas o top-p = 0,9 pode manter uma só ou dez. Por quê?",
+      "answer": "Porque o top-p depende da forma da distribuição. Se um token já tem 92% de chance, ele sozinho passa de 90%. Se as chances estão espalhadas, são precisos muitos tokens para somar 90%. O top-k ignora essa forma e corta sempre no mesmo número."
+    },
+    "glossary": [
+      {
+        "term": "Logit",
+        "def": "Pontuação bruta que o modelo dá a cada token antes de virar probabilidade."
+      },
+      {
+        "term": "Softmax",
+        "def": "Conta que transforma pontuações em probabilidades positivas que somam 1."
+      },
+      {
+        "term": "Temperatura",
+        "def": "Número que divide os logits antes do softmax: baixo concentra as chances, alto as espalha."
+      },
+      {
+        "term": "Top-k",
+        "def": "Regra que sorteia só entre os k tokens mais prováveis."
+      },
+      {
+        "term": "Top-p (nucleus)",
+        "def": "Regra que sorteia só entre os tokens mais prováveis, até somar a probabilidade p."
+      },
+      {
+        "term": "Decodificação gulosa",
+        "def": "Pegar sempre o token mais provável, sem sorteio."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Softmax turns the model's scores into probabilities. Then a sampling rule, tuned by controls such as temperature, decides which token comes out.",
+    "phenomenon": "At the line's output a fan of bars appears, one per candidate token. The height of each bar is proportional to its chance. A temperature control makes the fan spiky, with one dominant bar, or flat, with many similar bars. A frame cuts the lowest bars before the draw. The drawn bar goes to the end of the text.",
+    "intuition": "At the end of each step, the model gives a score to every possible token. Softmax, a calculation that turns scores into percentages adding up to 100%, gives each one's chance. Then a rule always takes the most likely one or draws at random according to the chances. Temperature tunes the draw. Low, the favourite almost always comes up; high, less likely options show up more often.",
+    "everydayExample": "Think of a fair's prize wheel where each option takes up a slice the size of its chance. Low temperature fattens the favourite's slice until it covers almost the whole wheel. High temperature makes the slices more alike. Top-k and top-p remove the tiny slices from the wheel before spinning. So a nonsense option does not come up.",
+    "workedExample": {
+      "title": "“The sky is ___”: from the output layer's scores to the chosen token",
+      "illustrative": true,
+      "steps": [
+        "For “The sky is”, the illustrative scores (logits) are blue 3.5; cloudy 3.0; green −1.0; table −3.0. A toy vocabulary of 4 tokens: a real model scores tens of thousands.",
+        "Softmax at temperature 1: blue 61.8%; cloudy 37.5%; green 0.7%; table 0.1%. The order of the scores does not change. Softmax only turns them into chances that add up to 100%.",
+        "Temperature 0.2 (scores ÷ 0.2 before softmax): blue 92.4%; cloudy 7.6%; green and table are practically at 0%. “blue” almost always comes out.",
+        "Temperature 2: blue 52.0%; cloudy 40.5%; green 5.5%; table 2.0%. Now “The sky is table” comes up about 1 time in 50. At temperature 1, it was 1 in 1,000.",
+        "Top-k = 2, at temperature 1: only blue and cloudy enter the draw, with chances of 62.2% and 37.8%. Top-p = 0.9: the same two remain at temperatures 1 and 2, because together they exceed 90%. At temperature 0.2, “blue” alone (92.4%) is enough."
+      ]
+    },
+    "limit": "The fan in the scene has only a few bars. A real model spreads probability over tens or hundreds of thousands of tokens. The long tail of unlikely options, invisible in the scene, is exactly what top-k and top-p cut off. Also, temperature 0 does not always guarantee the same answer. On real servers, the batch size changes the numerical computations and, sometimes, the token that comes out.",
+    "misconceptions": [
+      {
+        "myth": "Softmax picks the token.",
+        "fact": "Softmax only produces the probabilities. What decides the token is the decoding rule. It takes the most likely or draws at random, with temperature, top-k or top-p."
+      },
+      {
+        "myth": "High temperature makes the AI more creative and smarter.",
+        "fact": "High temperature only flattens the distribution. It raises variety and also the chance of errors and incoherence. It adds no knowledge to the model."
+      },
+      {
+        "myth": "At temperature 0, the answer is always identical.",
+        "fact": "In theory, yes. In practice, many services are not deterministic. A test with 1,000 generations at temperature 0 gave 80 different answers. The cause was numerical variation tied to batch size (He, 2025)."
+      }
+    ],
+    "check": {
+      "question": "With the same distribution, top-k = 3 always keeps three options, but top-p = 0.9 may keep just one or ten. Why?",
+      "answer": "Because top-p depends on the shape of the distribution. If one token already has a 92% chance, it alone exceeds 90%. If the chances are spread out, many tokens are needed to reach 90%. Top-k ignores that shape and always cuts at the same number."
+    },
+    "glossary": [
+      {
+        "term": "Logit",
+        "def": "The raw score the model gives each token before it becomes a probability."
+      },
+      {
+        "term": "Softmax",
+        "def": "A calculation that turns scores into positive probabilities that add up to 1."
+      },
+      {
+        "term": "Temperature",
+        "def": "A number that divides the logits before softmax: low concentrates the chances, high spreads them."
+      },
+      {
+        "term": "Top-k",
+        "def": "A rule that draws only among the k most likely tokens."
+      },
+      {
+        "term": "Top-p (nucleus)",
+        "def": "A rule that draws only among the most likely tokens, until their probabilities add up to p."
+      },
+      {
+        "term": "Greedy decoding",
+        "def": "Always taking the most likely token, with no draw."
+      }
+    ]
+  }
+}

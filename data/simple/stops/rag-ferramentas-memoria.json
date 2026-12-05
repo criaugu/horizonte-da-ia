@@ -1,0 +1,126 @@
+{
+  "pt": {
+    "takeaway": "O que o modelo aprendeu fica nos pesos. O que ele usa agora precisa estar no contexto. Documentos, ferramentas e anotações ficam fora e só influenciam a resposta quando o programa ao redor os traz.",
+    "phenomenon": "A sonda, que é o agente inteiro, recebe uma pergunta. Dentro dela, um núcleo luminoso, o modelo, não responde logo. Ele escreve num formulário o que precisa, como buscar documentos ou fazer uma conta. O casco da sonda, o programa ao redor, confere cada pedido. Depois traz três fichas de um arquivo e roda uma calculadora. Os resultados vão para a mesa diante do núcleo. Ao fundo, um armário guarda anotações de conversas antigas. Elas só chegam à mesa quando o programa as busca.",
+    "intuition": "A informação pode estar em três lugares. Nos pesos ficam os números internos ajustados no treino. Eles guardam o que o modelo aprendeu, de forma difusa e congelada. No contexto, o texto que o modelo considera de uma vez, fica o que ele usa agora. Fora do modelo ficam documentos, ferramentas e anotações. O RAG (geração aumentada por recuperação) busca trechos de documentos e os coloca no contexto. Na chamada de ferramenta, o modelo escreve um pedido num formato fixo, e o programa ao redor executa. A memória externa é um arquivo de anotações que o programa grava e consulta.",
+    "everydayExample": "Pense em quem faz um trabalho de escola sobre um assunto novo. O que aprendeu nas aulas é como os pesos: está lá, mas pode estar velho. Essa pessoa consulta o livro mais recente, como na busca de trechos. Pede ao irmão mais velho que faça uma conta no computador: ela pede, outro executa. E lê o caderno de aulas passadas, como a memória externa. Além do que já sabe de cor, só o que está na mesa naquele momento entra no trabalho.",
+    "workedExample": {
+      "title": "Uma pergunta que exige busca e conta",
+      "illustrative": true,
+      "steps": [
+        "A pergunta é: quantos dias faltam para o fim da campanha de vacinação do informe da secretaria? O informe não está nos pesos, e a data de hoje não está no contexto.",
+        "O programa transforma a pergunta numa consulta e busca no acervo de informes. Ele põe no contexto o trecho mais parecido: a campanha vai até 30 de novembro. Esse passo é o RAG.",
+        "O modelo escreve um pedido estruturado, como calendario.dias_ate(\"30/11\"). O programa confere se a ferramenta é permitida, executa e devolve 43 dias ao contexto.",
+        "O modelo gera: faltam 43 dias, segundo o informe. Ele cita o trecho usado. Nada disso alterou os pesos.",
+        "O programa grava a anotação: a pessoa acompanha a campanha de vacinação. Numa conversa futura, ele pode buscá-la e pôr no contexto. Sem essa busca, a anotação não influencia nada."
+      ]
+    },
+    "limit": "A cena mostra um braço que sempre traz a ficha certa e um armário que nunca esquece. Na prática, a busca pode trazer trechos sem relação com a pergunta. O modelo pode responder com segurança a partir deles. Uma anotação que não é buscada não existe para o modelo. E a ferramenta não é uma extensão do corpo. Cada chamada é um pedido em texto. O programa pode negá-lo. Ele também pode falhar ou demorar, e o resultado só chega depois. O que volta da ferramenta também é texto, e pode trazer ordens escondidas.",
+    "misconceptions": [
+      {
+        "myth": "Com RAG, a IA aprende os documentos.",
+        "fact": "Os trechos entram só no contexto daquela resposta. Os pesos não mudam. Se o documento sair do acervo ou não for buscado, a informação deixa de ser usada."
+      },
+      {
+        "myth": "Quando usa uma ferramenta, o modelo executa o código ou acessa a internet por conta própria.",
+        "fact": "O modelo só gera um pedido em texto estruturado. Quem executa é o programa ao redor, que pode validar, pedir confirmação ou negar. É nesse ponto que ficam as permissões."
+      },
+      {
+        "myth": "Memória do assistente, contexto e conhecimento do modelo são a mesma coisa.",
+        "fact": "São três lugares. Os pesos guardam o que veio do treino e não mudam no uso. O contexto é o texto da conversa atual, com tamanho limitado. A memória externa são anotações guardadas fora, que só ajudam quando são buscadas e trazidas ao contexto."
+      }
+    ],
+    "check": {
+      "question": "Uma empresa muda hoje a política de reembolso. O assistente usa RAG sobre os documentos dela. Para ele responder certo amanhã, é preciso retreinar o modelo, atualizar o acervo ou os dois? Se a resposta continuar errada, onde você investigaria primeiro?",
+      "answer": "Basta atualizar o acervo e o índice de busca. O RAG traz o texto novo para o contexto sem mudar os pesos. Se a resposta continuar errada, investigue primeiro a busca: o documento novo foi indexado e trazido? Um trecho antigo competiu com ele? Só depois veja se o modelo ignorou o trecho certo que estava no contexto."
+    },
+    "glossary": [
+      {
+        "term": "Pesos",
+        "def": "Números internos do modelo, ajustados no treino. Guardam o que foi aprendido e não mudam durante o uso."
+      },
+      {
+        "term": "Contexto",
+        "def": "Todo o texto que o modelo considera de uma vez: instruções, conversa, trechos buscados e resultados de ferramentas."
+      },
+      {
+        "term": "RAG",
+        "def": "Geração aumentada por recuperação: buscar trechos num acervo e pô-los no contexto antes de gerar a resposta."
+      },
+      {
+        "term": "Chamada de ferramenta",
+        "def": "Pedido estruturado que o modelo escreve, com o nome da ferramenta e os dados. O programa ao redor o executa."
+      },
+      {
+        "term": "MCP",
+        "def": "Model Context Protocol: padrão aberto. Liga aplicações de IA a ferramentas e fontes de dados num formato comum."
+      },
+      {
+        "term": "Memória externa",
+        "def": "Anotações que o programa grava fora do modelo. Elas voltam ao contexto quando são buscadas."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "What the model learned lives in its weights. What it uses now has to be in its context. Documents, tools and notes live outside and only shape the answer when the surrounding program brings them in.",
+    "phenomenon": "The probe, which is the whole agent, receives a question. Inside it, a glowing core, the model, does not answer right away. It writes on a form what it needs, such as looking up documents or doing a calculation. The probe's shell, the surrounding program, checks each request. Then it brings three cards from an archive and runs a calculator. The results go on the table in front of the core. In the background, a cabinet holds notes from past conversations. They only reach the table when the program looks them up.",
+    "intuition": "Information can live in three places. The weights are the internal numbers adjusted in training. They hold what the model learned, in a diffuse and frozen form. In the context, the text the model considers at once, lives what it uses right now. Outside the model are documents, tools and notes. RAG (retrieval-augmented generation) searches documents for passages and puts them into the context. In a tool call, the model writes a request in a fixed format. The surrounding program carries it out. External memory is a store of notes that the program writes and looks up.",
+    "everydayExample": "Think of someone doing a school project on a new subject. What they learned in class is like the weights. It is there, but it may be out of date. They check the newest book, like searching for passages. They ask an older brother to do a sum on the computer: they ask, someone else runs it. And they read the notebook from past classes, like external memory. Besides what they already know by heart, only what is on the table at that moment goes into the project.",
+    "workedExample": {
+      "title": "A question that needs a search and a calculation",
+      "illustrative": true,
+      "steps": [
+        "The question is how many days are left in the vaccination campaign. The dates are in the health department's bulletin. The bulletin is not in the weights, and today's date is not in the context.",
+        "The program turns the question into a query and searches the bulletin archive. It puts the closest passage into the context: the campaign runs until November 30. This step is RAG.",
+        "The model writes a structured request, such as calendar.days_until(\"11/30\"). The program checks that the tool is allowed, runs it and returns 43 days to the context.",
+        "The model generates: there are 43 days left, according to the bulletin. It cites the passage it used. None of this changed the weights.",
+        "The program saves the note: this person follows the vaccination campaign. In a future conversation, it can look the note up and put it into the context. Without that lookup, the note has no effect."
+      ]
+    },
+    "limit": "The scene shows an arm that always brings back the right card and a cabinet that never forgets. In practice, search can return passages unrelated to the question, and the model may answer confidently from them. A note that is not fetched does not exist for the model. And a tool is not an extension of the body. Each call is a text request. The program can deny it. It can also fail or be slow, and the result only arrives afterwards. What comes back from a tool is text too, and it can carry hidden orders.",
+    "misconceptions": [
+      {
+        "myth": "With RAG, the AI learns the documents.",
+        "fact": "The passages only enter the context of that answer. The weights do not change. If the document leaves the archive or is not fetched, the information stops being used."
+      },
+      {
+        "myth": "When it uses a tool, the model runs the code or goes online by itself.",
+        "fact": "The model only generates a request as structured text. The surrounding program carries it out and can validate, ask for confirmation or deny it. That is where permissions live."
+      },
+      {
+        "myth": "Assistant memory, context and the model's knowledge are the same thing.",
+        "fact": "They are three places. The weights hold what came from training and do not change in use. The context is the current conversation's text, limited in size. External memory is notes stored outside, which only help when they are fetched and brought into the context."
+      }
+    ],
+    "check": {
+      "question": "A company changes its refund policy today. Its assistant uses RAG over the company's documents. For it to answer correctly tomorrow, do you need to retrain the model, update the archive, or both? If the answer is still wrong, where would you look first?",
+      "answer": "Updating the archive and the search index is enough. RAG brings the new text into the context without changing the weights. If the answer is still wrong, check the search first: was the new document indexed and fetched? Did an old passage compete with it? Only then check whether the model ignored the right passage that was in its context."
+    },
+    "glossary": [
+      {
+        "term": "Weights",
+        "def": "The model's internal numbers, adjusted in training. They hold what was learned and do not change during use."
+      },
+      {
+        "term": "Context",
+        "def": "All the text the model considers at once: instructions, conversation, fetched passages and tool results."
+      },
+      {
+        "term": "RAG",
+        "def": "Retrieval-augmented generation: searching an archive for passages and putting them in the context before generating the answer."
+      },
+      {
+        "term": "Tool call",
+        "def": "A structured request the model writes, with the tool name and the data. The surrounding program runs it."
+      },
+      {
+        "term": "MCP",
+        "def": "Model Context Protocol: an open standard. It connects AI applications to tools and data sources in a common format."
+      },
+      {
+        "term": "External memory",
+        "def": "Notes the program stores outside the model. They come back into the context when they are fetched."
+      }
+    ]
+  }
+}

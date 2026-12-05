@@ -1,0 +1,85 @@
+{
+  "id": "sono-replay",
+  "order": 4080,
+  "layer": "pos-treino",
+  "scale": "sistema",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.18,
+      "y": 0.928,
+      "z": -0.14
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": true,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.8036517",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.neuron.2016.07.047",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/nature14236",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1511.05952",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Replay hipocampal durante o sono",
+      "aka": "Reprisar o dia dormindo",
+      "desc": "Enquanto você dorme, e também em pausas de descanso acordado, o hipocampo \"reprisa\" em alta velocidade as sequências de atividade dos neurônios de experiências recentes, na mesma ordem em que aconteceram ou de trás para a frente. Experiências que trouxeram recompensa ou surpresa são reprisadas com mais frequência. Esse reprise ajuda a fixar as memórias e a passá-las aos poucos para o córtex."
+    },
+    "ai": {
+      "simple": {
+        "name": "Rever experiências antigas para aprender melhor (Experience replay)",
+        "def": "É uma técnica em que a IA guarda experiências passadas numa espécie de caderno de anotações e volta a estudá-las várias vezes durante o treino, em vez de aprender uma única vez com cada experiência e seguir em frente. A mesma ideia aparece quando se mistura um pouco do treino antigo ao treino novo de um modelo de linguagem, para ele não esquecer o que já sabia.",
+        "why": "As duas fazem a mesma coisa: revisitar experiências já vividas, repetidas vezes e fora do momento em que aconteceram, para consolidar o aprendizado e proteger o que já foi aprendido.",
+        "gap": "O cérebro reprisa as experiências como pequenos filmes, na ordem em que aconteceram. A IA faz o contrário: sorteia pedaços soltos do caderno, misturados, justamente para quebrar a ordem. E ela só faz isso quando foi programada para fazer, numa fase de treino específica."
+      },
+      "advanced": {
+        "name": "Experience replay (aprendizado por reforço) e rehearsal",
+        "def": "Transições (estado, ação, recompensa, próximo estado) são guardadas num buffer e reamostradas ao acaso durante o treino, quebrando a correlação temporal entre experiências sucessivas e reaproveitando cada amostra várias vezes. Introduzida por Lin (1992), foi central no DQN (Mnih et al., 2015). No fine-tuning de LLMs, o equivalente é o rehearsal: misturar dados de pré-treino ou de tarefas anteriores ao conjunto novo para reduzir o esquecimento.",
+        "why": "O DQN apresenta o experience replay como um mecanismo de inspiração biológica, ligado ao replay hipocampal. Wilson e McNaughton (1994) mostraram que os padrões de coativação de células de lugar durante a exploração reaparecem no sono de ondas lentas. Há também um correlato do prioritized replay (Schaul et al., 2016), que reamostra mais as transições com maior erro TD: Ambrose, Pfeiffer e Foster (2016) mostraram que o replay reverso aumenta quando a recompensa muda, como uma prioridade guiada pelo erro de predição.",
+        "gap": "O replay hipocampal preserva a estrutura sequencial (comprimida no tempo, para a frente ou reversa) e pode gerar trajetórias nunca percorridas; o buffer do DQN faz o oposto, amostrando transições isoladas e embaralhadas para quebrar a ordem. A seleção biológica do que reprisar depende de recompensa, novidade e outros fatores ainda pouco compreendidos, enquanto a prioridade em RL é um critério escolhido pelo projetista (uniforme ou por erro TD)."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Hippocampal replay during sleep",
+      "aka": "Replaying the day while asleep",
+      "desc": "While you sleep, and also during awake rest, the hippocampus \"replays\" at high speed the sequences of neuron activity from recent experiences, in the same order they happened or backwards. Experiences that brought reward or surprise are replayed more often. This replay helps fix memories and pass them gradually to the cortex."
+    },
+    "ai": {
+      "simple": {
+        "name": "Revisiting old experiences to learn better (Experience replay)",
+        "def": "It's a technique where the AI stores past experiences in a kind of notebook and goes back to study them several times during training, instead of learning from each experience only once and moving on. The same idea appears when some of the old training is mixed into a language model's new training, so it doesn't forget what it already knew.",
+        "why": "Both do the same thing: revisiting past experiences, repeatedly and outside the moment they happened, to consolidate learning and protect what was already learned.",
+        "gap": "The brain replays experiences like short films, in the order they happened. The AI does the opposite: it draws loose, shuffled pieces from the notebook, precisely to break the order. And it only does this when programmed to, during a specific training phase."
+      },
+      "advanced": {
+        "name": "Experience replay (reinforcement learning) and rehearsal",
+        "def": "Transitions (state, action, reward, next state) are stored in a buffer and resampled at random during training, breaking the temporal correlation between successive experiences and reusing each sample several times. Introduced by Lin (1992), it was central to DQN (Mnih et al., 2015). In LLM fine-tuning, the equivalent is rehearsal: mixing pre-training data or data from earlier tasks into the new set to reduce forgetting.",
+        "why": "DQN presents experience replay as a biologically inspired mechanism, linked to hippocampal replay. Wilson and McNaughton (1994) showed that place-cell co-activation patterns from exploration reappear during slow-wave sleep. There is also a correlate of prioritized replay (Schaul et al., 2016), which resamples transitions with larger TD error more often: Ambrose, Pfeiffer and Foster (2016) showed that reverse replay increases when reward changes, like a priority driven by prediction error.",
+        "gap": "Hippocampal replay preserves sequential structure (compressed in time, forward or reverse) and can generate trajectories never actually taken; the DQN buffer does the opposite, sampling isolated, shuffled transitions to break the order. The biological selection of what to replay depends on reward, novelty and other factors still poorly understood, whereas priority in RL is a criterion chosen by the designer (uniform or by TD error)."
+      }
+    }
+  },
+  "related": [
+    "interferencia-retroativa",
+    "dopamina"
+  ]
+}

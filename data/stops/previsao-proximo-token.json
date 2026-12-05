@@ -1,0 +1,239 @@
+{
+  "id": "previsao-proximo-token",
+  "order": 120,
+  "scene": "training-forge",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "proximo-token",
+    "alometria"
+  ],
+  "mirror": "proximo-token",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "radford-2018",
+      "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "authors": "Radford, A.; Narasimhan, K.; Salimans, T.; Sutskever, I.",
+      "year": 2018,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "brown-2020",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": "Brown, T. B.; Mann, B.; Ryder, N.; et al.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-modelos-linguagem",
+      "url": "https://pt.d2l.ai/chapter_recurrent-neural-networks/language-models-and-dataset.html",
+      "title": "Dive into Deep Learning (tradução em português), seção 8.3: Modelos de Linguagem e o Dataset",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "goldstein-2022",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8904253/",
+      "title": "Shared computational principles for language processing in humans and deep language models",
+      "authors": "Goldstein, A.; et al.; Hasson, U.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kutas-federmeier-2011",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052444/",
+      "title": "Thirty years and counting: Finding meaning in the N400 component of the event related brain potential (ERP)",
+      "authors": "Kutas, M.; Federmeier, K. D.",
+      "year": 2011,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "No GPT original, o pré-treino maximiza a soma do logaritmo da probabilidade de cada token dado os tokens anteriores, em um corpus sem rótulos, e os parâmetros são treinados por descida do gradiente estocástica.",
+      "en": "In the original GPT, pre-training maximizes the sum of the log probability of each token given the previous tokens, over an unlabeled corpus, and the parameters are trained with stochastic gradient descent.",
+      "sources": [
+        "radford-2018"
+      ]
+    },
+    {
+      "pt": "Um modelo de linguagem estima a probabilidade de uma sequência inteira, decomposta pela regra da cadeia em probabilidades de cada token dado os anteriores; gerar texto equivale a tirar um token por vez.",
+      "en": "A language model estimates the probability of a whole sequence, decomposed by the chain rule into probabilities of each token given the previous ones; generating text amounts to drawing one token at a time.",
+      "sources": [
+        "d2l-pt-modelos-linguagem"
+      ]
+    },
+    {
+      "pt": "O GPT-3 é um modelo de linguagem autorregressivo com 175 bilhões de parâmetros, avaliado em várias tarefas sem nenhuma atualização de gradiente nem ajuste fino, só com instruções e exemplos no texto de entrada.",
+      "en": "GPT-3 is an autoregressive language model with 175 billion parameters, evaluated on many tasks without any gradient updates or fine-tuning, using only instructions and examples in the input text.",
+      "sources": [
+        "brown-2020"
+      ]
+    },
+    {
+      "pt": "Em registros de eletrocorticografia de pessoas ouvindo um podcast, o cérebro faz previsão contínua da próxima palavra antes de ela começar e compara essa previsão com a palavra que chega para calcular a surpresa.",
+      "en": "In electrocorticography recordings of people listening to a podcast, the brain makes continuous next-word predictions before word onset and matches them with the incoming word to compute surprise.",
+      "sources": [
+        "goldstein-2022"
+      ]
+    },
+    {
+      "pt": "A amplitude da resposta cerebral N400 acompanha de perto o quanto uma palavra era esperada no contexto, medido pela proporção de pessoas que completariam a frase com ela.",
+      "en": "The amplitude of the brain's N400 response closely tracks how expected a word was in context, measured by the share of people who would complete the sentence with it.",
+      "sources": [
+        "kutas-federmeier-2011"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Prever o próximo token",
+    "question": "Que tarefa o modelo pratica durante o pré-treino?",
+    "takeaway": "No pré-treino, o modelo pratica uma única tarefa em textos reais: dar uma chance a cada possível próximo token, usando o próprio texto como gabarito.",
+    "phenomenon": "Uma frase chega à bancada da forja com a última peça coberta. Acima da lacuna surgem várias peças candidatas, cada uma com uma barra de altura diferente que mostra a chance atribuída a ela. A cobertura então se abre e revela a peça que de fato vinha no texto, e o jogo se repete na posição seguinte.",
+    "intuition": "Durante o pré-treino (a primeira e mais longa fase do treino), o modelo lê textos reais e, a cada ponto, tenta adivinhar o próximo token (pedaço de palavra que ele manipula). Ele não aposta em uma só resposta: distribui chances entre milhares de opções. Ninguém precisa escrever a resposta certa, porque o próprio texto já traz a continuação. Por isso esse treino é chamado de auto-supervisionado: o dado serve de gabarito.",
+    "everydayExample": "Pense em um exercício de completar lacunas feito com um livro. Você cobre a próxima palavra com o dedo, aposta qual será e levanta o dedo para conferir. Não é preciso professor, porque o livro traz a resposta. Repetindo isso em milhões de páginas, você passaria a apostar melhor em cada contexto. O mecanismo é o mesmo: prever, conferir com o texto e repetir.",
+    "workedExample": {
+      "title": "Uma frase vira várias perguntas",
+      "illustrative": true,
+      "steps": [
+        "Frase do texto de treino: \"O gato subiu no telhado.\" Suponha que ela foi dividida em 6 tokens: \"O\", \" gato\", \" subiu\", \" no\", \" telhado\" e \".\" (divisão simplificada: cada palavra conta como um token; no portal de segmentação, vimos que um tokenizador real pode cortar \"telhado\" em mais de um pedaço).",
+        "Cada posição vira uma pergunta com resposta conhecida: depois de \"O\" vem \"gato\"; depois de \"O gato\" vem \"subiu\"; e assim por diante. Uma frase de 6 tokens rende 5 pares de contexto e resposta.",
+        "Na pergunta \"O gato subiu no ___\", o modelo devolve uma distribuição, isto é, uma lista de chances que soma 100%: telhado 40%, muro 25%, sofá 10%, carro 8% e todas as outras opções juntas 17% (valores ilustrativos).",
+        "O texto mostra que a resposta era \"telhado\". O treino mede o quanto essa previsão errou (próxima parada) e ajusta os pesos para que \"telhado\" receba um pouco mais de chance em contextos parecidos.",
+        "O jogo se repete em todas as posições de textos enormes. A máscara causal (regra que esconde as posições futuras) garante que o modelo não veja a resposta antes de prever."
+      ]
+    },
+    "technical": {
+      "term": "Objetivo de modelagem de linguagem (previsão do próximo token, pré-treino auto-supervisionado)",
+      "def": "Dada uma sequência de tokens x_1, ..., x_t, o modelo autorregressivo estima P(x_{t+1} | x_1, ..., x_t) para todo o vocabulário, com uma camada de saída seguida de softmax. O pré-treino maximiza a log-verossimilhança do corpus, isto é, a soma de log P(x_t | x_1, ..., x_{t-1}) em todas as posições (Radford et al., 2018), o que equivale a minimizar a entropia cruzada média. Como o alvo é o próprio token seguinte, não há rótulos humanos. Com a máscara causal, todas as posições de uma sequência são treinadas em paralelo em um único forward pass."
+    },
+    "mirror": "O verbete Codificação preditiva mostra que o cérebro também antecipa a próxima palavra antes de ouvi-la e compara a aposta com o que chega. Nesta parada, o paralelo útil é a origem do gabarito: nos dois casos, a própria continuação da fala ou do texto serve de resposta, sem que alguém rotule cada exemplo.",
+    "limit": "A cena mostra uma peça escolhida e conferida, mas no treino o modelo não escolhe nada: ele só produz a distribuição de chances, e a conferência usa a chance dada ao token correto. A escolha de um token só acontece na geração, durante o uso. Além disso, prever bem o corpus não garante verdade: se os textos repetem um erro, prever esse erro também reduz a perda.",
+    "misconceptions": [
+      {
+        "myth": "O modelo aprende desde o início com perguntas e respostas escritas por pessoas.",
+        "fact": "No pré-treino, a resposta de cada exemplo é o próprio token seguinte do texto. Exemplos escritos por pessoas, como demonstrações e preferências, entram em geral depois, no pós-treino."
+      },
+      {
+        "myth": "Prever o próximo token é decorar frases e repeti-las.",
+        "fact": "Para dar boas chances em contextos que nunca viu, o modelo precisa capturar regularidades gerais de gramática, assunto e estilo. Ele pode memorizar trechos que se repetem muito, mas a tarefa recompensa generalizar."
+      },
+      {
+        "myth": "Se o objetivo é só prever o próximo token, o modelo só serve para completar frases.",
+        "fact": "Muitas tarefas podem ser escritas como continuação de texto, como traduzir ou responder. O GPT-3 foi avaliado em tarefas assim sem ajuste extra de pesos, só com instruções e exemplos no texto de entrada (Brown et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "Por que o pré-treino não precisa de pessoas marcando a resposta certa de cada exemplo?",
+      "answer": "Porque a resposta de cada posição é o token que já vem a seguir no próprio texto. Basta esconder o futuro (máscara causal) e comparar a previsão com o que está escrito."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "Pedaço de texto (palavra, parte de palavra ou sinal) que o modelo manipula como unidade."
+      },
+      {
+        "term": "Pré-treino",
+        "def": "Primeira fase do treino, em grandes volumes de texto, com o objetivo de prever o próximo token."
+      },
+      {
+        "term": "Distribuição de probabilidade",
+        "def": "Lista de chances, uma para cada token possível, que somam 100%."
+      },
+      {
+        "term": "Auto-supervisão",
+        "def": "Forma de treino em que o próprio dado fornece a resposta esperada, sem rótulos humanos."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que impede cada posição de consultar os tokens que vêm depois dela."
+      }
+    ]
+  },
+  "en": {
+    "title": "Predicting the next token",
+    "question": "What task does the model practice during pre-training?",
+    "takeaway": "In pre-training, the model practices a single task on real text: giving a probability to every possible next token, using the text itself as the answer key.",
+    "phenomenon": "A sentence reaches the forge's workbench with its last piece covered. Above the gap, several candidate pieces appear, each with a bar of a different height showing the probability assigned to it. The cover then lifts and reveals the piece that actually came next in the text, and the game repeats at the following position.",
+    "intuition": "During pre-training (the first and longest phase of training), the model reads real text and, at each point, tries to guess the next token (a piece of a word that it handles). It does not bet on a single answer: it spreads probabilities over thousands of options. Nobody needs to write down the right answer, because the text already contains the continuation. That is why this training is called self-supervised: the data serves as its own answer key.",
+    "everydayExample": "Think of a fill-in-the-blank exercise done with a book. You cover the next word with your finger, bet on what it will be and lift your finger to check. No teacher is needed, because the book holds the answer. Repeat this over millions of pages and your bets in each context would improve. The mechanism is the same: predict, check against the text and repeat.",
+    "workedExample": {
+      "title": "One sentence becomes many questions",
+      "illustrative": true,
+      "steps": [
+        "Training sentence: \"The cat climbed onto the roof.\" Suppose it was split into 7 tokens: \"The\", \" cat\", \" climbed\", \" onto\", \" the\", \" roof\" and \".\" (simplified split: each word counts as one token; at the segmentation gate we saw that a real tokenizer may cut a word into several pieces).",
+        "Each position becomes a question with a known answer: after \"The\" comes \"cat\"; after \"The cat\" comes \"climbed\"; and so on. A 7-token sentence yields 6 context-and-answer pairs.",
+        "For \"The cat climbed onto the ___\", the model returns a distribution, that is, a list of probabilities adding up to 100%: roof 40%, wall 25%, table 10%, fence 8% and all other options together 17% (illustrative values).",
+        "The text shows the answer was \"roof\". Training measures how wrong that prediction was (next stop) and adjusts the weights so that \"roof\" gets slightly more probability in similar contexts.",
+        "The game repeats at every position of enormous amounts of text. The causal mask (a rule that hides future positions) ensures the model never sees the answer before predicting."
+      ]
+    },
+    "technical": {
+      "term": "Language modeling objective (next-token prediction, self-supervised pre-training)",
+      "def": "Given a token sequence x_1, ..., x_t, the autoregressive model estimates P(x_{t+1} | x_1, ..., x_t) over the whole vocabulary, with an output layer followed by a softmax. Pre-training maximizes the log-likelihood of the corpus, that is, the sum of log P(x_t | x_1, ..., x_{t-1}) over all positions (Radford et al., 2018), which is equivalent to minimizing the average cross-entropy. Because the target is simply the next token, there are no human labels. With the causal mask, all positions of a sequence are trained in parallel in a single forward pass."
+    },
+    "mirror": "The Predictive coding entry shows that the brain also anticipates the next word before hearing it and compares its bet with what arrives. At this stop, the useful parallel is where the answer key comes from: in both cases, the continuation of the speech or text itself serves as the answer, with no one labeling each example.",
+    "limit": "The scene shows a piece being chosen and checked, but during training the model chooses nothing: it only produces the probability distribution, and the check uses the probability given to the correct token. Picking a token only happens during generation, when the model is used. Also, predicting the corpus well does not guarantee truth: if the texts repeat a mistake, predicting that mistake also lowers the loss.",
+    "misconceptions": [
+      {
+        "myth": "The model learns from questions and answers written by people right from the start.",
+        "fact": "In pre-training, the answer for each example is simply the next token in the text. Examples written by people, such as demonstrations and preferences, usually come later, in post-training."
+      },
+      {
+        "myth": "Predicting the next token means memorizing sentences and repeating them.",
+        "fact": "To give good probabilities in contexts it has never seen, the model has to capture general regularities of grammar, topic and style. It can memorize passages that repeat a lot, but the task rewards generalizing."
+      },
+      {
+        "myth": "If the objective is only to predict the next token, the model is only good for finishing sentences.",
+        "fact": "Many tasks can be written as a text continuation, such as translating or answering. GPT-3 was evaluated on tasks like these with no extra weight updates, using only instructions and examples in the input text (Brown et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "Why doesn't pre-training need people to mark the right answer for each example?",
+      "answer": "Because the answer at each position is the token that already comes next in the text. It is enough to hide the future (causal mask) and compare the prediction with what is written."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "A piece of text (word, part of a word or symbol) that the model handles as a unit."
+      },
+      {
+        "term": "Pre-training",
+        "def": "The first phase of training, on large volumes of text, with the goal of predicting the next token."
+      },
+      {
+        "term": "Probability distribution",
+        "def": "A list of probabilities, one for each possible token, adding up to 100%."
+      },
+      {
+        "term": "Self-supervision",
+        "def": "A form of training in which the data itself supplies the expected answer, with no human labels."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that prevents each position from looking at the tokens that come after it."
+      }
+    ]
+  }
+}

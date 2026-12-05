@@ -1,0 +1,163 @@
+{
+  "id": "significados",
+  "kind": "world",
+  "layout": "side",
+  "order": 3,
+  "sound": "semanticField",
+  "piece": "embeddings",
+  "theme": {
+    "sky": "#0f1640",
+    "skyLow": "#6a4fb3",
+    "floor": "#2f6b5a",
+    "floorAlt": "#1d3b36",
+    "wall": "#3b4f8a",
+    "wallLine": "#2b3a6b",
+    "accent": "#f5e1a4"
+  },
+  "elements": [
+    {
+      "id": "embedding",
+      "type": "element",
+      "sprite": "pin",
+      "level": "E",
+      "main": true,
+      "stop": "embeddings",
+      "pt": {
+        "name": "O vetor de cada pedaço",
+        "comoSeFosse": "É como mandar a sua localização pelo celular: em vez do nome da rua, vão dois números, a latitude e a longitude, que marcam um ponto exato no mapa.",
+        "comoE": "Você guarda uma tabela com uma linha para cada pedaço do seu vocabulário. Cada linha é um vetor, uma lista com centenas ou milhares de números, que funciona como as coordenadas do pedaço. Por enquanto esses números são sorteados; no treino, eles vão ser ajustados aos poucos.",
+        "ponte": "Diferente da sua localização, o lugar de cada pedaço não existe antes: as coordenadas, centenas ou milhares delas, e não duas, começam sorteadas, e é o treino que vai ajustá-las."
+      },
+      "en": {
+        "name": "The vector of each piece",
+        "comoSeFosse": "It is like sharing your location from your phone: instead of a street name, it sends two numbers, latitude and longitude, that mark an exact spot on the map.",
+        "comoE": "You keep a table with one row for each piece in your vocabulary. Each row is a vector, a list of hundreds or thousands of numbers that works as the piece's coordinates. For now those numbers are random; during training, they will be adjusted bit by bit.",
+        "ponte": "Unlike your location, a piece's place does not exist beforehand: its coordinates, hundreds or thousands of them rather than two, start out random, and training is what will adjust them."
+      },
+      "interaction": "A pessoa toca um pedaço numerado que sai do portal dos tokens, e ele se acende num ponto do campo, com a sua lista de coordenadas.",
+      "logic": "É o primeiro passo porque liga direto ao que a pessoa trouxe do mundo 2: o número do token vira a chave de uma linha da tabela. Sem o vetor, não há mapa, e a vizinhança do passo seguinte não tem onde acontecer."
+    },
+    {
+      "id": "vizinhanca",
+      "type": "element",
+      "sprite": "constellation",
+      "level": "E",
+      "main": true,
+      "stop": "embeddings",
+      "lab": "semanticField",
+      "pt": {
+        "name": "Quem mora perto de quem",
+        "comoSeFosse": "É como ouvir pela primeira vez a palavra “rambutã” e concluir que é fruta, porque ela aparece onde aparecem manga e goiaba: no pé, no suco, na feira.",
+        "comoE": "Depois do treino, pedaços usados em frases parecidas, como “café” e “chá”, recebem ajustes parecidos e acabam perto um do outro no seu mapa. Para medir essa proximidade, você compara a direção de dois vetores, numa conta chamada cosseno.",
+        "ponte": "Diferente de quem descobre a fruta, você não guarda o que ela é: perto quer dizer usado de modo parecido, com os vieses dos textos."
+      },
+      "en": {
+        "name": "Who lives near whom",
+        "comoSeFosse": "It is like hearing “jabuticaba” for the first time and working out it is a fruit, because it turns up where mango and guava do: on the tree, in juice, at the market.",
+        "comoE": "After training, pieces used in similar sentences, like “coffee” and “tea”, receive similar adjustments and end up close together on your map. To measure that closeness, you compare the direction of two vectors, with a calculation called cosine.",
+        "ponte": "Unlike someone discovering the fruit, you do not store what it is: close means used in a similar way, biases included."
+      },
+      "interaction": "A pessoa escolhe uma palavra no campo e vê linhas finas a ligarem às três vizinhas mais próximas.",
+      "logic": "Vem logo depois do vetor porque só faz sentido falar de perto e longe quando cada pedaço já tem coordenadas. É a ideia que dá significado aos números e prepara o problema de “banco”, que aparece no passo seguinte."
+    },
+    {
+      "id": "banco",
+      "type": "element",
+      "sprite": "bench",
+      "level": "P",
+      "main": false,
+      "stop": "embeddings",
+      "lab": "semanticField",
+      "pt": {
+        "name": "A palavra de dois sentidos",
+        "comoSeFosse": "É como ouvir só a palavra “banco”, sem o resto da frase: pode ser o de sentar na praça ou o de sacar dinheiro.",
+        "comoE": "Seu vetor de entrada é o mesmo em qualquer frase: “banco” começa sempre no mesmo ponto, seja o da praça, seja o do dinheiro. Separar os sentidos é trabalho das camadas seguintes, que combinam cada pedaço com os vizinhos da frase.",
+        "ponte": "Diferente de quem ouve a palavra solta e pensa nos dois sentidos, você não guarda duas opções: tem um ponto só, que mistura os usos, até a torre da atenção."
+      },
+      "en": {
+        "name": "The word with two meanings",
+        "comoSeFosse": "It is like hearing only the word “bank”, without the rest of the sentence: it could be the side of a river or the place where you withdraw money.",
+        "comoE": "Your input vector is the same in every sentence: “bank” always starts at the same point, whether it is the river one or the money one. Telling the meanings apart is the job of the next layers, which combine each piece with its neighbours in the sentence.",
+        "ponte": "Unlike someone who hears the word alone and thinks of both meanings, you do not keep two options: you have one point that blends the uses, until the tower of attention."
+      },
+      "interaction": "A pessoa encontra “banco” parado sozinho no meio do caminho, entre o grupo do dinheiro e o da praça.",
+      "logic": "Aprofunda a vizinhança mostrando o seu limite: o vetor de entrada é um só por pedaço. Fecha a parte do mapa com uma pergunta que a torre da atenção vai responder."
+    },
+    {
+      "id": "dimensoes",
+      "type": "element",
+      "sprite": "cube",
+      "level": "D",
+      "main": false,
+      "stop": "embeddings",
+      "pt": {
+        "name": "As muitas dimensões",
+        "comoSeFosse": "É como o endereço de um apartamento: só com a rua e o número, quem mora em blocos e andares diferentes cai no mesmo lugar; cada informação a mais separa melhor.",
+        "comoE": "O mapa que você viu tem só dois números por palavra. Os seus vetores de verdade têm centenas ou milhares; no Transformer original, eram 512 por pedaço. Qualquer desenho em duas ou três dimensões é uma sombra achatada do espaço real, e por isso distorce as distâncias.",
+        "ponte": "Diferente de um endereço, nenhuma coordenada tem nome, como “andar” ou “bloco”: o sentido fica espalhado por todas elas."
+      },
+      "en": {
+        "name": "The many dimensions",
+        "comoSeFosse": "It is like a flat's address: with only the street and number, people in different blocks and floors land in the same place; each extra piece of information separates them better.",
+        "comoE": "The map you saw has only two numbers per word. Your real vectors have hundreds or thousands; in the original Transformer, there were 512 per piece. Any drawing in two or three dimensions is a flattened shadow of the real space, so it distorts the distances.",
+        "ponte": "Unlike an address, no coordinate has a name like “floor” or “block”: the meaning is spread across all of them."
+      },
+      "interaction": "A pessoa vê a sombra achatada do campo projetada numa parede, com pontos distantes parecendo colados.",
+      "logic": "Vem depois do mapa e de “banco” porque só faz sentido perguntar “por que dois números não bastam” depois de ver o mapa em duas dimensões. Fecha a parte dos vetores antes da posição, que acrescenta uma informação nova."
+    },
+    {
+      "id": "posicao",
+      "type": "element",
+      "sprite": "cards",
+      "level": "E",
+      "main": true,
+      "stop": "posicao",
+      "lab": "positionShuffle",
+      "pt": {
+        "name": "A marca de posição",
+        "comoSeFosse": "É como uma temporada de série lançada toda de uma vez: os episódios estão todos ali ao mesmo tempo, e só o número diz qual vem antes.",
+        "comoE": "No treino e ao ler o texto que chega, você recebe os pedaços todos ao mesmo tempo, não um por um. Sem ajuda, “o cachorro mordeu o homem” e “o homem mordeu o cachorro” pareceriam iguais para você, porque as peças são as mesmas. Por isso cada vetor ganha também uma marca de posição, combinada aos seus números, que diz onde o pedaço está na fila.",
+        "ponte": "Diferente do número do episódio, que fica no título, a marca não fica separada: ela se mistura aos números do próprio vetor, somada a eles ou aplicada como um giro."
+      },
+      "en": {
+        "name": "The position mark",
+        "comoSeFosse": "It is like a TV season released all at once: every episode is there at the same time, and only the number tells you which comes first.",
+        "comoE": "In training and when reading the text it is given, you receive the pieces all at once, not one by one. Without help, “the dog bit the man” and “the man bit the dog” would look the same to you, because the pieces are the same. That is why each vector also gets a position mark, combined with its numbers, that says where the piece sits in the line.",
+        "ponte": "Unlike an episode number, which sits in the title, the mark is not kept apart: it blends into the vector's own numbers, either added to them or applied as a rotation."
+      },
+      "interaction": "A pessoa troca a ordem de “o cachorro mordeu o homem”, com e sem a marca de posição: sem a marca, o que cada palavra recebe das outras não muda; com a marca, cada ponto se desloca um pouco, conforme o seu lugar na fila.",
+      "logic": "Fica por último porque acrescenta algo novo aos vetores já prontos: o lugar de cada pedaço na fila. Faz a ponte com a torre, já que a parte que compara os pedaços entre si não percebe a ordem sozinha."
+    }
+  ],
+  "pt": {
+    "name": "O campo dos significados",
+    "mission": "Dê a cada pedaço um lugar no mapa, veja como o treino vai aproximar palavras parecidas e marque a ordem da frase.",
+    "complete": "Agora cada pedaço vira um ponto no mapa, com a marca do seu lugar na frase.",
+    "chapter": "Capítulo 3",
+    "intro": [
+      "Você já sabe cortar o texto em pedaços numerados. Mas o número de um pedaço é só uma etiqueta: não diz nada sobre o que ele significa.",
+      "Neste campo, cada pedaço ganha um ponto num mapa de muitas dimensões, e a ordem da frase ganha uma marca.",
+      "Sua missão: dar a cada pedaço o seu ponto no mapa, ver como o treino vai aproximar palavras parecidas e marcar a ordem da frase."
+    ],
+    "outro": [
+      "Pronto: cada pedaço que entra em você vira um ponto no mapa, com a marca do seu lugar na frase.",
+      "Mas “banco” tem um ponto só, igual em qualquer frase: o mapa não olha o resto da frase. No próximo mundo, na torre da atenção, cada palavra vai buscar informação nas outras."
+    ]
+  },
+  "en": {
+    "name": "The field of meanings",
+    "mission": "Give each piece a place on the map, see how training will bring similar words together and mark the order of the sentence.",
+    "complete": "Now every piece becomes a point on the map, carrying the mark of its place in the sentence.",
+    "chapter": "Chapter 3",
+    "intro": [
+      "You already know how to cut text into numbered pieces. But a piece's number is just a label: it says nothing about what the piece means.",
+      "In this field, each piece gets a point on a map with many dimensions, and the order of the sentence gets a mark.",
+      "Your mission: give each piece its point on the map, see how training will bring similar words together and mark the order of the sentence."
+    ],
+    "outro": [
+      "Done: every piece that comes into you becomes a point on the map, carrying the mark of its place in the sentence.",
+      "But “bank” has only one point, the same in every sentence: the map does not look at the rest of the sentence. In the next world, in the tower of attention, each word will draw information from the others."
+    ]
+  },
+  "logic": "Vem depois dos tokens porque precisa dos números (IDs) que o tokenizador produz: cada ID escolhe a sua linha na tabela de embeddings. Prepara a torre da atenção: entrega a ela vetores com a marca de posição, que a atenção vai comparar e misturar, e deixa um problema em aberto (“banco” igual em qualquer frase) que só a torre resolve."
+}

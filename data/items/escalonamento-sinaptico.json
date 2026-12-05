@@ -1,0 +1,84 @@
+{
+  "id": "escalonamento-sinaptico",
+  "order": 2130,
+  "layer": "arquitetura",
+  "scale": "celular",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.1,
+      "y": 0.965,
+      "z": -0.02
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/36103",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.cell.2008.10.008",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1607.06450",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1910.07467",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Escalonamento sináptico homeostático",
+      "aka": null,
+      "desc": "Quando a atividade de um neurônio fica alta demais ou baixa demais por um tempo (horas a dias), ele ajusta todas as suas sinapses de entrada ao mesmo tempo, para cima ou para baixo, na mesma proporção. Assim volta a uma faixa de atividade saudável sem perder a diferença entre as conexões fortes e as fracas, que é onde a memória está guardada. O fenômeno foi descoberto em neurônios do córtex de roedores e é considerado um mecanismo geral do sistema nervoso."
+    },
+    "ai": {
+      "simple": {
+        "name": "Manter os números na escala certa (Normalização)",
+        "def": "Dentro da IA, a informação sobre cada pedaço de texto é uma longa lista de números que passa de bloco em bloco. Antes de cada etapa, essa lista é reescalada para um tamanho padrão, nem enorme nem minúsculo, o que impede os números de explodirem ou sumirem ao longo de dezenas de etapas empilhadas (as camadas).",
+        "why": "Nos dois casos o conjunto inteiro é ajustado na mesma proporção: o tamanho geral volta ao padrão, mas a proporção entre os valores (o que é maior e o que é menor) continua a mesma.",
+        "gap": "O neurônio faz esse ajuste devagar, ao longo de horas ou dias, medindo a própria atividade, e o ajuste fica gravado nas conexões; a IA faz a conta na hora, de novo para cada pedaço de texto, sem memória do que veio antes e sem mudar as conexões."
+      },
+      "advanced": {
+        "name": "LayerNorm e RMSNorm (pre-norm)",
+        "def": "Normalização aplicada ao vetor de ativações de cada token individualmente: a LayerNorm (Ba et al., 2016) subtrai a média e divide pelo desvio-padrão das componentes; a RMSNorm (Zhang e Sennrich, 2019), padrão em muitos LLMs atuais, só divide pela raiz da média quadrática. Em seguida, um ganho aprendido por dimensão reescala o resultado. Em arquiteturas pre-norm, ela é aplicada à entrada de cada subcamada, e o residual stream em si não é normalizado.",
+        "why": "O escalonamento sináptico (Turrigiano et al., 1998) multiplica todas as forças sinápticas de um neurônio por um mesmo fator, preservando seus valores relativos; a RMSNorm divide todas as componentes do vetor por um mesmo escalar, preservando direção e proporções. Nos dois casos o controle é da magnitude global, não de valores individuais, e serve para manter a computação numa faixa operante.",
+        "gap": "O escalonamento é um controle por retroalimentação lento (horas a dias), com um ponto de ajuste de atividade, que altera de modo persistente as sinapses, ou seja, os pesos; a normalização é uma operação instantânea e sem estado, que age sobre as ativações e não sobre os pesos, recalculada a cada token. Também é diferente da BatchNorm, que usa estatísticas do lote e praticamente não aparece em Transformers."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Homeostatic synaptic scaling",
+      "aka": null,
+      "desc": "When a neuron's activity stays too high or too low for a while (hours to days), it adjusts all of its incoming synapses at once, up or down, by the same proportion. This brings it back to a healthy activity range without losing the difference between strong and weak connections, which is where memory is stored. The phenomenon was discovered in cortical neurons of rodents and is considered a general mechanism of the nervous system."
+    },
+    "ai": {
+      "simple": {
+        "name": "Keeping the numbers at the right scale (Normalization)",
+        "def": "Inside the AI, the information about each piece of text is a long list of numbers passed from block to block. Before each step, this list is rescaled to a standard size, neither huge nor tiny, which stops the numbers from blowing up or vanishing over dozens of stacked steps (the layers).",
+        "why": "In both cases the whole set is adjusted by the same proportion: the overall size returns to the standard, but the proportion between the values (which is larger and which is smaller) stays the same.",
+        "gap": "The neuron makes this adjustment slowly, over hours or days, by measuring its own activity, and the adjustment is written into its connections; the AI does the calculation on the spot, again for each piece of text, with no memory of what came before and without changing its connections."
+      },
+      "advanced": {
+        "name": "LayerNorm and RMSNorm (pre-norm)",
+        "def": "Normalization applied to each token's activation vector individually: LayerNorm (Ba et al., 2016) subtracts the mean and divides by the standard deviation of the components; RMSNorm (Zhang and Sennrich, 2019), standard in many current LLMs, only divides by the root mean square. A learned per-dimension gain then rescales the result. In pre-norm architectures it is applied to the input of each sublayer, and the residual stream itself is not normalized.",
+        "why": "Synaptic scaling (Turrigiano et al., 1998) multiplies all of a neuron's synaptic strengths by the same factor, preserving their relative values; RMSNorm divides all components of the vector by the same scalar, preserving direction and proportions. In both cases the control is over overall magnitude, not individual values, and it serves to keep computation in a working range.",
+        "gap": "Scaling is slow feedback control (hours to days), with an activity set point, that persistently changes the synapses, that is, the weights; normalization is an instantaneous, stateless operation that acts on activations rather than weights, recomputed for every token. It is also different from BatchNorm, which uses batch statistics and is practically absent from Transformers."
+      }
+    }
+  },
+  "related": [
+    "coluna"
+  ]
+}

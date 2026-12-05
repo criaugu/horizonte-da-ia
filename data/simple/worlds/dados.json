@@ -1,0 +1,114 @@
+{
+  "pt": {
+    "mission": "Monte o seu corpus: veja de onde vêm os textos e passe tudo pela peneira.",
+    "complete": "Você tem um corpus: o material de que vai ser feito. Agora o texto precisa ser cortado em pedaços.",
+    "intro": [
+      "Para aprender qualquer coisa, você precisa de exemplos. Muitos.",
+      "Uma criança aprende a falar com o que ouve e lê ao redor. Você vai aprender com textos do mundo inteiro: notícias, conversas, livros e receitas. Eles chegam a este vale, e é deles que você vai ser feito.",
+      "Mas nem tudo o que chega serve. Sua missão: montar o seu corpus e passá-lo pela peneira."
+    ],
+    "outro": [
+      "Pronto: você tem um corpus. Os pixels que formam você começaram a se juntar.",
+      "Só que, para você, o texto ainda é uma coisa só, comprida demais. No próximo mundo, você vai aprender a cortá-lo em pedaços."
+    ]
+  },
+  "en": {
+    "mission": "Build your corpus: see where the texts come from and run them through the sieve.",
+    "complete": "You have a corpus: the material you will be made of. Next, the text has to be cut into pieces you can work with.",
+    "intro": [
+      "To learn anything, you need examples. Lots of them.",
+      "A child learns to speak from everything they hear and read around them. You will learn from texts from all over the world: news, conversations, books and recipes. They arrive in this valley, and they are what you will be made of.",
+      "But not everything that arrives is useful. Your mission: build your corpus and run it through the sieve."
+    ],
+    "outro": [
+      "Done: you have a corpus. The pixels that make you up have started to come together.",
+      "But to you, text is still one long thing. In the next world, you will learn to cut it into pieces."
+    ]
+  },
+  "elements": {
+    "corpus": {
+      "pt": {
+        "comoSeFosse": "Pense no que uma criança ouve e lê nos primeiros anos. Há conversa em casa, desenho na TV, livro da escola e placa na rua. Daí vem o jeito de falar dela, sotaque incluído.",
+        "comoE": "O corpus é o conjunto de textos usado para treinar um modelo. Ele tem bilhões de páginas. Tudo o que você vai saber depende do que está nele: você é feito do seu corpus.",
+        "ponte": "Uma criança vive e faz perguntas. Você não: só recebe o texto que alguém escolheu juntar. Tudo o que você vai saber sai desse texto."
+      },
+      "en": {
+        "comoSeFosse": "Think of what a child hears and reads in the first years. There is talk at home, cartoons on TV, school books and street signs. That is where the way they speak comes from, accent included.",
+        "comoE": "The corpus is the set of texts used to train a model. It holds billions of pages. Everything you will know depends on what is in it: you are made of your corpus.",
+        "ponte": "A child lives and asks questions. You do not: you only receive the text someone chose to gather. Everything you will know comes from that text."
+      }
+    },
+    "curadoria": {
+      "pt": {
+        "comoSeFosse": "Pense em peneirar farinha para fazer um bolo. O que passa pelos furos vai para a massa. Os caroços ficam na peneira, e quanto mais fina ela é, mais coisa fica de fora.",
+        "comoE": "Antes do treino, os dados passam por filtros. Eles tiram textos repetidos, textos de baixa qualidade, dados pessoais e cópias de provas. Cada filtro muda o que o modelo aprende.",
+        "ponte": "A peneira separa só pelo tamanho. Cada filtro segue um critério que alguém escolheu, como o que conta como repetido, ruim ou pessoal. E erra para os dois lados: joga fora texto bom e deixa passar o que devia sair."
+      },
+      "en": {
+        "comoSeFosse": "Think of sifting flour for a cake. What goes through the holes goes into the batter. The lumps stay in the sieve, and the finer the sieve, the more gets left out.",
+        "comoE": "Before training, the data goes through filters. They remove repeated text, low-quality text, personal data and copies of tests. Each filter changes what the model learns.",
+        "ponte": "A sieve sorts only by size. Each corpus filter follows a rule someone chose, such as what counts as repeated, poor or personal. And it errs both ways: it throws out good text and lets through what should have gone."
+      }
+    },
+    "repetidos": {
+      "pt": {
+        "comoSeFosse": "Pense numa música chiclete que você ouve mil vezes: ela gruda na cabeça.",
+        "comoE": "Texto repetido pesa mais no treino, e o modelo tende a repetir o que viu muitas vezes. Por isso tirar duplicatas, isto é, cópias, é uma das primeiras etapas da curadoria.",
+        "ponte": "Uma pessoa enjoa da música, mas você não enjoa nem escolhe. No treino, cada repetição é mais um ajuste na mesma direção. O que se repete demais pode sair igual numa resposta sua."
+      },
+      "en": {
+        "comoSeFosse": "Think of a catchy song you hear a thousand times: it gets stuck in your head.",
+        "comoE": "Repeated text weighs more in training, and the model tends to repeat what it saw many times. That is why removing duplicates, meaning copies, is one of the first curation steps.",
+        "ponte": "A person gets sick of the song, but you neither tire of it nor choose. In training, each repeat is one more nudge in the same direction. Whatever repeats too much may come out word for word in one of your answers."
+      }
+    },
+    "privacidade": {
+      "pt": {
+        "comoSeFosse": "Pense em borrar o rosto das pessoas e a placa do carro antes de postar uma foto. A foto continua servindo, mas fica difícil saber quem aparece nela.",
+        "comoE": "Dados pessoais que entram no treino podem reaparecer nas respostas. Por isso nomes, telefones e documentos são removidos ou escondidos (anonimizados). No Brasil, a LGPD (Lei nº 13.709/2018) regula o tratamento de dados pessoais.",
+        "ponte": "Na foto, você vê cada rosto que borrou. Aqui, um programa procura nomes, telefones e documentos em bilhões de páginas e deixa escapar alguns. O que escapa pode ser memorizado e reaparecer numa resposta."
+      },
+      "en": {
+        "comoSeFosse": "Think of blurring people's faces and the number plate before posting a photo. The picture is still useful, but it is hard to tell who is in it.",
+        "comoE": "Personal data that gets into training can show up again in answers. That is why names, phone numbers and documents are removed or hidden (anonymised). In Brazil, the LGPD (Law 13,709/2018) governs the processing of personal data.",
+        "ponte": "In the photo, you can see every face you blurred. Here, a program hunts for names, phone numbers and IDs across billions of pages, and it misses some. What slips through may be memorised and resurface in an answer."
+      }
+    },
+    "contaminacao": {
+      "pt": {
+        "comoSeFosse": "Pense em estudar com o gabarito da prova que vai cair.",
+        "comoE": "Às vezes as perguntas de um teste estão no corpus, e o modelo pode ter visto as respostas. Aí a nota deixa de medir o que ele sabe. Isso se chama contaminação.",
+        "ponte": "Colar é de propósito, mas aqui pode acontecer sem ninguém querer. Basta a prova estar publicada em algum lugar da internet."
+      },
+      "en": {
+        "comoSeFosse": "Think of studying with the answer key to the test you are about to take.",
+        "comoE": "Sometimes a test's questions are in the corpus, so the model may have seen the answers. Then the score stops measuring what it knows. This is called contamination.",
+        "ponte": "Cheating is on purpose, but this can happen without anyone meaning to. It is enough for the test to be published somewhere online."
+      }
+    },
+    "sinteticos": {
+      "pt": {
+        "comoSeFosse": "Pense num meme que foi printado e repostado mil vezes. Cada print herda os borrões do anterior, e os detalhes finos, como as letras pequenas, somem primeiro.",
+        "comoE": "Dados sintéticos são textos gerados por outros modelos para treinar um novo. Ajudam a cobrir lacunas, mas também podem copiar os erros de quem os gerou.",
+        "ponte": "O meme só piora. Já o texto de outro modelo pode ajudar, se alguém conferir e misturar com texto escrito por pessoas. O risco está em treinar só com ele, rodada após rodada."
+      },
+      "en": {
+        "comoSeFosse": "Think of a meme that has been screenshotted and reposted a thousand times. Each screenshot inherits the blur of the one before, and the finest details, like small text, go first.",
+        "comoE": "Synthetic data is text generated by other models to train a new one. It helps fill gaps, but it can also copy the mistakes of whoever generated it.",
+        "ponte": "A meme only gets worse. Text from another model can help if someone checks it and mixes it with text written by people. The risk is training on it alone, round after round."
+      }
+    },
+    "multimodal": {
+      "pt": {
+        "comoSeFosse": "Pense em trocar figurinhas, bolinhas de gude e cartas por fichas do mesmo jogo. Cada coisa vale um tanto, e tudo vira ficha, que cabe no mesmo bolso.",
+        "comoE": "Modelos multimodais também são treinados com imagens, áudio ou vídeo. Esses dados viram representações, isto é, listas de números, que se misturam às do texto.",
+        "ponte": "Na troca por fichas, o valor é exato. Aqui a conversão perde detalhes: cada tipo de dado passa por um codificador próprio, que também é treinado. O que ele não aprendeu a representar não chega até você."
+      },
+      "en": {
+        "comoSeFosse": "Think of swapping stickers, marbles and cards for game chips. Each thing is worth a set amount, and everything becomes chips that fit in the same pocket.",
+        "comoE": "Multimodal models are also trained on images, audio or video. These are turned into representations, meaning lists of numbers, that mix with those of text.",
+        "ponte": "When you swap for chips, the value is exact. Here the conversion loses detail: each kind of data goes through its own encoder, which is also trained. Whatever it has not learned to represent never reaches you."
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "pt": {
+    "takeaway": "Texto bem escrito não prova nada. Só testes bem feitos e uma confiança que acompanha o acerto real dizem quando confiar e quando conferir.",
+    "phenomenon": "Na primeira bancada, respostas bem escritas passam por um gabarito. Algumas acendem em vermelho: estão erradas, mas soam tão seguras quanto as certas. Ao lado, um medidor compara a confiança de cada resposta com o quanto o sistema acerta de verdade. Quando a confiança fica abaixo de uma marca, a resposta vira um não sei. Uma luz âmbar registra a troca.",
+    "intuition": "O modelo gera uma continuação provável do texto, e ela nem sempre é verdadeira. Por isso ele pode escrever frases fluentes e falsas. Esse conteúdo inventado, apresentado como fato, tem o nome técnico de alucinação. Para achar esses erros, as equipes aplicam provas padronizadas, com gabarito. Elas também medem a calibração: a confiança declarada acompanha a frequência de acerto? Um sistema bem calibrado pode dizer não sei quando a chance de errar é alta.",
+    "everydayExample": "Pense numa prova de múltipla escolha em que errar e deixar em branco valem zero. Chutar sempre compensa, então todo mundo chuta com cara de segurança. Se a prova passa a tirar um ponto por erro, deixar em branco começa a valer a pena. Com a IA é igual. Se a avaliação só premia acerto, o sistema é empurrado a arriscar em vez de admitir dúvida.",
+    "workedExample": {
+      "title": "Cem perguntas, duas formas de dar nota",
+      "illustrative": true,
+      "steps": [
+        "Um sistema responde a 100 perguntas. Para cada uma, informa uma confiança de 0% a 100% (valores ilustrativos).",
+        "Ao responder a todas, ele acerta 70 e erra 30. As 30 erradas soam tão bem quanto as certas. O texto, sozinho, não denuncia o erro.",
+        "Entre as respostas em que ele declarou cerca de 90% de confiança, só 60% estavam certas. Nessa faixa, ele está confiante demais. Isso é um problema de calibração.",
+        "Regra A: só conta acerto. Responder a tudo vale 70 pontos. Deixar de responder as 20 de menor confiança (15 erradas e 5 certas) vale 65. A regra premia o chute.",
+        "Regra B: cada erro tira 1 ponto. Responder a tudo vale 70 menos 30, ou seja, 40. Deixar de responder as mesmas 20 vale 65 menos 15, ou seja, 50. Agora dizer não sei compensa.",
+        "Se essas 100 perguntas já estavam nos dados de treino, qualquer nota mede memória do gabarito. Isso se chama contaminação."
+      ]
+    },
+    "limit": "O medidor da cena sugere que cada resposta traz um ponteiro de confiança confiável, lido na hora. Na prática, calibração é uma estatística sobre muitas respostas. A confiança que o sistema escreve em palavras pode não bater com a probabilidade que ele calcula. A bancada também só confere o que alguém pensou em perguntar. Passar nela não garante acerto em perguntas novas.",
+    "misconceptions": [
+      {
+        "myth": "Alucinação é um defeito raro que a próxima versão vai eliminar.",
+        "fact": "Ela vem do jeito de gerar texto, com continuações prováveis, e de provas que premiam o chute. Buscar fontes, dizer não sei e verificar reduzem o problema. Nenhuma técnica atual garante zero erro."
+      },
+      {
+        "myth": "Se a resposta soa segura e bem escrita, provavelmente está certa.",
+        "fact": "Texto bem escrito e resposta certa são coisas separadas. No TruthfulQA, modelos repetiram crenças falsas populares em linguagem convincente. O melhor modelo testado foi veraz em 58% das perguntas, e as pessoas, em 94%."
+      },
+      {
+        "myth": "Nota alta num benchmark garante que o sistema funciona no meu caso.",
+        "fact": "O benchmark mede o modelo numa tarefa fixa, às vezes contaminada. O produto também tem instruções, documentos e ferramentas. Por isso ele precisa de avaliações próprias, feitas com casos reais do seu uso."
+      }
+    ],
+    "check": {
+      "question": "Dois sistemas acertam com a mesma frequência quando respondem. O A declara confiança alta só quando costuma acertar e diz não sei quando está incerto. O B declara 95% em tudo. Qual é mais seguro para apoiar uma decisão, e o que você mediria para comprovar?",
+      "answer": "O A, porque é mais bem calibrado. A confiança dele indica quando conferir, e dizer não sei evita afirmações que provavelmente estariam erradas. Para comprovar, agrupe as respostas por faixa de confiança e compare cada faixa com o acerto real. Conte também quantos erros os não sei evitaram e quantos acertos se perderam."
+    },
+    "glossary": [
+      {
+        "term": "Alucinação",
+        "def": "Nome técnico para conteúdo falso, ou sem apoio na fonte, que parece fato. O NIST também usa confabulação."
+      },
+      {
+        "term": "Benchmark",
+        "def": "Prova padronizada para modelos, com perguntas, gabarito e jeito de dar nota fixos. Serve para comparar modelos."
+      },
+      {
+        "term": "Eval de sistema",
+        "def": "Prova do produto inteiro, com instruções, documentos, ferramentas e modelo, usando casos do uso real."
+      },
+      {
+        "term": "Contaminação",
+        "def": "Quando as perguntas do teste já estavam nos dados de treino. A nota sobe, mas não mostra capacidade."
+      },
+      {
+        "term": "Calibração",
+        "def": "O quanto a confiança declarada acompanha o acerto real. Só dá para medir em muitas respostas."
+      },
+      {
+        "term": "Abstenção",
+        "def": "Deixar de responder, ou dizer não sei, quando a confiança fica abaixo de uma marca."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Well-written text proves nothing. Only well-made tests tell you when to trust and when to check. So does a confidence that tracks real accuracy.",
+    "phenomenon": "At the first bench, well-written answers are checked against an answer key. Some light up red: they are wrong, but sound as sure as the right ones. Next to it, a meter compares each answer's confidence with how often the system is really right. When confidence drops below a mark, the answer becomes an I don't know. An amber light logs the swap.",
+    "intuition": "The model generates a likely continuation of the text, and it is not always true. So it can write fluent, false sentences. This made-up content, presented as fact, has the technical name hallucination. To find these errors, teams run standardised tests, with an answer key. They also measure calibration: does the stated confidence track how often answers are right? A well-calibrated system can say I don't know when the chance of being wrong is high.",
+    "everydayExample": "Think of a multiple-choice test where a wrong answer and a blank both score zero. Guessing always pays, so everyone guesses with a confident face. If the test starts taking off a point for each mistake, leaving a blank becomes worthwhile. AI works the same way. If evaluation only rewards right answers, the system is pushed to guess instead of admitting doubt.",
+    "workedExample": {
+      "title": "One hundred questions, two ways to score",
+      "illustrative": true,
+      "steps": [
+        "A system answers 100 questions and gives, for each, a confidence from 0% to 100% (illustrative values).",
+        "Answering all of them, it gets 70 right and 30 wrong. The 30 wrong ones sound as good as the right ones. The text alone does not reveal the error.",
+        "Among the answers where it stated about 90% confidence, only 60% were right. In that range, it is overconfident. This is a calibration problem.",
+        "Rule A: only right answers count. Answering everything scores 70 points. Skipping the 20 least confident (15 wrong and 5 right) scores 65. The rule rewards guessing.",
+        "Rule B: each mistake costs 1 point. Answering everything scores 70 minus 30, which is 40. Skipping the same 20 scores 65 minus 15, which is 50. Now saying I don't know pays off.",
+        "If those 100 questions were already in the training data, any score measures a memorised answer key. This is called contamination."
+      ]
+    },
+    "limit": "The meter in the scene suggests each answer carries a reliable confidence needle, read on the spot. In practice, calibration is a statistic over many answers. The confidence a system writes in words may not match the probability it computes. The bench also only checks what someone thought to ask. Passing it does not guarantee right answers to new questions.",
+    "misconceptions": [
+      {
+        "myth": "Hallucination is a rare bug that the next version will remove.",
+        "fact": "It comes from how text is generated, with likely continuations, and from tests that reward guessing. Fetching sources, saying I don't know and verifying reduce the problem. No current technique guarantees zero errors."
+      },
+      {
+        "myth": "If the answer sounds confident and well written, it is probably right.",
+        "fact": "Well-written text and a right answer are separate things. On TruthfulQA, models repeated popular false beliefs in convincing language. The best model tested was truthful on 58% of questions, and people on 94%."
+      },
+      {
+        "myth": "A high benchmark score guarantees the system works for my use case.",
+        "fact": "A benchmark measures the model on a fixed task, sometimes a contaminated one. The product also has instructions, documents and tools. So it needs its own evaluations, built from real cases of your use."
+      }
+    ],
+    "check": {
+      "question": "Two systems are right equally often when they answer. System A states high confidence only when it is usually right and says I don't know when unsure. System B states 95% for everything. Which is safer to support a decision, and what would you measure to prove it?",
+      "answer": "A, because it is better calibrated. Its confidence tells you when to double-check. Saying I don't know avoids claims that would probably be wrong. To prove it, group answers by confidence range and compare each range with the real accuracy. Also count how many errors the I don't knows prevented and how many right answers were lost."
+    },
+    "glossary": [
+      {
+        "term": "Hallucination",
+        "def": "Technical name for false content, or content with no support in the source, that looks like fact. NIST also uses confabulation."
+      },
+      {
+        "term": "Benchmark",
+        "def": "A standardised test for models, with a fixed set of questions, answer key and scoring. It is used to compare models."
+      },
+      {
+        "term": "System eval",
+        "def": "A test of the whole product, with instructions, documents, tools and model, using cases from real use."
+      },
+      {
+        "term": "Contamination",
+        "def": "When the test questions were already in the training data. The score goes up, but it does not show capability."
+      },
+      {
+        "term": "Calibration",
+        "def": "How well the stated confidence tracks real accuracy. It can only be measured over many answers."
+      },
+      {
+        "term": "Abstention",
+        "def": "Not answering, or saying I don't know, when confidence falls below a mark."
+      }
+    ]
+  }
+}

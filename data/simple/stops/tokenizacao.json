@@ -1,0 +1,120 @@
+{
+  "pt": {
+    "takeaway": "Um tokenizador, criado antes do treino, corta o texto em pedaços de um dicionário fixo. Depois troca cada pedaço por um número.",
+    "phenomenon": "Uma frase inteira chega ao portal e se parte em pedaços de tamanhos diferentes. Palavras comuns passam inteiras, palavras raras saem em fragmentos, e cada pedaço ganha um número do dicionário. Ao lado, a mesma frase em outras línguas sai em muito mais pedaços.",
+    "intuition": "O modelo só faz contas com números. Por isso o tokenizador corta o texto em pedaços, os tokens, e troca cada pedaço por um número. Os números vêm de um dicionário fixo, montado antes do treino, com os trechos mais comuns dos textos. Esses textos são na maioria em inglês, e por isso outras línguas precisam de mais pedaços.",
+    "everydayExample": "Pense em quem anota uma aula à mão com abreviações próprias. As palavras mais ouvidas ganham atalhos, como “q” e “tb”, e as raras ficam por extenso. Se a aula muda de língua, os atalhos não servem mais e a anotação fica bem mais longa. O tokenizador faz o mesmo: o que foi frequente nos textos de origem vira um pedaço só.",
+    "workedExample": {
+      "title": "A mesma frase em três línguas",
+      "illustrative": true,
+      "steps": [
+        "A frase “O gato subiu no telhado” entra no tokenizador. Uma divisão possível é “O” | “ gato” | “ sub” | “iu” | “ no” | “ tel” | “hado”, ou seja, 7 pedaços. Divisão ilustrativa; tokenizadores reais variam.",
+        "Cada pedaço vira um número do dicionário, como 46, 34512, 1543, 6835, 860, 15011 e 10169. A lista de números, e não as letras, segue para o modelo. Números ilustrativos.",
+        "Em inglês, “The cat climbed onto the roof” tende a sair com uma palavra por pedaço. Os pedaços seriam “The” | “ cat” | “ climbed” | “ onto” | “ the” | “ roof”. Essas palavras foram muito frequentes nos textos que montaram o dicionário. Também ilustrativo.",
+        "Esta é uma medida real, do tokenizador do ChatGPT e do GPT-4 em 2023. O português foi a língua mais próxima do inglês. Mesmo assim, usou cerca de 50% mais tokens para o mesmo conteúdo (Petrov et al., 2023).",
+        "No outro extremo, o shan, falado em Mianmar, precisou de até 15 vezes mais tokens. Uma palavra shan para “você” virou 9 tokens, e “you”, em inglês, é 1 (Petrov et al., 2023).",
+        "Consequência: em serviços cobrados por token, quem escreve em shan paga mais pela mesma mensagem. Cabe menos texto na janela de contexto. Ela é o limite de tokens que o modelo processa de uma vez."
+      ]
+    },
+    "limit": "O portal parece cortar pelo sentido das palavras, mas não corta. O BPE junta o que é frequente, não o que tem sentido. Ele pode partir a palavra espanhola “hondo” em “h” e “ondo”. Trocar o tokenizador depois do treino exige retreinar partes do modelo. No mínimo, exige retreinar a tabela de embeddings e a camada de saída.",
+    "misconceptions": [
+      {
+        "myth": "O tokenizador aprende junto com o modelo, durante o treino.",
+        "fact": "Em geral, ele é criado antes, numa etapa separada, e fica fixo. O modelo aprende a trabalhar com os números que o tokenizador produz."
+      },
+      {
+        "myth": "Todas as línguas custam o mesmo número de tokens.",
+        "fact": "Em relação ao inglês, o mesmo conteúdo custa cerca de 50% mais em português. Em shan, custa até 15 vezes mais, conforme o tokenizador (Petrov et al., 2023)."
+      },
+      {
+        "myth": "Palavra fora do dicionário vira erro ou é descartada.",
+        "fact": "Em tokenizadores em nível de byte, qualquer texto pode ser representado. O que não está no dicionário é escrito com pedaços menores, até bytes isolados."
+      }
+    ],
+    "check": {
+      "question": "Um texto em português costuma custar mais tokens que o mesmo texto em inglês. Isso acontece mesmo quando o modelo responde bem em português. Por quê?",
+      "answer": "O dicionário de tokens foi montado com textos na maioria em inglês. Palavras inglesas frequentes viraram pedaços inteiros, e as portuguesas são mais cortadas. O custo extra vem do tokenizador, e não de o português ser mais difícil."
+    },
+    "glossary": [
+      {
+        "term": "Tokenizador",
+        "def": "Programa que corta o texto em tokens e troca cada um por um número. É criado antes do treino do modelo."
+      },
+      {
+        "term": "Vocabulário",
+        "def": "O dicionário fixo de tokens que o tokenizador conhece. Em geral tem dezenas ou centenas de milhares de entradas."
+      },
+      {
+        "term": "BPE (codificação por pares de bytes)",
+        "def": "Método que monta o vocabulário juntando, várias vezes, os pares vizinhos mais frequentes."
+      },
+      {
+        "term": "Byte",
+        "def": "Bloco de 8 bits. No UTF-8, cada letra ocupa de 1 a 4 bytes, e só existem 256 bytes diferentes."
+      },
+      {
+        "term": "Janela de contexto",
+        "def": "Quantidade máxima de tokens que o modelo processa de uma vez."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "A tokenizer, built before training, cuts text into pieces from a fixed dictionary. Then it swaps each piece for a number.",
+    "phenomenon": "A whole sentence reaches the gate and breaks into pieces of different sizes. Common words pass through whole, rare words come out in fragments, and each piece gets a dictionary number. Next to it, the same sentence in other languages comes out in many more pieces.",
+    "intuition": "The model only computes with numbers. So the tokenizer cuts text into pieces, the tokens, and swaps each piece for a number. The numbers come from a fixed dictionary, built before training, with the most common stretches of text. Those texts are mostly in English, so other languages need more pieces to say the same thing.",
+    "everydayExample": "Think of someone taking handwritten notes in a lecture with their own shorthand. The words they hear most get shortcuts like “w/” for “with”, and rare words stay in full. If the lecture changes language, the shortcuts stop working and the notes get much longer. A tokenizer works the same way: whatever was frequent in the source texts becomes a single piece.",
+    "workedExample": {
+      "title": "The same sentence in three languages",
+      "illustrative": true,
+      "steps": [
+        "The sentence “The cat climbed onto the roof” enters the tokenizer. A likely split is “The” | “ cat” | “ climbed” | “ onto” | “ the” | “ roof”, that is, 6 pieces, one per word. Illustrative split; real tokenizers vary.",
+        "Each piece becomes a number from the dictionary, such as 791, 8415, 45519, 8800, 279 and 15581. This list of numbers, not the letters, goes on to the model. Illustrative numbers.",
+        "In Portuguese, “O gato subiu no telhado” tends to break into more pieces. The pieces are “O” | “ gato” | “ sub” | “iu” | “ no” | “ tel” | “hado”. Those words were less frequent in the texts that built the dictionary. Also illustrative.",
+        "This is a real measurement, from the ChatGPT and GPT-4 tokenizer in 2023. Portuguese was the language closest to English. Even so, it used about 50% more tokens for the same content (Petrov et al., 2023).",
+        "At the other extreme, Shan, spoken in Myanmar, needed up to 15 times more tokens. One Shan word for “you” became 9 tokens, while “you” in English is 1 (Petrov et al., 2023).",
+        "Consequence: on services billed per token, someone writing in Shan pays more for the same message. Less text fits in the context window. That window is the limit of tokens the model processes at once."
+      ]
+    },
+    "limit": "The gate in the scene seems to cut by word meaning, but it does not. BPE merges what is frequent, not what is meaningful. It can split the Spanish word “hondo” (deep) into “h” and “ondo”. Replacing the tokenizer after training requires retraining parts of the model. At the least, it requires retraining the embedding table and the output layer.",
+    "misconceptions": [
+      {
+        "myth": "The tokenizer learns together with the model, during training.",
+        "fact": "It is usually built beforehand, in a separate step, and then stays fixed. The model learns to work with the numbers the tokenizer produces."
+      },
+      {
+        "myth": "Every language costs the same number of tokens.",
+        "fact": "Compared with English, the same content costs about 50% more in Portuguese. In Shan, it costs up to 15 times more, depending on the tokenizer (Petrov et al., 2023)."
+      },
+      {
+        "myth": "Words missing from the dictionary cause an error or are dropped.",
+        "fact": "With byte-level tokenizers, any text can be represented. Whatever is not in the dictionary is spelled out with smaller pieces, down to single bytes."
+      }
+    ],
+    "check": {
+      "question": "A text in Portuguese usually costs more tokens than the same text in English. This happens even when the model answers well in Portuguese. Why?",
+      "answer": "The token dictionary was built mostly from English text. Frequent English words became whole pieces, while Portuguese words get cut up more. The extra cost comes from the tokenizer, not from Portuguese being harder."
+    },
+    "glossary": [
+      {
+        "term": "Tokenizer",
+        "def": "A program that cuts text into tokens and swaps each one for a number. It is built before the model is trained."
+      },
+      {
+        "term": "Vocabulary",
+        "def": "The fixed dictionary of tokens the tokenizer knows. It usually has tens or hundreds of thousands of entries."
+      },
+      {
+        "term": "BPE (byte-pair encoding)",
+        "def": "A method that builds the vocabulary by merging, again and again, the most frequent pairs of neighboring symbols."
+      },
+      {
+        "term": "Byte",
+        "def": "A block of 8 bits. In UTF-8, each letter takes 1 to 4 bytes, and there are only 256 different bytes."
+      },
+      {
+        "term": "Context window",
+        "def": "The maximum number of tokens the model processes at once."
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "geracao-autoregressiva",
+  "order": 5010,
+  "layer": "inferencia",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.22,
+      "y": 0.9,
+      "z": 0.42
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1017/s0140525x99001776",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2211.17192",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Produção da fala, pedaço por pedaço",
+      "aka": null,
+      "desc": "Quando você fala, a frase sai em sequência: cada palavra é escolhida e pronunciada levando em conta o que você já disse, e o que já saiu da boca não dá para desdizer; no máximo você se interrompe e conserta (\"quer dizer...\"). Enquanto fala, você também se escuta e confere se saiu o que queria. Áreas da frente do cérebro, como o giro frontal inferior do lado esquerdo, e as áreas motoras que comandam lábios, língua e voz participam desse fluxo."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA escreve uma palavrinha de cada vez (Geração autoregressiva)",
+        "def": "Uma IA de texto não escreve a resposta inteira de uma vez. Ela relê tudo o que já existe (a sua pergunta e o que ela mesma já escreveu), escolhe o próximo pedacinho de texto (chamado token, em geral uma palavra ou parte dela), acrescenta ao texto e repete o processo, até terminar. Para não refazer todo o trabalho a cada passo, ela guarda um resumo interno do que já leu (chamado cache de chaves e valores, ou KV cache).",
+        "why": "Nos dois casos a resposta nasce em sequência: cada passo depende do que já foi dito, e o que saiu não é apagado. Por isso uma resposta longa leva tempo: cada pedaço novo exige um novo passo.",
+        "gap": "Ao falar, uma pessoa planeja a frase adiante, em paralelo, e se escuta e corrige no meio do caminho. A IA, por padrão, decide só o próximo pedaço e segue em frente sem voltar atrás. Há truques para compensar: modelos que \"pensam\" por escrito antes de responder, ou um segundo passo que confere o resultado."
+      },
+      "advanced": {
+        "name": "Decodificação autoregressiva com KV cache",
+        "def": "O modelo define p(x_t | x_1..x_(t-1)) e gera um token por passo: calcula os logits da última posição, aplica temperatura e amostragem (ou escolha gulosa) e anexa o token escolhido à entrada. A máscara causal garante que cada posição só veja as anteriores, o que permite guardar as chaves e valores já calculados (KV cache) e processar só o token novo. O custo tem duas fases: prefill (a entrada inteira, em paralelo) e decodificação (um token por passo, limitada por memória). A decodificação especulativa propõe vários tokens com um modelo menor e os verifica de uma vez com o modelo grande, sem alterar a distribuição de saída (Leviathan et al., 2023).",
+        "why": "Na teoria de Levelt, Roelofs e Meyer (1999), a fala é produzida de forma incremental: o conteúdo é convertido em palavras, formas sonoras e comandos articulatórios em estágios, com cada pedaço sendo articulado enquanto o seguinte é preparado, e o falante monitora a própria fala. O paralelo de mecanismo é a produção serial condicionada ao que já foi emitido, com saída irreversível. É esse laço que dá sentido à máscara causal, ao softmax final, à temperatura, ao custo por token e à latência.",
+        "gap": "A fala humana planeja adiante em paralelo (frases e ideias inteiras antes das palavras) e tem monitoramento com autocorreção durante a produção; o modelo, por padrão, se compromete com um token de cada vez, sem revisão, e erros iniciais se propagam (viés de exposição). Raciocínio longo, busca e verificação reintroduzem planejamento e revisão por fora do laço, e a decodificação especulativa acelera sem mudar o resultado, mas o laço básico continua sendo serial."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Speech production, piece by piece",
+      "aka": null,
+      "desc": "When you speak, the sentence comes out in sequence: each word is chosen and pronounced taking into account what you have already said, and what has left your mouth cannot be unsaid; at most you interrupt yourself and repair it (\"I mean...\"). While speaking, you also listen to yourself and check that what came out is what you intended. Areas at the front of the brain, such as the left inferior frontal gyrus, and the motor areas that command lips, tongue and voice take part in this flow."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI writes one small piece at a time (Autoregressive generation)",
+        "def": "A text AI does not write the whole answer at once. It rereads everything that exists so far (your question and what it has already written), chooses the next small piece of text (called a token, usually a word or part of one), adds it to the text and repeats, until it is done. To avoid redoing all the work at every step, it keeps an internal summary of what it has already read (called the key-value cache, or KV cache).",
+        "why": "In both cases the answer is born in sequence: each step depends on what has already been said, and what has come out is not erased. That is why a long answer takes time: each new piece requires a new step.",
+        "gap": "When speaking, a person plans the sentence ahead, in parallel, and listens to and corrects themselves along the way. The AI, by default, decides only the next piece and moves on without going back. There are tricks to compensate: models that \"think\" in writing before answering, or a second pass that checks the result."
+      },
+      "advanced": {
+        "name": "Autoregressive decoding with a KV cache",
+        "def": "The model defines p(x_t | x_1..x_(t-1)) and generates one token per step: it computes the logits of the last position, applies temperature and sampling (or greedy choice) and appends the chosen token to the input. The causal mask ensures each position only sees earlier ones, which allows the already computed keys and values (KV cache) to be stored and only the new token to be processed. Cost has two phases: prefill (the whole input, in parallel) and decoding (one token per step, memory-bound). Speculative decoding proposes several tokens with a smaller model and verifies them in one pass with the large model, without changing the output distribution (Leviathan et al., 2023).",
+        "why": "In Levelt, Roelofs and Meyer's theory (1999), speech is produced incrementally: content is converted into words, sound forms and articulatory commands in stages, each chunk being articulated while the next is prepared, and the speaker monitors their own speech. The mechanistic parallel is serial production conditioned on what has already been emitted, with irreversible output. This loop is what gives meaning to the causal mask, the final softmax, temperature, cost per token and latency.",
+        "gap": "Human speech plans ahead in parallel (whole phrases and ideas before the words) and monitors and self-corrects during production; the model, by default, commits token by token without revision, and early errors propagate (exposure bias). Long reasoning, search and verification reintroduce planning and revision outside the loop, and speculative decoding speeds things up without changing the result, but the basic loop remains serial."
+      }
+    }
+  },
+  "related": [
+    "system-prompt",
+    "musculo",
+    "proximo-token",
+    "serving-inferencia"
+  ]
+}

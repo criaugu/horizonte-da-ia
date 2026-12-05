@@ -1,0 +1,82 @@
+{
+  "id": "observabilidade-agentes",
+  "order": 7105,
+  "layer": "sistemas-agentes",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2407.01502",
+      "side": "ai"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito. O corpo se monitora e se corrige por dentro, como mostram os itens Tronco encefálico e Percepção do erro, mas não produz um registro externo, passo a passo, que outra pessoa possa abrir e revisar depois. Esse diário auditável de cada ação, com tempo e custo, é uma prática de engenharia sem equivalente biológico."
+    },
+    "ai": {
+      "simple": {
+        "name": "O diário de bordo do agente (Observabilidade e rastreamento)",
+        "def": "Um agente (uma IA que cumpre tarefas usando ferramentas) dá muitos passos até terminar. A observabilidade grava cada passo num rastro, como um diário de bordo: o que a IA recebeu, que ferramenta pediu, o que voltou, quanto tempo levou, quantos tokens gastou (tokens são os pedaços de texto que a IA processa e que definem o custo) e onde falhou. Com esse rastro, a equipe descobre por que uma tarefa deu errado ou ficou cara e consegue prestar contas do que o agente fez.",
+        "why": "Fica fora do corpo porque é um registro externo, feito para pessoas lerem e auditarem depois. O corpo se monitora por dentro, mas não escreve um diário que alguém possa abrir.",
+        "gap": "O rastro mostra o que o agente fez, não por que a IA escolheu cada ação: o motivo continua escondido nos números internos do modelo. E registrar tudo tem um preço: as conversas podem conter dados pessoais ou de saúde, então gravar, guardar e mostrar o rastro exige regras de acesso, prazo de guarda e cuidado com o que é anotado."
+      },
+      "advanced": {
+        "name": "Observabilidade e tracing de agentes",
+        "def": "Instrumentação do harness que emite traces: cada execução do agente vira um trace composto de spans aninhados (invocação do agente, planejamento, chamadas ao modelo, execução de ferramentas, recuperação), com atributos como modelo requisitado, tokens de entrada e de saída, duração, tipo de erro e nome da ferramenta, além de métricas de duração e de uso de tokens. As convenções semânticas de GenAI do OpenTelemetry (status Development em 2026) padronizam nomes de operação como invoke_agent, plan e execute_tool, e tratam o registro do conteúdo das mensagens como opcional (opt-in) por ser sensível. Os traces sustentam a depuração de trajetórias, a análise de custo e de latência, avaliações offline sobre execuções reais e auditoria; a especificação do MCP recomenda que clientes registrem o uso de ferramentas para fins de auditoria.",
+        "why": "Auxiliar porque trace, span, amostragem e retenção são construções da engenharia de sistemas distribuídos, sem correlato fisiológico. O paralelo de autorregulação está em Tronco encefálico (disponibilidade e recuperação) e em Percepção do erro (monitoramento do próprio desempenho).",
+        "gap": "Um trace registra entradas, saídas, tempos e erros, não a computação interna que levou a cada escolha: explicar a decisão é tarefa da interpretabilidade, outro campo. Em trajetórias longas os erros se acumulam e o volume de dados cresce, o que leva a amostrar e pode perder justamente o caso raro. Há ainda tensão com a privacidade: prompts, documentos recuperados e saídas podem conter dados pessoais, de modo que o registro de conteúdo exige minimização, controle de acesso e prazo de retenção definidos (no Brasil, à luz da LGPD); a Anthropic relata monitorar padrões de decisão sem monitorar o conteúdo das conversas. Por fim, custo e acurácia precisam ser avaliados juntos (Kapoor et al., 2024)."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose. The body monitors and corrects itself from within, as the items Brainstem and Sensing an error show, but it does not produce an external, step-by-step record that someone else can open and review later. That auditable log of every action, with time and cost, is an engineering practice with no biological equivalent."
+    },
+    "ai": {
+      "simple": {
+        "name": "The agent's logbook (Observability and tracing)",
+        "def": "An agent (an AI that carries out tasks using tools) takes many steps before it finishes. Observability records each step in a trace, like a logbook: what the AI received, which tool it asked for, what came back, how long it took, how many tokens it used (tokens are the pieces of text the AI processes, which set the cost) and where it failed. With that trace, the team can find out why a task went wrong or got expensive, and can account for what the agent did.",
+        "why": "It sits outside the body because it is an external record, made for people to read and audit later. The body monitors itself from within, but it does not write a logbook that anyone can open.",
+        "gap": "The trace shows what the agent did, not why the AI chose each action: the reason stays hidden in the model's internal numbers. And logging everything has a price: conversations may contain personal or health data, so recording, storing and displaying the trace requires access rules, retention periods and care about what gets written down."
+      },
+      "advanced": {
+        "name": "Agent observability and tracing",
+        "def": "Instrumentation of the harness that emits traces: each agent run becomes a trace made of nested spans (agent invocation, planning, model calls, tool execution, retrieval), with attributes such as the requested model, input and output tokens, duration, error type and tool name, plus duration and token-usage metrics. OpenTelemetry's GenAI semantic conventions (Development status in 2026) standardize operation names such as invoke_agent, plan and execute_tool, and treat recording message content as opt-in because it is sensitive. Traces support trajectory debugging, cost and latency analysis, offline evaluation on real runs and auditing; the MCP specification recommends that clients log tool usage for audit purposes.",
+        "why": "Auxiliary because traces, spans, sampling and retention are constructs of distributed-systems engineering with no physiological correlate. The self-regulation parallel lives in Brainstem (availability and recovery) and Sensing an error (monitoring one's own performance).",
+        "gap": "A trace records inputs, outputs, timings and errors, not the internal computation behind each choice: explaining the decision is the job of interpretability, a different field. In long trajectories errors compound and data volume grows, which leads to sampling that may miss exactly the rare case. There is also a tension with privacy: prompts, retrieved documents and outputs may contain personal data, so content logging needs minimization, access control and defined retention (in Brazil, under the LGPD); Anthropic reports monitoring decision patterns without monitoring conversation contents. Finally, cost and accuracy need to be evaluated together (Kapoor et al., 2024)."
+      }
+    }
+  },
+  "related": [
+    "tronco-encefalico",
+    "auto-verificacao",
+    "cerebro",
+    "colonia-multiagente",
+    "evals-benchmarks"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "normalizacao-divisiva",
+  "order": 5050,
+  "layer": "inferencia",
+  "scale": "tecidual",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.16,
+      "y": 0.925,
+      "z": 0.5
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nrn3136",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.17453",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Normalização divisiva (retina e córtex visual)",
+      "aka": null,
+      "desc": "Na retina, e depois no córtex visual, a resposta de cada neurônio não depende só do estímulo que ele recebe: ela é dividida pela atividade somada dos neurônios vizinhos. Por isso um contorno continua destacado tanto numa sala escura quanto sob o sol — o cérebro registra a força relativa de cada sinal, não o valor bruto. O mesmo cálculo aparece no olfato, na audição e na atenção."
+    },
+    "ai": {
+      "simple": {
+        "name": "Transformar notas em chances (Softmax)",
+        "def": "Para cada próxima palavra possível, a IA calcula uma nota. O softmax converte essas notas em chances que somam 100%: a nota mais alta fica com a maior fatia, mas as outras não zeram. Quem escolhe de fato a palavra é a etapa seguinte, o sorteio (amostragem). O mesmo cálculo também roda dentro da IA, para decidir quanto cada palavra do texto pesa na leitura das outras.",
+        "why": "Nos dois casos, cada sinal é medido em relação ao total do grupo: o que conta é a fatia de cada um, não o valor absoluto. Se todas as notas sobem juntas, as chances não mudam — como o contorno que continua visível com mais luz.",
+        "gap": "No cérebro, a divisão é aproximada, varia de região para região e é feita por circuitos de neurônios que levam tempo; o softmax é uma fórmula exata, aplicada de uma vez. E o softmax sempre distribui 100% entre as opções, mesmo quando nenhuma é boa — ele não tem como dizer \"nada aqui importa\", e o neurônio, com estímulos fracos, simplesmente responde pouco."
+      },
+      "advanced": {
+        "name": "Softmax (normalização exponencial)",
+        "def": "Converte um vetor de logits z numa distribuição de probabilidade, p_i = exp(z_i) / soma_j exp(z_j). Aparece em dois lugares: na saída, sobre o vocabulário inteiro, gerando a distribuição que a amostragem vai usar (o softmax não escolhe o token); e dentro de cada cabeça de atenção, sobre as posições da sequência, gerando os pesos que combinam os vetores de valor.",
+        "why": "Carandini e Heeger (2012) descrevem a normalização divisiva como computação canônica: R_j = D_j^n / (sigma^n + soma_k D_k^n). O softmax tem a mesma forma — o termo do próprio neurônio no numerador e o do pool no denominador —, com a exponencial no lugar da potência n e sem a constante de semissaturação sigma. Os dois produzem respostas relativas, invariantes a um ganho comum (no softmax, a somar uma constante a todos os logits).",
+        "gap": "A constante sigma faz a normalização biológica saturar suavemente e preserva uma resposta absoluta baixa com estímulos fracos; o softmax sempre soma 1, então logits todos baixos ainda geram uma distribuição concentrada em alguma opção — a atenção não consegue \"não olhar para nada\", o que ajuda a explicar os attention sinks (Xiao et al. 2023). Além disso, o pool cortical é local e ponderado por similaridade de características, e o do softmax é o conjunto inteiro de candidatos."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Divisive normalization (retina and visual cortex)",
+      "aka": null,
+      "desc": "In the retina, and later in the visual cortex, each neuron's response doesn't depend only on the stimulus it receives: it is divided by the summed activity of neighboring neurons. That's why an edge stays salient both in a dark room and in bright sunlight — the brain registers each signal's relative strength, not its raw value. The same computation shows up in smell, hearing, and attention."
+    },
+    "ai": {
+      "simple": {
+        "name": "Turning scores into chances (Softmax)",
+        "def": "For each possible next word, the AI computes a score. Softmax turns those scores into chances that add up to 100%: the highest score gets the biggest share, but the others don't drop to zero. What actually picks the word is the next step, the draw (sampling). The same computation also runs inside the AI, to decide how much each word in the text weighs when reading the others.",
+        "why": "In both cases, each signal is measured against the group's total: what counts is each one's share, not its absolute value. If all scores rise together, the chances don't change — like the edge that stays visible in brighter light.",
+        "gap": "In the brain, the division is approximate, varies from region to region and is carried out by neural circuits that take time; softmax is an exact formula applied in one go. And softmax always hands out 100% among the options, even when none is good — it has no way to say \"nothing here matters\", while a neuron facing weak stimuli simply responds weakly."
+      },
+      "advanced": {
+        "name": "Softmax (exponential normalization)",
+        "def": "Turns a vector of logits z into a probability distribution, p_i = exp(z_i) / sum_j exp(z_j). It appears in two places: at the output, over the whole vocabulary, producing the distribution that sampling will use (softmax doesn't pick the token); and inside each attention head, over sequence positions, producing the weights that combine the value vectors.",
+        "why": "Carandini and Heeger (2012) describe divisive normalization as a canonical computation: R_j = D_j^n / (sigma^n + sum_k D_k^n). Softmax has the same form — the neuron's own term in the numerator, the pool's in the denominator — with an exponential instead of the power n and no semi-saturation constant sigma. Both produce relative responses, invariant to a common gain (for softmax, to adding a constant to every logit).",
+        "gap": "The constant sigma makes biological normalization saturate smoothly and preserves a low absolute response to weak stimuli; softmax always sums to 1, so uniformly low logits still yield a distribution concentrated on some option — attention can't \"look at nothing\", which helps explain attention sinks (Xiao et al. 2023). Also, the cortical pool is local and weighted by feature similarity, whereas softmax's pool is the entire set of candidates."
+      }
+    }
+  },
+  "related": [
+    "sampling-temperatura",
+    "atencao-seletiva",
+    "musculo"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "interferencia-retroativa",
+  "order": 4070,
+  "layer": "pos-treino",
+  "scale": "sistema",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.28,
+      "y": 0.948,
+      "z": -0.02
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1037/0033-295X.102.3.419",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/S0079-7421(08)60536-8",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1612.00796",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Interferência retroativa e sistemas complementares de aprendizagem",
+      "aka": "Quando o novo atrapalha a lembrança do antigo",
+      "desc": "Aprender algo novo e parecido pode atrapalhar a lembrança do que se aprendeu antes: quem decora uma nova senha às vezes esquece a antiga. Mas o cérebro raramente apaga tudo de uma vez, porque divide o trabalho. O hipocampo grava rápido as experiências novas, e o córtex, ao redor, incorpora esse conteúdo devagar, misturado com as lembranças antigas, muitas vezes durante o sono."
+    },
+    "ai": {
+      "simple": {
+        "name": "Esquecer o que já sabia (Esquecimento catastrófico)",
+        "def": "Se uma IA recebe um treino extra só com exemplos de uma tarefa nova, ela pode perder habilidades que já tinha. O aprendizado novo sobrescreve o antigo, porque os mesmos números internos guardam as duas coisas.",
+        "why": "Nos dois casos, o novo aprendizado ocupa as mesmas conexões que sustentavam o antigo e o perturba. A saída do cérebro, aprender o novo aos poucos e intercalado com o antigo, é também o principal remédio da IA: misturar no treino novo exemplos das tarefas antigas.",
+        "gap": "No cérebro, a interferência costuma ser parcial e gradual, porque existe um sistema separado e rápido para o novo. A IA comum só tem um sistema, e o esquecimento pode ser repentino e quase total. Os remédios da IA precisam ser planejados por quem a treina, enquanto o cérebro faz essa mistura sozinho."
+      },
+      "advanced": {
+        "name": "Esquecimento catastrófico (interferência catastrófica)",
+        "def": "Treinar uma rede sequencialmente em uma nova distribuição degrada o desempenho nas anteriores, porque o gradiente da nova tarefa altera pesos compartilhados sem restrição para preservar as antigas (McCloskey e Cohen, 1989). Em LLMs aparece no fine-tuning: ganho no domínio-alvo com perda de capacidades gerais ou de segurança.",
+        "why": "A teoria dos sistemas complementares (McClelland, McNaughton e O'Reilly, 1995) foi proposta justamente para explicar por que o cérebro não sofre esse problema: o hipocampo aprende rápido, com representações esparsas e separadas, e o neocórtex aprende devagar por reapresentação intercalada (replay). As mitigações de IA espelham isso: rehearsal (misturar dados antigos), replay gerativo e regularização como EWC (Kirkpatrick et al., 2017), inspirada na consolidação sináptica, que protege os pesos mais importantes para tarefas antigas.",
+        "gap": "Em pessoas, a interferência retroativa é gradual e depende da semelhança entre o material antigo e o novo; a interferência catastrófica em redes pode ser abrupta mesmo entre tarefas pouco parecidas. LLMs não têm um armazenamento rápido separado embutido nos pesos (o mais próximo é o contexto ou a memória externa de um agente), e a consolidação depende de um cronograma de dados escolhido por engenheiros, não de um processo automático. Modelos pré-treinados maiores tendem a esquecer menos, mas o efeito persiste."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Retroactive interference and complementary learning systems",
+      "aka": "When the new gets in the way of remembering the old",
+      "desc": "Learning something new and similar can interfere with remembering what was learned before: someone who memorizes a new password sometimes forgets the old one. But the brain rarely erases everything at once, because it splits the work. The hippocampus records new experiences quickly, and the surrounding cortex absorbs that content slowly, mixed with old memories, often during sleep."
+    },
+    "ai": {
+      "simple": {
+        "name": "Forgetting what it already knew (Catastrophic forgetting)",
+        "def": "If an AI gets extra training only on examples of a new task, it can lose skills it already had. The new learning overwrites the old, because the same internal numbers store both.",
+        "why": "In both cases, new learning occupies the same connections that supported the old and disturbs it. The brain's way out, learning the new gradually and interleaved with the old, is also the AI's main remedy: mixing examples of the old tasks into the new training.",
+        "gap": "In the brain, interference is usually partial and gradual, because there is a separate, fast system for the new. An ordinary AI has only one system, and forgetting can be sudden and almost total. The AI's remedies have to be planned by whoever trains it, while the brain does this mixing on its own."
+      },
+      "advanced": {
+        "name": "Catastrophic forgetting (catastrophic interference)",
+        "def": "Training a network sequentially on a new distribution degrades performance on earlier ones, because the new task's gradient changes shared weights with no constraint to preserve the old ones (McCloskey and Cohen, 1989). In LLMs it shows up in fine-tuning: gains in the target domain with loss of general or safety capabilities.",
+        "why": "Complementary learning systems theory (McClelland, McNaughton and O'Reilly, 1995) was proposed precisely to explain why the brain avoids this problem: the hippocampus learns fast, with sparse, separated representations, and the neocortex learns slowly through interleaved re-presentation (replay). AI mitigations mirror this: rehearsal (mixing in old data), generative replay, and regularization such as EWC (Kirkpatrick et al., 2017), inspired by synaptic consolidation, which protects the weights most important for old tasks.",
+        "gap": "In people, retroactive interference is gradual and depends on the similarity between old and new material; catastrophic interference in networks can be abrupt even between dissimilar tasks. LLMs have no separate fast store built into their weights (the closest is the context or an agent's external memory), and consolidation depends on a data schedule chosen by engineers, not an automatic process. Larger pre-trained models tend to forget less, but the effect persists."
+      }
+    }
+  },
+  "related": [
+    "sono-replay",
+    "hipertrofia"
+  ]
+}

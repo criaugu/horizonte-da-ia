@@ -1,0 +1,85 @@
+{
+  "id": "vias-visuais",
+  "order": 2100,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.12,
+      "y": 0.935,
+      "z": -0.32
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/0166-2236(83)90190-X",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/0166-2236(92)90344-8",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1905.10650",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Vias visuais paralelas",
+      "aka": "Via do \"o quê\" e via do \"onde\"",
+      "desc": "Depois de chegar à parte de trás do cérebro, a informação visual segue por dois grandes caminhos ao mesmo tempo. Um desce para a lateral da cabeça e reconhece o que é o objeto (um rosto, uma xícara); o outro sobe para o alto da cabeça e calcula onde ele está e como alcançá-lo. Uma lesão numa via pode deixar a outra funcionando: há pacientes que não conseguem dizer a inclinação de uma fenda, mas conseguem enfiar um cartão nela."
+    },
+    "ai": {
+      "simple": {
+        "name": "Vários olhares ao mesmo tempo (Atenção multi-cabeça)",
+        "def": "A IA faz a consulta de relevância entre as palavras várias vezes em paralelo, com várias \"cabeças\" independentes. Cada cabeça aprende a reparar num tipo de relação (uma pode ligar pronomes àquilo a que se referem, outra pode olhar a palavra anterior), e no fim tudo é juntado numa resposta só.",
+        "why": "Nos dois casos a mesma entrada é analisada ao mesmo tempo por caminhos separados, cada um especializado num aspecto, e os resultados são combinados depois.",
+        "gap": "No cérebro, as duas vias são estruturas fixas, com funções conhecidas; na IA, ninguém define o papel de cada cabeça. Ele surge no treino, muitas cabeças têm papéis difíceis de interpretar e várias podem ser removidas quase sem efeito."
+      },
+      "advanced": {
+        "name": "Atenção multi-cabeça",
+        "def": "A atenção é computada em h cabeças paralelas, cada uma com projeções próprias W_Q, W_K e W_V para um subespaço de dimensão d/h. As saídas são concatenadas e misturadas por uma projeção de saída W_O, que escreve o resultado no residual stream. Variantes atuais compartilham chaves e valores entre grupos de cabeças (GQA, MQA) para reduzir o KV cache.",
+        "why": "A divisão entre via ventral e via dorsal (Mishkin, Ungerleider e Macko, 1983; Goodale e Milner, 1992) é um caso de processamento paralelo do mesmo sinal em representações especializadas que depois se integram; as cabeças projetam a mesma entrada em subespaços distintos, cada uma pode capturar um tipo de relação, e W_O as integra.",
+        "gap": "As vias visuais são poucas correntes anatômicas fixas, com especialização definida e muita interação recíproca; as cabeças são dezenas por camada, sua especialização é aprendida e muitas vezes redundante ou polissemântica (Michel et al., 2019, mostraram que muitas podem ser podadas com pouca perda), e a integração por W_O é uma soma linear imediata, não uma interação recorrente ao longo do tempo."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Parallel visual pathways",
+      "aka": "The \"what\" and \"where\" pathways",
+      "desc": "After reaching the back of the brain, visual information follows two large routes at the same time. One runs down toward the side of the head and recognizes what the object is (a face, a cup); the other runs up toward the top of the head and works out where it is and how to reach it. Damage to one pathway can leave the other working: some patients cannot say how a slot is tilted, yet can post a card through it."
+    },
+    "ai": {
+      "simple": {
+        "name": "Several looks at once (Multi-head attention)",
+        "def": "The AI runs the relevance lookup between words several times in parallel, with several independent \"heads\". Each head learns to notice one kind of relation (one might link pronouns to what they refer to, another might look at the previous word), and at the end everything is merged into a single answer.",
+        "why": "In both cases the same input is analyzed at the same time by separate routes, each specialized in one aspect, and the results are combined afterward.",
+        "gap": "In the brain, the two pathways are fixed structures with known functions; in the AI, nobody assigns each head its role. It emerges during training, many heads have roles that are hard to interpret and several can be removed with almost no effect."
+      },
+      "advanced": {
+        "name": "Multi-head attention",
+        "def": "Attention is computed in h parallel heads, each with its own projections W_Q, W_K and W_V into a subspace of dimension d/h. The outputs are concatenated and mixed by an output projection W_O, which writes the result into the residual stream. Current variants share keys and values across groups of heads (GQA, MQA) to shrink the KV cache.",
+        "why": "The split between the ventral and dorsal pathways (Mishkin, Ungerleider and Macko, 1983; Goodale and Milner, 1992) is a case of processing the same signal in parallel into specialized representations that are later integrated; heads project the same input into distinct subspaces, each can capture one kind of relation, and W_O integrates them.",
+        "gap": "The visual pathways are a few fixed anatomical streams, with defined specialization and much reciprocal interaction; heads number in the dozens per layer, their specialization is learned and often redundant or polysemantic (Michel et al., 2019, showed many can be pruned with little loss), and integration through W_O is an immediate linear sum, not a recurrent interaction over time."
+      }
+    }
+  },
+  "related": [
+    "atencao-seletiva",
+    "retina-cnn"
+  ]
+}

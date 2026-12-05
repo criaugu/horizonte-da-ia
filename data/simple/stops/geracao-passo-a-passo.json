@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "A resposta sai um token por vez. Cada token é colado no texto, e o conjunto volta a passar pelo modelo para gerar o seguinte.",
+    "phenomenon": "Na linha de inferência, uma faixa de texto entra na máquina. Sai uma única peça luminosa, um token. A peça é encaixada no fim da faixa. A faixa inteira, um pouco maior, volta à entrada. O ciclo se repete até surgir uma peça que marca o fim.",
+    "intuition": "O modelo não monta a frase inteira de uma vez. A cada volta, ele calcula as chances de cada token (pedaço de palavra) vir a seguir. Uma regra define qual token sai, e ele é colado no fim do texto. Depois o texto maior entra de novo. O que já foi escrito não é apagado: cada novo pedaço depende de todos os anteriores.",
+    "everydayExample": "É como escrever no teclado do celular que sugere a próxima palavra. Você toca numa sugestão, e ela entra no texto. O teclado recalcula as sugestões com base em tudo o que já foi escrito. Ninguém definiu a mensagem inteira de antemão. Cada palavra aceita muda as opções seguintes.",
+    "workedExample": {
+      "title": "Completando “O céu de Brasília é”",
+      "illustrative": true,
+      "steps": [
+        "Entrada: “O céu de Brasília é”. O modelo calcula as chances do próximo token. Por exemplo: “azul” 41%, “muito” 22%, “famoso” 9% e milhares de outros com chances menores. Valores ilustrativos; a divisão em tokens também está simplificada.",
+        "Neste exemplo, a regra sorteia “muito”, o segundo mais provável. Novo texto: “O céu de Brasília é muito”. O texto inteiro volta à entrada.",
+        "Com o novo contexto, as chances mudam: “bonito” 30%, “azul” 28%, “amplo” 12% e assim por diante. A regra sorteia “azul”.",
+        "Texto: “O céu de Brasília é muito azul”. Na volta seguinte, o ponto final tem chance alta e sai. Depois dele sai um token especial de fim, que encerra a geração.",
+        "Foram quatro passagens pelo modelo para quatro tokens. Se o primeiro passo tivesse sorteado “azul”, toda a continuação seria outra. Cada token que sai muda o caminho dos seguintes."
+      ]
+    },
+    "limit": "A linha de montagem sugere que cada peça é feita isolada. Na verdade, a cada passo o modelo usa todo o texto anterior, recalculado ou reaproveitado de um cache. O custo de cada token cresce com o tamanho do texto. E o modelo não volta atrás no meio da frase, como quem fala. Só o sistema ao redor pode descartar a resposta e gerar de novo.",
+    "misconceptions": [
+      {
+        "myth": "O modelo escreve a resposta inteira de uma vez e só a mostra aos poucos, como efeito visual.",
+        "fact": "A resposta é gerada token a token. Quando a interface mostra o texto surgindo aos poucos, ela exibe os tokens à medida que saem."
+      },
+      {
+        "myth": "O modelo revisa a frase antes de mostrar, como quem relê o que escreveu.",
+        "fact": "Na geração padrão, cada token que sai é definitivo. A revisão só acontece se o sistema ao redor pedir uma nova geração. Ou se o texto gerado incluir etapas de raciocínio que o modelo relê nos passos seguintes."
+      },
+      {
+        "myth": "Gerar uma resposta longa custa o mesmo que gerar uma curta.",
+        "fact": "Cada token exige uma passagem pelo modelo. Uma resposta de 500 tokens precisa de cerca de dez vezes mais passos que uma de 50."
+      }
+    ],
+    "check": {
+      "question": "Se você trocar apenas o primeiro token de uma resposta gerada e deixar o modelo continuar, por que o restante tende a mudar também?",
+      "answer": "Porque cada token seguinte é calculado a partir de todo o texto anterior, inclusive o primeiro. Mudar um elo muda o contexto de todos os passos seguintes. A continuação segue outro caminho."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "Pedaço de texto (palavra, parte de palavra ou sinal) que o modelo lê e gera."
+      },
+      {
+        "term": "Geração autoregressiva",
+        "def": "Produzir uma sequência um elemento por vez, usando os elementos já produzidos como entrada."
+      },
+      {
+        "term": "Contexto",
+        "def": "Todo o texto que o modelo recebe naquele passo: pedido, instruções e o que já foi gerado."
+      },
+      {
+        "term": "Token de fim",
+        "def": "Token especial que avisa que a resposta terminou e interrompe o ciclo."
+      },
+      {
+        "term": "Prefill e decodificação",
+        "def": "As duas fases da inferência: ler a entrada toda de uma vez, depois gerar um token por vez."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The answer comes out one token at a time. Each token is added to the text. The whole goes back through the model to produce the next.",
+    "phenomenon": "On the inference line, a strip of text enters the machine. A single glowing piece comes out, a token. The piece is fitted onto the end of the strip. The whole strip, a little longer, goes back to the input. The cycle repeats until a piece that marks the end appears.",
+    "intuition": "The model does not build the whole sentence at once. At each round, it computes the chances of each token (a piece of a word) coming next. A rule decides which token comes out, and it is added to the end of the text. Then the longer text goes in again. What was already written is not erased: each new piece depends on all the earlier ones.",
+    "everydayExample": "It is like typing on a phone keyboard that suggests the next word. You tap a suggestion, and it goes into the text. The keyboard recomputes its suggestions based on everything written so far. Nobody fixed the whole message in advance. Each accepted word changes the next options.",
+    "workedExample": {
+      "title": "Completing “The sky over Nairobi is”",
+      "illustrative": true,
+      "steps": [
+        "Input: “The sky over Nairobi is”. The model computes the chances of the next token. For example: “blue” 41%, “very” 22%, “often” 9% and thousands of others with smaller chances. Illustrative values; the token split is also simplified.",
+        "In this example, the rule draws “very”, the second most likely. New text: “The sky over Nairobi is very”. The whole text goes back to the input.",
+        "With the new context, the chances change: “clear” 30%, “blue” 28%, “wide” 12% and so on. The rule draws “blue”.",
+        "Text: “The sky over Nairobi is very blue”. On the next round the full stop has a high chance and comes out. After it, a special end token comes out and stops the generation.",
+        "That took four passes through the model for four tokens. Had the first step drawn “blue”, the whole continuation would be different. Each token that comes out changes the path of the next ones."
+      ]
+    },
+    "limit": "The assembly line suggests each piece is made in isolation. In fact, at every step the model uses all the previous text, recomputed or reused from a cache. The cost of each token grows with the length of the text. And the model does not go back mid-sentence, as a speaker can. Only the surrounding system can discard the answer and generate again.",
+    "misconceptions": [
+      {
+        "myth": "The model writes the whole answer at once and shows it bit by bit, as an effect.",
+        "fact": "The answer is generated token by token. When an interface shows text appearing bit by bit, it shows the tokens as they come out."
+      },
+      {
+        "myth": "The model revises the sentence before showing it, like someone rereading what they wrote.",
+        "fact": "In standard generation, each token that comes out is final. Revision only happens if the surrounding system asks for a new generation. Or if the generated text includes reasoning steps that the model rereads in later steps."
+      },
+      {
+        "myth": "Generating a long answer costs the same as generating a short one.",
+        "fact": "Each token takes one pass through the model. A 500-token answer needs about ten times as many decoding steps as a 50-token one."
+      }
+    ],
+    "check": {
+      "question": "If you change only the first token of a generated answer and let the model continue, why does the rest tend to change too?",
+      "answer": "Because each following token is computed from all of the previous text, the first one included. Changing one link changes the context of every later step. The continuation takes a different path."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "A piece of text (a word, part of a word or a sign) the model reads and generates."
+      },
+      {
+        "term": "Autoregressive generation",
+        "def": "Producing a sequence one element at a time, using the elements already produced as input."
+      },
+      {
+        "term": "Context",
+        "def": "All the text the model receives at that step: request, instructions and what was already generated."
+      },
+      {
+        "term": "End token",
+        "def": "A special token that signals the answer is over and stops the cycle."
+      },
+      {
+        "term": "Prefill and decoding",
+        "def": "The two phases of inference: read the whole input at once, then generate one token at a time."
+      }
+    ]
+  }
+}

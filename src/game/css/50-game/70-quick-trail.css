@@ -1,0 +1,69 @@
+/* ---------- the quick trail: every concept in journey order, one card each ---------- */
+.hg-quick-btn { white-space: nowrap; }
+.hg-modal.hg-full.hg-quick { padding: 24px max(16px, calc((100vw - 1080px) / 2)); }
+.hg-quick-tools { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 6px 0 4px; }
+.hg-quick-bar { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 4px 0 4px; }
+.hg-quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hg-quick-group .hz-label { margin-right: 2px; }
+.hg-quick-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 16px; }
+.hg-quick-jump select { width: auto; min-width: min(100%, 320px); max-width: 100%; }
+.hg-quick-body { display: flex; flex-direction: column; gap: 16px; }
+.hg-quick-world { border: 1px solid var(--hz-edge); border-radius: 12px; background: rgba(11, 16, 32, 0.55); }
+.hg-quick-world > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 16px; font-family: var(--hz-serif); font-size: 21px; color: #fff; }
+.hg-quick-world[open] > summary { border-bottom: 1px solid var(--hz-line-bright); }
+.hg-q-wtitle { font-family: var(--hz-serif); }
+.hg-q-list { display: grid; gap: 14px; padding: 14px 16px 16px; }
+.hg-q-card { display: flex; gap: 16px; padding: 14px 16px; border: 1px solid var(--hz-line-bright); border-radius: 12px; background: var(--hz-panel-solid); scroll-margin-top: 12px; }
+.hg-q-img { flex: 0 0 auto; width: 88px; height: 88px; padding: 8px; box-sizing: border-box; border-radius: 12px; background: rgba(255, 255, 255, 0.05); image-rendering: pixelated; align-self: flex-start; object-fit: contain; }
+.hg-q-img.is-tall { height: 112px; width: 56px; padding: 6px 4px; }
+.hg-q-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.hg-q-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.hg-q-name { font-family: var(--hz-serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: #fff; margin: 0; }
+.hg-q-name:focus { outline: 2px solid var(--hz-focus); outline-offset: 3px; border-radius: 4px; }
+.hg-q-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.hg-q-cols .hg-sec { margin: 0; }
+.hg-q-bridge { margin-top: 6px; }
+.hg-q-more > summary { cursor: pointer; }
+.hg-q-steps { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+.hg-q-gloss { margin: 8px 0 0; display: grid; gap: 4px; }
+.hg-q-gloss dt { font-weight: 600; color: var(--hz-ink); margin-top: 6px; }
+.hg-q-gloss dd { margin: 0; color: var(--hz-ink-dim); }
+.hg-q-same { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
+@media (max-width: 720px) {
+  .hg-q-card { flex-direction: column; gap: 10px; }
+  .hg-q-img { width: 64px; height: 64px; padding: 6px; }
+  .hg-q-img.is-tall { width: 44px; height: 88px; }
+  .hg-q-cols { grid-template-columns: 1fr; }
+}
+
+/* quick trail: visible chevron on every accordion (the default marker was too small to notice) */
+.hg-quick-world > summary, .hg-q-more > summary { list-style: none; position: relative; }
+.hg-quick-world > summary::-webkit-details-marker, .hg-q-more > summary::-webkit-details-marker { display: none; }
+.hg-quick-world > summary { padding-right: 52px; }
+.hg-quick-world > summary::after, .hg-q-more > summary::before {
+  content: ""; box-sizing: border-box; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--hz-edge); background: rgba(255, 255, 255, 0.06) no-repeat center / 14px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transition: transform 0.15s;
+}
+.hg-quick-world > summary::after { position: absolute; right: 14px; top: 50%; margin-top: -14px; }
+.hg-q-more > summary { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.hg-quick-world[open] > summary::after, .hg-q-more[open] > summary::before { transform: rotate(180deg); }
+.hg-quick-world > summary:hover::after, .hg-q-more > summary:hover::before { border-color: var(--hz-line-bright); }
+@media (prefers-reduced-motion: reduce) { .hg-quick-world > summary::after, .hg-q-more > summary::before { transition: none; } }
+.hg-quick-jump select { background: rgba(11, 16, 32, 0.9); color: #fff; border: 1px solid var(--hz-edge); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 15px; cursor: pointer; }
+.hg-quick-jump select:hover { border-color: var(--hz-line-bright); }
+.hg-quick-jump option { background: #0b1020; color: #fff; }
+.hg-quick-jump { margin: 14px 0 24px; gap: 8px 14px; }
+.hg-quick-jump select { padding: 11px 40px 11px 16px; min-height: 44px; min-width: min(100%, 360px); }
+
+/* touch: the full-screen panels are their own scroll containers inside a fixed app, so say so to iOS/WebKit explicitly */
+.hg-welcome, .hg-intro, .hg-home, .hg-dialog, .hg-options, .hg-modal {
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+}
+.hg { height: 100vh; height: 100dvh; }
+.hg-welcome-bg, .hg-welcome-bg[hidden] { touch-action: none; }
+/* the world picker: our own chevron, with the same air on the right as the text has on the left */
+.hg-quick-jump select { -webkit-appearance: none; appearance: none; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 14px 14px; }

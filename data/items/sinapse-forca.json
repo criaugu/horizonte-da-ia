@@ -1,0 +1,83 @@
+{
+  "id": "sinapse-forca",
+  "order": 2040,
+  "layer": "arquitetura",
+  "scale": "celular",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.2,
+      "y": 0.912,
+      "z": 0
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": true,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/361031a0",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1037/h0042519",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41583-020-0277-3",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Força sináptica",
+      "aka": null,
+      "desc": "Sinapse é o ponto de contato em que um neurônio passa sinal para outro. A força sináptica é o volume dessa passagem: o quanto um mesmo sinal que chega consegue influenciar a célula seguinte. Quando você aprende algo, muitas dessas forças mudam; algumas sobem, outras descem. No hipocampo, uma estrutura central para a memória, esse reforço pode durar de horas a meses depois de uma atividade intensa (potenciação de longo prazo)."
+    },
+    "ai": {
+      "simple": {
+        "name": "Peso (parâmetro)",
+        "def": "É o número que diz o quanto uma conexão dentro da IA vale: o sinal que passa por ali é multiplicado por esse peso, então um número grande deixa passar com força, um número perto de zero quase bloqueia e um número negativo empurra no sentido contrário. Um modelo grande tem bilhões desses números, e treinar é ajustá-los.",
+        "why": "Nos dois casos o que é aprendido fica guardado na força das ligações entre as unidades, não dentro de uma unidade isolada. A ideia veio da biologia: Hebb propôs em 1949 que aprender é reforçar ligações, e o perceptron (1958) levou isso para as máquinas.",
+        "gap": "No cérebro, cada sinapse muda com base no que acontece ali perto e continua mudando a vida toda; na IA, os pesos mudam por um cálculo central a partir do erro final, feito só durante o treino. Depois de pronta, ao conversar com você, a IA não altera os próprios pesos."
+      },
+      "advanced": {
+        "name": "Parâmetro (peso)",
+        "def": "Valor em ponto flutuante (muitas vezes em bf16, ou quantizado para 8 ou 4 bits na inferência) em cada entrada das matrizes do modelo; multiplica a ativação de entrada e define sua contribuição para a ativação seguinte. É ajustado no treino por descida do gradiente, com gradientes calculados por retropropagação.",
+        "why": "Inspiração histórica: Hebb (1949) postulou que a eficácia de uma conexão aumenta quando o neurônio pré-sináptico participa repetidamente do disparo do pós-sináptico, e o perceptron de Rosenblatt (1958) implementou pesos ajustáveis como memória. A potenciação de longo prazo no hipocampo (Bliss e Collingridge, 1993) é o correlato fisiológico mais estudado desse armazenamento em força de conexão.",
+        "gap": "A plasticidade sináptica é local: depende da atividade pré e pós-sináptica e de neuromoduladores presentes naquela sinapse. A retropropagação exige levar o erro global de volta pela rede usando os mesmos pesos (problema do transporte de pesos), algo sem mecanismo biológico estabelecido, embora haja propostas de aproximação (Lillicrap et al., 2020). Sinapses também são estocásticas e, em geral, de sinal fixo (excitatórias ou inibitórias), e o peso do modelo fica congelado na inferência."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Synaptic strength",
+      "aka": null,
+      "desc": "A synapse is the contact point where one neuron passes a signal to another. Synaptic strength is the volume of that passage: how much the same incoming signal can influence the next cell. When you learn something, many of these strengths change; some go up, others go down. In the hippocampus, a structure central to memory, this strengthening can last from hours to months after intense activity (long-term potentiation)."
+    },
+    "ai": {
+      "simple": {
+        "name": "Weight (parameter)",
+        "def": "It is the number that says how much a connection inside the AI is worth: the signal passing through is multiplied by this weight, so a large number lets it through strongly, a number near zero almost blocks it and a negative number pushes in the opposite direction. A large model has billions of these numbers, and training means adjusting them.",
+        "why": "In both cases what is learned is stored in the strength of the links between units, not inside an isolated unit. The idea came from biology: Hebb proposed in 1949 that learning means strengthening links, and the perceptron (1958) brought this to machines.",
+        "gap": "In the brain, each synapse changes based on what happens right around it and keeps changing throughout life; in the AI, weights change through a central calculation from the final error, done only during training. Once finished, while talking with you, the AI does not change its own weights."
+      },
+      "advanced": {
+        "name": "Parameter (weight)",
+        "def": "A floating-point value (often in bf16, or quantized to 8 or 4 bits for inference) in each entry of the model's matrices; it multiplies the input activation and sets its contribution to the next activation. It is adjusted during training by gradient descent, with gradients computed by backpropagation.",
+        "why": "Historical inspiration: Hebb (1949) postulated that a connection's efficacy increases when the presynaptic neuron repeatedly takes part in firing the postsynaptic one, and Rosenblatt's perceptron (1958) implemented adjustable weights as memory. Long-term potentiation in the hippocampus (Bliss and Collingridge, 1993) is the most studied physiological correlate of this storage in connection strength.",
+        "gap": "Synaptic plasticity is local: it depends on pre- and postsynaptic activity and on neuromodulators present at that synapse. Backpropagation requires carrying the global error back through the network using the same weights (the weight transport problem), which has no established biological mechanism, although approximations have been proposed (Lillicrap et al., 2020). Synapses are also stochastic and usually of fixed sign (excitatory or inhibitory), and the model's weights stay frozen during inference."
+      }
+    }
+  },
+  "related": [
+    "neuronio",
+    "epigenetica",
+    "tecido",
+    "sangue"
+  ]
+}

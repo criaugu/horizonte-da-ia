@@ -1,0 +1,20 @@
+{
+  "terms": {
+    "cadeia-de-pensamento": {
+      "pt": {
+        "def": "Passos que o modelo gera antes da resposta final. Cada passo entra no cálculo dos tokens seguintes. Os passos podem ter erros e nem sempre mostram o que levou à resposta."
+      },
+      "en": {
+        "def": "Steps the model generates before the final answer. Each step feeds into the next tokens. The steps may have mistakes and do not always show what led to the answer."
+      }
+    },
+    "modelo-de-raciocinio": {
+      "pt": {
+        "def": "Modelo treinado para gerar passos longos antes de responder. Esse treino usa aprendizado por reforço. Ele costuma ir melhor em matemática, mas gasta mais tokens."
+      },
+      "en": {
+        "def": "A model trained to generate long steps before answering. This training uses reinforcement learning. It tends to do better at maths, but spends more tokens."
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "impulso-nervoso",
+  "order": 1040,
+  "layer": "dados",
+  "scale": "celular",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": 1.04,
+      "y": 0.53,
+      "z": 0.18
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1113/jphysiol.1952.sp004764",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1113/jphysiol.1973.sp010273",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1508.07909",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1808.06226",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Potencial de ação",
+      "aka": "Impulso nervoso",
+      "desc": "É a faísca elétrica que percorre o nervo quando você é tocado — ela não é uma peça do corpo, é a mensagem passando por ele. Cada faísca é do tipo tudo ou nada e dura cerca de um milésimo de segundo. A faísca não fica guardada, mas disparos repetidos reforçam o caminho por onde ela passa."
+    },
+    "ai": {
+      "simple": {
+        "name": "Pedaço de texto que viaja pela IA (Token)",
+        "def": "Antes de ler um texto, a IA o corta em pedaços — uma palavra inteira, parte de uma palavra ou um sinal de pontuação. Cada pedaço, chamado token, vira um número de uma lista fixa (o vocabulário, que nos modelos atuais tem de 100 a 250 mil itens), e é esse número que viaja pela IA.",
+        "why": "Os dois são passageiros, não peças: a faísca atravessa o nervo e o token atravessa a IA, e nenhum dos dois vira parte da estrutura depois que a mensagem passa.",
+        "gap": "A faísca nervosa é sempre igual (dispara ou não); o significado está em quantas vezes ela dispara, quando e em qual nervo. O token já chega dizendo qual pedaço de texto é. Além disso, enquanto a conversa dura, a IA guarda um resumo de cada pedaço já lido numa memória rápida (o cache), e repetir o mesmo pedaço mil vezes não muda nada nela — já no nervo, disparos repetidos reforçam o caminho."
+      },
+      "advanced": {
+        "name": "Token (tokenização por subpalavras)",
+        "def": "Unidade discreta produzida por um tokenizador de subpalavras (BPE em nível de bytes, Sennrich et al. 2016; Unigram/SentencePiece, Kudo e Richardson 2018): cada token é um índice num vocabulário fixo — tipicamente de ~100 a 250 mil entradas nos LLMs atuais — convertido em embedding na entrada do modelo. A tokenização acontece antes e fora da rede, e o mesmo conteúdo custa números diferentes de tokens conforme o idioma.",
+        "why": "Os dois são sinais transitórios que atravessam uma estrutura permanente: o potencial de ação não é feito de neurônio, e o token não é feito de parâmetro. A estrutura (axônio, pesos) define o que acontece com o sinal; o sinal só existe durante a passagem.",
+        "gap": "O potencial de ação é tudo ou nada e estereotipado (Hodgkin e Huxley 1952): a informação está na taxa, no tempo dos disparos e na identidade da fibra, não no pulso isolado; o token carrega identidade discreta própria desde a entrada. Durante a inferência, os vetores de chave e valor de cada token ficam no KV cache e são relidos a cada novo token gerado — um rastro explícito que o impulso não deixa. Em compensação, disparos repetidos fortalecem sinapses (potenciação de longo prazo, Bliss e Lømo 1973), enquanto processar o mesmo token mil vezes não altera um único peso."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Action potential",
+      "aka": "Nerve impulse",
+      "desc": "It's the electrical spark that runs along the nerve when you're touched — it isn't a part of the body, it's the message passing through it. Each spark is all-or-nothing and lasts about a thousandth of a second. The spark isn't stored, but repeated firing strengthens the path it travels."
+    },
+    "ai": {
+      "simple": {
+        "name": "A piece of text that travels through the AI (Token)",
+        "def": "Before reading a text, the AI cuts it into pieces — a whole word, part of a word, or a punctuation mark. Each piece, called a token, becomes a number from a fixed list (the vocabulary, which in today's models has 100 to 250 thousand entries), and that number is what travels through the AI.",
+        "why": "Both are passengers, not parts: the spark crosses the nerve and the token crosses the AI, and neither becomes part of the structure once the message has passed.",
+        "gap": "A nerve spark is always the same (it fires or it doesn't); the meaning lies in how often it fires, when, and on which nerve. A token already arrives saying which piece of text it is. Also, while the conversation lasts, the AI keeps a summary of every piece already read in a fast memory (the cache), and repeating the same piece a thousand times changes nothing in it — whereas in the nerve, repeated firing strengthens the path."
+      },
+      "advanced": {
+        "name": "Token (subword tokenization)",
+        "def": "A discrete unit produced by a subword tokenizer (byte-level BPE, Sennrich et al. 2016; Unigram/SentencePiece, Kudo and Richardson 2018): each token is an index into a fixed vocabulary — typically ~100 to 250 thousand entries in current LLMs — turned into an embedding at the model's input. Tokenization happens before and outside the network, and the same content costs different numbers of tokens depending on the language.",
+        "why": "Both are transient signals crossing a permanent structure: the action potential isn't made of neuron, and the token isn't made of parameters. The structure (axon, weights) determines what happens to the signal; the signal only exists while passing through.",
+        "gap": "The action potential is all-or-none and stereotyped (Hodgkin and Huxley 1952): information lies in rate, spike timing and fiber identity, not in the isolated pulse; a token carries its own discrete identity from the input. During inference, each token's key and value vectors stay in the KV cache and are re-read for every new token generated — an explicit trace the impulse doesn't leave. Conversely, repeated firing strengthens synapses (long-term potentiation, Bliss and Lømo 1973), while processing the same token a thousand times doesn't change a single weight."
+      }
+    }
+  },
+  "related": [
+    "segmentacao-estatistica",
+    "tokenizacao-bpe",
+    "mapa-semantico"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "pecado-antigenico-original",
+  "order": 3050,
+  "layer": "treino",
+  "scale": "sistema",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": -0.5,
+      "y": 0.72,
+      "z": 0.02
+    }
+  },
+  "bodySystem": "imune",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/j.jaut.2017.04.008",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1611.03530",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Pecado antigênico original (imprinting imunológico)",
+      "aka": "A defesa que fica presa à primeira gripe",
+      "desc": "A primeira vez que o corpo encontra um vírus, como o da gripe, os linfonodos (as \"ínguas\" da axila, do pescoço e da virilha) formam células de memória feitas sob medida para aquela versão exata do vírus. Anos depois, diante de uma variante parecida, o corpo tende a reaproveitar essa memória antiga em vez de criar uma resposta nova. Se a variante mudou justamente nas partes que a memória reconhecia, a defesa sai fraca."
+    },
+    "ai": {
+      "simple": {
+        "name": "Decorar em vez de aprender (Overfitting)",
+        "def": "É quando a IA se ajusta tanto aos exemplos de treino, inclusive aos detalhes que não importam, que vai muito bem neles e mal em casos novos, mesmo que parecidos.",
+        "why": "Nos dois casos, o sistema aprendeu os detalhes exatos dos primeiros exemplos que viu, e não o que eles têm de essencial. Quando chega algo um pouco diferente, ele responde como se fosse o caso antigo e erra.",
+        "gap": "No corpo, o problema vem da ordem: a primeira exposição tem prioridade sobre as seguintes. No overfitting, a ordem dos exemplos pouco importa; o problema é ajustar demais o conjunto inteiro de treino, por falta de dados variados ou por treino longo demais. Por isso as soluções são diferentes: no corpo, vacinas atualizadas; na IA, mais dados e técnicas que limitam o ajuste."
+      },
+      "advanced": {
+        "name": "Overfitting (sobreajuste)",
+        "def": "O modelo reduz a perda de treino capturando regularidades específicas da amostra, inclusive ruído, e a perda em dados novos da mesma distribuição para de cair ou piora. Redes grandes conseguem até memorizar rótulos aleatórios (Zhang et al., 2017), o que mostra que capacidade de memorização não explica sozinha quando elas generalizam.",
+        "why": "Os dois são falhas de generalização causadas por uma representação ancorada nas características específicas do material de treino: a resposta de memória ao vírus original é rápida e forte, mas mira epítopos que a variante pode ter perdido, assim como o modelo sobreajustado mira traços da amostra de treino que não se repetem nos dados de teste.",
+        "gap": "O imprinting é uma questão de prioridade temporal (a memória pré-existente vence a ativação de células virgens, e células B de memória são recrutadas de preferência) e costuma ser útil contra variantes próximas. O overfitting é um desajuste entre capacidade, dados e duração do treino, sem papel especial para o primeiro exemplo. O análogo de IA mais próximo do componente temporal seria a dificuldade de um modelo pré-treinado em se desapegar do que aprendeu primeiro, não o overfitting clássico."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Original antigenic sin (immune imprinting)",
+      "aka": "The defense that stays stuck on your first flu",
+      "desc": "The first time the body meets a virus, such as the flu virus, the lymph nodes (the glands in the armpit, neck and groin) form memory cells tailor-made for that exact version of the virus. Years later, faced with a similar variant, the body tends to reuse that old memory instead of building a new response. If the variant changed precisely in the parts the memory recognized, the defense comes out weak."
+    },
+    "ai": {
+      "simple": {
+        "name": "Memorizing instead of learning (Overfitting)",
+        "def": "It's when the AI fits the training examples so closely, including details that don't matter, that it does very well on them and poorly on new cases, even similar ones.",
+        "why": "In both cases, the system learned the exact details of the first examples it saw rather than what is essential about them. When something slightly different arrives, it responds as if it were the old case and gets it wrong.",
+        "gap": "In the body, the problem comes from order: the first exposure takes priority over later ones. In overfitting, the order of examples hardly matters; the problem is fitting the whole training set too closely, due to a lack of varied data or training for too long. That is why the fixes differ: in the body, updated vaccines; in AI, more data and techniques that limit the fit."
+      },
+      "advanced": {
+        "name": "Overfitting",
+        "def": "The model lowers the training loss by capturing regularities specific to the sample, including noise, while the loss on new data from the same distribution stops falling or gets worse. Large networks can even memorize random labels (Zhang et al., 2017), which shows that memorization capacity alone does not explain when they generalize.",
+        "why": "Both are generalization failures caused by a representation anchored on specific features of the training material: the memory response to the original virus is fast and strong but targets epitopes the variant may have lost, just as an overfitted model targets traits of the training sample that don't recur in the test data.",
+        "gap": "Imprinting is a matter of temporal priority (pre-existing memory wins over activating naive cells, and memory B cells are preferentially recruited) and is often helpful against close variants. Overfitting is a mismatch between capacity, data and training length, with no special role for the first example. The closest AI analog of the temporal component would be a pre-trained model's difficulty letting go of what it learned first, not classic overfitting."
+      }
+    }
+  },
+  "related": [
+    "liberacao-sinaptica"
+  ]
+}

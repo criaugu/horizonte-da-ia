@@ -1,0 +1,60 @@
+# Esteira do Horizonte da IA: roda nas máquinas do GitHub a cada envio ao main e a cada pull request.
+# Só confere; não publica nada (a publicação continua manual, pela Hostinger).
+# Duas etapas em paralelo: as conferências sem navegador e o teste de acessibilidade no Chrome (computador e celular).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferencias:
+    name: Conferências (build, teste, dados, linguagem Simples)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # O projeto não tem dependências: os scripts usam só o que vem com o Node, por isso não há "npm ci".
+      - name: Monta o jogo e roda o teste (npm test)
+        run: npm test
+      - name: Confere os dados (npm run validate)
+        run: npm run validate
+      - name: Confere a linguagem Simples (npm run lint:simples)
+        run: npm run lint:simples -- --quiet
+
+  acessibilidade:
+    name: Acessibilidade (WCAG 2.2 AA, computador e celular)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Chrome que já vem instalado nas máquinas do GitHub (o script usa o caminho do Windows se não receber este).
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Joga no computador com teclado e roda o axe em cada tela (npm run test:a11y)
+        run: npm run test:a11y
+      - name: Joga no celular (npm run test:a11y -- --mobile)
+        run: npm run test:a11y -- --mobile
+      # Se falhar, as capturas de tela e o results.json ficam para baixar na página da rodada (7 dias).
+      - name: Guarda as capturas se algo falhou
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acessibilidade-capturas
+          path: auditoria/horizonte/a11y-run*/
+          retention-days: 7

@@ -1,0 +1,164 @@
+{
+  "terms": {
+    "pre-treino": {
+      "pt": { "def": "A primeira e mais longa fase de treino de um modelo de linguagem. Ele lê muito texto e tenta prever o próximo pedaço. Dessa fase vem a maior parte do que o modelo aprende." },
+      "en": { "def": "The first and longest training phase of a language model. It reads a lot of text and tries to predict the next piece. Most of what the model learns comes from this phase." }
+    },
+    "corpus": {
+      "pt": { "def": "O conjunto de textos usado para treinar um modelo. Se algo não está no corpus, o modelo não tem como aprender isso." },
+      "en": { "def": "The collection of texts used to train a model. If something is not in the corpus, the model has no way to learn it." }
+    },
+    "common-crawl": {
+      "pt": { "def": "Organização sem fins lucrativos que copia páginas públicas da internet há anos. Ela publica os arquivos de graça, e eles formam a base de muitos corpus de treino." },
+      "en": { "def": "A non-profit that has copied public web pages for years. It publishes the archives for free, and they are the base of many training corpora." }
+    },
+    "identificacao-idioma": {
+      "pt": { "def": "Um classificador automático diz em que língua cada página está escrita, para separar português, inglês, espanhol e outras. O fastText é uma ferramenta muito usada para isso." },
+      "en": { "def": "An automatic classifier tells which language each page is written in. This separates Portuguese, English, Spanish and others. fastText is a tool widely used for this." }
+    },
+    "filtros-heuristicos": {
+      "pt": { "def": "Regras simples, escritas à mão, que descartam texto ruim. Por exemplo: páginas com poucas palavras, muitos símbolos, linhas repetidas ou frases sem ponto final." },
+      "en": { "def": "Simple hand-written rules that discard bad text. For example: pages with few words, many symbols, repeated lines or sentences with no final period." }
+    },
+    "classificador-qualidade": {
+      "pt": { "def": "Um modelo menor que dá uma nota a cada texto, como “isto parece material educativo?”. Só os textos com nota alta seguem para o treino." },
+      "en": { "def": "A smaller model that gives each text a score, such as “does this look like educational material?”. Only high-scoring texts go on to training." }
+    },
+    "deduplicacao": {
+      "pt": { "def": "Retirar cópias. A busca exata acha textos idênticos; a aproximada, os quase iguais, como a mesma notícia com outro título. Texto repetido demais acaba decorado pelo modelo." },
+      "en": { "def": "Removing copies. Exact search finds identical texts; approximate search, near-identical ones, such as the same story under another headline. Text repeated too often ends up memorized by the model." }
+    },
+    "minhash": {
+      "pt": { "def": "Um truque para comparar milhões de documentos rápido. Cada texto vira uma “impressão digital” curta, e impressões parecidas marcam textos quase iguais." },
+      "en": { "def": "A trick to compare millions of documents quickly. Each text becomes a short “fingerprint”, and similar fingerprints flag near-duplicate texts." }
+    },
+    "n-grama": {
+      "pt": { "def": "Uma sequência de n palavras (ou pedaços) seguidas: “a chuva cai” é um 3-grama. Comparar n-gramas mostra se dois textos usam as mesmas palavras." },
+      "en": { "def": "A sequence of n consecutive words (or pieces): “the rain falls” is a 3-gram. Comparing n-grams shows whether two texts use the same words." }
+    },
+    "dados-pessoais": {
+      "pt": { "def": "Pela LGPD (Lei nº 13.709/2018, art. 5º, I), é toda informação sobre uma pessoa identificada ou que dá para identificar. Exemplos: nome, telefone, endereço, CPF e qualquer dado que leve até alguém." },
+      "en": { "def": "Under Brazil's data protection law (LGPD, Law 13,709/2018, art. 5, I) and the EU's GDPR, any information about a person who is identified or can be identified. Examples: name, phone number, address, ID number and any data that leads to someone." }
+    },
+    "mascaramento": {
+      "pt": { "def": "Trocar o dado por um marcador, como [TELEFONE] ou [EMAIL], em vez de apagar o texto todo. A frase continua útil para o treino, sem a informação da pessoa." },
+      "en": { "def": "Replacing the data with a placeholder, such as [PHONE] or [EMAIL], instead of deleting the whole text. The sentence stays useful for training, without the person's information." }
+    },
+    "descontaminacao": {
+      "pt": { "def": "Tirar do corpus as perguntas e respostas das provas que vão medir o modelo depois. Se a prova vaza para o treino, a nota sobe sem que o modelo tenha aprendido de verdade." },
+      "en": { "def": "Removing from the corpus the questions and answers of the tests that will measure the model later. If a test leaks into training, the score rises without the model having really learned." }
+    },
+    "conjunto-avaliacao": {
+      "pt": { "def": "Uma prova padronizada (em inglês, benchmark): perguntas com respostas conhecidas, usadas para comparar modelos. Só vale se o modelo nunca a viu antes." },
+      "en": { "def": "A standardized test (a benchmark): questions with known answers, used to compare models. It only counts if the model has never seen it before." }
+    },
+    "proveniencia": {
+      "pt": { "def": "De onde veio cada dado, quem o criou e com que permissão. Sem esse registro, ninguém confere a licença nem corrige problemas depois." },
+      "en": { "def": "Where each piece of data came from, who created it and with what permission. Without that record, nobody can check the license or fix problems later." }
+    },
+    "datasheets": {
+      "pt": { "def": "Uma “bula” do conjunto de dados. Ela diz para que o conjunto foi feito e como foi coletado. Também diz o que ele contém, o que ficou de fora e quais usos evitar." },
+      "en": { "def": "A “package insert” for a dataset. It says why the dataset was made and how it was collected. It also says what it contains, what was left out and which uses to avoid." }
+    },
+    "fineweb": {
+      "pt": { "def": "Um corpus aberto de cerca de 15 trilhões de tokens, montado a partir do Common Crawl. Seus autores publicaram cada etapa de limpeza e o efeito dela no modelo." },
+      "en": { "def": "An open corpus of about 15 trillion tokens, built from Common Crawl. Its authors published every cleaning step and its effect on the model." }
+    },
+    "coleta": {
+      "pt": { "def": "Cada rodada em que o Common Crawl copia a internet. Há dezenas delas, de anos diferentes, e muitas páginas aparecem em várias." },
+      "en": { "def": "Each round in which Common Crawl copies the web. There are dozens of them, from different years, and many pages appear in several." }
+    },
+    "dados-sinteticos": {
+      "pt": { "def": "Texto produzido por outro modelo de IA, e não escrito por pessoas. Ajuda a cobrir lacunas, mas treinar só com ele, geração após geração, empobrece o modelo." },
+      "en": { "def": "Text produced by another AI model, not written by people. It helps fill gaps, but training only on it, generation after generation, makes the model poorer." }
+    },
+    "dados-multimodais": {
+      "pt": { "def": "Dados de tipos misturados: imagem com legenda, áudio com transcrição, vídeo. Passam pelas mesmas perguntas de origem, licença e privacidade. Um rosto numa foto também é dado pessoal." },
+      "en": { "def": "Data of mixed types: image with caption, audio with transcript, video. They face the same questions of origin, license and privacy. A face in a photo is personal data too." }
+    },
+    "vocabulario": {
+      "pt": { "def": "A lista fixa de pedaços (tokens) que um tokenizador conhece, em geral dezenas ou centenas de milhares. Cada pedaço tem um número." },
+      "en": { "def": "The fixed list of every piece (token) a tokenizer knows, usually tens or hundreds of thousands. Each piece has a number." }
+    },
+    "tokenizador": {
+      "pt": { "def": "O programa que corta o texto em pedaços (tokens) e troca cada pedaço pelo número dele no vocabulário. Ele roda antes do modelo e sempre do mesmo jeito." },
+      "en": { "def": "The program that cuts text into pieces (tokens) and swaps each piece for its number in the vocabulary. It runs before the model, always the same way." }
+    },
+    "embeddings": {
+      "pt": { "def": "Uma lista de números que representa cada token. A matriz de embeddings é a tabela com uma lista por token do vocabulário. Tokens de sentido parecido acabam com listas parecidas." },
+      "en": { "def": "A list of numbers that stands for each token. The embedding matrix is the table with one list per vocabulary token. Tokens with similar meanings end up with similar lists." }
+    },
+    "rede-neural": {
+      "pt": { "def": "O modelo em si: camadas de contas simples, como multiplicar e somar, com bilhões de números ajustáveis. Esses números são os pesos, e o treino os calibra." },
+      "en": { "def": "The model itself: layers of simple arithmetic, such as multiplying and adding, with billions of adjustable numbers. These numbers are the weights, and training calibrates them." }
+    },
+    "deterministico-reversivel": {
+      "pt": { "def": "Determinístico: o mesmo texto vira sempre a mesma sequência de números. Reversível: dá para voltar dos números ao texto original, sem perder nada." },
+      "en": { "def": "Deterministic: the same text always becomes the same sequence of numbers. Reversible: you can go back from the numbers to the original text, losing nothing." }
+    },
+    "bpe": {
+      "pt": { "def": "Um jeito de montar o vocabulário. Começa com letras soltas e junta o par vizinho mais frequente no corpus (“d” + “e” vira “de”). Repete até chegar ao tamanho desejado." },
+      "en": { "def": "A way to build the vocabulary. It starts with single letters and joins the most frequent neighbouring pair (“t” + “h” becomes “th”). It repeats until it reaches the target size." }
+    },
+    "byte-utf8": {
+      "pt": { "def": "Todo texto vira bytes, números de 0 a 255, pela regra UTF-8. Nela, “a” usa 1 byte, “ã” usa 2 e um emoji comum usa 4 ou mais. Partir dos bytes garante que qualquer texto possa ser cortado." },
+      "en": { "def": "All text becomes bytes, numbers from 0 to 255, by the UTF-8 rule. In it, “a” takes 1 byte, “ã” takes 2 and a typical emoji takes 4 or more. Starting from bytes guarantees that any text can be cut." }
+    },
+    "token-desconhecido": {
+      "pt": { "def": "Um marcador como [UNK] que tokenizadores antigos usavam para palavras fora do vocabulário. A palavra se perdia. Com bytes, isso não acontece." },
+      "en": { "def": "A placeholder such as [UNK] that older tokenizers used for words outside the vocabulary. The word was lost. With bytes, that does not happen." }
+    },
+    "pre-tokenizacao": {
+      "pt": { "def": "Um corte grosso feito antes do BPE. Ele separa palavras, espaços, pontuação e números. Assim, um pedaço nunca mistura o fim de uma palavra com a vírgula seguinte." },
+      "en": { "def": "A rough cut made before BPE. It splits words, spaces, punctuation and numbers. That way, a piece never mixes the end of a word with the comma after it." }
+    },
+    "expressao-regular": {
+      "pt": { "def": "Uma linguagem curta para descrever padrões de texto, como “uma sequência de dígitos”. Serve para achar e cortar trechos automaticamente." },
+      "en": { "def": "A short language for describing text patterns, such as “a run of digits”. It is used to find and cut pieces of text automatically." }
+    },
+    "unigram": {
+      "pt": { "def": "Outro jeito de montar o vocabulário. Começa com uma lista grande de pedaços e tira os menos úteis, guiado pela probabilidade de cada um. É o contrário do BPE, que junta." },
+      "en": { "def": "Another way to build the vocabulary. It starts with a big list of pieces and removes the least useful, guided by each one's probability. It is the opposite of BPE, which joins." }
+    },
+    "sentencepiece": {
+      "pt": { "def": "Uma ferramenta aberta do Google que treina e aplica tokenizadores (BPE ou Unigram) direto no texto cru. Ela trata o espaço como um caractere comum. Funciona em qualquer língua, inclusive sem espaços, como o japonês." },
+      "en": { "def": "An open tool from Google that trains and applies tokenizers (BPE or Unigram) directly on raw text. It treats the space as an ordinary character. It works in any language, including those without spaces, such as Japanese." }
+    },
+    "hipotese-distribucional": {
+      "pt": { "def": "A ideia de que palavras usadas nos mesmos contextos tendem a ter sentidos parecidos. Por isso, depois do treino, palavras usadas de modo parecido ficam perto no mapa de vetores." },
+      "en": { "def": "The idea that words used in the same contexts tend to have similar meanings. So, after training, words used in similar ways end up close on the map of vectors." }
+    },
+    "cosseno": {
+      "pt": { "def": "Uma conta que compara a direção de dois vetores. Dá 1 quando apontam para o mesmo lado e 0 quando não têm nada em comum. É a forma mais usada de medir se duas palavras estão “perto” no mapa." },
+      "en": { "def": "A calculation that compares the direction of two vectors. It gives 1 when they point the same way and 0 when they have nothing in common. It is the most common way to measure whether two words are “close” on the map." }
+    },
+    "retropropagacao": {
+      "pt": { "def": "Calcula, de trás para a frente, como a perda muda se cada número muda um pouco. Esse resultado é o gradiente, uma seta para cada peso. Calcular as setas ainda não muda nada: quem dá o passo é o otimizador (mundo 6)." },
+      "en": { "def": "Works out, from back to front, how the loss changes if each number changes slightly. That result is the gradient, one arrow per weight. Working out the arrows changes nothing yet: the optimizer takes the step (world 6)." }
+    },
+    "representacao-contextual": {
+      "pt": { "def": "O vetor de uma palavra depois de ser misturado com as outras palavras da frase. Diferente do vetor de entrada, ele muda de frase para frase." },
+      "en": { "def": "The vector of a word after it has been mixed with the other words of the sentence. Unlike the input vector, it changes from sentence to sentence." }
+    },
+    "autoatencao": {
+      "pt": { "def": "A atenção em que cada palavra de uma frase é comparada com as outras da mesma frase. Cada palavra recebe uma mistura delas." },
+      "en": { "def": "Attention in which each word of a sentence is compared with the other words of the same sentence. Each word receives a mix of them." }
+    },
+    "equivariante-permutacao": {
+      "pt": { "def": "Quando embaralhar a entrada só embaralha a saída do mesmo jeito, sem mudar mais nada. Por isso, sem marca de posição, a atenção não percebe a ordem das palavras." },
+      "en": { "def": "When shuffling the input only shuffles the output the same way, changing nothing else. That is why, without a position mark, attention cannot tell the order of the words." }
+    },
+    "codificacao-senoidal": {
+      "pt": { "def": "A marca de posição do Transformer original. Para cada lugar na frase, ondas de seno e cosseno de tamanhos diferentes geram números. Esses números são somados ao vetor da palavra." },
+      "en": { "def": "The position mark of the original Transformer. For each place in the sentence, sine and cosine waves of different lengths produce numbers. Those numbers are added to the word's vector." }
+    },
+    "rope": {
+      "pt": { "def": "Uma marca de posição que gira a consulta e a chave de cada palavra. O ângulo da rotação depende do lugar da palavra. Assim, a comparação entre duas palavras passa a depender da distância entre elas." },
+      "en": { "def": "A position mark that rotates each word's query and key. The angle of rotation depends on the word's place. That way, comparing two words depends on the distance between them." }
+    },
+    "conexao-residual": {
+      "pt": { "def": "Um atalho que soma a entrada de uma etapa à saída dela. Ele não troca uma pela outra. Assim, o que entrou nunca se perde, mesmo com muitas etapas empilhadas." },
+      "en": { "def": "A shortcut that adds a step's input to its output instead of replacing one with the other. That way, what came in is never lost, even with many steps stacked up." }
+    }
+  }
+}

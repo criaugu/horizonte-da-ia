@@ -1,0 +1,290 @@
+{
+  "id": "outras-arquiteturas",
+  "order": 260,
+  "scene": "horizon-reframed",
+  "dimension": "model",
+  "essential": false,
+  "itemIds": [
+    "retina-cnn"
+  ],
+  "mirror": "retina-cnn",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "goodfellow-2016-cap9",
+      "url": "https://www.deeplearningbook.org/contents/convnets.html",
+      "title": "Deep Learning, Chapter 9: Convolutional Networks",
+      "authors": "Goodfellow, I.; Bengio, Y.; Courville, A.",
+      "year": 2016,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "lecun-1998",
+      "url": "https://doi.org/10.1109/5.726791",
+      "title": "Gradient-based learning applied to document recognition",
+      "authors": "LeCun, Y.; Bottou, L.; Bengio, Y.; Haffner, P.",
+      "year": 1998,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "zeiler-fergus-2014",
+      "url": "https://arxiv.org/abs/1311.2901",
+      "title": "Visualizing and Understanding Convolutional Networks",
+      "authors": "Zeiler, M. D.; Fergus, R.",
+      "year": 2014,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "sohl-dickstein-2015",
+      "url": "https://arxiv.org/abs/1503.03585",
+      "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+      "authors": "Sohl-Dickstein, J.; Weiss, E. A.; Maheswaranathan, N.; Ganguli, S.",
+      "year": 2015,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "ho-2020",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": "Ho, J.; Jain, A.; Abbeel, P.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "rombach-2022",
+      "url": "https://arxiv.org/abs/2112.10752",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "authors": "Rombach, R.; Blattmann, A.; Lorenz, D.; Esser, P.; Ommer, B.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "hubel-wiesel-1962",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1359523/",
+      "title": "Receptive fields, binocular interaction and functional architecture in the cat's visual cortex",
+      "authors": "Hubel, D. H.; Wiesel, T. N.",
+      "year": 1962,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Redes convolucionais são redes neurais especializadas em dados com forma de grade, como imagens, vistas como uma grade 2D de pixels; elas usam a convolução no lugar da multiplicação de matrizes comum em pelo menos uma camada.",
+      "en": "Convolutional networks are neural networks specialized for grid-shaped data, such as images, seen as a 2D grid of pixels; they use convolution in place of general matrix multiplication in at least one layer.",
+      "sources": [
+        "goodfellow-2016-cap9"
+      ]
+    },
+    {
+      "pt": "Na convolução, o mesmo conjunto de pesos é usado em todas as posições (compartilhamento de parâmetros); por isso, se a imagem se desloca, o mapa de saída se desloca do mesmo jeito. O agrupamento (pooling) torna a representação quase invariante a pequenos deslocamentos.",
+      "en": "In convolution, the same set of weights is used at every position (parameter sharing); so if the image shifts, the output map shifts the same way. Pooling makes the representation approximately invariant to small shifts.",
+      "sources": [
+        "goodfellow-2016-cap9"
+      ]
+    },
+    {
+      "pt": "Nos anos 1990, um grupo da AT&T desenvolveu uma rede convolucional para ler cheques; no fim da década, o sistema, posto em uso pela NCR, lia mais de 10% dos cheques dos Estados Unidos.",
+      "en": "In the 1990s, a group at AT&T developed a convolutional network for reading checks; by the end of the decade, the system, deployed by NCR, was reading over 10 percent of all checks in the United States.",
+      "sources": [
+        "lecun-1998",
+        "goodfellow-2016-cap9"
+      ]
+    },
+    {
+      "pt": "Zeiler e Fergus (2014) projetaram de volta para a imagem o que ativa cada camada de uma rede convolucional treinada: a segunda camada responde a cantos e combinações de bordas e cores, a terceira a texturas, e as camadas mais altas a partes de objetos e objetos inteiros.",
+      "en": "Zeiler and Fergus (2014) projected back onto the image what activates each layer of a trained convolutional network: layer 2 responds to corners and edge/colour conjunctions, layer 3 to textures, and higher layers to object parts and whole objects.",
+      "sources": [
+        "zeiler-fergus-2014"
+      ]
+    },
+    {
+      "pt": "Os modelos de difusão destroem a estrutura dos dados aos poucos, com um processo de difusão para a frente, e treinam um processo reverso que restaura essa estrutura, o que dá um modelo generativo.",
+      "en": "Diffusion models slowly destroy the structure of the data with a forward diffusion process and train a reverse process that restores that structure, which yields a generative model.",
+      "sources": [
+        "sohl-dickstein-2015"
+      ]
+    },
+    {
+      "pt": "No DDPM, o processo para a frente acrescenta ruído gaussiano em T = 1000 passos; a rede pode ser treinada para prever o ruído acrescentado, e o modelo alcançou FID de 3,17 em CIFAR-10 sem condicionamento.",
+      "en": "In DDPM, the forward process adds Gaussian noise over T = 1000 steps; the network can be trained to predict the added noise, and the model reached an FID of 3.17 on unconditional CIFAR-10.",
+      "sources": [
+        "ho-2020"
+      ]
+    },
+    {
+      "pt": "Os modelos de difusão latente fazem a difusão no espaço comprimido de um autocodificador pré-treinado, o que reduz muito o custo de computação, e recebem texto como condição por camadas de atenção cruzada, o que permite gerar imagens a partir de texto.",
+      "en": "Latent diffusion models run diffusion in the compressed space of a pretrained autoencoder, which greatly reduces compute cost, and take text as a condition through cross-attention layers, which enables text-to-image generation.",
+      "sources": [
+        "rombach-2022"
+      ]
+    },
+    {
+      "pt": "As redes convolucionais se inspiraram no córtex visual primário: células simples respondem a padrões num pequeno campo receptivo, como as unidades detectoras da rede, e células complexas toleram pequenos deslocamentos, como as unidades de agrupamento.",
+      "en": "Convolutional networks were inspired by the primary visual cortex: simple cells respond to patterns in a small receptive field, like the network's detector units, and complex cells tolerate small shifts, like the pooling units.",
+      "sources": [
+        "goodfellow-2016-cap9",
+        "hubel-wiesel-1962"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Outros desenhos: redes convolucionais e difusão",
+    "question": "As IAs que lidam com imagens funcionam como um modelo de linguagem?",
+    "takeaway": "Nem sempre: redes convolucionais passam o mesmo filtro pela imagem inteira para achar padrões, e modelos de difusão geram imagens tirando ruído aos poucos, mexendo na imagem inteira a cada passo.",
+    "phenomenon": "Duas barracas mostram imagens. Na primeira, um quadradinho de vidro desliza sobre uma foto, linha por linha, e acende onde encontra uma borda (na prática, todas as posições são calculadas ao mesmo tempo); mais adiante, as bordas acesas se juntam em formas. Na segunda, uma tela cheia de chuvisco vai clareando passo a passo até mostrar uma paisagem.",
+    "intuition": "Uma imagem chega ao computador como uma grade de números, alguns para cada ponto. Uma rede convolucional passa um filtro pequeno, como uma janela de 3 por 3 pontos, por todas as posições da grade, sempre com os mesmos pesos. Onde o padrão do filtro aparece, como uma borda, o resultado é alto. Em redes treinadas, as camadas seguintes respondem a combinações desses padrões, como texturas e partes de objetos. Um modelo de difusão gera imagens de outro jeito: no treino, aprende a estimar o ruído posto numa imagem; para gerar, parte de ruído puro e tira um pouco do ruído estimado a cada passo.",
+    "everydayExample": "Pense num caça-palavras. Para achar \"sol\", você passa o mesmo formato de três letras por cada pedaço da grade e marca onde encaixa; não importa se a palavra está no canto ou no meio. O filtro de uma rede convolucional faz isso com padrões de luz, e as camadas seguintes procuram combinações das marcas anteriores.",
+    "workedExample": {
+      "title": "Um filtro que acha bordas e um passo de difusão",
+      "illustrative": true,
+      "steps": [
+        "Um pedaço de imagem de 3 por 3 pontos tem uma borda vertical: as duas colunas da esquerda são escuras (0) e a da direita é clara (1).",
+        "O filtro de borda tem os pesos -1, 0 e +1 em cada linha. Multiplicando ponto a ponto e somando: (-1×0 + 0×0 + 1×1) em cada uma das 3 linhas dá 3. Valor alto: há borda.",
+        "Num pedaço todo claro (tudo 1), a conta é (-1 + 0 + 1) em cada linha, que dá 0: sem borda. O mesmo filtro, com os mesmos pesos, desliza por todas as posições da foto.",
+        "Na difusão, uma foto recebe ruído aos poucos, ao longo de muitos passos, até virar chuvisco. A rede é treinada para estimar, em cada passo, qual ruído foi acrescentado.",
+        "Para gerar, o modelo parte de chuvisco puro e, passo a passo, subtrai um pouco do ruído que estima. Num gerador a partir de texto, o pedido escrito, convertido em números, entra em cada passo; o resultado depende do chuvisco inicial, então outro sorteio dá outra imagem."
+      ]
+    },
+    "technical": {
+      "term": "Rede neural convolucional (CNN) e modelo de difusão",
+      "def": "CNN: rede neural que usa convolução em vez de multiplicação de matrizes comum em pelo menos uma camada; cada filtro tem campo receptivo local e pesos compartilhados entre posições, o que dá equivariância à translação, e o agrupamento (pooling) dá invariância aproximada a pequenos deslocamentos (Goodfellow et al., 2016). LeCun et al. (1998) aplicaram CNNs treinadas por retropropagação ao reconhecimento de documentos. Modelo de difusão: modelo generativo com um processo para a frente que acrescenta ruído gaussiano em T passos e um processo reverso aprendido que o remove (Sohl-Dickstein et al., 2015); no DDPM, a rede é treinada para prever o ruído acrescentado (Ho et al., 2020). Na difusão latente, o processo ocorre no espaço de um autocodificador, e o texto entra por atenção cruzada (Rombach et al., 2022). Diferente de um modelo de linguagem autorregressivo, que gera um token por vez, a difusão refina a imagem inteira a cada passo."
+    },
+    "mirror": "No verbete Retina e córtex visual, cada célula do córtex visual primário responde a um pedacinho do campo de visão, e algumas toleram pequenos deslocamentos. As redes convolucionais foram inspiradas nisso: filtros locais fazem o papel das células simples, e o agrupamento, o das complexas. A comparação ajuda a ver por que a rede olha a imagem em pedaços e depois junta.",
+    "limit": "A cena mostra um filtro de borda escolhido à mão; numa rede real, os pesos dos filtros são aprendidos no treino, e as camadas profundas detectam padrões que não têm nome simples. O chuvisco que clareia sugere uma imagem escondida sob o ruído, mas ela não existe antes: o modelo constrói uma imagem plausível a partir do que aprendeu. E as barracas não são famílias fechadas: muitos geradores de imagem usam redes convolucionais ou Transformers dentro do processo de difusão.",
+    "misconceptions": [
+      {
+        "myth": "Toda IA moderna funciona como um modelo de linguagem, prevendo a próxima palavra.",
+        "fact": "Há outros desenhos. Uma rede convolucional classifica ou analisa imagens com filtros locais, e um modelo de difusão gera imagens removendo ruído da imagem inteira, passo a passo."
+      },
+      {
+        "myth": "O gerador de imagens procura uma foto pronta num banco e a mostra.",
+        "fact": "O modelo de difusão parte de ruído e constrói uma imagem nova, passo a passo, a partir do que aprendeu no treino; outro ruído inicial dá outra imagem."
+      },
+      {
+        "myth": "Os filtros de uma rede convolucional são desenhados à mão por especialistas em imagem.",
+        "fact": "Os pesos dos filtros são ajustados por retropropagação durante o treino; o filtro de borda da cena é só um exemplo para ver a conta."
+      }
+    ],
+    "check": {
+      "question": "Uma rede convolucional aprendeu a reconhecer gatos em fotos com o gato no centro. Ela deve reconhecer um gato no canto da foto? Por quê?",
+      "answer": "Em boa parte, sim: o mesmo filtro passa por todas as posições, então um padrão aprendido no centro também é detectado no canto, e o agrupamento tolera pequenos deslocamentos. Mas há limites: um gato muito menor, girado ou cortado pode falhar se o treino não teve casos assim."
+    },
+    "glossary": [
+      {
+        "term": "Pixel",
+        "def": "Cada ponto de uma imagem digital, guardado como um ou mais números de cor e brilho."
+      },
+      {
+        "term": "Convolução",
+        "def": "Operação que passa um filtro pequeno por todas as posições de uma grade e calcula, em cada uma, uma soma ponderada dos vizinhos."
+      },
+      {
+        "term": "Filtro",
+        "def": "Pequena grade de pesos que responde forte a um padrão, como uma borda; numa rede convolucional, seus pesos são aprendidos."
+      },
+      {
+        "term": "Agrupamento (pooling)",
+        "def": "Operação que resume uma região vizinha, por exemplo pelo maior valor, e torna a resposta tolerante a pequenos deslocamentos."
+      },
+      {
+        "term": "Ruído gaussiano",
+        "def": "Valores aleatórios em torno de zero, somados à imagem (em geral, a uma versão comprimida dela), como o chuvisco de uma TV sem sinal."
+      },
+      {
+        "term": "Modelo de difusão",
+        "def": "Modelo generativo que aprende a tirar ruído aos poucos e, por isso, gera dados novos partindo de ruído puro."
+      }
+    ]
+  },
+  "en": {
+    "title": "Other designs: convolutional networks and diffusion",
+    "question": "Do the AIs that handle images work like a language model?",
+    "takeaway": "Not always: convolutional networks slide the same filter over the whole image to find patterns, and diffusion models generate images by removing noise gradually, working on the whole image at every step.",
+    "phenomenon": "Two stalls show images. At the first, a small glass square slides over a photo, row by row, and lights up wherever it finds an edge (in practice, all positions are computed at once); further on, the lit edges combine into shapes. At the second, a screen full of static gets clearer step by step until it shows a landscape.",
+    "intuition": "An image reaches the computer as a grid of numbers, a few for each point. A convolutional network slides a small filter, such as a 3 by 3 window, over every position of the grid, always with the same weights. Where the filter's pattern appears, such as an edge, the result is high. In trained networks, later layers respond to combinations of those patterns, such as textures and parts of objects. A diffusion model generates images another way: during training, it learns to estimate the noise added to an image; to generate, it starts from pure noise and removes a little of the estimated noise at each step.",
+    "everydayExample": "Think of a word search. To find \"sun\", you slide the same three-letter shape over each part of the grid and mark where it fits; it does not matter whether the word is in a corner or the middle. A convolutional network's filter does this with patterns of light, and the following layers look for combinations of the earlier marks.",
+    "workedExample": {
+      "title": "An edge-finding filter and one diffusion step",
+      "illustrative": true,
+      "steps": [
+        "A 3 by 3 patch of an image has a vertical edge: the two left columns are dark (0) and the right one is bright (1).",
+        "The edge filter has the weights -1, 0 and +1 in each row. Multiplying point by point and adding: (-1×0 + 0×0 + 1×1) in each of the 3 rows gives 3. A high value: there is an edge.",
+        "On an all-bright patch (all 1), the sum is (-1 + 0 + 1) in each row, which gives 0: no edge. The same filter, with the same weights, slides over every position of the photo.",
+        "In diffusion, a photo gets noise added gradually, over many steps, until it turns into static. The network is trained to estimate, at each step, which noise was added.",
+        "To generate, the model starts from pure static and, step by step, subtracts a little of the noise it estimates. In a text-to-image generator, the written prompt, turned into numbers, enters every step; the result depends on the initial static, so another draw gives another image."
+      ]
+    },
+    "technical": {
+      "term": "Convolutional neural network (CNN) and diffusion model",
+      "def": "CNN: a neural network that uses convolution instead of general matrix multiplication in at least one layer; each filter has a local receptive field and weights shared across positions, which gives translation equivariance, and pooling gives approximate invariance to small shifts (Goodfellow et al., 2016). LeCun et al. (1998) applied CNNs trained with backpropagation to document recognition. Diffusion model: a generative model with a forward process that adds Gaussian noise over T steps and a learned reverse process that removes it (Sohl-Dickstein et al., 2015); in DDPM, the network is trained to predict the added noise (Ho et al., 2020). In latent diffusion, the process runs in an autoencoder's space, and text comes in through cross-attention (Rombach et al., 2022). Unlike an autoregressive language model, which generates one token at a time, diffusion refines the whole image at each step."
+    },
+    "mirror": "In the Retina and visual cortex item, each cell in the primary visual cortex responds to a small patch of the visual field, and some tolerate small shifts. Convolutional networks were inspired by this: local filters play the role of simple cells, and pooling that of complex cells. The comparison helps show why the network looks at the image in pieces and then combines them.",
+    "limit": "The scene shows an edge filter chosen by hand; in a real network, the filter weights are learned during training, and deep layers detect patterns with no simple name. The static that clears suggests an image hidden under the noise, but it does not exist beforehand: the model builds a plausible image from what it learned. And the stalls are not closed families: many image generators use convolutional networks or Transformers inside the diffusion process.",
+    "misconceptions": [
+      {
+        "myth": "Every modern AI works like a language model, predicting the next word.",
+        "fact": "There are other designs. A convolutional network classifies or analyzes images with local filters, and a diffusion model generates images by removing noise from the whole image, step by step."
+      },
+      {
+        "myth": "An image generator looks up a ready-made photo in a database and shows it.",
+        "fact": "A diffusion model starts from noise and builds a new image, step by step, from what it learned in training; different starting noise gives a different image."
+      },
+      {
+        "myth": "The filters of a convolutional network are drawn by hand by image experts.",
+        "fact": "The filter weights are adjusted by backpropagation during training; the edge filter in the scene is just an example to show the arithmetic."
+      }
+    ],
+    "check": {
+      "question": "A convolutional network learned to recognize cats in photos with the cat in the center. Should it recognize a cat in the corner of a photo? Why?",
+      "answer": "Largely yes: the same filter slides over every position, so a pattern learned in the center is also detected in the corner, and pooling tolerates small shifts. But this has limits: a much smaller, rotated or cropped cat may fail if training had no such cases."
+    },
+    "glossary": [
+      {
+        "term": "Pixel",
+        "def": "Each point of a digital image, stored as one or more numbers for color and brightness."
+      },
+      {
+        "term": "Convolution",
+        "def": "An operation that slides a small filter over every position of a grid and computes, at each one, a weighted sum of the neighbors."
+      },
+      {
+        "term": "Filter",
+        "def": "A small grid of weights that responds strongly to a pattern, such as an edge; in a convolutional network, its weights are learned."
+      },
+      {
+        "term": "Pooling",
+        "def": "An operation that summarizes a neighboring region, for example by its largest value, and makes the response tolerant to small shifts."
+      },
+      {
+        "term": "Gaussian noise",
+        "def": "Random values centered on zero, added to the image (often to a compressed version of it), like the static on a TV with no signal."
+      },
+      {
+        "term": "Diffusion model",
+        "def": "A generative model that learns to remove noise gradually and can therefore generate new data starting from pure noise."
+      }
+    ]
+  }
+}

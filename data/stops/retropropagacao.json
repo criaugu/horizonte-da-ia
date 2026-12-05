@@ -1,0 +1,240 @@
+{
+  "id": "retropropagacao",
+  "order": 140,
+  "scene": "training-forge",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "sangue",
+    "dor",
+    "gpu-compute"
+  ],
+  "mirror": "sangue",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "rumelhart-1986",
+      "url": "https://doi.org/10.1038/323533a0",
+      "title": "Learning representations by back-propagating errors",
+      "authors": "Rumelhart, D. E.; Hinton, G. E.; Williams, R. J.",
+      "year": 1986,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "goodfellow-2016-cap6",
+      "url": "https://www.deeplearningbook.org/contents/mlp.html",
+      "title": "Deep Learning, chapter 6: Deep Feedforward Networks",
+      "authors": "Goodfellow, I.; Bengio, Y.; Courville, A.",
+      "year": 2016,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-retropropagacao",
+      "url": "https://pt.d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+      "title": "Dive into Deep Learning (tradução em português), seção 4.7: Propagação Direta, Propagação Reversa e Gráficos Computacionais",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "openstax-2022-vasos",
+      "drawer": true,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels",
+      "title": "Anatomy and Physiology 2e, section 20.1: Structure and Function of Blood Vessels",
+      "authors": "Betts, J. G.; Young, K. A.; Wise, J. A.; et al. (OpenStax)",
+      "year": 2022,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lillicrap-2020",
+      "drawer": true,
+      "url": "https://doi.org/10.1038/s41583-020-0277-3",
+      "title": "Backpropagation and the brain",
+      "authors": "Lillicrap, T. P.; Santoro, A.; Marris, L.; Akerman, C. J.; Hinton, G.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A retropropagação de erros foi apresentada como forma de aprender representações em redes de neurônios artificiais por Rumelhart, Hinton e Williams, na revista Nature, em 1986.",
+      "en": "Error backpropagation was presented as a way to learn representations in artificial neural networks by Rumelhart, Hinton and Williams, in Nature, in 1986.",
+      "sources": [
+        "rumelhart-1986"
+      ]
+    },
+    {
+      "pt": "O termo retropropagação se refere só ao método de calcular o gradiente; outro algoritmo, como a descida do gradiente estocástica, usa esse gradiente para fazer o aprendizado.",
+      "en": "The term backpropagation refers only to the method for computing the gradient; another algorithm, such as stochastic gradient descent, uses that gradient to perform learning.",
+      "sources": [
+        "goodfellow-2016-cap6"
+      ]
+    },
+    {
+      "pt": "A propagação direta calcula e guarda variáveis intermediárias; a retropropagação percorre a rede em ordem inversa, da saída para a entrada, aplicando a regra da cadeia; por guardar esses valores, o treino exige bem mais memória do que a simples previsão, e a exigência cresce com o número de camadas e o tamanho do lote.",
+      "en": "Forward propagation computes and stores intermediate variables; backpropagation traverses the network in reverse order, from output to input, applying the chain rule; because those values are kept, training needs much more memory than plain prediction, growing with the number of layers and the batch size.",
+      "sources": [
+        "d2l-pt-retropropagacao"
+      ]
+    },
+    {
+      "pt": "Artérias levam o sangue para longe do coração, e veias devolvem o sangue ao coração.",
+      "en": "Arteries carry blood away from the heart, and veins return blood to the heart.",
+      "sources": [
+        "openstax-2022-vasos"
+      ]
+    },
+    {
+      "pt": "A retropropagação foi historicamente vista como difícil de conciliar com a biologia; Lillicrap e colegas propõem que conexões de retorno no córtex poderiam gerar diferenças de atividade que aproximam localmente os sinais de erro.",
+      "en": "Backpropagation has historically been seen as hard to reconcile with biology; Lillicrap and colleagues propose that feedback connections in the cortex could produce activity differences that locally approximate error signals.",
+      "sources": [
+        "lillicrap-2020"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Retropropagação: o erro volta pela estrutura",
+    "question": "Como o treino descobre quais pesos ajustar, entre bilhões?",
+    "takeaway": "A retropropagação percorre a rede de trás para a frente e calcula, para cada peso, para que lado e com que força ele deveria mudar; ela não muda nenhum peso.",
+    "phenomenon": "A previsão sobe pela torre, camada por camada, e cada camada guarda uma marca luminosa do valor que produziu. Quando o medidor de perda acende, um pulso de outra cor desce pelo mesmo caminho, no sentido contrário. Ao passar por cada conexão, o pulso deixa nela uma pequena seta de direção e intensidade, mas as conexões ainda não se movem.",
+    "intuition": "Primeiro vem a ida, chamada forward pass: a entrada atravessa as camadas, vira uma previsão, e cada camada guarda o seu resultado intermediário. Depois vem a volta: o erro medido na saída é repartido de trás para a frente. Cada peso (número interno ajustável) recebe a sua parcela, chamada gradiente: uma seta que diz se aumentar aquele peso faria a perda subir ou descer, e quanto. Calcular essas setas ainda não é mexer nos pesos.",
+    "everydayExample": "Pense em um bolo feito em etapas (calda, massa e cobertura) que saiu doce demais. Para saber o que mudar, você volta da última etapa para a primeira e usa as anotações do preparo para estimar quanto cada ingrediente contribuiu para o excesso. No fim você tem uma lista como \"açúcar da calda: muito; açúcar da massa: pouco\". Quanto mudar de fato, você só decide na próxima fornada.",
+    "workedExample": {
+      "title": "Uma rede de dois pesos, ida e volta",
+      "illustrative": true,
+      "steps": [
+        "Ida: a entrada x = 1 passa pelo primeiro peso w1 = 2 e vira h = 2. Depois passa pelo segundo peso w2 = 0,5 e vira a saída y = 1. A rede guarda h = 2 para usar na volta (valores ilustrativos).",
+        "O valor certo era 3. Para a conta caber em poucas linhas, usamos o erro quadrático em vez da entropia cruzada: perda = ½ × (1 − 3)² = 2. A lógica da volta é a mesma com qualquer perda.",
+        "Volta, a partir da saída: a perda varia à razão de y − 3 = −2 quando y aumenta. Para w2, essa razão é multiplicada por h = 2, o valor guardado na ida: gradiente de w2 = −4.",
+        "A volta continua até h: −2 × w2 = −2 × 0,5 = −1. Para w1, multiplica-se pela entrada x = 1: gradiente de w1 = −1.",
+        "Resultado: os dois gradientes são negativos, então aumentar w1 ou w2 reduziria a perda, e w2 tem efeito quatro vezes maior. Nenhum peso mudou ainda: o tamanho do passo é decidido pelo otimizador, na próxima parada."
+      ]
+    },
+    "technical": {
+      "term": "Forward pass e retropropagação (backpropagation)",
+      "def": "No forward pass, a rede calcula as ativações de cada camada e a perda L, guardando os valores intermediários. A retropropagação aplica a regra da cadeia da saída para a entrada: o gradiente em relação às ativações de uma camada é o gradiente vindo da camada seguinte multiplicado pela derivada local, e daí se obtém ∂L/∂w para cada peso, reaproveitando as ativações guardadas (Rumelhart, Hinton e Williams, 1986). A memória do treino cresce com a profundidade e com o tamanho do lote, por causa dessas ativações. A retropropagação só calcula o gradiente; a atualização dos pesos é feita por outro algoritmo, o otimizador (Goodfellow, Bengio e Courville, 2016)."
+    },
+    "mirror": "O verbete Sangue / circulação compara a ida e a volta do aprendizado com artérias e veias. Nesta parada, vale acrescentar uma diferença de tempo: a circulação flui sem parar e nos dois sentidos ao mesmo tempo, enquanto a volta da retropropagação só começa depois que a ida terminou e a perda foi calculada, e segue em ordem estrita, camada por camada.",
+    "limit": "O pulso da cena parece um sinal único que desce pela torre, mas o que volta é um conjunto de números, um para cada peso e cada ativação. Cada seta deixada numa conexão vale só para aquele lote de exemplos e para os pesos daquele momento: no lote seguinte, todas são recalculadas do zero. A cena também não mostra o custo real: guardar as ativações da ida para usar na volta é o que faz o treino exigir muito mais memória do que o uso.",
+    "misconceptions": [
+      {
+        "myth": "Retropropagação é o algoritmo inteiro de aprendizado.",
+        "fact": "Ela só calcula os gradientes. Quem usa esses gradientes para mudar os pesos é o otimizador, como o SGD ou o AdamW."
+      },
+      {
+        "myth": "O erro volta e cada peso é corrigido pelo valor do erro.",
+        "fact": "Cada peso recebe a derivada da perda em relação a ele (o gradiente), que combina o erro da saída com os valores guardados na ida. Um peso que pouco influenciou a saída recebe gradiente pequeno, mesmo com erro grande."
+      },
+      {
+        "myth": "A retropropagação é como o cérebro aprende.",
+        "fact": "Ela exige reaproveitar exatamente os mesmos pesos no sentido inverso, e não há mecanismo comprovado para isso no córtex. Variantes aproximadas são estudadas pela neurociência (Lillicrap et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "No exemplo, o gradiente de w2 é −4 e o de w1 é −1. Logo depois da retropropagação, quanto valem w1 e w2?",
+      "answer": "Ainda 2 e 0,5. A retropropagação só calculou para que lado e com que força cada peso deveria mudar; a mudança efetiva depende do otimizador e da taxa de aprendizado."
+    },
+    "glossary": [
+      {
+        "term": "Forward pass",
+        "def": "A ida da entrada pelas camadas até a previsão e a perda, guardando os valores intermediários."
+      },
+      {
+        "term": "Retropropagação",
+        "def": "A volta da saída para a entrada, que calcula o gradiente de cada peso pela regra da cadeia."
+      },
+      {
+        "term": "Gradiente",
+        "def": "Para cada peso, quanto a perda muda, e em que sentido, quando o peso aumenta um pouco."
+      },
+      {
+        "term": "Regra da cadeia",
+        "def": "Regra do cálculo que obtém a variação total multiplicando as variações de cada etapa."
+      },
+      {
+        "term": "Ativação",
+        "def": "Valor produzido por uma camada durante a ida."
+      }
+    ]
+  },
+  "en": {
+    "title": "Backpropagation: the error travels back through the structure",
+    "question": "How does training find out which weights to adjust, among billions?",
+    "takeaway": "Backpropagation runs through the network from back to front and computes, for each weight, which way and how strongly it should change; it does not change any weight.",
+    "phenomenon": "The prediction climbs the tower, layer by layer, and each layer keeps a glowing mark of the value it produced. When the loss gauge lights up, a pulse of another color travels down the same path in the opposite direction. As it passes each connection, the pulse leaves a small arrow of direction and strength on it, but the connections do not move yet.",
+    "intuition": "First comes the outbound trip, called the forward pass: the input goes through the layers, becomes a prediction, and each layer keeps its intermediate result. Then comes the return trip: the error measured at the output is shared out from back to front. Each weight (an adjustable internal number) gets its share, called the gradient: an arrow saying whether increasing that weight would make the loss go up or down, and by how much. Computing these arrows is not yet changing the weights.",
+    "everydayExample": "Think of a cake made in stages (syrup, batter and frosting) that came out too sweet. To know what to change, you go back from the last stage to the first and use your preparation notes to estimate how much each ingredient contributed to the excess. You end up with a list such as \"sugar in the syrup: a lot; sugar in the batter: a little\". How much to actually change, you only decide for the next batch.",
+    "workedExample": {
+      "title": "A two-weight network, there and back",
+      "illustrative": true,
+      "steps": [
+        "Forward: the input x = 1 goes through the first weight w1 = 2 and becomes h = 2. It then goes through the second weight w2 = 0.5 and becomes the output y = 1. The network keeps h = 2 for the return trip (illustrative values).",
+        "The correct value was 3. To keep the math short, we use squared error instead of cross-entropy: loss = ½ × (1 − 3)² = 2. The logic of the return trip is the same for any loss.",
+        "Backward, starting at the output: the loss changes at a rate of y − 3 = −2 as y increases. For w2, that rate is multiplied by h = 2, the value kept on the way forward: gradient of w2 = −4.",
+        "The return trip continues to h: −2 × w2 = −2 × 0.5 = −1. For w1, multiply by the input x = 1: gradient of w1 = −1.",
+        "Result: both gradients are negative, so increasing w1 or w2 would reduce the loss, and w2 has four times the effect. No weight has changed yet: the size of the step is decided by the optimizer, at the next stop."
+      ]
+    },
+    "technical": {
+      "term": "Forward pass and backpropagation",
+      "def": "In the forward pass, the network computes each layer's activations and the loss L, storing the intermediate values. Backpropagation applies the chain rule from output to input: the gradient with respect to a layer's activations is the gradient coming from the next layer multiplied by the local derivative, and from it ∂L/∂w is obtained for every weight, reusing the stored activations (Rumelhart, Hinton and Williams, 1986). Training memory grows with depth and batch size because of those activations. Backpropagation only computes the gradient; the weights are updated by another algorithm, the optimizer (Goodfellow, Bengio and Courville, 2016)."
+    },
+    "mirror": "The Blood / circulation entry compares learning's outbound and return trips with arteries and veins. At this stop, a difference in timing is worth adding: circulation flows nonstop and in both directions at once, whereas the backpropagation return trip only starts after the forward trip has finished and the loss has been computed, and it proceeds in strict order, layer by layer.",
+    "limit": "The scene's pulse looks like a single signal going down the tower, but what comes back is a set of numbers, one for each weight and each activation. Each arrow left on a connection holds only for that batch of examples and for the weights at that moment: on the next batch, all of them are recomputed from scratch. The scene also hides the real cost: keeping the forward activations for the return trip is what makes training need far more memory than use.",
+    "misconceptions": [
+      {
+        "myth": "Backpropagation is the whole learning algorithm.",
+        "fact": "It only computes the gradients. The optimizer, such as SGD or AdamW, is what uses those gradients to change the weights."
+      },
+      {
+        "myth": "The error travels back and each weight is corrected by the error's value.",
+        "fact": "Each weight receives the derivative of the loss with respect to it (the gradient), which combines the output error with the values stored on the way forward. A weight that barely influenced the output gets a small gradient, even when the error is large."
+      },
+      {
+        "myth": "Backpropagation is how the brain learns.",
+        "fact": "It requires reusing exactly the same weights in the reverse direction, and there is no established mechanism for that in the cortex. Approximate variants are studied in neuroscience (Lillicrap et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "In the example, the gradient of w2 is −4 and that of w1 is −1. Right after backpropagation, what are w1 and w2?",
+      "answer": "Still 2 and 0.5. Backpropagation only computed which way and how strongly each weight should change; the actual change depends on the optimizer and the learning rate."
+    },
+    "glossary": [
+      {
+        "term": "Forward pass",
+        "def": "The input's trip through the layers to the prediction and the loss, storing the intermediate values."
+      },
+      {
+        "term": "Backpropagation",
+        "def": "The return trip from output to input that computes each weight's gradient using the chain rule."
+      },
+      {
+        "term": "Gradient",
+        "def": "For each weight, how much the loss changes, and in which direction, when the weight increases slightly."
+      },
+      {
+        "term": "Chain rule",
+        "def": "A calculus rule that gets the total rate of change by multiplying the rates of change of each stage."
+      },
+      {
+        "term": "Activation",
+        "def": "The value a layer produces during the forward pass."
+      }
+    ]
+  }
+}

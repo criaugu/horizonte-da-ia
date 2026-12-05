@@ -1,0 +1,81 @@
+{
+  "id": "dna",
+  "order": 2010,
+  "layer": "arquitetura",
+  "scale": "molecular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "core",
+    "pos": {
+      "x": 0,
+      "y": 0.52,
+      "z": 0.15
+    }
+  },
+  "bodySystem": "celular",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/s41467-019-11786-6",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/217624a0",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "DNA / genoma",
+      "aka": null,
+      "desc": "É a receita de como montar você, guardada inteira dentro do óvulo fecundado antes mesmo da primeira divisão. Mas é uma receita curta para o que constrói: cerca de 20 mil genes não têm espaço para descrever cada ligação entre os bilhões de neurônios do cérebro. O DNA guarda regras de construção e de aprendizado; o resto vem do desenvolvimento e da experiência."
+    },
+    "ai": {
+      "simple": {
+        "name": "O \"manual de instruções\" da IA (Especificação da arquitetura)",
+        "def": "São as decisões que os criadores tomam antes de treinar a IA: quantas etapas empilhadas de processamento (as camadas) ela terá, de que tamanho, como as partes se ligam e como ela vai aprender. É escolher a planta antes de construir a casa; o conteúdo vem depois, do treino.",
+        "why": "Nos dois casos a instrução vem antes e é muito menor do que aquilo que ela produz: a planta não diz o que a IA vai saber, só a forma que ela terá e como vai aprender, assim como o DNA não guarda as lembranças de ninguém.",
+        "gap": "Quase qualquer mudança na planta da IA obriga a treinar tudo de novo; já muitas mudanças no DNA não têm efeito nenhum (são neutras). E o DNA continua comandando o crescimento e a manutenção do corpo a vida toda, algo que a planta da IA não faz."
+      },
+      "advanced": {
+        "name": "Especificação da arquitetura (e o gargalo genômico)",
+        "def": "Hiperparâmetros estruturais definidos antes do treino (número de blocos, largura do residual stream, número de cabeças de atenção, tipo de normalização e de codificação posicional, tamanho do vocabulário), junto com o objetivo e o procedimento de treino. Determinam a forma e o viés indutivo do modelo, não os valores dos pesos.",
+        "why": "Zador (2019) argumenta que o genoma é um gargalo de informação: tem ordens de grandeza menos bits do que seriam necessários para especificar as sinapses do cérebro, então codifica regras de fiação e de aprendizado comprimidas, que precisam generalizar. A especificação de arquitetura cumpre papel parecido: um arquivo de configuração de poucos kilobytes que, com o treino, resulta em bilhões de parâmetros.",
+        "gap": "A arquitetura é escolhida por engenheiros e fica fixa durante o treino; o genoma foi moldado por seleção natural ao longo de gerações, e parte das mutações é neutra ou quase neutra (Kimura, 1968), enquanto quase qualquer mudança de arquitetura invalida os pesos treinados. O genoma também regula desenvolvimento, reparo e respostas ao ambiente ao longo da vida."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "DNA / genome",
+      "aka": null,
+      "desc": "It is the recipe for building you, stored whole inside the fertilized egg before its first division. But it is a short recipe for what it builds: about 20 thousand genes have no room to describe every connection between the brain's billions of neurons. DNA stores rules for building and for learning; the rest comes from development and experience."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI's \"instruction manual\" (Architecture specification)",
+        "def": "These are the decisions the creators make before training the AI: how many stacked processing steps (the layers) it will have, how big they are, how the parts connect and how it will learn. It is choosing the blueprint before building the house; the content comes later, from training.",
+        "why": "In both cases the instruction comes first and is far smaller than what it produces: the blueprint does not say what the AI will know, only the shape it will have and how it will learn, just as DNA does not store anyone's memories.",
+        "gap": "Almost any change to the AI's blueprint forces the whole thing to be trained again; many changes to DNA, by contrast, have no effect at all (they are neutral). And DNA keeps directing the body's growth and upkeep throughout life, which the AI's blueprint does not do."
+      },
+      "advanced": {
+        "name": "Architecture specification (and the genomic bottleneck)",
+        "def": "Structural hyperparameters fixed before training (number of blocks, residual stream width, number of attention heads, type of normalization and positional encoding, vocabulary size), together with the training objective and procedure. They determine the model's shape and inductive bias, not the values of its weights.",
+        "why": "Zador (2019) argues that the genome is an information bottleneck: it has orders of magnitude fewer bits than would be needed to specify the brain's synapses, so it encodes compressed wiring and learning rules that must generalize. The architecture specification plays a similar role: a configuration file of a few kilobytes that, through training, yields billions of parameters.",
+        "gap": "The architecture is chosen by engineers and stays fixed during training; the genome was shaped by natural selection over generations, and part of its mutations are neutral or nearly neutral (Kimura, 1968), whereas almost any architecture change invalidates the trained weights. The genome also regulates development, repair and responses to the environment throughout life."
+      }
+    }
+  },
+  "related": [
+    "epigenetica",
+    "esqueleto"
+  ]
+}

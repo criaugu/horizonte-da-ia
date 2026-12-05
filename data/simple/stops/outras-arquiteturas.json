@@ -1,0 +1,126 @@
+{
+  "pt": {
+    "takeaway": "Nem toda IA de imagens funciona como um modelo de linguagem. A rede convolucional passa o mesmo filtro pela imagem toda. O modelo de difusão gera imagens tirando ruído da imagem inteira, passo a passo.",
+    "phenomenon": "Duas barracas mostram imagens. Na primeira, um quadrado de vidro desliza sobre uma foto e acende onde acha uma borda. Na segunda, uma tela de chuvisco clareia passo a passo até mostrar uma paisagem.",
+    "intuition": "Uma imagem chega como grade de números, e a rede convolucional passa o mesmo filtro por toda ela. Onde aparece o padrão do filtro, como uma borda, o resultado é alto. O modelo de difusão aprende a estimar ruído e, para gerar, o tira aos poucos.",
+    "everydayExample": "Pense num caça-palavras. Para achar “sol”, você passa um molde de três letras pela grade e marca onde encaixa. O filtro de uma rede convolucional faz isso com padrões de luz, em qualquer posição.",
+    "workedExample": {
+      "title": "Um filtro que acha bordas e um passo de difusão",
+      "illustrative": true,
+      "steps": [
+        "Um pedaço de imagem de 3 por 3 pontos tem uma borda vertical. As duas colunas da esquerda são escuras (0) e a da direita é clara (1).",
+        "O filtro de borda tem os pesos -1, 0 e +1 em cada linha. Multiplique ponto a ponto e some: em cada linha, (-1×0 + 0×0 + 1×1) dá 1. As 3 linhas somam 3. Valor alto: há borda.",
+        "Num pedaço todo claro (tudo 1), a conta de cada linha é (-1 + 0 + 1), que dá 0. Não há borda. O mesmo filtro, com os mesmos pesos, passa por todas as posições da foto.",
+        "Na difusão, uma foto recebe ruído aos poucos, em muitos passos, até virar chuvisco. A rede é treinada para estimar, em cada passo, qual ruído foi acrescentado.",
+        "Para gerar, o modelo parte de chuvisco puro. Passo a passo, tira um pouco do ruído que estima. Num gerador a partir de texto, o pedido escrito, em forma de números, entra em cada passo. O resultado depende do chuvisco inicial: outro sorteio dá outra imagem."
+      ]
+    },
+    "limit": "A cena mostra um filtro de borda escolhido à mão; numa rede real, os pesos vêm do treino. O filtro só parece deslizar: na prática, as posições são calculadas ao mesmo tempo. Não há imagem escondida sob o chuvisco: o modelo constrói uma imagem plausível do que aprendeu. As duas famílias se misturam: muitos geradores usam redes convolucionais ou Transformers na difusão.",
+    "misconceptions": [
+      {
+        "myth": "Toda IA moderna funciona como um modelo de linguagem, prevendo a próxima palavra.",
+        "fact": "Há outros desenhos. A rede convolucional analisa imagens com filtros locais. O modelo de difusão gera imagens tirando ruído da imagem inteira, passo a passo."
+      },
+      {
+        "myth": "O gerador de imagens procura uma foto pronta num banco e a mostra.",
+        "fact": "O modelo de difusão parte de ruído e constrói uma imagem nova, passo a passo. Ele usa o que aprendeu. Outro ruído inicial dá outra imagem."
+      },
+      {
+        "myth": "Especialistas desenham à mão os filtros de uma rede convolucional.",
+        "fact": "O treino ajusta os pesos dos filtros, por retropropagação. O filtro de borda da cena é só um exemplo para ver a conta."
+      }
+    ],
+    "check": {
+      "question": "Uma rede convolucional aprendeu a reconhecer gatos em fotos com o gato no centro. Ela reconhece um gato no canto da foto? Por quê?",
+      "answer": "Em boa parte, sim. O mesmo filtro passa por todas as posições, e o agrupamento tolera pequenos deslocamentos. Um gato muito menor, girado ou cortado pode falhar se o treino não teve casos assim."
+    },
+    "glossary": [
+      {
+        "term": "Pixel",
+        "def": "Cada ponto de uma imagem digital. Ele é guardado como números de cor e brilho."
+      },
+      {
+        "term": "Convolução",
+        "def": "Passar um filtro pequeno por todas as posições de uma grade. Em cada posição, soma-se o valor dos vizinhos, cada um multiplicado por um peso."
+      },
+      {
+        "term": "Filtro",
+        "def": "Pequena grade de pesos que responde forte a um padrão, como uma borda. Numa rede convolucional, o treino ajusta esses pesos."
+      },
+      {
+        "term": "Agrupamento (pooling)",
+        "def": "Resume uma região vizinha, por exemplo pelo maior valor. Assim, a resposta tolera pequenos deslocamentos."
+      },
+      {
+        "term": "Ruído gaussiano",
+        "def": "Valores aleatórios em torno de zero, somados à imagem, como o chuvisco de uma TV sem sinal. Em geral, somam-se a uma versão comprimida dela."
+      },
+      {
+        "term": "Modelo de difusão",
+        "def": "Modelo que aprende a tirar ruído aos poucos. Por isso, gera dados novos a partir de ruído puro."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Not every image AI works like a language model. A convolutional network slides the same filter over the whole image. A diffusion model generates images by removing noise from the whole image, step by step.",
+    "phenomenon": "Two stalls show images. At the first, a glass square slides over a photo and lights up where it finds an edge. At the second, a screen of static clears step by step until it shows a landscape.",
+    "intuition": "A convolutional network slides the same filter over an image, a grid of numbers. Where the filter's pattern appears, such as an edge, the result is high. A diffusion model learns to estimate noise and, to generate, removes it bit by bit.",
+    "everydayExample": "Think of a word search. To find “sun”, you slide a three-letter template over the grid and mark where it fits. A convolutional filter does this with patterns of light, at any position.",
+    "workedExample": {
+      "title": "An edge-finding filter and one diffusion step",
+      "illustrative": true,
+      "steps": [
+        "A 3 by 3 patch of an image has a vertical edge. The two left columns are dark (0) and the right one is bright (1).",
+        "The edge filter has the weights -1, 0 and +1 in each row. Multiply point by point and add: in each row, (-1×0 + 0×0 + 1×1) gives 1. The 3 rows add up to 3. A high value: there is an edge.",
+        "On an all-bright patch (all 1), the sum in each row is (-1 + 0 + 1), which gives 0. There is no edge. The same filter, with the same weights, slides over every position of the photo.",
+        "In diffusion, a photo gets noise added bit by bit, over many steps, until it turns into static. The network is trained to estimate, at each step, which noise was added.",
+        "To generate, the model starts from pure static. Step by step, it removes a little of the noise it estimates. In a text-to-image generator, the written prompt, turned into numbers, enters every step. The result depends on the initial static: another draw gives another image."
+      ]
+    },
+    "limit": "The scene shows an edge filter chosen by hand; in a real network, the weights come from training. The filter only seems to slide: in practice, all positions are computed at once. There is no image hidden under the static: the model builds a plausible image from what it learned. The two families mix: many generators use convolutional networks or Transformers inside diffusion.",
+    "misconceptions": [
+      {
+        "myth": "Every modern AI works like a language model, predicting the next word.",
+        "fact": "There are other designs. A convolutional network analyzes images with local filters. A diffusion model generates images by removing noise from the whole image, step by step."
+      },
+      {
+        "myth": "An image generator looks up a ready-made photo in a database and shows it.",
+        "fact": "A diffusion model starts from noise and builds a new image, step by step, from what it learned. Different starting noise gives a different image."
+      },
+      {
+        "myth": "Experts draw the filters of a convolutional network by hand.",
+        "fact": "Training adjusts the filter weights, by backpropagation. The edge filter in the scene is just an example to show the arithmetic."
+      }
+    ],
+    "check": {
+      "question": "A convolutional network learned to recognize cats in photos with the cat in the center. Does it recognize a cat in the corner of a photo? Why?",
+      "answer": "Largely yes. The same filter slides over every position, and pooling tolerates small shifts. A much smaller, rotated or cropped cat may fail if training had no such cases."
+    },
+    "glossary": [
+      {
+        "term": "Pixel",
+        "def": "Each point of a digital image. It is stored as numbers for color and brightness."
+      },
+      {
+        "term": "Convolution",
+        "def": "Sliding a small filter over every position of a grid. At each position, you add up the neighbors' values, each multiplied by a weight."
+      },
+      {
+        "term": "Filter",
+        "def": "A small grid of weights that responds strongly to a pattern, such as an edge. In a convolutional network, training adjusts these weights."
+      },
+      {
+        "term": "Pooling",
+        "def": "Summarizes a neighboring region, for example by its largest value. That way, the response tolerates small shifts."
+      },
+      {
+        "term": "Gaussian noise",
+        "def": "Random values centered on zero, added to the image, like the static on a TV with no signal. They are often added to a compressed version of it."
+      },
+      {
+        "term": "Diffusion model",
+        "def": "A model that learns to remove noise bit by bit. That is why it can generate new data from pure noise."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "vizinhanca": {
+    "pt": {
+      "question": "Se você escolher “gato” no mapa, quem aparece como vizinha mais próxima?",
+      "options": ["Bichos, como “cachorro” e “pássaro”", "Palavras com letras parecidas", "Palavras sorteadas, sem relação"],
+      "reveal": "As vizinhas mais próximas de “gato” são “cachorro” e “pássaro”, do grupo dos animais; a terceira já vem de outro grupo, porque o mapa só tem esses três bichos. Perto quer dizer usado de modo parecido, não escrito parecido."
+    },
+    "en": {
+      "question": "If you pick “cat” on the map, which words show up as its closest neighbours?",
+      "options": ["Animals, like “dog” and “bird”", "Words with similar letters", "Random words, unrelated"],
+      "reveal": "The closest neighbours of “cat” are “dog” and “bird”, from the animals group; the third one comes from another group, because the map only has those three animals. Close means used in a similar way, not spelled alike."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você escolher “gato”, quem fica mais perto dele?",
+        "options": ["Bichos, como “cachorro”", "Palavras com letras parecidas", "Palavras sem relação"],
+        "reveal": "As mais perto são “cachorro” e “pássaro”, do grupo dos animais. Perto quer dizer usado de jeito parecido. Não quer dizer escrito parecido."
+      },
+      "en": {
+        "question": "If you pick “cat”, which words are closest to it?",
+        "options": ["Animals, like “dog”", "Words with similar letters", "Unrelated words"],
+        "reveal": "The closest are “dog” and “bird”, from the animals group. Close means used in a similar way. It does not mean spelled alike."
+      }
+    }
+  },
+  "banco": {
+    "pt": {
+      "question": "Se você escolher “banco” no mapa, perto de que grupo ele aparece?",
+      "options": ["Só perto do grupo do dinheiro", "Só perto do grupo da praça", "No meio, entre os dois grupos"],
+      "reveal": "“Banco” fica no meio do caminho: entre as vizinhas mais próximas há palavras do dinheiro e da praça. Sozinho, o vetor dele é o mesmo em qualquer frase; quem separa os sentidos é a atenção, na torre."
+    },
+    "en": {
+      "question": "If you pick “bank” on the map, which group does it show up near?",
+      "options": ["Only near the money group", "Only near the river group", "In the middle, between the two"],
+      "reveal": "“Bank” sits halfway: its closest neighbours include words from the money group and from the river group. On its own, its vector is the same in every sentence; telling the senses apart is the job of attention, in the tower."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você escolher “banco”, perto de que grupo ele fica?",
+        "options": ["Perto do dinheiro", "Perto da praça", "No meio dos dois"],
+        "reveal": "“Banco” fica no meio do caminho. As vizinhas vêm do dinheiro e da praça. Quem separa os sentidos é a atenção, na torre."
+      },
+      "en": {
+        "question": "If you pick “bank”, which group is it close to?",
+        "options": ["Close to money", "Close to the river", "In the middle of both"],
+        "reveal": "“Bank” sits halfway. Its neighbours come from money and from the river. Attention, in the tower, tells the senses apart."
+      }
+    }
+  },
+  "posicao": {
+    "pt": {
+      "question": "Sem a marca de posição, se você trocar a ordem da frase, o que “mordeu” recebe das outras?",
+      "options": ["A mesma mistura de antes", "Uma mistura diferente", "Nada: a mistura se apaga"],
+      "reveal": "Sem a marca, “mordeu” recebe exatamente os mesmos números nas duas ordens: os pesos acompanham as palavras, não os lugares. Com a marca ligada, trocar a ordem muda o que ela recebe."
+    },
+    "en": {
+      "question": "With no position mark, if you shuffle the sentence, what does “bit” receive from the others?",
+      "options": ["The same mix as before", "A different mix", "Nothing: the mix is erased"],
+      "reveal": "Without the mark, “bit” receives exactly the same numbers in both orders: the weights follow the words, not the places. With the mark on, changing the order changes what it receives."
+    },
+    "simple": {
+      "pt": {
+        "question": "Sem a marca de posição, trocar a ordem muda o que “mordeu” recebe?",
+        "options": ["Não, recebe o mesmo", "Sim, recebe outra coisa", "Não recebe mais nada"],
+        "reveal": "Sem a marca, “mordeu” recebe os mesmos números nas duas ordens. Com a marca ligada, a ordem passa a fazer diferença."
+      },
+      "en": {
+        "question": "With no position mark, does shuffling change what “bit” receives?",
+        "options": ["No, it gets the same", "Yes, it gets something else", "It gets nothing at all"],
+        "reveal": "Without the mark, “bit” gets the same numbers in both orders. With the mark on, the order starts to matter."
+      }
+    }
+  }
+}

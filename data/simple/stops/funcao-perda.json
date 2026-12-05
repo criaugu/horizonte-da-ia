@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "A perda é um número. Ele cresce quanto menos chance o modelo deu ao token que de fato veio. Treinar é tentar baixar esse número na média.",
+    "phenomenon": "Depois que a peça verdadeira é revelada, um medidor ao lado da bancada acende. Se a barra da peça certa era alta, o ponteiro quase não sai do zero. Se era baixa, ele sobe com força. Ao fundo, uma linha registra a média do medidor e desce devagar ao longo de muitas rodadas.",
+    "intuition": "Para aprender, o sistema precisa de um placar de erro. A função de perda é a fórmula desse placar. Ela olha só para a chance que o modelo deu à resposta certa. Chance alta dá perda pequena, chance baixa dá perda grande, e chance quase zero dá perda enorme. A perda não diz como consertar nada: só mede o tamanho do erro.",
+    "everydayExample": "Imagine um bolão em que cada pessoa reparte 100 fichas entre os resultados possíveis de um jogo. Depois da partida, quem pôs muitas fichas no resultado real recebe uma penalidade pequena. Quem pôs quase nenhuma recebe uma penalidade grande. Só contam as fichas no resultado que aconteceu. Apostar quase tudo num resultado errado é o que mais pesa. A perda usada no treino, a entropia cruzada, funciona assim.",
+    "workedExample": {
+      "title": "Calculando a perda de uma previsão",
+      "illustrative": true,
+      "steps": [
+        "Volte à frase “O gato subiu no ___”. O modelo deu 40% (0,40) de chance a “telhado”, e o texto confirma essa palavra (valores ilustrativos).",
+        "A perda de entropia cruzada é o negativo do logaritmo natural dessa chance: −ln(0,40) ≈ 0,92.",
+        "Se o texto continuasse com “carro”, que recebeu só 8%, a perda seria −ln(0,08) ≈ 2,53. Isso é quase três vezes maior.",
+        "Veja os extremos: com 90% na resposta certa, a perda cai para cerca de 0,11. Com 1%, sobe para cerca de 4,61. Dar chance quase zero à resposta certa custa muito caro.",
+        "No treino, essas perdas viram uma média sobre milhões de posições, e o treino tenta diminuir essa média. A exponencial da média é a perplexidade, outra forma comum de relatar o mesmo resultado."
+      ]
+    },
+    "limit": "O medidor da cena parece julgar certo ou errado, mas a perda é graduada. “Muro” era plausível, e ainda assim conta como erro se o texto dizia “telhado”. A perda também não mede verdade nem utilidade, só o quanto o modelo antecipou aquele texto. Um texto com informação falsa, se for previsível, gera perda baixa.",
+    "misconceptions": [
+      {
+        "myth": "Perda baixa no treino significa que o modelo é bom.",
+        "fact": "Perda baixa nos dados de treino pode vir de decorar exemplos, o sobreajuste. Por isso também se mede a perda em textos separados, que não foram usados no treino."
+      },
+      {
+        "myth": "A perda conta quantas palavras o modelo errou.",
+        "fact": "Ela não conta acertos: mede a chance dada à resposta certa. Dois modelos que apostariam na mesma palavra podem ter perdas diferentes, conforme a confiança da aposta."
+      },
+      {
+        "myth": "Quanto maior a perda, maior o ajuste dos pesos.",
+        "fact": "O ajuste depende do gradiente, que é quanto a perda muda quando cada peso varia, e do otimizador. O valor da perda em si não decide."
+      }
+    ],
+    "check": {
+      "question": "Dois modelos apostariam em \"telhado\" como palavra mais provável, e o texto diz \"telhado\". Um deu 45% a essa palavra e o outro, 90%. Qual tem perda menor, e por quê?",
+      "answer": "O que deu 90%. A perda é −ln da chance dada à resposta certa: −ln(0,90) ≈ 0,11, contra −ln(0,45) ≈ 0,80. Apostar na palavra certa não basta: conta também a confiança na resposta certa."
+    },
+    "glossary": [
+      {
+        "term": "Função de perda",
+        "def": "Fórmula que transforma o erro de uma previsão em um número que o treino tenta diminuir."
+      },
+      {
+        "term": "Entropia cruzada",
+        "def": "Perda que vale menos o logaritmo da probabilidade dada à resposta certa."
+      },
+      {
+        "term": "Logaritmo natural (ln)",
+        "def": "Função matemática. Para números entre 0 e 1, ela dá valores negativos. Quanto mais perto de zero o número, maior o valor em módulo."
+      },
+      {
+        "term": "Perplexidade",
+        "def": "Exponencial da perda média. Pode ser lida como o número efetivo de opções entre as quais as chances do modelo ainda se dividem."
+      },
+      {
+        "term": "Sobreajuste",
+        "def": "Quando o modelo se ajusta tanto aos dados de treino que vai pior em dados novos."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The loss is a number. It grows the less chance the model gave to the token that actually came. Training means trying to lower this number on average.",
+    "phenomenon": "After the true piece is revealed, a meter beside the bench lights up. If the bar of the right piece was high, the needle barely leaves zero. If it was low, the needle rises sharply. In the background, a line records the meter's average and slowly goes down over many rounds.",
+    "intuition": "To learn, the system needs an error scoreboard. The loss function is the formula for that scoreboard. It looks only at the chance the model gave to the right answer. High chance gives a small loss, and low chance gives a large one. A chance near zero gives a huge loss. The loss does not say how to fix anything: it only measures the size of the error.",
+    "everydayExample": "Imagine a pool in which each person splits 100 chips among the possible results of a match. After the game, whoever put many chips on the real result gets a small penalty. Whoever put almost none gets a big penalty. Only the chips on the result that happened count. Betting almost everything on a wrong result weighs the most. The loss used in training, cross-entropy, works this way.",
+    "workedExample": {
+      "title": "Computing the loss of one prediction",
+      "illustrative": true,
+      "steps": [
+        "Go back to the sentence “The cat climbed onto the ___”. The model gave “roof” a 40% (0.40) chance, and the text confirms that word (illustrative values).",
+        "The cross-entropy loss is the negative of the natural logarithm of that chance: −ln(0.40) ≈ 0.92.",
+        "If the text had continued with “fence”, which got only 8%, the loss would be −ln(0.08) ≈ 2.53. That is almost three times larger.",
+        "Look at the extremes: with 90% on the right answer, the loss drops to about 0.11. With 1%, it rises to about 4.61. Giving the right answer a chance near zero is very costly.",
+        "In training, these losses become an average over millions of positions, and training tries to lower that average. The exponential of the average is the perplexity, another common way to report the same result."
+      ]
+    },
+    "limit": "The scene's meter seems to judge right or wrong, but the loss is graded. “Wall” was plausible, and it still counts as an error if the text said “roof”. The loss also does not measure truth or usefulness, only how well the model anticipated that text. A text with false information, if predictable, gives a low loss.",
+    "misconceptions": [
+      {
+        "myth": "Low loss in training means the model is good.",
+        "fact": "Low loss on the training data can come from memorizing examples, overfitting. That is why the loss is also measured on separate texts that were not used in training."
+      },
+      {
+        "myth": "The loss counts how many words the model got wrong.",
+        "fact": "It does not count hits: it measures the chance given to the right answer. Two models that would bet on the same word can have different losses. It depends on how confident the bet is."
+      },
+      {
+        "myth": "The bigger the loss, the bigger the adjustment of the weights.",
+        "fact": "The adjustment depends on the gradient and on the optimizer. The gradient is how much the loss changes when a weight varies. The value of the loss itself does not decide it."
+      }
+    ],
+    "check": {
+      "question": "Two models would bet on \"roof\" as the most likely word, and the text says \"roof\". One gave that word 45% and the other 90%. Which has the lower loss, and why?",
+      "answer": "The one that gave 90%. The loss is −ln of the chance given to the right answer. So −ln(0.90) ≈ 0.11, against −ln(0.45) ≈ 0.80. Betting on the right word is not enough: confidence in the right answer also counts."
+    },
+    "glossary": [
+      {
+        "term": "Loss function",
+        "def": "A formula that turns the error of a prediction into a number that training tries to lower."
+      },
+      {
+        "term": "Cross-entropy",
+        "def": "A loss equal to minus the logarithm of the probability given to the right answer."
+      },
+      {
+        "term": "Natural logarithm (ln)",
+        "def": "A math function. For numbers between 0 and 1, it gives negative values. The closer the number is to zero, the larger the value gets in size."
+      },
+      {
+        "term": "Perplexity",
+        "def": "The exponential of the average loss. It can be read as the effective number of options the model's chances are still split between."
+      },
+      {
+        "term": "Overfitting",
+        "def": "When the model fits the training data so closely that it does worse on new data."
+      }
+    ]
+  }
+}

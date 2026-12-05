@@ -1,0 +1,73 @@
+{
+  "id": "colonia-multiagente",
+  "order": 7110,
+  "layer": "sistemas-agentes",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2308.08155",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência no corpo humano)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito: a imagem mais próxima não está no corpo humano, e sim nas colônias de insetos sociais, como formigas e abelhas. Nelas, milhares de indivíduos sem um comandante central dividem tarefas, se comunicam por sinais químicos e produzem um comportamento coletivo que nenhum deles planejou sozinho — por isso a colônia às vezes é chamada de \"superorganismo\"."
+    },
+    "ai": {
+      "simple": {
+        "name": "Várias IAs trabalhando em equipe (Sistemas multiagente e subagentes)",
+        "def": "Em vez de uma única IA fazer tudo, uma IA coordenadora divide a tarefa e entrega pedaços a outras IAs (subagentes), cada uma com suas instruções e ferramentas; elas trabalham em paralelo e devolvem os resultados para a coordenadora juntar.",
+        "why": "Fica fora do corpo porque, no corpo humano, as partes não são indivíduos independentes; a colônia ajuda a pensar em divisão de trabalho e coordenação, mas é uma comparação com outras espécies, não com a nossa anatomia.",
+        "gap": "A colônia funciona sem chefe, com sinais simples e locais; os sistemas de várias IAs quase sempre têm uma coordenadora central. E cada IA a mais custa caro: um sistema desses pode processar muitas vezes mais texto do que uma conversa comum, e o erro de um subagente pode se espalhar para os outros."
+      },
+      "advanced": {
+        "name": "Sistemas multiagente e orquestração de subagentes",
+        "def": "Arquiteturas em que um agente orquestrador decompõe a tarefa e delega subtarefas a subagentes com contexto, prompt e ferramentas próprios, executados em paralelo, e depois integra os resultados — por exemplo, o sistema de pesquisa multiagente da Anthropic (2025); frameworks como o AutoGen (Wu et al. 2023) modelam a coordenação como conversa entre agentes.",
+        "why": "Auxiliar: a divisão de trabalho e a coordenação entre indivíduos lembram colônias de insetos sociais, mas o paralelo não é com a anatomia humana — por regra do projeto, biologia não humana fica fora do corpo. O ganho principal vem de paralelizar a exploração e isolar contextos, não de inteligência coletiva emergente.",
+        "gap": "Custo e coordenação: a Anthropic relata que seu sistema multiagente usa cerca de 15 vezes mais tokens do que um chat comum e funciona mal em tarefas com muitas dependências entre as partes ou que exigem contexto compartilhado, como boa parte da programação. Subagentes não compartilham estado automaticamente, erros se propagam e o comportamento emergente é difícil de prever; ao contrário da colônia, a coordenação fica centralizada no orquestrador."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no correspondence in the human body)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose: the closest image isn't in the human body but in colonies of social insects, such as ants and bees. In them, thousands of individuals with no central commander divide up tasks, communicate through chemical signals and produce collective behavior none of them planned alone — which is why a colony is sometimes called a \"superorganism\"."
+    },
+    "ai": {
+      "simple": {
+        "name": "Several AIs working as a team (Multi-agent systems and subagents)",
+        "def": "Instead of a single AI doing everything, a coordinating AI splits the task and hands pieces to other AIs (subagents), each with its own instructions and tools; they work in parallel and return their results for the coordinator to combine.",
+        "why": "It sits outside the body because, in the human body, the parts aren't independent individuals; the colony helps think about division of labor and coordination, but it's a comparison with other species, not with our anatomy.",
+        "gap": "A colony works with no boss, through simple, local signals; multi-AI systems almost always have a central coordinator. And each extra AI is expensive: such a system can process many times more text than an ordinary conversation, and one subagent's error can spread to the others."
+      },
+      "advanced": {
+        "name": "Multi-agent systems and subagent orchestration",
+        "def": "Architectures in which an orchestrator agent decomposes the task and delegates subtasks to subagents with their own context, prompt and tools, run in parallel, then integrates the results — for example, Anthropic's multi-agent research system (2025); frameworks such as AutoGen (Wu et al. 2023) model coordination as conversation between agents.",
+        "why": "Auxiliary: division of labor and coordination between individuals resemble social insect colonies, but the parallel isn't with human anatomy — by project rule, non-human biology stays off the body. The main gain comes from parallelizing exploration and isolating contexts, not from emergent collective intelligence.",
+        "gap": "Cost and coordination: Anthropic reports its multi-agent system uses about 15 times more tokens than an ordinary chat and works poorly on tasks with many interdependencies or that need shared context, such as much of programming. Subagents don't share state automatically, errors propagate and emergent behavior is hard to predict; unlike the colony, coordination is centralized in the orchestrator."
+      }
+    }
+  },
+  "related": [
+    "ativacao-esparsa",
+    "cerebro",
+    "talamo",
+    "observabilidade-agentes"
+  ]
+}

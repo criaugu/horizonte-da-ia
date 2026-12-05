@@ -1,0 +1,239 @@
+{
+  "id": "posicao",
+  "order": 50,
+  "scene": "semantic-field",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "celulas-de-grade"
+  ],
+  "mirror": "celulas-de-grade",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "su-2021",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "authors": "Su, J.; Lu, Y.; Pan, S.; Murtadha, A.; Wen, B.; Liu, Y.",
+      "year": 2021,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "haviv-2022",
+      "url": "https://arxiv.org/abs/2203.16634",
+      "title": "Transformer Language Models without Positional Encodings Still Learn Positional Information",
+      "authors": "Haviv, A.; Ram, O.; Press, O.; Izsak, P.; Levy, O.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jurafsky-martin-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "hafting-2005",
+      "drawer": true,
+      "url": "https://doi.org/10.1038/nature03721",
+      "title": "Microstructure of a spatial map in the entorhinal cortex",
+      "authors": "Hafting, T.; Fyhn, M.; Molden, S.; Moser, M.-B.; Moser, E. I.",
+      "year": 2005,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Como o Transformer não tem recorrência nem convolução, os autores precisaram injetar informação sobre a posição relativa ou absoluta dos tokens; para isso, somaram aos embeddings senos e cossenos de frequências diferentes.",
+      "en": "Because the Transformer has no recurrence and no convolution, its authors had to inject information about the relative or absolute position of tokens; to do so, they added sines and cosines of different frequencies to the embeddings.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "A RoPE codifica a posição absoluta com uma matriz de rotação e, com isso, faz a autoatenção depender explicitamente da posição relativa entre os tokens.",
+      "en": "RoPE encodes absolute position with a rotation matrix and, in doing so, makes self-attention depend explicitly on the relative position between tokens.",
+      "sources": [
+        "su-2021"
+      ]
+    },
+    {
+      "pt": "Na forma mais simples, cada posição tem um embedding próprio, aprendido e somado ao embedding do token; como as posições finais aparecem menos no treino, podem ficar mal treinadas. A versão senoidal foi a do Transformer original, e a RoPE é hoje o método de posição relativa mais popular.",
+      "en": "In the simplest form, each position has its own embedding, learned and added to the token embedding; since late positions appear less often in training, they may end up poorly trained. The sinusoidal version was the original Transformer's, and RoPE is now the most popular relative-position method.",
+      "sources": [
+        "jurafsky-martin-cap7"
+      ]
+    },
+    {
+      "pt": "Modelos de linguagem causais treinados sem nenhuma codificação de posição explícita continuaram competitivos e adquiriram uma noção implícita de posição; os autores conjecturam que a máscara causal permite inferir quantos tokens vêm antes de cada um.",
+      "en": "Causal language models trained without any explicit positional encoding remained competitive and acquired an implicit sense of position; the authors conjecture that the causal mask lets the model infer how many tokens precede each one.",
+      "sources": [
+        "haviv-2022"
+      ]
+    },
+    {
+      "pt": "As células de grade do córtex entorrinal disparam quando o animal passa pelos vértices de uma grade regular de triângulos; células vizinhas compartilham orientação e espaçamento, e o mapa se ancora em marcos do ambiente, mas persiste sem eles.",
+      "en": "Grid cells in the entorhinal cortex fire when the animal passes the vertices of a regular triangular grid; neighboring cells share orientation and spacing, and the map is anchored to landmarks but persists without them.",
+      "sources": [
+        "hafting-2005"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Posição: como a ordem entra no modelo",
+    "question": "Se a atenção compara todos os tokens entre si, como o modelo distingue \"o cão mordeu o homem\" de \"o homem mordeu o cão\"?",
+    "takeaway": "A ordem das palavras precisa ser acrescentada aos vetores, porque o mecanismo de atenção, sozinho, trata a frase como um conjunto de peças.",
+    "phenomenon": "Os mesmos pontos do campo agora se acendem em sequência, e uma trilha curva os liga na ordem da frase. Quando as palavras trocam de lugar, os pontos continuam onde estavam, mas a trilha muda de forma. Cada ponto passa a pulsar num ritmo próprio, que marca o seu lugar na fila.",
+    "intuition": "A atenção (a parte do modelo que liga cada token aos outros) compara vetores entre si, e essa comparação, sozinha, não depende da ordem em que eles chegam. Sem ajuda, \"o cão mordeu o homem\" e \"o homem mordeu o cão\" teriam as mesmas peças. Por isso o modelo recebe também um sinal de posição: uma marca, combinada a cada vetor, que indica onde o token está na sequência.",
+    "everydayExample": "Imagine as fichas de uma receita que caíram no chão: \"bata os ovos\", \"leve ao forno\", \"misture a farinha\". Todas as instruções estão ali, mas sem os números das etapas não dá para saber a ordem. Numerar as fichas não muda o que cada uma diz; só acrescenta o lugar de cada uma. A codificação de posição faz isso com os tokens.",
+    "workedExample": {
+      "title": "Mesmas palavras, ordem diferente",
+      "illustrative": true,
+      "steps": [
+        "Frase A: \"o cão mordeu o homem\". Frase B: \"o homem mordeu o cão\". As duas têm exatamente os mesmos tokens, em ordens diferentes.",
+        "Sem sinal de posição e sem máscara, a atenção calcula para \"mordeu\" a mesma mistura de vizinhos nas duas frases, porque ela soma contribuições de todos os tokens, e uma soma não depende da ordem das parcelas.",
+        "Solução do Transformer original: somar a cada vetor um padrão de ondas (senos e cossenos) de vários comprimentos; cada posição recebe um padrão diferente (Vaswani et al., 2017).",
+        "Agora \"cão\" na posição 2 e \"cão\" na posição 5 têm vetores diferentes, e a atenção pode distinguir quem vem antes do verbo e quem vem depois.",
+        "Solução comum em 2026, a RoPE: em vez de somar, girar pares de números do vetor por um ângulo que cresce com a posição (Su et al., 2021).",
+        "Conta com um único par girando 30 graus por posição: as posições 2 e 5 ficam a 90 graus uma da outra, e as posições 7 e 10 também. Ao comparar dois tokens, o que conta é a distância entre eles, 3 posições, e não onde estão. Valores ilustrativos."
+      ]
+    },
+    "technical": {
+      "term": "Codificação posicional (absoluta aprendida, senoidal e rotacional/RoPE)",
+      "def": "A autoatenção sem máscara é equivariante a permutações: permutar a entrada apenas permuta a saída, por isso a ordem precisa ser injetada (Vaswani et al., 2017). Há três famílias principais. A absoluta aprendida usa uma tabela de posições, com uma linha por posição até um comprimento máximo, somada ao embedding. A senoidal soma PE(pos, 2i) = sen(pos / 10000^(2i/d)) e PE(pos, 2i+1) = cos(pos / 10000^(2i/d)). A RoPE (Su et al., 2021) rotaciona pares de dimensões das consultas e chaves por ângulos proporcionais à posição, em cada camada, de modo que o produto entre consulta e chave passa a depender da distância relativa. Em modelos causais, a máscara que impede olhar adiante também fornece um sinal implícito de posição (Haviv et al., 2022)."
+    },
+    "mirror": "No verbete Células de grade, o cérebro marca posição com padrões periódicos de vários tamanhos. Aqui o paralelo ajuda a entender por que ondas de comprimentos diferentes bastam para dar a cada posição uma marca única: as ondas rápidas distinguem vizinhos, e as lentas distinguem trechos distantes do texto.",
+    "limit": "Na cena, a trilha desenha a ordem como um caminho visível no espaço. No modelo, a posição é só um ajuste nos números de cada vetor, somado ou aplicado como rotação, sem um caminho separado. A trilha também sugere que toda a ordem vem desse sinal, mas em modelos causais parte dela vem da máscara que impede olhar adiante. E com posições aprendidas, as posições finais, vistas menos vezes no treino, tendem a funcionar pior.",
+    "misconceptions": [
+      {
+        "myth": "O modelo lê as palavras uma de cada vez, da esquerda para a direita, e por isso a ordem já vem de graça.",
+        "fact": "No treino e na leitura do texto de entrada, os tokens são processados em paralelo; a ordem vem da codificação de posição e, em modelos causais, também da máscara."
+      },
+      {
+        "myth": "A posição fica guardada num campo à parte, separado do vetor do token.",
+        "fact": "No Transformer original ela é somada ao próprio vetor; na RoPE, é aplicada como rotação dentro da atenção."
+      },
+      {
+        "myth": "Sem codificação de posição, um modelo de linguagem não capta ordem nenhuma.",
+        "fact": "Modelos causais treinados sem codificação explícita ainda foram competitivos, provavelmente porque a máscara causal revela quantos tokens vêm antes de cada um (Haviv et al., 2022)."
+      }
+    ],
+    "check": {
+      "question": "Se você embaralhar as palavras de uma frase e um modelo sem nenhuma informação de posição e sem máscara processar as duas versões, o que muda na representação de cada palavra?",
+      "answer": "Nada: cada palavra recebe a mesma mistura de vizinhos, só que em outro lugar da fila. Por isso a posição precisa ser acrescentada; quando há máscara causal, ela também passa a revelar parte da ordem."
+    },
+    "glossary": [
+      {
+        "term": "Codificação posicional",
+        "def": "Sinal acrescentado aos vetores para indicar o lugar de cada token na sequência."
+      },
+      {
+        "term": "Atenção",
+        "def": "Nome técnico da parte do modelo que calcula quanto cada token deve aproveitar dos outros; não é atenção no sentido humano."
+      },
+      {
+        "term": "Codificação senoidal",
+        "def": "Padrão de senos e cossenos de vários comprimentos de onda, um para cada posição, usado no Transformer original."
+      },
+      {
+        "term": "RoPE",
+        "def": "Codificação posicional rotacional: gira partes dos vetores por um ângulo que cresce com a posição."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que impede cada token de usar informação dos tokens que vêm depois dele."
+      }
+    ]
+  },
+  "en": {
+    "title": "Position: how order gets into the model",
+    "question": "If attention compares every token with every other, how does the model tell \"the dog bit the man\" from \"the man bit the dog\"?",
+    "takeaway": "Word order has to be added to the vectors, because the attention mechanism on its own treats the sentence as a set of pieces.",
+    "phenomenon": "The same points in the field now light up in sequence, and a curved trail connects them in sentence order. When the words swap places, the points stay where they were, but the trail changes shape. Each point starts pulsing at its own rhythm, which marks its place in the line.",
+    "intuition": "Attention (the part of the model that links each token to the others) compares vectors with one another, and that comparison, on its own, does not depend on the order in which they arrive. Without help, \"the dog bit the man\" and \"the man bit the dog\" would have the same pieces. So the model also receives a position signal: a mark, combined with each vector, that says where the token sits in the sequence.",
+    "everydayExample": "Picture the cards of a recipe that fell on the floor: \"beat the eggs\", \"put it in the oven\", \"mix in the flour\". All the instructions are there, but without step numbers you cannot tell the order. Numbering the cards does not change what each one says; it only adds where each one goes. Positional encoding does this for tokens.",
+    "workedExample": {
+      "title": "Same words, different order",
+      "illustrative": true,
+      "steps": [
+        "Sentence A: \"the dog bit the man\". Sentence B: \"the man bit the dog\". Both have exactly the same tokens, in different orders.",
+        "With no position signal and no mask, attention computes the same mix of neighbors for \"bit\" in both sentences, because it adds up contributions from all tokens, and a sum does not depend on the order of its terms.",
+        "The original Transformer's solution: add to each vector a pattern of waves (sines and cosines) of several lengths; each position gets a different pattern (Vaswani et al., 2017).",
+        "Now \"dog\" in position 2 and \"dog\" in position 5 have different vectors, and attention can tell who comes before the verb and who comes after.",
+        "A common solution in 2026, RoPE: instead of adding, rotate pairs of numbers in the vector by an angle that grows with position (Su et al., 2021).",
+        "Worked with a single pair rotating 30 degrees per position: positions 2 and 5 end up 90 degrees apart, and so do positions 7 and 10. When two tokens are compared, what counts is the distance between them, 3 positions, not where they are. Illustrative values."
+      ]
+    },
+    "technical": {
+      "term": "Positional encoding (learned absolute, sinusoidal and rotary/RoPE)",
+      "def": "Unmasked self-attention is permutation-equivariant: permuting the input only permutes the output, so order has to be injected (Vaswani et al., 2017). There are three main families. Learned absolute encoding uses a table of positions, one row per position up to a maximum length, added to the embedding. Sinusoidal encoding adds PE(pos, 2i) = sin(pos / 10000^(2i/d)) and PE(pos, 2i+1) = cos(pos / 10000^(2i/d)). RoPE (Su et al., 2021) rotates pairs of query and key dimensions by angles proportional to position, in every layer, so that the query-key product depends on relative distance. In causal models, the mask that blocks looking ahead also provides an implicit position signal (Haviv et al., 2022)."
+    },
+    "mirror": "In the Grid cells item, the brain marks position with periodic patterns of several sizes. Here the parallel helps explain why waves of different lengths are enough to give every position a unique mark: fast waves tell neighbors apart, and slow waves tell distant stretches of text apart.",
+    "limit": "In the scene, the trail draws order as a visible path through space. In the model, position is only an adjustment to each vector's numbers, added or applied as a rotation, with no separate path. The trail also suggests that all order comes from this signal, but in causal models part of it comes from the mask that blocks looking ahead. And with learned positions, the late positions, seen less often in training, tend to work worse.",
+    "misconceptions": [
+      {
+        "myth": "The model reads words one at a time, left to right, so order comes for free.",
+        "fact": "During training and when reading the input text, tokens are processed in parallel; order comes from positional encoding and, in causal models, also from the mask."
+      },
+      {
+        "myth": "Position is stored in a separate field, apart from the token's vector.",
+        "fact": "In the original Transformer it is added to the vector itself; in RoPE, it is applied as a rotation inside attention."
+      },
+      {
+        "myth": "Without positional encoding, a language model cannot capture any order at all.",
+        "fact": "Causal models trained without explicit encoding were still competitive, probably because the causal mask reveals how many tokens come before each one (Haviv et al., 2022)."
+      }
+    ],
+    "check": {
+      "question": "If you shuffle the words of a sentence and a model with no position information and no mask processes both versions, what changes in each word's representation?",
+      "answer": "Nothing: each word receives the same mix of neighbors, just in a different place in the line. That is why position has to be added; when there is a causal mask, it also starts to reveal part of the order."
+    },
+    "glossary": [
+      {
+        "term": "Positional encoding",
+        "def": "A signal added to the vectors to mark where each token sits in the sequence."
+      },
+      {
+        "term": "Attention",
+        "def": "Technical name for the part of the model that computes how much each token should draw on the others; it is not attention in the human sense."
+      },
+      {
+        "term": "Sinusoidal encoding",
+        "def": "A pattern of sines and cosines of several wavelengths, one per position, used in the original Transformer."
+      },
+      {
+        "term": "RoPE",
+        "def": "Rotary positional encoding: it rotates parts of the vectors by an angle that grows with position."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that stops each token from using information from the tokens that come after it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "terms": {
+    "retalho-imagem": {
+      "pt": { "def": "Quadrado de tamanho fixo cortado de uma imagem. As cores dele viram uma lista de números, que entra na fila como um token." },
+      "en": { "def": "A fixed-size square cut from an image. Its colours become a list of numbers, which joins the queue like a token." }
+    },
+    "codificador-imagem": {
+      "pt": { "def": "Parte treinada que transforma uma imagem em listas de números, em geral uma por retalho." },
+      "en": { "def": "A trained part that turns an image into lists of numbers, usually one per patch." }
+    },
+    "modelo-visao-linguagem": {
+      "pt": { "def": "Modelo que recebe imagem e texto na mesma fila e gera texto. A imagem entra como números, não como palavras." },
+      "en": { "def": "A model that takes image and text in the same queue and generates text. The image goes in as numbers, not as words." }
+    }
+  }
+}

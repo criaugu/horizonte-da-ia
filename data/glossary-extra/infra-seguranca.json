@@ -1,0 +1,62 @@
+{
+  "terms": [
+    {
+      "id": "quantizacao",
+      "source": "frantar-2022",
+      "pt": {
+        "term": "Quantização",
+        "match": [
+          "quantização",
+          "quantizada",
+          "quantizado"
+        ],
+        "def": "Guardar os números de um modelo já treinado com menos bits (por exemplo, 8 ou 4 em vez de 16), para ocupar menos memória e responder mais rápido. A perda de qualidade varia com o método: costuma ser pequena com 8 ou 4 bits e cresce quando os bits são poucos."
+      },
+      "en": {
+        "term": "Quantization",
+        "match": [
+          "quantization",
+          "quantized"
+        ],
+        "def": "Storing the numbers of an already-trained model with fewer bits (for example, 8 or 4 instead of 16), so it takes less memory and answers faster. The quality loss depends on the method: it is usually small at 8 or 4 bits and grows when bits are few."
+      }
+    },
+    {
+      "id": "decodificacao-especulativa",
+      "source": "leviathan-2022",
+      "pt": {
+        "term": "Decodificação especulativa",
+        "match": [
+          "decodificação especulativa"
+        ],
+        "def": "Um modelo menor propõe vários tokens de uma vez e o modelo grande confere todos juntos, aceitando ou corrigindo. A resposta segue a mesma distribuição que o modelo grande daria sozinho: muda só o tempo."
+      },
+      "en": {
+        "term": "Speculative decoding",
+        "match": [
+          "speculative decoding"
+        ],
+        "def": "A smaller model proposes several tokens at once and the large model checks them all together, accepting or correcting them. The answer follows the same distribution the large model would give on its own: only the time changes."
+      }
+    },
+    {
+      "id": "envenenamento-ferramenta",
+      "source": "owasp-mcp-security",
+      "pt": {
+        "term": "Envenenamento de ferramenta (tool poisoning)",
+        "match": [
+          "envenenamento de ferramenta",
+          "tool poisoning"
+        ],
+        "def": "Instruções escondidas na descrição, nos parâmetros ou nas respostas de uma ferramenta. Como esse texto entra no contexto do modelo, ele pode tentar dar ordens; por isso, o que vem de um servidor desconhecido não é confiável por padrão."
+      },
+      "en": {
+        "term": "Tool poisoning",
+        "match": [
+          "tool poisoning"
+        ],
+        "def": "Instructions hidden in a tool's description, parameters or replies. Because that text enters the model's context, it can try to give orders; that is why what comes from an unknown server is not trusted by default."
+      }
+    }
+  ]
+}

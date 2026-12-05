@@ -1,0 +1,15 @@
+{
+  "_sobre": "Copie para .publicar.local.json (fica fora do Git) e preencha com os dados da sua hospedagem. Usado por scripts/publicar-ftp.ps1 (parte ftp) e por npm run planilha:sheets -- --publicar (parte ssh).",
+  "ssh": {
+    "host": "servidor.exemplo.com",
+    "usuario": "seu-usuario",
+    "porta": 22,
+    "chave": "~/.ssh/sua_chave",
+    "pasta": "domains/seu-dominio/public_html/thoai/"
+  },
+  "ftp": {
+    "servidor": "ftp://servidor.exemplo.com",
+    "usuario": "seu-usuario",
+    "pasta": "public_html/thoai"
+  }
+}

@@ -1,0 +1,39 @@
+/* ---------- glossary terms in "Inside" ---------- */
+.hz-gloss { display: inline; margin: 0; padding: 2px 2px; /* 24px touch target (WCAG 2.5.8) */ border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left;
+  text-decoration: underline dotted var(--hz-data); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: help; }
+.hz-gloss:hover { color: #fff; text-decoration-style: solid; }
+.hz-gloss[aria-expanded="true"] { background: rgba(76, 201, 240, 0.18); color: #fff; text-decoration-style: solid; }
+.hz-gloss:focus-visible { outline: 3px solid var(--hz-focus); outline-offset: 1px; }
+.hz-gloss-hint { margin: 2px 0 6px; }
+.hz-gloss-box { margin: 8px 0 4px; padding: 10px 12px; border-left: 3px solid var(--hz-data); border-radius: 0 8px 8px 0; background: #111a33; display: grid; gap: 6px; }
+.hz-gloss-term { font-weight: 600; color: var(--hz-data); }
+.hz-gloss-src { font-size: 13px; color: var(--hz-ink-dim); }
+.hz-gloss-src a { color: var(--hz-ink); }
+@media (forced-colors: active) { .hz-gloss { text-decoration-color: LinkText; } .hz-gloss-box { border: 1px solid CanvasText; } }
+.hg-dialog-note { flex-basis: 100%; margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(61, 220, 151, 0.14); border: 1px solid var(--hz-inference); color: var(--hz-ink); font-size: 14px; }
+.hg-dialog-foot { flex-wrap: wrap; }
+
+/* the ending: you, complete, beside the newborn version 2 */
+.hg-finale-pair { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.hg-finale-pair figure { margin: 0; text-align: center; }
+.hg-finale-pair .hg-reward-char { margin: 10px auto 4px; }
+.hg-finale-pair figcaption { font-size: 13px; color: var(--hz-ink-dim); }
+
+/* the header in one row on a phone held upright: smaller name and controls */
+@media (max-width: 480px) {
+  .hg-brand { font-size: 17px; gap: 8px; }
+  .hg-brand-mark { width: 32px; height: 32px; }
+  .hg-header { gap: 8px 10px; padding-top: 10px; padding-bottom: 10px; }
+  .hg-header-tools { gap: 8px; }
+  .hg-header .hz-seg button { padding: 6px 9px; min-height: 32px; }
+  .hg-header .hz-tool { padding: 6px 10px; min-height: 32px; font-size: 11px; }
+  .hg-intro, .hg-home { padding-top: 20px; }
+}
+
+/* narration: speed and voice under the switch */
+.hz-voice-panel { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 2px 28px; }
+.hz-voice-field { display: flex; flex-direction: column; gap: 4px; }
+.hz-voice-field input[type="range"] { width: 100%; accent-color: var(--hz-primary); }
+.hz-voice-rate-value { font-family: var(--hz-mono); font-variant-numeric: tabular-nums; color: var(--hz-primary); }
+.hz-voice-select { width: 100%; font-size: 14px; padding: 6px 8px; }
+

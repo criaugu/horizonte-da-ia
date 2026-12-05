@@ -1,0 +1,165 @@
+{
+  "hzLabLossTitle": "Experimente: aposte as fichas",
+  "hzBadgeLossBet": "a conta é de verdade (entropia cruzada); as frases e as palavras candidatas são exemplos inventados",
+  "hzLossIntro": "Antes de ver a próxima palavra, espalhe 100 fichas entre as candidatas. Depois revele: a perda mede quantas fichas você tinha posto na palavra que de fato veio.",
+  "hzLossStep1": "1. A frase",
+  "hzLossBlank": "___",
+  "hzLossHidden": "palavra escondida",
+  "hzLossRound": "Frase {{n}} de {{total}}",
+  "hzLossStep2": "2. Suas fichas",
+  "hzLossChipsHint": "Ao mover uma palavra, as outras se ajustam para a soma continuar 100. Toda palavra fica com pelo menos 1 ficha.",
+  "hzLossChipsValue": "{{n}} fichas",
+  "hzLossChipsOne": "1 ficha",
+  "hzLossSum": "Soma: {{n}} fichas",
+  "hzLossEven": "Dividir igual",
+  "hzLossReveal": "Revelar a próxima palavra",
+  "hzLossNext": "Outra frase",
+  "hzLossCame": "a palavra que veio",
+  "hzLossStep3": "3. A perda",
+  "hzLossBeforeReveal": "A perda aparece quando você revelar a palavra.",
+  "hzLossChipsNow": "Suas fichas: {{list}}.",
+  "hzLossResult": "A palavra que veio foi “{{w}}”. Você tinha {{c}} fichas nela, ou {{p}} das 100: perda = −ln({{p}}) ≈ {{l}}, {{band}}.",
+  "hzLossMeterLabel": "Medidor da perda: {{l}} numa escala de 0 a {{max}}",
+  "hzLossBands": [
+    "pequena",
+    "média",
+    "grande",
+    "enorme"
+  ],
+  "hzLossChanged": "mudou",
+  "hzLossCompare": "Para comparar (apostas nesta frase)",
+  "hzLossCompareItem": "{{c}} fichas em “{{w}}” → perda {{l}}",
+  "hzLossCompareNew": "(a mais recente)",
+  "hzLossAfterHint": "A palavra já apareceu: mova as fichas e veja a perda mudar na hora. Cada aposta nova entra na lista para comparar.",
+  "hzLossOnlyRight": "Só contam as fichas na palavra que veio. Como a soma é sempre 100, cada ficha posta em outra palavra é uma ficha a menos na certa.",
+  "hzLossNote": "Por que pelo menos 1 ficha? Com 0 fichas na palavra que veio, a perda seria −ln(0), que é infinita. Um modelo de verdade também nunca dá exatamente 0%: o softmax sempre deixa um pouco de chance para cada uma das dezenas de milhares de opções do vocabulário. Com 1 ficha, a perda já chega a cerca de 4,61.",
+  "hzDemoLossBet": {
+    "illustrative": true,
+    "total": 100,
+    "min": 1,
+    "bands": [
+      0.5,
+      1.5,
+      3
+    ],
+    "rounds": [
+      {
+        "context": "Hoje o céu está",
+        "words": [
+          "azul",
+          "nublado",
+          "limpo",
+          "cinzento",
+          "roxo"
+        ],
+        "answer": 1
+      },
+      {
+        "context": "O gato subiu no",
+        "words": [
+          "telhado",
+          "muro",
+          "sofá",
+          "carro"
+        ],
+        "answer": 0
+      },
+      {
+        "context": "Eu gosto de",
+        "words": [
+          "café",
+          "chuva",
+          "ler",
+          "música"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "hzLabWdTitle": "Experimente: desça a montanha",
+  "hzBadgeWdToy": "funciona de verdade, em miniatura: a perda, o gradiente e os passos são calculados de verdade; os três exemplos são inventados",
+  "hzWdIntro": "Um modelo mínimo, com um peso só: saída = peso × entrada. A perda mede, em média, o quanto as saídas erram nos três exemplos abaixo. Desenhada para cada valor do peso, ela tem a forma de um vale. Treinar é descer até o fundo.",
+  "hzWdStep1": "1. Os exemplos e o peso",
+  "hzWdTableCaption": "Os três exemplos com o peso atual, {{w}}",
+  "hzWdColX": "entrada",
+  "hzWdColY": "resposta certa",
+  "hzWdColOut": "saída (peso × entrada)",
+  "hzWdColErr": "erro (saída − certa)",
+  "hzWdWeightLabel": "Mova o peso você mesmo:",
+  "hzWdWeightValue": "peso {{w}}",
+  "hzWdStep2": "2. O tamanho do passo",
+  "hzWdRateLegend": "Taxa de aprendizado (o tamanho de cada passo)",
+  "hzWdRateBtn": "{{label}} ({{r}})",
+  "hzWdStepOne": "Dar um passo",
+  "hzWdStepFive": "Dar 5 passos",
+  "hzWdReset": "Recomeçar",
+  "hzWdStep3": "3. O caminho na curva",
+  "hzWdSvgLabel": "Curva da perda para cada valor do peso, com o ponto atual e os passos dados. Os mesmos números estão escritos logo abaixo.",
+  "hzWdAxisW": "peso",
+  "hzWdAxisL": "perda",
+  "hzWdNow": "Peso {{w}} · perda {{l}}",
+  "hzWdChanged": "mudou",
+  "hzWdRule": "O gradiente aponta para onde a perda sobe. O passo vai no sentido contrário: novo peso = peso − taxa × gradiente.",
+  "hzWdGradNeg": "Gradiente: {{g}}. Negativo: se o peso aumentasse um pouco, a perda desceria. O tamanho do número diz quanto a perda mudaria.",
+  "hzWdGradPos": "Gradiente: {{g}}. Positivo: se o peso aumentasse um pouco, a perda subiria. O tamanho do número diz quanto a perda mudaria.",
+  "hzWdGradZero": "Gradiente: {{g}}, quase zero. O peso está no fundo do vale: mexer um pouco no peso quase não muda a perda.",
+  "hzWdNext": "Próximo passo com taxa {{r}}: −{{r}} × ({{g}}) = {{d}}. O peso iria de {{w}} para {{w2}}.",
+  "hzWdStateStart": "Ainda nenhum passo. Escolha uma taxa e dê um passo.",
+  "hzWdStateSlow": "Ainda descendo, sem passar do fundo. Com passos deste tamanho, chegar demora.",
+  "hzWdStateDescending": "Descendo, sem passar do fundo: cada passo leva o peso para mais perto dele.",
+  "hzWdStateArrived": "Perto do fundo do vale: a perda quase não baixa mais.",
+  "hzWdStateOscillate": "O passo passou do fundo e caiu do outro lado do vale: o peso vai e volta.",
+  "hzWdStateDiverge": "Cada passo cai mais longe do fundo: a perda dispara. O treino diverge.",
+  "hzWdOffChart": "O peso saiu da área do desenho ({{w}}).",
+  "hzWdStopped": "Parou aqui: os números cresceram demais. Recomece ou escolha outra taxa.",
+  "hzWdMaxSteps": "Chegou ao limite de {{n}} passos. Recomece para tentar outra taxa.",
+  "hzWdStepped": "Passo {{n}}, taxa {{r}}: peso {{w}}, perda {{l}}. {{state}}",
+  "hzWdMoved": "Você pôs o peso em {{w}}: perda {{l}}. {{grad}}",
+  "hzWdRatePicked": "Taxa {{r}} escolhida. {{next}}",
+  "hzWdResetDone": "De volta ao início: peso {{w}}, perda {{l}}.",
+  "hzWdBottom": "O fundo do vale fica no peso {{w}}, com perda {{l}}. Não é zero: nenhum peso faz as três saídas acertarem em cheio.",
+  "hzWdHistLabel": "Os passos dados",
+  "hzWdHistStart": "Início: peso {{w}} · perda {{l}}",
+  "hzWdHistItem": "Passo {{n}}: peso {{w}} · perda {{l}}",
+  "hzWdHistMore": "(mais {{n}} passos antes destes)",
+  "hzWdNote": "Num modelo de verdade são bilhões de pesos, e o vale vira uma superfície com bilhões de dimensões. A retropropagação calcula a seta de cada peso, o gradiente, sem mudar nenhum; o otimizador decide o passo. Otimizadores comuns, como o Adam, dão a cada peso um passo próprio.",
+  "hzDemoDescent": {
+    "illustrative": true,
+    "points": [
+      {
+        "x": 1,
+        "y": 1.6
+      },
+      {
+        "x": 2,
+        "y": 2.9
+      },
+      {
+        "x": 3,
+        "y": 4.6
+      }
+    ],
+    "start": 0.2,
+    "min": -1,
+    "max": 4,
+    "maxSteps": 40,
+    "rates": [
+      {
+        "r": 0.02,
+        "label": "pequena"
+      },
+      {
+        "r": 0.15,
+        "label": "boa"
+      },
+      {
+        "r": 0.4,
+        "label": "grande"
+      },
+      {
+        "r": 0.5,
+        "label": "grande demais"
+      }
+    ]
+  }
+}

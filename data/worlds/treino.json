@@ -1,0 +1,208 @@
+{
+  "id": "treino",
+  "kind": "world",
+  "layout": "side",
+  "order": 6,
+  "sound": "trainingForge",
+  "piece": "weights",
+  "theme": {
+    "sky": "#160b0b",
+    "skyLow": "#7a2e1a",
+    "floor": "#4a4450",
+    "floorAlt": "#2e2a33",
+    "wall": "#5a3a32",
+    "wallLine": "#3a2420",
+    "accent": "#ff9f43"
+  },
+  "elements": [
+    {
+      "id": "proximo-token",
+      "type": "element",
+      "sprite": "w6-book",
+      "level": "E",
+      "main": true,
+      "stop": "previsao-proximo-token",
+      "lab": "trainingForge",
+      "pt": {
+        "name": "Prever o próximo token",
+        "comoSeFosse": "É como ouvir alguém que fala devagar e completar a frase na cabeça antes de a pessoa terminar: quando a palavra vem, você confere se acertou.",
+        "comoE": "No pré-treino (a primeira e mais longa fase do treino), você lê textos reais e, a cada ponto, dá uma chance a cada possível próximo token. Ninguém precisa escrever a resposta: o próprio texto traz a continuação e serve de gabarito. Você repete isso em trechos e mais trechos do seu corpus.",
+        "ponte": "Diferente de quem completa a frase na cabeça, você não escolhe uma palavra: dá chances a dezenas de milhares de opções, e o treino confere a chance que você deu à certa."
+      },
+      "en": {
+        "name": "Predicting the next token",
+        "comoSeFosse": "It is like listening to someone who talks slowly and finishing their sentence in your head before they do: when the word comes, you check whether you were right.",
+        "comoE": "In pretraining (the first and longest phase of training), you read real texts and, at each point, give a chance to every possible next token. Nobody needs to write the answer: the text itself contains what comes next and serves as the answer key. You repeat this over stretch after stretch of your corpus.",
+        "ponte": "Unlike someone finishing a sentence in their head, you do not pick one word: you give chances to tens of thousands of options, and training checks the chance you gave the right one."
+      },
+      "interaction": "Um livro aberto na bigorna com a próxima palavra tapada; a pessoa escreve o começo de uma frase, vê as chances de cada continuação e ensina frases novas.",
+      "logic": "Abre o mundo pela tarefa que todo o treino pratica: sem saber o que se prevê, perda e ajuste não fazem sentido. Usa a torre e as oficinas já montadas e prepara a camada de saída, que produz essas chances."
+    },
+    {
+      "id": "camada-saida",
+      "type": "element",
+      "sprite": "w6-scoreboard",
+      "level": "P",
+      "main": false,
+      "stop": "camada-saida",
+      "pt": {
+        "name": "A camada de saída",
+        "comoSeFosse": "É como o app de filmes que dá a cada título uma nota de afinidade com o seu gosto: a lista de notas ainda não é a escolha do que assistir.",
+        "comoE": "No alto da torre, você compara o vetor de cada posição com um vetor de referência de cada token do vocabulário. Cada comparação vira uma nota, chamada logit: quanto mais alta, mais aquele token combina com o contexto. Uma conta chamada softmax, a mesma da torre, transforma essas notas em chances que somam 100%.",
+        "ponte": "Diferente do app, você dá nota a todos os tokens do vocabulário de uma vez, e essas notas ainda não são chances: podem até ser negativas, e esta camada não escolhe nenhum token."
+      },
+      "en": {
+        "name": "The output layer",
+        "comoSeFosse": "It is like a streaming app that gives every title a score for how well it fits your taste: the list of scores is not yet the choice of what to watch.",
+        "comoE": "At the top of the tower, you compare each position's vector with a reference vector for every token in the vocabulary. Each comparison becomes a score, called a logit: the higher it is, the better that token fits the context. A calculation called softmax, the same one from the tower, turns these scores into chances that add up to 100%.",
+        "ponte": "Unlike the app, you score every token in the vocabulary at once, and these scores are not chances yet: they can even be negative, and this layer picks no token at all."
+      },
+      "interaction": "Um placar no alto da forja com uma barra para cada token; a pessoa vê as barras subirem e descerem conforme o vetor que chega de cima da torre.",
+      "logic": "Aprofunda a previsão mostrando de onde vêm as chances, por isso vem logo depois dela. Prepara a perda, que precisa da chance dada ao token certo."
+    },
+    {
+      "id": "perda",
+      "type": "element",
+      "sprite": "w6-gauge",
+      "level": "E",
+      "main": true,
+      "stop": "funcao-perda",
+      "lab": "lossBet",
+      "pt": {
+        "name": "A função de perda",
+        "comoSeFosse": "É como fazer a mala para viajar sem ter olhado a previsão do tempo: a mala tem espaço fixo, e você divide entre roupa de frio e de calor. Quanto menos espaço deu ao tempo que acabou fazendo, pior a viagem.",
+        "comoE": "A perda é um número que mede quanta chance você deu ao token que de fato veio. Chance alta, perda pequena; chance quase zero, perda enorme. Treinar é ajustar os seus pesos, pouco a pouco, para baixar esse número na média.",
+        "ponte": "Diferente da viagem, o tempo que fez aqui é só o texto que veio: a perda não mede se ele é verdadeiro, e uma informação falsa repetida em muitos textos, se for previsível, também dá perda baixa."
+      },
+      "en": {
+        "name": "The loss function",
+        "comoSeFosse": "It is like packing for a trip without checking the weather forecast: the case has a fixed amount of space, and you split it between warm and cool clothes. The less space you gave to the weather you actually got, the worse the trip.",
+        "comoE": "The loss is a number that measures how much chance you gave the token that actually came next. High chance, small loss; near-zero chance, huge loss. Training means adjusting your weights, little by little, to bring this number down on average.",
+        "ponte": "Unlike the trip, the weather here is just the text that came next: the loss does not measure whether it is true, and a falsehood repeated across many texts, if it is predictable, also gives a low loss."
+      },
+      "interaction": "Um medidor ao lado da bigorna; a pessoa espalha fichas entre palavras possíveis, a próxima palavra é revelada e o ponteiro mostra o tamanho do erro.",
+      "logic": "Com as chances na mão, falta medir o erro: sem esse número, não há o que ajustar. Prepara a retropropagação, que calcula quanto a perda mudaria com cada peso."
+    },
+    {
+      "id": "retropropagacao",
+      "type": "element",
+      "sprite": "w6-backprop",
+      "level": "P",
+      "main": false,
+      "stop": "retropropagacao",
+      "lab": "weightDescent",
+      "pt": {
+        "name": "A retropropagação",
+        "comoSeFosse": "É como um bolo que saiu doce demais: você refaz o caminho da cobertura até a massa e anota quanto o açúcar de cada etapa pesou no excesso, antes de mudar qualquer coisa na receita.",
+        "comoE": "Na ida, o texto atravessa os seus andares e vira uma previsão. Na volta, de trás para a frente, você calcula quanto a perda mudaria se cada peso seu mudasse um pouco: é o gradiente, uma seta para cada peso que mostra para onde a perda sobe, e com que força. Calcular essas setas ainda não muda nenhum peso.",
+        "ponte": "Diferente do bolo, em que a conclusão vale para as próximas fornadas, as setas valem só para aquele lote (o grupo de exemplos daquela rodada): no seguinte, todas são calculadas de novo."
+      },
+      "en": {
+        "name": "Backpropagation",
+        "comoSeFosse": "It is like a cake that came out too sweet: you retrace your steps from the icing back to the batter and note how much the sugar in each step added to the excess, before changing anything in the recipe.",
+        "comoE": "On the way forward, the text goes through your floors and becomes a prediction. On the way back, from back to front, you work out how much the loss would change if each of your weights changed slightly: that is the gradient, an arrow for each weight that shows where the loss rises, and how steeply. Working out these arrows does not change any weight yet.",
+        "ponte": "Unlike the cake, where the lesson carries over to the next bakes, the arrows only hold for that batch (the group of examples in that round): for the next one, they are all worked out again."
+      },
+      "interaction": "Um pulso de luz desce do medidor pela torre de andares; a pessoa vê uma pequena seta aparecer em cada conexão por onde ele passa.",
+      "logic": "Depois de medir o erro, a pergunta é qual dos bilhões de pesos o causou; por isso vem logo depois da perda. Calcula as setas que o otimizador vai usar no passo seguinte."
+    },
+    {
+      "id": "otimizador",
+      "type": "element",
+      "sprite": "w6-valve",
+      "level": "P",
+      "main": false,
+      "stop": "otimizador",
+      "lab": "weightDescent",
+      "pt": {
+        "name": "O otimizador",
+        "comoSeFosse": "É como acertar a temperatura do chuveiro: se gira demais, passa do ponto; se gira pouquinho de cada vez, acerta, mas demora.",
+        "comoE": "O gradiente diz para que lado mexer cada peso; o otimizador decide quanto, e só então os seus pesos mudam. O tamanho do passo se chama taxa de aprendizado: grande demais, a perda oscila ou dispara; pequena demais, o treino fica lento. Otimizadores comuns, como o Adam, dão a cada peso um passo próprio.",
+        "ponte": "Diferente do chuveiro, que tem um registro só, aqui são bilhões de registros, cada um com o seu passo, ajustados ao mesmo tempo."
+      },
+      "en": {
+        "name": "The optimizer",
+        "comoSeFosse": "It is like getting the shower temperature right: turn the tap too far and you overshoot; turn it a tiny bit at a time and you get there, but slowly.",
+        "comoE": "The gradient says which way to move each weight; the optimizer decides how far, and only then do your weights change. The size of the step is called the learning rate: too large, and the loss swings or shoots up; too small, and training is slow. Common optimizers, such as Adam, give each weight its own step.",
+        "ponte": "Unlike a shower with a single tap, here there are billions of taps, each with its own step, adjusted at the same time."
+      },
+      "interaction": "Um registro ao lado da bigorna; a pessoa gira o tamanho do passo e vê a perda descer devagar, descer rápido ou ficar indo e voltando.",
+      "logic": "Completa o ciclo: as setas da retropropagação só viram mudança nos pesos aqui. Fecha o caminho prever, medir, repartir e ajustar, que o treino repete muitas vezes."
+    },
+    {
+      "id": "sobreajuste",
+      "type": "element",
+      "sprite": "w6-quiz",
+      "level": "P",
+      "main": false,
+      "stop": "funcao-perda",
+      "pt": {
+        "name": "Decorar ou aprender",
+        "comoSeFosse": "É como decorar as respostas da lista de exercícios: na lista você vai bem, mas na prova, com questões novas, não.",
+        "comoE": "Se você se ajusta demais aos textos do treino, a perda neles fica baixa porque você decorou trechos, não porque captou regularidades gerais. Isso se chama sobreajuste. Por isso também se mede a perda em textos separados, que não entraram no treino.",
+        "ponte": "Diferente da lista de exercícios, não dá para separar tudo em decorado ou aprendido: você pode memorizar trechos muito repetidos e, ao mesmo tempo, generalizar no resto."
+      },
+      "en": {
+        "name": "Memorising or learning",
+        "comoSeFosse": "It is like memorising the answers to the homework sheet: you do well on the sheet, but not on the test, with new questions.",
+        "comoE": "If you fit the training texts too closely, the loss on them is low because you memorised passages, not because you captured general patterns. This is called overfitting. That is why the loss is also measured on separate texts that were not used in training.",
+        "ponte": "Unlike the homework sheet, you cannot split everything into memorised or learned: you can memorise heavily repeated passages and, at the same time, generalise on the rest."
+      },
+      "interaction": "Duas pilhas de frases, as do treino e as separadas; a pessoa compara o ponteiro do medidor nas duas.",
+      "logic": "Só faz sentido depois do ciclo completo, quando ele já foi repetido muitas vezes: aprofunda a perda, mostrando que baixá-la no treino não basta. Prepara o elemento seguinte: se o que importa é a perda em textos novos, quanto custa baixá-la repetindo o ciclo em tamanho real, e quanto ela ainda cai?"
+    },
+    {
+      "id": "escala",
+      "type": "element",
+      "sprite": "w6-album",
+      "level": "P",
+      "main": false,
+      "stop": "escala-computacao",
+      "pt": {
+        "name": "O tamanho do treino",
+        "comoSeFosse": "É como completar um álbum de figurinhas: os primeiros pacotes enchem páginas inteiras, mas, quanto mais cheio o álbum, mais pacotes você compra para colar cada figurinha nova.",
+        "comoE": "Cada token do treino passa pelos seus bilhões de pesos, na ida e na volta do ciclo: são cerca de seis contas por peso e por token. Repetido sobre trilhões de tokens, isso pede milhares de chips trabalhando juntos por semanas ou meses, com muita eletricidade. Quando crescem pesos, tokens e contas, a sua perda cai de forma previsível, mas cada nova queda custa mais: são as leis de escala. Para o mesmo total de contas, a perda fica menor quando pesos e tokens crescem na mesma proporção.",
+        "ponte": "Diferente do álbum, que tem um número fixo de figurinhas e um dia fica completo, a sua perda não chega a zero, e a curva é medida, não prometida: diz quanto a perda média cai, não que habilidades novas vão aparecer."
+      },
+      "en": {
+        "name": "The size of training",
+        "comoSeFosse": "It is like filling a sticker album: the first packs fill whole pages, but the fuller the album gets, the more packs you have to buy for each new sticker you can stick in.",
+        "comoE": "Each training token goes through your billions of weights, forward and back through the cycle: that is about six calculations per weight per token. Repeated over trillions of tokens, it takes thousands of chips working together for weeks or months, using a lot of electricity. As weights, tokens and calculations grow, your loss falls in a predictable way, but each further drop costs more: these are the scaling laws. For the same total of calculations, the loss ends up lower when weights and tokens grow in the same proportion.",
+        "ponte": "Unlike the album, which has a fixed number of stickers and is complete one day, your loss never reaches zero, and the curve is measured, not promised: it says how much the average loss falls, not which new abilities will appear."
+      },
+      "interaction": "Na saída da forja, um álbum aberto ao lado de uma parede de fornalhas que trabalham ao mesmo tempo; a cada pacote aberto, menos figurinhas novas, enquanto um contador ilustrativo de contas, sem unidade, sobe e a linha da perda desce cada vez mais devagar, sem tocar o chão.",
+      "logic": "Vem no fim do mundo 6, depois de “Decorar ou aprender”, porque só depois de fazer o ciclo inteiro e medir a perda em textos separados faz sentido perguntar quanto custa repeti-lo em tamanho real e quanto ainda se ganha. Prepara o mundo 8 (o copo do refil), onde o custo volta a cada resposta. Números: a tela fica no genérico; “cerca de seis contas por peso e por token” vem de Kaplan et al. 2020 (C ≈ 6N por token), a mesma aproximação de Hoffmann et al. 2022 (FLOPs ≈ 6ND). Energia fica no qualitativo na tela; a parada traz o BLOOM (Luccioni et al., 2023) com o escopo explícito. Analogia trocada em relação ao rascunho: a apuração de votos mostrava só o trabalho em paralelo e punha pessoas no papel dos chips; o álbum mostra o retorno decrescente previsível, a ideia nova desta parada. Teste da esquina: 0 verdadeira (cada pacote traz, em média, menos figurinhas novas, num ritmo previsível). Reconhecível 3 em PT e 2 em EN (sticker album é conhecido, mas menos comum nos EUA). Mecanismo 2: “pacote : traz cada vez menos figurinhas novas, num ritmo previsível :: mais computação : baixa cada vez menos a perda, numa curva medida”; não capta o custo como produto (pesos × tokens) nem o equilíbrio de Chinchilla, que ficam no comoE. Leva ao como é 3: a ponte quebra as inferências de que a perda chega a zero e de que a curva garante habilidades. Total 8/9 (PT) e 7/9 (EN)."
+    }
+  ],
+  "pt": {
+    "name": "A forja do treino",
+    "mission": "Preveja o próximo pedaço de texto, meça o tamanho do seu erro e veja os seus pesos se ajustarem.",
+    "complete": "Seus pesos foram forjados: agora carregam o que você aprendeu com o corpus.",
+    "chapter": "Capítulo 6",
+    "intro": [
+      "Você já tem quase tudo montado: tokenizador, embeddings, a torre da atenção e as oficinas. Mas os seus bilhões de pesos ainda são números ao acaso.",
+      "Se tentar completar uma frase agora, sai qualquer coisa. Para melhorar, você precisa treinar com os textos do seu corpus: prever, errar, se ajustar e repetir isso uma quantidade enorme de vezes.",
+      "Sua missão: prever o próximo pedaço de texto, medir o tamanho do seu erro e ver os seus pesos se ajustarem."
+    ],
+    "outro": [
+      "Pronto: depois de um volume enorme de contas, seus pesos saíram da forja. Agora, na média, você dá muito mais chance ao token que de fato vem do que no dia em que nasceu.",
+      "Só que prever texto não é o mesmo que ajudar alguém. No próximo mundo, você vai aprender o jeito de assistente."
+    ]
+  },
+  "en": {
+    "name": "The training forge",
+    "mission": "Predict the next piece of text, measure the size of your error and watch your weights adjust.",
+    "complete": "Your weights have been forged: they now carry what you learned from the corpus.",
+    "chapter": "Chapter 6",
+    "intro": [
+      "You are almost fully assembled: tokenizer, embeddings, the attention tower and the workshops. But your billions of weights are still random numbers.",
+      "If you tried to complete a sentence now, anything could come out. To get better, you need to train on the texts in your corpus: predict, get it wrong, adjust, and repeat that a huge number of times.",
+      "Your mission: predict the next piece of text, measure the size of your error and watch your weights adjust."
+    ],
+    "outro": [
+      "Done: after an enormous number of calculations, your weights have left the forge. On average, you now give far more chance to the token that actually comes next than on the day you were born.",
+      "But predicting text is not the same as helping someone. In the next world, you will learn how to be an assistant."
+    ]
+  },
+  "logic": "Só agora há o que treinar: a estrutura dos mundos 2 a 5 está montada (a camada de saída, no alto da torre, aparece aqui), mas todos os pesos estão ao acaso. Este mundo transforma esses números ao acaso em pesos treinados, e prepara o mundo 7, em que um modelo que só prevê texto aprende o jeito de assistente."
+}

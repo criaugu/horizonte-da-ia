@@ -1,0 +1,81 @@
+{
+  "id": "system-prompt",
+  "order": 5020,
+  "layer": "inferencia",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.26,
+      "y": 0.945,
+      "z": 0.25
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.24.1.167",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.31.060407.125642",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Preparar-se para a tarefa (controle de cima para baixo)",
+      "aka": "Modo de tarefa (task set)",
+      "desc": "Se alguém lhe diz \"agora conte só os carros vermelhos\", a mesma rua passa a ser vista de outro jeito, embora você e a rua continuem iguais. Ter a regra em mente antes de o estímulo chegar muda o que você percebe e como responde, sem que nada precise ser reaprendido. Essa preparação é mantida por atividade de neurônios na parte da frente do cérebro, o córtex pré-frontal, que envia o recado às demais regiões."
+    },
+    "ai": {
+      "simple": {
+        "name": "As instruções que a IA lê antes de responder (System prompt)",
+        "def": "Antes da sua pergunta, a IA recebe um texto de instruções: quem ela deve ser, que regras seguir, que tom usar, às vezes exemplos de como responder. Com isso, a mesma IA, sem ser treinada de novo e sem mudar seus números internos (os pesos), passa a se comportar de outro jeito. Esse efeito de aprender pelo que está no texto, na hora, chama-se aprendizado em contexto.",
+        "why": "Nos dois casos, uma regra ativa antes da entrada muda como a mesma entrada é processada, sem alterar a estrutura de base: no cérebro, as conexões entre neurônios; na IA, os pesos.",
+        "gap": "A preparação humana é mantida por atividade neural contínua e se desgasta: com cansaço ou distração, a regra \"escorrega\". Na IA, as instruções são texto relido a cada palavra gerada, e não se desgastam, mas podem ser contrariadas por um texto malicioso colocado no meio da conversa (injeção de prompt). A prioridade das instruções do desenvolvedor sobre as do usuário é algo ensinado no treino, não garantido."
+      },
+      "advanced": {
+        "name": "System prompt e aprendizado em contexto",
+        "def": "O contexto contém instruções (system prompt), exemplos (few-shot), documentos e histórico, e condiciona a distribuição de saída sem atualizar pesos. Brown et al. (2020) mostraram que modelos grandes aprendem tarefas a partir de poucos exemplos no prompt. Em modelos de chat, a hierarquia de instruções (sistema, desenvolvedor, usuário, resultados de ferramentas) é ensinada no pós-treino; o system prompt costuma ser o primeiro trecho do contexto e se beneficia de cache de prefixo, pois é repetido a cada chamada.",
+        "why": "No modelo de Miller e Cohen (2001), o córtex pré-frontal mantém representações de objetivos e regras que enviesam, por sinais de cima para baixo, a competição entre vias e mapeiam o mesmo estímulo a respostas distintas conforme a tarefa. Sakai (2008) revisa a evidência de que o conjunto de tarefa (task set) pré-frontal reconfigura o processamento antes do estímulo. O paralelo de mecanismo é a mudança de comportamento por um estado ativo que precede a entrada, sem mudança nas conexões de base (as sinapses, e os pesos).",
+        "gap": "O task set biológico é sustentado por atividade neural, tem capacidade limitada, sofre interferência e se atualiza com o aprendizado; o prompt é texto relido por atenção a cada token, sem custo de manutenção para o modelo, mas ocupando janela de contexto e sujeito a diluição em contextos longos. Não há fronteira rígida entre instrução e dado: injeção de prompt pode sobrescrever a instrução, e a hierarquia de instruções é uma disposição treinada, não uma garantia formal."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Getting set for the task (top-down control)",
+      "aka": "Task set",
+      "desc": "If someone tells you \"now count only the red cars\", the same street is seen differently, even though you and the street are unchanged. Having the rule in mind before the stimulus arrives changes what you perceive and how you respond, without anything needing to be relearned. This preparation is held by the activity of neurons in the front part of the brain, the prefrontal cortex, which sends the message to other regions."
+    },
+    "ai": {
+      "simple": {
+        "name": "The instructions the AI reads before answering (System prompt)",
+        "def": "Before your question, the AI receives a text of instructions: who it should be, which rules to follow, what tone to use, sometimes examples of how to answer. With that, the same AI, without being retrained and without changing its internal numbers (the weights), starts behaving differently. This effect of learning from what is in the text, on the spot, is called in-context learning.",
+        "why": "In both cases, a rule that is active before the input changes how the same input is processed, without altering the underlying structure: in the brain, the connections between neurons; in the AI, the weights.",
+        "gap": "Human preparation is held by continuous neural activity and wears off: with fatigue or distraction, the rule slips. In the AI, instructions are text reread at every word generated, and they do not wear off, but they can be overridden by malicious text placed in the middle of the conversation (prompt injection). The priority of developer instructions over user instructions is something taught in training, not guaranteed."
+      },
+      "advanced": {
+        "name": "System prompt and in-context learning",
+        "def": "The context holds instructions (system prompt), examples (few-shot), documents and history, and conditions the output distribution without updating weights. Brown et al. (2020) showed that large models learn tasks from a few examples in the prompt. In chat models, the instruction hierarchy (system, developer, user, tool results) is taught in post-training; the system prompt is usually the first segment of the context and benefits from prefix caching, since it is repeated on every call.",
+        "why": "In Miller and Cohen's model (2001), prefrontal cortex maintains representations of goals and rules that bias, through top-down signals, the competition between pathways and map the same stimulus to different responses depending on the task. Sakai (2008) reviews the evidence that the prefrontal task set reconfigures processing before the stimulus. The mechanistic parallel is a change in behavior caused by an active state that precedes the input, with no change in the underlying connections (synapses, and weights).",
+        "gap": "The biological task set is sustained by neural activity, has limited capacity, suffers interference and is updated through learning; the prompt is text reread by attention at every token, with no maintenance cost for the model, but occupying context window and subject to dilution in long contexts. There is no hard boundary between instruction and data: prompt injection can override the instruction, and the instruction hierarchy is a trained disposition, not a formal guarantee."
+      }
+    }
+  },
+  "related": [
+    "geracao-autoregressiva",
+    "infeccao-viral"
+  ]
+}

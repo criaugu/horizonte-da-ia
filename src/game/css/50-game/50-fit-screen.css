@@ -1,0 +1,60 @@
+/* ---------- fit the screen, no scrolling: side by side when there is width, stacked when there is not ---------- */
+.hg-intro-copy { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hg-intro-canvas { max-height: 46vh; width: auto; max-width: 100%; justify-self: center; }
+@media (min-width: 860px) {
+  /* the opening: the scene on the left, the story on the right */
+  .hg-intro-inner { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 40px; align-items: center; }
+  .hg-intro-canvas { width: 100%; max-height: none; }
+  /* the profile: the answers are cards in a row */
+  .hg-home-inner { max-width: 1040px; }
+  .hg-plain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hg-plain > :not(.hg-option) { grid-column: 1 / -1; }
+}
+.hg-option { padding: 12px 14px; border: 1px solid var(--hz-edge); border-radius: 12px; background: #0d1226; }
+.hg-option:hover { border-color: var(--hz-ink-dim); }
+.hg-option:has(input:checked) { border-color: var(--hz-primary); background: #161d38; box-shadow: inset 0 0 0 1px var(--hz-primary); }
+.hg-option .hz-note { display: block; margin-top: 4px; }
+.hg-step { min-height: 0; }
+/* low windows (a laptop with the browser bars): less air, smaller titles, so it all fits */
+@media (max-height: 760px) {
+  .hg-welcome, .hg-intro, .hg-home { padding-top: 16px; }
+  .hg-welcome-card { padding: 18px clamp(16px, 3vw, 32px); gap: 16px 36px; }
+  .hg-welcome-intro, .hg-welcome-more { gap: 10px; }
+  .hg-welcome-char { width: 48px; height: 48px; }
+  .hg-title { font-size: clamp(30px, 6.5vh, 48px); }
+  .hg-sub { font-size: clamp(16px, 2.6vh, 19px); line-height: 1.45; }
+  .hg-welcome-points { font-size: 15px; gap: 6px; }
+  .hg-welcome-note { font-size: 13px; }
+  .hg-intro-title { font-size: clamp(24px, 5.2vh, 36px); }
+  .hg-intro-inner, .hg-intro-copy { gap: 10px; }
+  .hg-home-inner, .hg-profile { gap: 10px; }
+}
+@media (min-width: 880px) and (max-height: 760px) { .hg-welcome-more { margin-top: 0; } }
+/* headings that receive the focus by script (so screen readers start there) show no focus box: they are not controls */
+.hz [tabindex="-1"]:focus, .hz [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+/* phones: the welcome card keeps only what matters on the first screen; the note stays one tap away in "About" */
+@media (max-width: 520px) {
+  .hg-welcome-card { padding: 16px; gap: 14px; }
+  .hg-welcome-art { display: none; }
+  .hg-title { font-size: 32px; }
+  .hg-sub { font-size: 16px; line-height: 1.45; }
+  .hg-welcome-points { font-size: 14px; gap: 4px; }
+  .hg-welcome-note { display: none; }
+}
+/* "Options" holds every setting: it scrolls inside itself when the window is low */
+.hg-options { max-height: calc(100vh - var(--hg-head) - 24px); overflow-y: auto; }
+.hg-options .hg-panel-title { margin-bottom: 2px; }
+
+
+/* options: grouped (reading style, screen, sound and voice, privacy); rows never shrink into each other when the
+   panel scrolls, and long labels wrap under their own text, never over the next row */
+.hg-options { width: min(360px, calc(100vw - 32px)); gap: 0; padding: 14px 18px 16px; }
+.hg-options > * { flex-shrink: 0; }
+.hg-opt-group { border: 0; margin: 0; padding: 12px 0; display: grid; gap: 10px; border-top: 1px solid var(--hz-line); }
+.hg-options .hg-opt-group:first-of-type { border-top: 0; padding-top: 6px; }
+.hg-opt-group[hidden] { display: none; }
+.hg-opt-group legend { float: left; width: 100%; padding: 0; margin: 0 0 2px; }
+.hg-opt-group legend + * { clear: both; }
+.hg-options .hz-check { display: flex; line-height: 1.4; }
+.hg-options .hz-check input { margin-top: 2px; }
+.hg-options .hg-options-controls { margin: 0; padding-top: 12px; border-top: 1px solid var(--hz-line); }

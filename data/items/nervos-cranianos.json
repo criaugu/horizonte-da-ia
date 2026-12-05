@@ -1,0 +1,77 @@
+{
+  "id": "nervos-cranianos",
+  "order": 7030,
+  "layer": "sistemas-agentes",
+  "scale": "sistema",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.14,
+      "y": 0.893,
+      "z": 0.06
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1172/JCI43426",
+      "side": "bio"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Nervos cranianos (linhas rotuladas)",
+      "aka": null,
+      "desc": "Doze pares de nervos saem direto do encéfalo para olhos, ouvidos, língua, rosto e outros órgãos. Curiosamente, todos usam o mesmo tipo de sinal elétrico; o que diz ao cérebro \"isto é luz\" ou \"isto é som\" é a linha por onde o sinal chega. Por isso uma pancada no olho faz você \"ver estrelas\": o nervo da visão é acionado, e qualquer sinal nele é lido como luz."
+    },
+    "ai": {
+      "simple": {
+        "name": "Um padrão único para ligar a IA a qualquer ferramenta (MCP)",
+        "def": "O MCP (Protocolo de Contexto de Modelo) é um padrão aberto para conectar assistentes de IA a ferramentas e fontes de dados. Cada ferramenta fica num pequeno programa (um servidor) que anuncia o que sabe fazer; todos conversam com a IA no mesmo formato de mensagem, e o que muda é qual servidor está do outro lado.",
+        "why": "Nos dois casos, o sinal tem sempre o mesmo formato, e o significado vem da linha dedicada: o nervo, no corpo; o servidor, na IA.",
+        "gap": "Os nervos já nascem ligados ao órgão certo; no MCP, qualquer um pode criar um servidor e descrever a ferramenta como quiser — e a descrição pode estar errada ou até conter instruções maliciosas. Além disso, a IA só sabe o que a ferramenta faz pelo texto que o servidor anuncia, enquanto o cérebro não precisa de explicação."
+      },
+      "advanced": {
+        "name": "Model Context Protocol (MCP)",
+        "def": "Protocolo aberto sobre JSON-RPC 2.0 entre hosts (aplicações com LLM), clientes e servidores. Os servidores anunciam ferramentas (nome, descrição e esquema de entrada), recursos e prompts; o cliente lista e invoca essas capacidades no mesmo formato, com negociação de capacidades na conexão. Inspirado no Language Server Protocol, padroniza a integração em vez de exigir um conector sob medida para cada par aplicação–ferramenta.",
+        "why": "Princípio das linhas rotuladas (lei das energias nervosas específicas, de Müller): todas as fibras usam o mesmo código — potenciais de ação —, e a modalidade é dada pela linha que conduz o sinal, não pelo formato. O MCP aplica a mesma ideia: uma gramática de mensagem única para tudo, com a semântica dada por qual servidor e qual ferramenta está do outro lado.",
+        "gap": "As linhas rotuladas são fixadas pelo desenvolvimento, e sua \"semântica\" está na conexão anatômica com áreas específicas; no MCP, o rótulo é texto autodeclarado pelo servidor, que o modelo lê para decidir quando usar a ferramenta. A própria especificação manda tratar descrições de ferramentas como não confiáveis, salvo se vierem de servidor confiável — um nervo não mente sobre a sua origem, um servidor pode. E a codificação sensorial real não é só de linhas rotuladas: há também código populacional entre fibras (Ma 2010)."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Cranial nerves (labeled lines)",
+      "aka": null,
+      "desc": "Twelve pairs of nerves run straight from the brain to the eyes, ears, tongue, face and other organs. Curiously, they all use the same kind of electrical signal; what tells the brain \"this is light\" or \"this is sound\" is the line the signal arrives on. That's why a blow to the eye makes you \"see stars\": the visual nerve is triggered, and any signal on it is read as light."
+    },
+    "ai": {
+      "simple": {
+        "name": "One standard to connect the AI to any tool (MCP)",
+        "def": "MCP (Model Context Protocol) is an open standard for connecting AI assistants to tools and data sources. Each tool lives in a small program (a server) that announces what it can do; they all talk to the AI in the same message format, and what changes is which server is on the other end.",
+        "why": "In both cases the signal always has the same format, and the meaning comes from the dedicated line: the nerve in the body, the server in the AI.",
+        "gap": "Nerves are born wired to the right organ; with MCP, anyone can build a server and describe the tool however they like — and the description may be wrong or even contain malicious instructions. Also, the AI only knows what a tool does from the text the server announces, while the brain needs no explanation."
+      },
+      "advanced": {
+        "name": "Model Context Protocol (MCP)",
+        "def": "An open protocol over JSON-RPC 2.0 between hosts (LLM applications), clients and servers. Servers advertise tools (name, description and input schema), resources and prompts; the client lists and invokes these capabilities in the same format, with capability negotiation at connection time. Inspired by the Language Server Protocol, it standardizes integration instead of requiring a custom connector for each application–tool pair.",
+        "why": "The labeled-line principle (Müller's law of specific nerve energies): all fibers use the same code — action potentials — and modality is given by the line carrying the signal, not by its format. MCP applies the same idea: a single message grammar for everything, with semantics given by which server and which tool is on the other end.",
+        "gap": "Labeled lines are fixed by development, and their \"semantics\" lies in the anatomical connection to specific areas; in MCP, the label is self-declared text from the server, which the model reads to decide when to use the tool. The specification itself says tool descriptions should be treated as untrusted unless they come from a trusted server — a nerve doesn't lie about where it comes from, a server can. And real sensory coding isn't only labeled lines: there's also population coding across fibers (Ma 2010)."
+      }
+    }
+  },
+  "related": [
+    "cortex-motor",
+    "pele"
+  ]
+}

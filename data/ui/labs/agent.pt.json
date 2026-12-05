@@ -1,0 +1,157 @@
+{
+  "hzLabAgentTitle": "Experimente: o agente em ação",
+  "hzAgentBadge": "simulação ilustrativa: a máquina de estados funciona de verdade (a ordem dos passos, as novas tentativas, o outro caminho e a parada); os tempos, os tokens e as respostas das ferramentas são preparados para o exemplo",
+  "hzAgentIntro": "Avance o ciclo um passo por vez. O modelo só propõe a próxima ação e escreve o pedido. Quem executa a ferramenta, devolve o resultado, confere e decide parar é o programa ao redor. Quebre uma ferramenta antes ou no meio e veja o que muda.",
+  "hzAgentStep1": "1. A tarefa e o plano",
+  "hzAgentStep2": "2. As ferramentas (quebre uma, se quiser)",
+  "hzAgentStep3": "3. O ciclo, passo a passo",
+  "hzAgentTaskLabel": "Tarefa",
+  "hzAgentPlanLabel": "Plano: um passo para cada parte da tarefa",
+  "hzAgentGoalTool": "ferramenta: {{name}}",
+  "hzAgentGoalAltTool": "se falhar: {{name}}",
+  "hzAgentGoalTodo": "a fazer",
+  "hzAgentGoalNow": "agora",
+  "hzAgentGoalDone": "feito",
+  "hzAgentGoalDoneAlt": "feito por outro caminho",
+  "hzAgentGoalStopped": "parou aqui",
+  "hzAgentToolsLegend": "Estado de cada ferramenta",
+  "hzAgentLimitLabel": "Limite de tentativas por ferramenta",
+  "hzAgentNext": "Próximo passo",
+  "hzAgentRunAll": "Ir até o fim",
+  "hzAgentReset": "Recomeçar",
+  "hzAgentPending": "Aperte \"Próximo passo\" para começar. O rastro se forma abaixo, um registro por passo.",
+  "hzAgentRingLabel": "As fases do ciclo",
+  "hzAgentNow": "agora",
+  "hzAgentStepHead": "Passo {{n}}: {{phase}}",
+  "hzAgentFormTitle": "Pedido escrito pelo modelo (quem executa é o programa)",
+  "hzAgentFormTool": "ferramenta",
+  "hzAgentResultTitle": "Na mesa do modelo",
+  "hzAgentRetryDecide": "Veio um erro. O modelo propõe repetir o mesmo pedido {{to}} (tentativa {{n}} de {{max}}).",
+  "hzAgentExecOk": "O programa executou o pedido: {{the}} respondeu em {{s}}.",
+  "hzAgentExecDown": "O programa executou o pedido, mas {{the}} está fora do ar: sem resposta em {{s}}.",
+  "hzAgentExecFlaky": "O programa executou o pedido, mas {{the}} falhou desta vez (instável): sem resposta em {{s}}.",
+  "hzAgentObserveOk": "O programa devolve o resultado à mesa do modelo, que o lê.",
+  "hzAgentObserveFail": "O programa devolve à mesa do modelo a mensagem de erro: \"{{name}}: sem resposta\".",
+  "hzAgentCheckRetry": "O programa confere: não há resultado, só o erro. Dentro do limite ({{max}} tentativas por ferramenta), ainda cabe uma nova tentativa.",
+  "hzAgentCheckAlt": "O programa confere: não há resultado, e o limite de tentativas ({{max}}) acabou. Mas este passo tem outro caminho: {{name}}.",
+  "hzAgentCheckStop": "O programa confere: não há resultado, o limite de tentativas ({{max}}) acabou e não existe outro caminho. O ciclo vai parar.",
+  "hzAgentMarkRetry": "mudou: nova tentativa ({{n}} de {{max}})",
+  "hzAgentMarkAlt": "mudou: outro caminho",
+  "hzAgentMarkFail": "quebrou aqui",
+  "hzAgentMarkStop": "mudou: parada com aviso",
+  "hzAgentMarkDone": "tarefa concluída",
+  "hzAgentLive": "Passo {{n}}, {{phase}}: {{text}}",
+  "hzAgentLiveRequest": "o modelo escreveu o pedido para a ferramenta {{name}} ({{fields}}).",
+  "hzAgentCondChanged": "Agora {{the}} está: {{cond}}. Vale a partir da próxima chamada.",
+  "hzAgentCondRestart": "Agora {{the}} está: {{cond}}. O ciclo recomeçou do zero, para valer desde a primeira chamada.",
+  "hzAgentLimitChanged": "Limite de tentativas: {{max}}. Vale a partir da próxima conferência.",
+  "hzAgentLimitRestart": "Limite de tentativas: {{max}}. O ciclo recomeçou do zero.",
+  "hzAgentResetDone": "O ciclo recomeçou do zero, e o rastro foi apagado.",
+  "hzAgentTrailTitle": "O rastro (observabilidade)",
+  "hzAgentTrailLabel": "Rastro: um registro por passo, com fase, quem fez, ferramenta, tempo e tokens",
+  "hzAgentTrailEmpty": "Nenhum passo registrado ainda.",
+  "hzAgentWhoModel": "modelo",
+  "hzAgentWhoProgram": "programa",
+  "hzAgentNoTool": "sem ferramenta",
+  "hzAgentSec": "{{s}} s",
+  "hzAgentTokens": "{{n}} tokens",
+  "hzAgentRowOk": "ok",
+  "hzAgentRowFail": "✕ erro ({{cond}})",
+  "hzAgentRowNoResult": "sem resultado",
+  "hzAgentRowRetry": "↻ nova tentativa",
+  "hzAgentRowAlt": "↪ outro caminho",
+  "hzAgentRowStop": "■ parada com aviso",
+  "hzAgentRowDone": "✓ concluída",
+  "hzAgentTotals": "Total: {{steps}} passos, {{calls}} chamadas de ferramenta ({{failures}} com erro), {{s}} e {{tokens}} tokens.",
+  "hzAgentBreakAt": "A execução quebrou no passo {{n}}: {{the}} não respondeu.",
+  "hzAgentNoBreak": "Nenhuma ferramenta falhou até aqui.",
+  "hzAgentNote": "Tempos, tokens e respostas são ilustrativos. O rastro mostra o que foi feito, quando e a que custo, mas não por que o modelo propôs cada ação. Entre um passo e outro o modelo não aprende nada: o que passa adiante está na mesa.",
+  "hzAgentPhases": [
+    { "id": "decide", "name": "decidir", "who": "o modelo propõe a próxima ação" },
+    { "id": "request", "name": "pedir a ferramenta", "who": "o modelo escreve o pedido" },
+    { "id": "execute", "name": "executar", "who": "o programa executa" },
+    { "id": "observe", "name": "observar o resultado", "who": "o programa devolve, o modelo lê" },
+    { "id": "check", "name": "conferir", "who": "o programa confere" },
+    { "id": "stop", "name": "parar", "who": "o programa encerra" }
+  ],
+  "hzAgentConds": [
+    { "id": "ok", "name": "funcionando" },
+    { "id": "flaky", "name": "instável (falha 1 vez)" },
+    { "id": "down", "name": "fora do ar" }
+  ],
+  "hzDemoAgent": {
+    "illustrative": true,
+    "task": "Descobrir o horário da biblioteca do bairro no sábado e marcar na agenda uma visita de 1h30 que termine antes de fechar.",
+    "tools": [
+      { "id": "search", "name": "buscador", "the": "o buscador", "to": "ao buscador", "ms": 820, "failMs": 5000 },
+      { "id": "calc", "name": "calculadora", "the": "a calculadora", "to": "à calculadora", "ms": 30, "failMs": 5000 },
+      { "id": "agenda", "name": "agenda", "the": "a agenda", "to": "à agenda", "ms": 410, "failMs": 5000 }
+    ],
+    "cost": {
+      "decide": { "ms": 1200, "tokens": 240 },
+      "request": { "ms": 600, "tokens": 45 },
+      "observe": { "ms": 300, "tokens": 70 },
+      "check": { "ms": 150, "tokens": 0 },
+      "stop": { "ms": 100, "tokens": 0 }
+    },
+    "done": "Tarefa concluída e conferida: visita à biblioteca marcada no sábado, das 11h30 às 13h.",
+    "goals": [
+      {
+        "id": "hours",
+        "label": "Descobrir o horário de sábado",
+        "main": {
+          "tool": "search",
+          "decide": "Falta saber o horário de sábado. O modelo propõe: usar o buscador.",
+          "request": [{ "k": "consulta", "v": "horário da biblioteca do bairro aos sábados" }],
+          "result": "Horários da biblioteca (2026): sábado, das 9h às 13h.",
+          "check": "O programa confere: o resultado traz abertura e fechamento de sábado, de uma fonte de 2026."
+        },
+        "alt": null,
+        "stop": "O programa parou sem o horário: o buscador não respondeu. Aviso a você: não foi possível descobrir o horário, e nada foi marcado."
+      },
+      {
+        "id": "start",
+        "label": "Calcular a hora de começar",
+        "main": {
+          "tool": "calc",
+          "decide": "A visita leva 1h30 e precisa terminar até 13h. O modelo propõe: fazer a conta na calculadora.",
+          "request": [{ "k": "conta", "v": "13:00 − 1:30" }],
+          "result": "11:30",
+          "check": "O programa confere: 11h30 mais 1h30 dá 13h, dentro do horário."
+        },
+        "alt": {
+          "tool": "agenda",
+          "decide": "A calculadora não respondeu. O modelo propõe outro caminho: pedir à agenda um horário livre de 1h30 que termine até 13h.",
+          "request": [
+            { "k": "ação", "v": "sugerir horário" },
+            { "k": "dia", "v": "sábado" },
+            { "k": "duração", "v": "1h30" },
+            { "k": "terminar até", "v": "13:00" }
+          ],
+          "result": "Horário livre: sábado, das 11h30 às 13h.",
+          "check": "O programa confere: 11h30 mais 1h30 dá 13h, dentro do horário."
+        },
+        "stop": "O programa parou antes de marcar: nem a calculadora nem a agenda responderam. Aviso a você: a biblioteca abre no sábado das 9h às 13h; escolha o horário e marque à mão."
+      },
+      {
+        "id": "mark",
+        "label": "Marcar na agenda",
+        "main": {
+          "tool": "agenda",
+          "decide": "O horário já está na mesa: sábado, 11h30. O modelo propõe: criar o compromisso na agenda.",
+          "request": [
+            { "k": "ação", "v": "criar compromisso" },
+            { "k": "título", "v": "Visita à biblioteca" },
+            { "k": "dia", "v": "sábado" },
+            { "k": "início", "v": "11:30" },
+            { "k": "fim", "v": "13:00" }
+          ],
+          "result": "Compromisso criado: Visita à biblioteca, sábado, das 11h30 às 13h.",
+          "check": "O programa confere: leu a agenda de volta, e o compromisso está lá."
+        },
+        "alt": null,
+        "stop": "O programa parou sem marcar: a agenda não respondeu. Aviso a você: a visita seria no sábado, das 11h30 às 13h; marque à mão."
+      }
+    ]
+  }
+}

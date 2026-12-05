@@ -1,0 +1,80 @@
+{
+  "id": "mapa-semantico",
+  "order": 2070,
+  "layer": "arquitetura",
+  "scale": "orgao",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.34,
+      "y": 0.945,
+      "z": -0.12
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nature17637",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1301.3781",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Mapas semânticos do córtex",
+      "aka": null,
+      "desc": "Quando uma pessoa ouve histórias, palavras de significado parecido ativam regiões vizinhas do córtex cerebral: palavras sobre lugares, sobre pessoas, sobre números ou sobre partes do corpo têm cada grupo suas próprias manchas, espalhadas pelos dois lados do cérebro e com padrões parecidos de uma pessoa para outra. É como se o cérebro tivesse um mapa do significado desenhado na própria superfície."
+    },
+    "ai": {
+      "simple": {
+        "name": "O endereço de cada pedaço de texto no \"mapa de significados\" (Embedding)",
+        "def": "A IA guarda cada pedaço de texto (token) como uma lista de números que funciona como um endereço num mapa gigante: pedaços de significado parecido ficam perto (\"rei\" e \"rainha\" são vizinhos; \"banana\" mora em outro bairro). Esse endereço é aprendido no treino e é o primeiro passo do processamento.",
+        "why": "Nos dois casos o significado é organizado como uma geografia: coisas parecidas ficam perto, e a distância no mapa diz algo sobre a relação entre elas.",
+        "gap": "O mapa do cérebro é uma superfície dobrada, e cada região responde a vários significados ao mesmo tempo; o mapa da IA tem milhares de direções. Além disso, o endereço inicial da IA é o mesmo para \"manga\" fruta e \"manga\" da camisa: a separação dos sentidos só acontece depois, nas etapas seguintes do processamento."
+      },
+      "advanced": {
+        "name": "Embedding de token (tabela estática de vetores)",
+        "def": "Matriz aprendida que associa cada ID do vocabulário a um vetor denso de dimensão fixa (milhares de dimensões em LLMs). É estática, com o mesmo vetor para o mesmo token em qualquer contexto, e a geometria aprendida faz com que proximidade e direções reflitam semelhança e relações de significado (Mikolov et al., 2013).",
+        "why": "Huth et al. (2016) ajustaram modelos de codificação voxel a voxel, com fMRI de pessoas ouvindo histórias, usando justamente um espaço de embeddings de palavras; o resultado foi um mapa semântico organizado por categorias, bilateral e consistente entre indivíduos. Os dois sistemas representam significado como posição num espaço contínuo em que vizinhança implica semelhança.",
+        "gap": "O mapa cortical é medido em voxels de fMRI, com resolução de milímetros e segundos, é multimodal e se sobrepõe a outras funções; o embedding é exato, de alta dimensão e aprendido só de texto. O embedding estático não resolve ambiguidade: é a representação contextual (hidden state) das camadas seguintes que mais se aproxima da resposta cortical a uma palavra dentro de uma história."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Semantic maps of the cortex",
+      "aka": null,
+      "desc": "When a person listens to stories, words with similar meanings activate neighboring regions of the cerebral cortex: words about places, about people, about numbers or about body parts each have their own patches, spread across both sides of the brain and with similar patterns from one person to another. It is as if the brain had a map of meaning drawn on its own surface."
+    },
+    "ai": {
+      "simple": {
+        "name": "Each piece of text's address on the \"map of meanings\" (Embedding)",
+        "def": "The AI stores each piece of text (token) as a list of numbers that works as an address on a giant map: pieces with similar meanings sit close together (\"king\" and \"queen\" are neighbors; \"banana\" lives in another neighborhood). This address is learned during training and is the first step of processing.",
+        "why": "In both cases meaning is organized like a geography: similar things sit close together, and the distance on the map says something about how they relate.",
+        "gap": "The brain's map is a folded surface, and each region responds to several meanings at once; the AI's map has thousands of directions. Also, the AI's starting address is the same for \"bank\" of a river and \"bank\" with money: the senses are only separated later, in the following processing steps."
+      },
+      "advanced": {
+        "name": "Token embedding (static table of vectors)",
+        "def": "A learned matrix that maps each vocabulary ID to a dense vector of fixed dimension (thousands of dimensions in LLMs). It is static, with the same vector for the same token in any context, and the learned geometry makes proximity and directions reflect similarity and relations of meaning (Mikolov et al., 2013).",
+        "why": "Huth et al. (2016) fitted voxel-wise encoding models to fMRI from people listening to stories, using precisely a word-embedding space; the result was a semantic map organized by categories, bilateral and consistent across individuals. Both systems represent meaning as position in a continuous space in which neighborhood implies similarity.",
+        "gap": "The cortical map is measured in fMRI voxels, with millimeter and second resolution, is multimodal and overlaps other functions; the embedding is exact, high-dimensional and learned from text alone. The static embedding does not resolve ambiguity: it is the contextual representation (hidden state) of later layers that comes closest to the cortical response to a word within a story."
+      }
+    }
+  },
+  "related": [
+    "memoria-semantica",
+    "impulso-nervoso",
+    "celulas-de-grade",
+    "tato-ativo",
+    "multimodalidade"
+  ]
+}

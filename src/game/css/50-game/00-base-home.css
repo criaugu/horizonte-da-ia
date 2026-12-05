@@ -1,0 +1,44 @@
+/* The game screens: home (profile), the play area with its top bar, the element window,
+   the side panels, the touch pad and the modals. Pixel canvases are scaled with no smoothing. */
+html, body { height: 100%; }
+body { margin: 0; background: var(--hz-bg); }
+.hg { position: fixed; inset: 0; overflow: hidden; }
+.hg canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* ---------- home ---------- */
+.hg-home { position: absolute; inset: var(--hg-head) 0 0 0; overflow-y: auto; padding: 28px 16px 48px;
+  background: radial-gradient(ellipse at 70% 10%, #1b2440 0%, #060912 60%); }
+.hg-home:focus { outline: none; }
+.hg-home-inner { max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.hg-eyebrow { font-family: var(--hz-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hz-ink-dim); }
+.hg-title { font-family: var(--hz-serif); font-style: italic; font-weight: 500; font-size: clamp(36px, 6vw, 58px); line-height: 1.05; color: #fff; }
+.hg-sub { font-family: var(--hz-serif); font-size: clamp(18px, 2.3vw, 21px); color: var(--hz-ink); }
+.hg-profile { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+.hg-field { display: grid; gap: 6px; }
+.hg-options-row { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.hg-option { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 24px; }
+.hg-option input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--hz-primary); flex-shrink: 0; }
+.hg-option strong { display: block; font-weight: 600; }
+.hg-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.hg-char { position: relative; display: grid; place-items: center; padding: 6px; border: 1px solid var(--hz-edge); border-radius: 10px; cursor: pointer; background: #0d1226; }
+.hg-char input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hg-char-pic { width: 64px; height: 64px; }
+.hg-char:has(input:checked) { border: 3px solid var(--hz-primary); background: #1a2140; }
+.hg-char:has(input:focus-visible) { outline: 3px solid var(--hz-focus); outline-offset: 2px; }
+.hg-recommend { color: var(--hz-primary); font-weight: 600; }
+.hg-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.hg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+
+/* reading style: the three choices in Options (same options as the profile question) */
+.hg-style-options { border: 0; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.hg-style-options legend { padding: 0; margin-bottom: 4px; }
+
+/* notice of the measurement of use (shown only on the published site, until the person chooses) */
+.hg-consent { position: fixed; z-index: 30; left: 16px; bottom: 76px; width: min(520px, calc(100vw - 32px)); padding: 16px 18px; display: grid; gap: 8px;
+  background: rgba(8, 12, 26, 0.96); border: 1px solid var(--hz-edge); border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
+.hg-consent[hidden] { display: none; }
+.hg-consent p { margin: 0; font-size: 15px; line-height: 1.5; }
+.hg-consent-title { margin: 0; font-family: var(--hz-serif); font-weight: 500; font-size: 20px; }
+.hg-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+@media (max-width: 480px) { .hg-consent { left: 8px; bottom: 70px; width: calc(100vw - 16px); } }

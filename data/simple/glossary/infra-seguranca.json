@@ -1,0 +1,28 @@
+{
+  "terms": {
+    "quantizacao": {
+      "pt": {
+        "def": "Guardar os números de um modelo já treinado com menos bits. Assim ele ocupa menos memória e responde mais rápido. A resposta pode mudar um pouco, e muda mais quando os bits são poucos."
+      },
+      "en": {
+        "def": "Storing the numbers of an already-trained model with fewer bits. That way it takes less memory and answers faster. The answer can change a little, and it changes more when bits are few."
+      }
+    },
+    "decodificacao-especulativa": {
+      "pt": {
+        "def": "Um modelo pequeno propõe vários tokens, e o modelo grande confere todos de uma vez. As respostas seguem as mesmas chances do modelo grande. Muda só o tempo."
+      },
+      "en": {
+        "def": "A small model proposes several tokens, and the large model checks them all at once. The answers follow the same odds as the large model. Only the time changes."
+      }
+    },
+    "envenenamento-ferramenta": {
+      "pt": {
+        "def": "Ordens escondidas na descrição ou nas respostas de uma ferramenta. Esse texto entra na mesa do modelo como qualquer outro. Por isso, um servidor desconhecido não é confiável por padrão."
+      },
+      "en": {
+        "def": "Orders hidden in a tool's description or replies. That text lands on the model's desk like any other. So an unknown server is not trusted by default."
+      }
+    }
+  }
+}

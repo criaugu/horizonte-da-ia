@@ -1,0 +1,285 @@
+{
+  "id": "bloco-transformer",
+  "order": 70,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "coluna",
+    "dna",
+    "esqueleto"
+  ],
+  "mirror": "coluna",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "he-2015",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": "He, K.; Zhang, X.; Ren, S.; Sun, J.",
+      "year": 2015,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "elhage-2021",
+      "url": "https://transformer-circuits.pub/2021/framework/index.html",
+      "title": "A Mathematical Framework for Transformer Circuits",
+      "authors": "Elhage, N.; Nanda, N.; Olsson, C.; Henighan, T.; Joseph, N.; Mann, B. et al.",
+      "year": 2021,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "xiong-2020",
+      "url": "https://arxiv.org/abs/2002.04745",
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "authors": "Xiong, R.; Yang, Y.; He, D.; Zheng, K.; Zheng, S.; Xing, C.; Zhang, H.; Lan, Y.; Wang, L.; Liu, T.-Y.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-transformer",
+      "url": "https://pt.d2l.ai/chapter_attention-mechanisms/transformer.html",
+      "title": "Dive into Deep Learning (tradução em português), 10.7 Transformador",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "openstax-snc",
+      "drawer": true,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system",
+      "title": "Anatomy and Physiology 2e, 13.2 The Central Nervous System",
+      "authors": "Betts, J. G.; Young, K. A.; Wise, J. A. et al. (OpenStax)",
+      "year": 2022,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "No Transformer original, o codificador e o decodificador são pilhas de N = 6 camadas idênticas na forma, cada uma com atenção multicabeça e uma rede feed-forward por posição, ambas envolvidas por conexões residuais.",
+      "en": "In the original Transformer, the encoder and decoder are stacks of N = 6 layers of identical shape, each with multi-head attention and a position-wise feed-forward network, both wrapped in residual connections.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "Redes residuais reformulam as camadas para aprender funções residuais em relação à própria entrada, o que permitiu treinar redes de até 152 camadas.",
+      "en": "Residual networks reformulate layers to learn residual functions with reference to their input, which made it possible to train networks up to 152 layers deep.",
+      "sources": [
+        "he-2015"
+      ]
+    },
+    {
+      "pt": "O residual stream pode ser tratado como um canal de comunicação: ele não faz processamento próprio, e as camadas de atenção e MLP leem dele por projeção linear e escrevem nele por soma.",
+      "en": "The residual stream can be treated as a communication channel: it does no processing of its own, and attention and MLP layers read from it by linear projection and write to it by addition.",
+      "sources": [
+        "elhage-2021",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "O valor do residual stream em qualquer camada é a soma do embedding original do token com as saídas de todas as camadas anteriores.",
+      "en": "The value of the residual stream at any layer is the sum of the token's original embedding and the outputs of all previous layers.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Na variante pre-norm, a normalização fica antes da atenção e da rede feed-forward, dentro do bloco residual; com ela, os gradientes se comportam melhor na inicialização e o aquecimento da taxa de aprendizado pode ser dispensado.",
+      "en": "In the pre-norm variant, normalization sits before attention and the feed-forward network, inside the residual block; with it, gradients are better behaved at initialization and learning-rate warm-up can be dropped.",
+      "sources": [
+        "xiong-2020",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Na descrição original do Transformer, a soma residual é seguida imediatamente pela normalização de camada, no componente chamado “adicionar e normalizar” (add & norm).",
+      "en": "In the original Transformer description, the residual addition is immediately followed by layer normalization, in the component called “add & norm”.",
+      "sources": [
+        "d2l-pt-transformer",
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "O GPT-3 tem 96 blocos e o Llama 3.1 405B tem 126.",
+      "en": "GPT-3 has 96 blocks and Llama 3.1 405B has 126.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A medula espinhal não ocupa todo o comprimento da coluna vertebral; os nervos espinhais saem pelos forames intervertebrais de cada nível, e as regiões da medula recebem o nome do nível correspondente.",
+      "en": "The spinal cord does not run the full length of the vertebral column; spinal nerves exit through the intervertebral foramina at each level, and cord regions are named after the matching level.",
+      "sources": [
+        "openstax-snc"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "O bloco Transformer e o caminho residual",
+    "question": "Por que a torre é feita de andares iguais, e o que passa pelo corredor central?",
+    "takeaway": "O Transformer repete o mesmo tipo de bloco muitas vezes. Cada bloco lê de um canal central e soma nele um pequeno ajuste, sem apagar o que já estava lá.",
+    "phenomenon": "Um corredor de luz sobe pelo centro da torre, de andar em andar. Em cada andar, duas oficinas laterais copiam o que passa no corredor, trabalham sobre a cópia e devolvem um pequeno acréscimo, que se soma ao fluxo. O que chega ao topo é o que entrou embaixo mais todos os acréscimos do caminho.",
+    "intuition": "Cada pedaço de texto (token) tem a própria trilha, que sobe pela torre: um vetor, isto é, uma lista de números que representa aquele pedaço no contexto. Essa trilha é o caminho residual. Em cada andar, um bloco faz duas coisas: a atenção traz informação de outros tokens e a MLP (pequena rede de camadas) transforma o que chegou. As duas somam o resultado à trilha, em vez de substituí-la. Assim, o que veio de baixo não se perde, e cada andar só precisa acrescentar um ajuste. Os blocos têm a mesma forma, mas cada um tem seus próprios pesos.",
+    "everydayExample": "Pense num documento compartilhado que passa por uma equipe de revisão. Cada pessoa lê o texto, acrescenta anotações por cima e passa adiante, sem apagar o original. No fim, o documento é o texto inicial somado a todas as contribuições. Se alguém não tem nada a acrescentar, o documento segue intacto, e é isso que permite ter muitas pessoas na fila sem estragar o texto.",
+    "workedExample": {
+      "title": "Seguindo um token por dois blocos",
+      "illustrative": true,
+      "steps": [
+        "O token “chuva” entra na torre como um vetor de 3 números: x₀ = [1,0; 0,0; 2,0] (valores ilustrativos; modelos reais usam milhares de números).",
+        "Bloco 1, atenção: lê uma cópia normalizada de x₀, consulta os outros tokens e escreve o acréscimo [0,0; 0,5; −0,2]. Agora x₁ = [1,0; 0,5; 1,8].",
+        "Bloco 1, MLP: lê uma cópia normalizada de x₁ e escreve [0,3; 0,0; 0,0]. Agora x₂ = [1,3; 0,5; 1,8].",
+        "Bloco 2: se a atenção e a MLP devolverem acréscimos perto de zero, o vetor sobe quase intacto. É isso que permite empilhar dezenas de blocos sem perder o sinal.",
+        "No topo, o vetor é o embedding inicial mais todos os acréscimos de todos os blocos. Em modelos reais, a pilha é alta: 96 blocos no GPT-3 e 126 no Llama 3.1 405B."
+      ]
+    },
+    "technical": {
+      "term": "Bloco Transformer, conexão residual e residual stream (pre-norm)",
+      "def": "Um decodificador Transformer é uma pilha de L blocos de mesma forma, cada um com parâmetros próprios. Cada bloco tem duas subcamadas, atenção multicabeça e MLP (feed-forward), e cada subcamada é envolvida por uma conexão residual. Na forma pre-norm, cada subcamada F faz x ← x + F(Norm(x)): lê uma versão normalizada (LayerNorm ou RMSNorm) do residual stream e soma nele sua saída. O Transformer original usava a forma post-norm, LayerNorm(x + F(x)); Xiong et al. (2020) mostraram que a pre-norm dá gradientes mais bem comportados na inicialização. Na leitura de Elhage et al. (2021), o residual stream não processa nada: é o canal de dimensão d pelo qual todos os componentes se comunicam, lendo por projeção linear e escrevendo por soma, muitas vezes em subespaços diferentes."
+    },
+    "mirror": "A coluna ajuda a ver dois traços ao mesmo tempo: segmentos parecidos repetidos ao longo de um eixo e um canal contínuo que atravessa todos eles. Em cada segmento entram e saem conexões, mas o canal principal segue adiante.",
+    "limit": "O corredor sugere um cano por onde a informação só passa. Na verdade, o caminho residual é uma soma: cada bloco pode acrescentar, reforçar ou até cancelar o que outro escreveu, e não existe um lugar fixo reservado para cada tipo de informação. Os andares também não são cópias: têm a mesma forma, mas pesos diferentes, e por isso podem fazer trabalhos diferentes.",
+    "misconceptions": [
+      {
+        "myth": "Cada bloco substitui a representação anterior por uma nova.",
+        "fact": "Cada subcamada soma uma contribuição ao caminho residual. O vetor no topo é o embedding inicial somado a todas as contribuições."
+      },
+      {
+        "myth": "Os blocos são cópias idênticas, então repetir o bloco é repetir a mesma conta.",
+        "fact": "Os blocos têm a mesma forma, mas cada um tem os próprios pesos. É uma fila de revisores com o mesmo formulário e critérios diferentes."
+      },
+      {
+        "myth": "A normalização é aplicada ao canal principal em cada andar.",
+        "fact": "Na forma pre-norm, a normalização é aplicada à cópia que cada subcamada lê. O canal em si só recebe somas."
+      }
+    ],
+    "check": {
+      "question": "Se um bloco no meio da torre devolver só zeros, o que acontece com a informação que vinha de baixo?",
+      "answer": "Ela segue intacta para o bloco seguinte, porque o bloco soma sua saída ao caminho residual em vez de substituí-lo. Somar zero não muda nada, e é por isso que pilhas profundas continuam treináveis."
+    },
+    "glossary": [
+      {
+        "term": "Bloco Transformer",
+        "def": "Unidade que se repete na torre: uma subcamada de atenção e uma de MLP, cada uma com conexão residual e normalização."
+      },
+      {
+        "term": "Caminho residual (residual stream)",
+        "def": "O vetor de cada posição que sobe pela pilha e acumula, por soma, as contribuições de todos os blocos."
+      },
+      {
+        "term": "Conexão residual",
+        "def": "Ligação que soma a entrada de uma subcamada à sua saída, em vez de trocar uma pela outra."
+      },
+      {
+        "term": "Pre-norm",
+        "def": "Arranjo em que a normalização é aplicada antes de cada subcamada, sobre a cópia que ela lê."
+      },
+      {
+        "term": "Profundidade",
+        "def": "Número de blocos empilhados. É decidida antes do treino e varia de um modelo para outro."
+      }
+    ]
+  },
+  "en": {
+    "title": "The Transformer block and the residual stream",
+    "question": "Why is the tower made of identical floors, and what runs through the central corridor?",
+    "takeaway": "A Transformer repeats the same kind of block many times. Each block reads from a central channel and adds a small adjustment to it, without erasing what was already there.",
+    "phenomenon": "A corridor of light rises through the center of the tower, floor by floor. On each floor, two side workshops copy what flows through the corridor, work on the copy and hand back a small addition, which joins the flow. What reaches the top is what came in at the bottom plus every addition along the way.",
+    "intuition": "Each piece of text (token) has its own track rising through the tower: a vector, that is, a list of numbers representing that piece in context. This track is the residual stream. On each floor, a block does two things: attention brings in information from other tokens, and the MLP (a small layered network) transforms what arrived. Both add their result to the track instead of replacing it. So what came from below is not lost, and each floor only needs to add an adjustment. The blocks share the same shape, but each has its own weights.",
+    "everydayExample": "Think of a shared document passed along a review team. Each person reads the text, adds notes on top and passes it on, without deleting the original. In the end, the document is the starting text plus every contribution. If someone has nothing to add, the document moves on untouched, and that is what lets many people be in the line without ruining the text.",
+    "workedExample": {
+      "title": "Following one token through two blocks",
+      "illustrative": true,
+      "steps": [
+        "The token “rain” enters the tower as a vector of 3 numbers: x₀ = [1.0, 0.0, 2.0] (illustrative values; real models use thousands of numbers).",
+        "Block 1, attention: reads a normalized copy of x₀, consults the other tokens and writes the addition [0.0, 0.5, −0.2]. Now x₁ = [1.0, 0.5, 1.8].",
+        "Block 1, MLP: reads a normalized copy of x₁ and writes [0.3, 0.0, 0.0]. Now x₂ = [1.3, 0.5, 1.8].",
+        "Block 2: if attention and the MLP return additions close to zero, the vector rises almost untouched. This is what lets dozens of blocks be stacked without losing the signal.",
+        "At the top, the vector is the initial embedding plus every addition from every block. Real stacks are tall: 96 blocks in GPT-3 and 126 in Llama 3.1 405B."
+      ]
+    },
+    "technical": {
+      "term": "Transformer block, residual connection and residual stream (pre-norm)",
+      "def": "A Transformer decoder is a stack of L blocks with the same shape, each with its own parameters. Each block has two sublayers, multi-head attention and an MLP (feed-forward), and each sublayer is wrapped in a residual connection. In the pre-norm form, each sublayer F computes x ← x + F(Norm(x)): it reads a normalized version (LayerNorm or RMSNorm) of the residual stream and adds its output to it. The original Transformer used the post-norm form, LayerNorm(x + F(x)); Xiong et al. (2020) showed that pre-norm gives better-behaved gradients at initialization. In Elhage et al.'s (2021) reading, the residual stream does no processing: it is the d-dimensional channel through which all components communicate, reading by linear projection and writing by addition, often in different subspaces."
+    },
+    "mirror": "The spine helps show two features at once: similar segments repeated along an axis, and a continuous channel running through all of them. Connections enter and leave at each segment, but the main channel carries on.",
+    "limit": "The corridor suggests a pipe that information merely flows through. In fact, the residual stream is a sum: each block can add to, reinforce or even cancel what another wrote, and there is no fixed slot reserved for each kind of information. The floors are not copies either: they share a shape but have different weights, so they can do different jobs.",
+    "misconceptions": [
+      {
+        "myth": "Each block replaces the previous representation with a new one.",
+        "fact": "Each sublayer adds a contribution to the residual stream. The vector at the top is the initial embedding plus all contributions."
+      },
+      {
+        "myth": "The blocks are identical copies, so repeating the block repeats the same computation.",
+        "fact": "The blocks share a shape, but each has its own weights. Think of a line of reviewers using the same form with different criteria."
+      },
+      {
+        "myth": "Normalization is applied to the main channel on every floor.",
+        "fact": "In the pre-norm form, normalization is applied to the copy each sublayer reads. The channel itself only receives additions."
+      }
+    ],
+    "check": {
+      "question": "If a block in the middle of the tower returns only zeros, what happens to the information coming from below?",
+      "answer": "It passes untouched to the next block, because the block adds its output to the residual stream instead of replacing it. Adding zero changes nothing, which is why deep stacks remain trainable."
+    },
+    "glossary": [
+      {
+        "term": "Transformer block",
+        "def": "The unit that repeats through the tower: an attention sublayer and an MLP sublayer, each with a residual connection and normalization."
+      },
+      {
+        "term": "Residual stream",
+        "def": "The vector for each position that rises through the stack and accumulates, by addition, the contributions of every block."
+      },
+      {
+        "term": "Residual connection",
+        "def": "A link that adds a sublayer's input to its output, instead of swapping one for the other."
+      },
+      {
+        "term": "Pre-norm",
+        "def": "An arrangement in which normalization is applied before each sublayer, to the copy it reads."
+      },
+      {
+        "term": "Depth",
+        "def": "The number of stacked blocks. It is decided before training and varies from model to model."
+      }
+    ]
+  }
+}

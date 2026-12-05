@@ -1,0 +1,98 @@
+{
+  "proximo-token": {
+    "pt": {
+      "question": "Se você treinar com a frase “o gato subiu no telhado”, o que muda depois de “o gato subiu no”?",
+      "options": ["Nada: o modelo já estava pronto", "“telhado” ganha chance, sem apagar as outras", "O modelo passa a só dizer “telhado”"],
+      "reveal": "Depois do treino, “telhado” passa a ter mais chance que as outras continuações, que perdem um pouco, mas não somem. O modelo de brinquedo só conta o que veio depois do quê no texto de treino."
+    },
+    "en": {
+      "question": "If you train on the sentence “the cat climbed onto the roof”, what changes after “the cat climbed onto the”?",
+      "options": ["Nothing: the model was already done", "“roof” gains chance, the others stay", "The model only ever says “roof”"],
+      "reveal": "After training, “roof” has a higher chance than the other continuations, which lose a little but do not disappear. The toy model only counts what came after what in the training text."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você treinar com “o gato subiu no telhado”, o que muda?",
+        "options": ["Nada muda", "“telhado” fica mais provável", "Só sai “telhado” daqui em diante"],
+        "reveal": "“telhado” fica mais provável depois de “subiu no”. As outras palavras perdem um pouco, mas continuam lá."
+      },
+      "en": {
+        "question": "If you train on “the cat climbed onto the roof”, what changes?",
+        "options": ["Nothing changes", "“roof” becomes more likely", "Only “roof” comes out from now on"],
+        "reveal": "“roof” becomes more likely after “onto the”. The other words lose a little, but they stay."
+      }
+    }
+  },
+  "perda": {
+    "pt": {
+      "question": "Se você puser quase todas as fichas numa palavra e vier outra, o que o medidor da perda mostra?",
+      "options": ["Uma perda pequena", "Uma perda enorme", "A mesma perda de dividir igual"],
+      "reveal": "A perda só olha as fichas na palavra que veio: se ela ficou com quase nada, o ponteiro vai ao máximo. Com a maioria das fichas na palavra que veio, a perda fica pequena."
+    },
+    "en": {
+      "question": "If you put almost all your chips on one word and another word comes, what does the loss meter show?",
+      "options": ["A small loss", "A huge loss", "The same loss as splitting evenly"],
+      "reveal": "The loss only looks at the chips on the word that came: if it got almost nothing, the needle goes to the top. With most chips on the word that came, the loss stays small."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se quase todas as fichas estão numa palavra e vem outra, como fica a perda?",
+        "options": ["Pequena", "Enorme", "Igual a dividir as fichas"],
+        "reveal": "A perda só olha as fichas da palavra que veio. Com quase nada nela, a perda vai ao máximo. Com muitas fichas nela, a perda fica pequena."
+      },
+      "en": {
+        "question": "If almost all chips are on one word and another comes, how is the loss?",
+        "options": ["Small", "Huge", "The same as splitting the chips"],
+        "reveal": "The loss only looks at the chips on the word that came. With almost none there, the loss goes to the top. With many chips there, it stays small."
+      }
+    }
+  },
+  "retropropagacao": {
+    "pt": {
+      "question": "Se você empurrar o peso bem para a direita, passando do fundo do vale, o que acontece com o gradiente?",
+      "options": ["Troca de sinal", "Continua igual", "O peso volta sozinho para o fundo"],
+      "reveal": "Antes do fundo, o gradiente é negativo; depois, positivo: a seta sempre aponta para onde a perda sobe. Ler o gradiente não muda o peso: o passo só acontece quando o otimizador age."
+    },
+    "en": {
+      "question": "If you push the weight far to the right, past the bottom of the valley, what happens to the gradient?",
+      "options": ["It changes sign", "It stays the same", "The weight slides back to the bottom by itself"],
+      "reveal": "Before the bottom, the gradient is negative; after it, positive: the arrow always points to where the loss goes up. Reading the gradient does not change the weight: the step only happens when the optimizer acts."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se o peso passar do fundo do vale, o que muda no gradiente?",
+        "options": ["Ele troca de sinal", "Ele fica igual", "O peso volta sozinho"],
+        "reveal": "De um lado, o gradiente é negativo. Do outro, é positivo. Ele aponta para onde a perda sobe. Calcular o gradiente não muda o peso."
+      },
+      "en": {
+        "question": "If the weight goes past the valley floor, what changes in the gradient?",
+        "options": ["It changes sign", "It stays the same", "The weight slides back by itself"],
+        "reveal": "On one side, the gradient is negative. On the other, it is positive. It points to where the loss goes up. Working it out does not change the weight."
+      }
+    }
+  },
+  "otimizador": {
+    "pt": {
+      "question": "Se você escolher a taxa “grande demais” e der vários passos, o que acontece com a perda?",
+      "options": ["Desce mais rápido até o fundo", "Vai e volta, perto do fundo", "Dispara, cada vez mais longe"],
+      "reveal": "Cada passo cai mais longe do fundo e a perda dispara: o treino diverge. Com a taxa “grande”, o peso vai e volta; com a “pequena”, desce devagar; com a “boa”, chega perto do fundo."
+    },
+    "en": {
+      "question": "If you pick the “too large” rate and take several steps, what happens to the loss?",
+      "options": ["It drops faster to the bottom", "It bounces back and forth near the bottom", "It shoots up, further each time"],
+      "reveal": "Each step lands further from the bottom and the loss shoots up: training diverges. With the “large” rate, the weight bounces back and forth; with the “small” one, it goes down slowly; with the “good” one, it gets near the bottom."
+    },
+    "simple": {
+      "pt": {
+        "question": "Com o passo “grande demais”, o que acontece com a perda?",
+        "options": ["Desce mais rápido", "Vai e volta perto do fundo", "Dispara para cima"],
+        "reveal": "Cada passo cai mais longe do fundo, e a perda dispara. Com o passo pequeno, ela desce devagar. Com o passo bom, chega perto do fundo."
+      },
+      "en": {
+        "question": "With the “too large” step, what happens to the loss?",
+        "options": ["It drops faster", "It bounces near the bottom", "It shoots up"],
+        "reveal": "Each step lands further from the bottom, and the loss shoots up. With a small step, it drops slowly. With a good step, it gets near the bottom."
+      }
+    }
+  }
+}

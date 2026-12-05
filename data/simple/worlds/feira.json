@@ -1,0 +1,102 @@
+{
+  "pt": {
+    "mission": "Compare as duas primeiras barracas: regras escritas por pessoas de um lado, aprendizado com exemplos do outro.",
+    "complete": "Você conheceu outros tipos de IA. Uns seguem regras escritas por pessoas; outros aprendem com exemplos, como você.",
+    "intro": [
+      "Você já está montado, publicado e com ferramentas. Antes do horizonte, a estrada passa por uma feira.",
+      "Em cada barraca, há um tipo de IA diferente de você. Uns são mais antigos, outros mais novos, e alguns nem aprendem. Nenhum está acima ou abaixo: são jeitos diferentes de resolver problemas, e vários se sobrepõem.",
+      "Sua missão: visitar as duas primeiras barracas. Descubra a diferença entre escrever regras e aprender com exemplos."
+    ],
+    "outro": [
+      "IA não é um tipo só: há regras escritas por pessoas e há aprendizado com exemplos. Dentro do aprendizado ficam as redes neurais: você, a rede das imagens e o modelo que tira ruído. A AGI continua sendo uma pergunta, não uma barraca.",
+      "Nenhum desses vizinhos mudou você: seus pesos são os mesmos desde a cidade do uso. No horizonte, você vê como um modelo evolui: nasce uma versão nova, treinada de novo. O que as provas e os ataques acharam em você ajuda a prepará-la."
+    ]
+  },
+  "en": {
+    "mission": "Compare the first two stalls: rules written by people on one side, learning from examples on the other.",
+    "complete": "You met other kinds of AI. Some follow rules written by people; others learn from examples, like you.",
+    "intro": [
+      "You are already put together, released and equipped with tools. Before the horizon, the road passes through a fair.",
+      "Each stall holds a kind of AI that is different from you. Some are older, some newer, and some do not learn at all. None is above or below the others: they are different ways to solve problems, and several overlap.",
+      "Your mission: visit the first two stalls. Find out the difference between writing rules and learning from examples."
+    ],
+    "outro": [
+      "AI is not one kind of thing: rules written by people are one, learning from examples is another. Inside learning sit the neural networks: you, the image network and the model that removes noise. AGI is still a question, not a stall.",
+      "None of these neighbours changed you: your weights are the same as in the city of use. On the horizon, you will see how a model evolves: a new version is born, trained again. What the tests and attacks found in you helps prepare it."
+    ]
+  },
+  "elements": {
+    "regras": {
+      "pt": {
+        "comoSeFosse": "É como o manual de um jogo de tabuleiro: se cair na casa vermelha, volte duas casas. Alguém escreveu cada linha. O que o manual não prevê, ele não resolve.",
+        "comoE": "Aqui ninguém treinou nada: pessoas escreveram regras “se isto, então aquilo”. Um programa aplica essas regras e as encadeia, e cada passo fica registrado. Isso também é IA, chamada IA simbólica, que fica ao lado do aprendizado de máquina.",
+        "ponte": "Diferente do manual, lido com bom senso, o sistema aplica as regras ao pé da letra. Ele encadeia muitas delas sozinho. Num caso que ninguém previu, não tem para onde ir."
+      },
+      "en": {
+        "comoSeFosse": "It is like a board game rulebook: if you land on the red square, go back two. Someone wrote every line. What the rulebook does not cover, it cannot settle.",
+        "comoE": "Here nobody trained anything: people wrote rules of the form “if this, then that”. A program applies those rules and chains them, and every step is recorded. This is AI too, called symbolic AI, and it sits beside machine learning.",
+        "ponte": "Unlike the rulebook, which a person reads with common sense, the system applies the rules to the letter. It chains many of them on its own. Faced with a case nobody foresaw, it has nowhere to go."
+      }
+    },
+    "aprendizado-maquina": {
+      "pt": {
+        "comoSeFosse": "É como aprender a escolher melancia. Depois de abrir muitas, você nota que as de som oco e mancha amarela costumam ser doces. Ninguém escreveu essa regra.",
+        "comoE": "Pessoas juntaram exemplos já com a resposta, como mensagens marcadas “golpe” ou “não é golpe”. Um algoritmo achou sozinho o padrão que separa os dois grupos. Isso é aprendizado de máquina, e as redes neurais, como você, são um tipo dele. Você aprendeu de outro jeito, como mostra a próxima barraca.",
+        "ponte": "Diferente de quem escolhe melancia, o sistema não sabe o que é doce. Ele só acha a combinação de medidas que separa os exemplos marcados. Se os exemplos forem parciais, o padrão também será."
+      },
+      "en": {
+        "comoSeFosse": "It is like learning to pick a watermelon. After cutting open many, you notice that hollow-sounding ones with a yellow patch tend to be sweet. Nobody wrote that rule down.",
+        "comoE": "People gathered examples that already had the answer, such as messages marked “scam” or “not a scam”. An algorithm found the pattern that separates the two groups on its own. This is machine learning, and neural networks, like you, are one kind of it. You learned another way, as the next stall shows.",
+        "ponte": "Unlike someone picking watermelons, the system has no idea what sweet is. It only finds the combination of measurements that separates the labelled examples. If the examples are skewed, so is the pattern."
+      }
+    },
+    "jeitos-de-aprender": {
+      "pt": {
+        "comoSeFosse": "Na hora de separar a roupa suja, alguém diz em que monte vai cada peça. Ou você junta as parecidas, sem dar nome aos montes. Ou tenta e só vê, depois da lavagem, se manchou.",
+        "comoE": "No aprendizado supervisionado, cada exemplo vem com a resposta certa. No não supervisionado, o sistema procura estrutura sem resposta, como grupos de coisas parecidas. No aprendizado por reforço, ele tenta ações e recebe uma nota, a recompensa.",
+        "ponte": "Diferente da roupa, um modelo como você passa por mais de um jeito. Em geral, ele é autossupervisionado no pré-treino, e supervisionado e por reforço no pós-treino. No pré-treino, o próprio texto dava a palavra seguinte. Autossupervisionado não é sem resposta: a resposta existia, e ninguém precisou escrevê-la."
+      },
+      "en": {
+        "comoSeFosse": "When sorting dirty laundry, someone tells you which pile each item goes in. Or you group the similar ones, with no names for the piles. Or you try, and only see after the wash whether anything got stained.",
+        "comoE": "In supervised learning, each example comes with the right answer. In unsupervised learning, the system looks for structure with no answer, such as groups of similar things. In reinforcement learning, it tries actions and gets a score, the reward.",
+        "ponte": "Unlike laundry, a model like you goes through more than one way. In general, it is self-supervised in pre-training, then supervised and reinforcement-based in post-training. In pre-training, the text itself gave the next word. Self-supervised does not mean no answer: the answer was there, and nobody had to write it."
+      }
+    },
+    "redes-convolucionais": {
+      "pt": {
+        "comoSeFosse": "É como procurar uma palavra num caça-palavras. Você passa o mesmo formato de letras por cada pedaço da grade e marca onde ele encaixa.",
+        "comoE": "Uma imagem chega como uma grade de números, alguns para cada ponto, o pixel. Uma rede convolucional passa o mesmo filtro por toda a grade e marca onde aparece um padrão, como uma borda. Como você, é uma rede neural profunda; muda só a ligação, feita para pontos vizinhos.",
+        "ponte": "Diferente do caça-palavras, ninguém escolhe a palavra. Os filtros começam aleatórios, e o treino ajusta o que eles procuram. “Achar” é só um número alto naquele ponto da grade."
+      },
+      "en": {
+        "comoSeFosse": "It is like looking for a word in a word search. You carry the same pattern of letters across every part of the grid and mark where it fits.",
+        "comoE": "An image arrives as a grid of numbers, a few for each dot, the pixel. A convolutional network slides the same filter across the whole grid and marks where a pattern shows up, such as an edge. Like you, it is a deep neural network; only the wiring changes, built for neighbouring dots.",
+        "ponte": "Unlike a word search, nobody picks the word. The filters start out random, and training adjusts what they look for. “Finding” is just a high number at that spot on the grid."
+      }
+    },
+    "difusao": {
+      "pt": {
+        "comoSeFosse": "É como ver um bicho numa nuvem: a forma não estava lá. Quem olha completa o borrão com bichos que já viu, e outra nuvem daria outro bicho.",
+        "comoE": "No treino, imagens reais recebem ruído aos poucos, como o chuvisco da TV. O modelo de difusão aprende a estimar o ruído que foi posto. Para gerar, parte de ruído puro e, passo a passo, tira o ruído estimado da imagem inteira.",
+        "ponte": "Diferente de quem olha a nuvem, o modelo muda a imagem de verdade a cada passo. Não é imaginação: ele calcula que parte da imagem é ruído e a retira."
+      },
+      "en": {
+        "comoSeFosse": "It is like spotting an animal in a cloud: the shape was not there. Whoever looks fills in the blur with animals they have seen, and another cloud would give another animal.",
+        "comoE": "In training, real images get noise added bit by bit, like TV static. The diffusion model learns to estimate that noise. To generate, it starts from pure noise and removes the estimated noise, step by step.",
+        "ponte": "Unlike someone looking at a cloud, the model really changes the image at every step. It is not imagination: it calculates which part of the image is noise and takes it out."
+      }
+    },
+    "agi": {
+      "pt": {
+        "comoSeFosse": "É como discutir quando alguém “sabe cozinhar”: basta fritar um ovo, ou só vale um almoço para dez? Cada um põe a linha num lugar, e ninguém combinou a prova.",
+        "comoE": "AGI (inteligência artificial geral) é o nome de uma ideia, não de um produto. É um sistema que dá conta de muitas tarefas, no nível de pessoas ou acima. Grupos de pesquisa propõem testes diferentes, e não há definição combinada.",
+        "ponte": "Diferente de cozinhar, em que um almoço pronto encerra a dúvida, aqui não há prova combinada. As fontes não preveem se nem quando ela chega. Se modelos como você são um passo nessa direção, está em debate."
+      },
+      "en": {
+        "comoSeFosse": "It is like arguing about when someone “can cook”. Is frying an egg enough, or only dinner for ten? Everyone draws the line somewhere else, and nobody agreed on the test.",
+        "comoE": "AGI (artificial general intelligence) is the name of an idea, not of a product. It is a system that handles many tasks at the level of people or beyond. Research groups propose different tests, and there is no agreed definition.",
+        "ponte": "Unlike cooking, where a finished meal settles the question, here there is no agreed test. The sources do not forecast whether or when it arrives. Whether models like you are a step that way is under debate."
+      }
+    }
+  }
+}

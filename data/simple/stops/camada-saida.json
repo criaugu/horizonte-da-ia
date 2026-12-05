@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "No alto da torre, uma última multiplicação compara o vetor final com cada token do vocabulário. Cada um recebe uma nota, o logit. Ainda não há token escolhido.",
+    "phenomenon": "No alto da torre, a última posição chega a um painel enorme. Há uma lâmpada para cada token do vocabulário, dezenas de milhares delas. O vetor final é comparado com todas ao mesmo tempo: algumas acendem forte, e a maioria fica fraca. O painel não escolhe nada, só entrega o brilho de cada lâmpada à etapa seguinte.",
+    "intuition": "Depois de todos os andares, cada posição tem um vetor que resume o texto até ali. Falta traduzir isso para o vocabulário. A camada de saída guarda um vetor de referência para cada token possível. Ela compara o vetor final com cada um, multiplicando número a número e somando. O resultado é uma nota para cada token: o logit. Nota alta quer dizer que o token combina com o contexto. As notas ainda não são chances nem uma escolha. Isso vem depois, quando o softmax as transforma em porcentagens e uma regra escolhe o token.",
+    "everydayExample": "Pense em um app de filmes que compara cada filme com o seu gosto. Todos recebem uma nota de afinidade. Ninguém assistiu a nada ainda: há só uma lista de notas, uma por filme. A camada de saída faz isso entre o vetor final e cada token do vocabulário. Decidir o que assistir, isto é, escolher o token, é outra etapa.",
+    "workedExample": {
+      "title": "Notas para continuar “O céu está”",
+      "illustrative": true,
+      "steps": [
+        "Contexto: “O céu está”. O vetor final da última posição é h = [2; 1; −1], com 3 números. São valores ilustrativos: modelos reais usam milhares.",
+        "Vocabulário de brinquedo com 4 tokens e vetores de saída. Azul: [1,5; 0,5; 0]. Nublado: [1; 1; 0]. Verde: [0,5; −1; 1]. Mesa: [−1; 0; 1].",
+        "O logit de cada token é o produto escalar com h: multiplica número a número e soma. Azul: 2 × 1,5 + 1 × 0,5 + (−1) × 0 = 3,5. Nublado: 3,0. Verde: −1,0. Mesa: −3,0.",
+        "Esses quatro números são a saída da camada: notas, não probabilidades. Só depois do softmax, na cena da inferência, eles virariam cerca de 62%, 37,5%, 0,7% e 0,1%.",
+        "Num modelo real, há uma nota para cada item do vocabulário. São cerca de 50 mil no GPT-3 e 128 mil no Llama 3.1. Todas são calculadas de uma vez."
+      ]
+    },
+    "limit": "O painel sugere que a camada executa uma ação, mas ela não executa nada. Ela produz, ao mesmo tempo, uma nota para cada uma das dezenas de milhares de tokens. A escolha fica para um procedimento separado. Os ajustes dele, como a temperatura, mudam o resultado sem tocar nos pesos. O painel também sugere palavras inteiras, mas os itens do vocabulário são tokens, muitas vezes pedaços de palavra.",
+    "misconceptions": [
+      {
+        "myth": "A camada de saída escolhe a próxima palavra.",
+        "fact": "Ela só produz notas (logits) para todos os tokens. A escolha vem depois, por um procedimento de decodificação. Ele pode pegar a nota mais alta ou sortear com chances controladas pela temperatura."
+      },
+      {
+        "myth": "Logits já são probabilidades.",
+        "fact": "São notas sem escala fixa: podem ser negativas e não somam 1. O softmax é que as transforma em probabilidades."
+      },
+      {
+        "myth": "A saída é sempre uma palavra inteira do dicionário.",
+        "fact": "É um item do vocabulário do modelo. Pode ser uma palavra, um pedaço de palavra, um espaço ou um sinal de pontuação."
+      }
+    ],
+    "check": {
+      "question": "Dois tokens recebem logits 5 e 4. Se somarmos 10 a todos os logits, a ordem de preferência muda? E as probabilidades depois do softmax?",
+      "answer": "Nada muda. A ordem continua a mesma, e o softmax depende só das diferenças entre os logits, que seguem iguais. Por isso um logit sozinho não diz quão provável é um token. Só a comparação com os outros diz."
+    },
+    "glossary": [
+      {
+        "term": "Camada de saída (unembedding)",
+        "def": "Multiplicação final que leva o vetor do alto da torre a uma nota para cada item do vocabulário."
+      },
+      {
+        "term": "Logit",
+        "def": "A nota bruta de um token antes do softmax. Pode ser qualquer número, inclusive negativo."
+      },
+      {
+        "term": "Vocabulário",
+        "def": "A lista fixa de tokens que o modelo pode produzir, definida pelo tokenizador antes do treino."
+      },
+      {
+        "term": "Amarração de pesos (weight tying)",
+        "def": "Usar a mesma matriz nos dois extremos. Na entrada, ela transforma tokens em vetores; na saída, dá nota aos tokens."
+      },
+      {
+        "term": "Decodificação",
+        "def": "O procedimento que escolhe o token emitido a partir das notas ou das probabilidades. Ele fica fora da camada de saída."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "At the top, a final multiplication compares the final vector with every token in the vocabulary. Each one gets a score, the logit. No token has been chosen yet.",
+    "phenomenon": "At the top of the tower, the last position reaches a huge panel. There is one lamp for every token in the vocabulary, tens of thousands of them. The final vector is compared with all of them at once. Some light up strongly, and most stay dim. The panel chooses nothing, it only hands the brightness of each lamp to the next step.",
+    "intuition": "After all the floors, each position has a vector that sums up the text so far. It still has to be translated into the vocabulary. The output layer keeps a reference vector for every possible token. It compares the final vector with each one, multiplying number by number and adding. The result is a score for each token: the logit. A high score means the token fits the context. The scores are not yet chances or a choice. That comes later, when softmax turns them into percentages and a rule picks the token.",
+    "everydayExample": "Think of a movie app that compares every film with your taste. All of them get an affinity score. Nobody has watched anything yet: there is only a list of scores, one per film. The output layer does this between the final vector and each token in the vocabulary. Deciding what to watch, that is, choosing the token, is another step.",
+    "workedExample": {
+      "title": "Scores for continuing “The sky is”",
+      "illustrative": true,
+      "steps": [
+        "Context: “The sky is”. The final vector of the last position is h = [2, 1, −1], with 3 numbers. These are illustrative values: real models use thousands.",
+        "A toy vocabulary with 4 tokens and output vectors. Blue: [1.5, 0.5, 0]. Cloudy: [1, 1, 0]. Green: [0.5, −1, 1]. Table: [−1, 0, 1].",
+        "Each token's logit is the dot product with h: multiply number by number and add. Blue: 2 × 1.5 + 1 × 0.5 + (−1) × 0 = 3.5. Cloudy: 3.0. Green: −1.0. Table: −3.0.",
+        "These four numbers are the layer's output: scores, not probabilities. Only after softmax, in the inference scene, would they become about 62%, 37.5%, 0.7% and 0.1%.",
+        "In a real model, there is a score for every item in the vocabulary. That is about 50 thousand in GPT-3 and 128 thousand in Llama 3.1. All of them are calculated at once."
+      ]
+    },
+    "limit": "The panel suggests the layer carries out an action, but it carries out nothing. It produces, all at once, a score for each of the tens of thousands of tokens. The choice is left to a separate procedure. Its settings, like temperature, change the result without touching the weights. The panel also suggests whole words, but the vocabulary items are tokens, often pieces of words.",
+    "misconceptions": [
+      {
+        "myth": "The output layer chooses the next word.",
+        "fact": "It only produces scores (logits) for all the tokens. The choice comes later, through a decoding procedure. It can take the highest score or sample with chances controlled by temperature."
+      },
+      {
+        "myth": "Logits are already probabilities.",
+        "fact": "They are scores with no fixed scale: they can be negative and do not add up to 1. Softmax is what turns them into probabilities."
+      },
+      {
+        "myth": "The output is always a whole word from the dictionary.",
+        "fact": "It is an item from the model's vocabulary. It can be a word, a piece of a word, a space or a punctuation mark."
+      }
+    ],
+    "check": {
+      "question": "Two tokens get logits 5 and 4. If we add 10 to every logit, does the order of preference change? What about the probabilities after the softmax?",
+      "answer": "Nothing changes. The order stays the same, and softmax depends only on the differences between logits, which stay equal. That is why a single logit does not say how likely a token is. Only the comparison with the others does."
+    },
+    "glossary": [
+      {
+        "term": "Output layer (unembedding)",
+        "def": "The final multiplication. It takes the vector at the top of the tower to a score for each vocabulary item."
+      },
+      {
+        "term": "Logit",
+        "def": "A token's raw score before softmax. It can be any number, including a negative one."
+      },
+      {
+        "term": "Vocabulary",
+        "def": "The fixed list of tokens the model can produce, defined by the tokenizer before training."
+      },
+      {
+        "term": "Weight tying",
+        "def": "Using the same matrix at both ends. At the input it turns tokens into vectors; at the output it scores tokens."
+      },
+      {
+        "term": "Decoding",
+        "def": "The procedure, outside the output layer, that picks the emitted token from the scores or probabilities."
+      }
+    ]
+  }
+}

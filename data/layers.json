@@ -1,0 +1,9 @@
+[
+  { "id": "dados", "pt": "Dados", "en": "Data" },
+  { "id": "arquitetura", "pt": "Arquitetura", "en": "Architecture" },
+  { "id": "treino", "pt": "Treino", "en": "Training" },
+  { "id": "pos-treino", "pt": "Pós-treino e alinhamento", "en": "Post-training & alignment" },
+  { "id": "inferencia", "pt": "Inferência", "en": "Inference" },
+  { "id": "avaliacao-seguranca", "pt": "Avaliação e segurança", "en": "Evaluation & safety" },
+  { "id": "sistemas-agentes", "pt": "Sistemas e agentes", "en": "Systems & agents" }
+]

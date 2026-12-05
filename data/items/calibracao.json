@@ -1,0 +1,92 @@
+{
+  "id": "calibracao",
+  "order": 6020,
+  "layer": "avaliacao-seguranca",
+  "scale": "orgao",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.06,
+      "y": 0.95,
+      "z": 0.46
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1098/rstb.2011.0417",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/nature07200",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2207.05221",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2509.04664",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.08774",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Metacognição e confiança (a sensação de \"sei que sei\")",
+      "aka": null,
+      "desc": "Você sabe quando sabe a resposta e quando está chutando: é a sensação de confiança sobre o próprio pensamento, chamada metacognição. Em estudos de imagem do cérebro, a capacidade de avaliar o próprio acerto se relaciona com a região da frente do cérebro, o córtex pré-frontal anterior, e com áreas vizinhas como o córtex orbitofrontal. Pessoas variam muito nisso, e o sentimento de confiança nem sempre acompanha o desempenho real: ele é útil, mas imperfeito. Em ratos, neurônios do córtex orbitofrontal também acompanham a confiança em decisões, o que reforça que a ideia tem base biológica."
+    },
+    "ai": {
+      "simple": {
+        "name": "Quando a confiança da IA bate com o acerto real (Calibração)",
+        "def": "Uma IA bem calibrada acerta cerca de 70% das vezes quando diz estar 70% segura. Isso se mede em muitos exemplos: juntam-se todas as respostas em que ela disse 70% e vê-se quantas estavam certas. Boa calibração permite confiar mais ou menos conforme a segurança dela e permite que ela diga \"não sei\" em vez de inventar uma resposta.",
+        "why": "Nos dois casos, o que importa é que a sensação de segurança acompanhe a chance real de estar certo, para saber quando duvidar.",
+        "gap": "Calibração é uma propriedade estatística, medida em muitos exemplos, e não uma sensação sobre uma resposta isolada. Além disso, os modelos recém-treinados tendem a ser bem calibrados, mas o treino que os torna bons de conversa costuma piorar isso, e muitos testes premiam chutar em vez de admitir dúvida. Já os humanos também erram na própria confiança, de modo que o ponto de comparação não é perfeito."
+      },
+      "advanced": {
+        "name": "Calibração de confiança e abstenção em LLMs",
+        "def": "A calibração mede se a probabilidade expressa bate com a frequência de acerto (por exemplo, pelo erro de calibração esperado em intervalos). Kadavath et al. (2022) mostraram que modelos grandes pré-treinados são razoavelmente bem calibrados em perguntas de múltipla escolha e que podem ser treinados a prever P(IK), a probabilidade de saberem a resposta. Segundo o relatório técnico do GPT-4, o pós-treino com RLHF reduziu a calibração do modelo base. Kalai et al. (2025) argumentam que alucinações persistem porque o treino e as avaliações premiam o palpite em vez da abstenção. A abstenção, isto é, recusar quando a confiança é baixa, e a calibração de confiança verbalizada são formas de uso prático.",
+        "why": "Fleming e Dolan (2012) revisam evidências de que a capacidade metacognitiva, a precisão da ligação entre confiança e acerto, depende do córtex pré-frontal anterior e de sua conectividade; Kepecs et al. (2008) encontraram em ratos neurônios do orbitofrontal cuja atividade acompanha a confiança, apoio de que o cérebro computa uma estimativa de probabilidade de acerto. O objetivo é o mesmo nos dois lados: uma estimativa de confiança que prevê o acerto.",
+        "gap": "Calibração é uma propriedade estatística de um conjunto de previsões, não um estado interno consultado a cada resposta; a confiança verbalizada do modelo pode divergir de sua probabilidade interna. A metacognição humana tem uma base neural identificada, mas também é imperfeita e varia entre pessoas e contextos; o efeito Dunning-Kruger, em particular, é contestado como prova de má autoavaliação. O modelo tem acesso à própria probabilidade de saída, e o cérebro, a sinais internos de fluência e conflito, ou seja, as fontes de confiança são diferentes."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Metacognition and confidence (the feeling of \"I know that I know\")",
+      "aka": null,
+      "desc": "You know when you know the answer and when you are guessing: this is the sense of confidence about your own thinking, called metacognition. In brain imaging studies, the ability to judge your own accuracy is related to the region at the front of the brain, the anterior prefrontal cortex, and to neighboring areas such as the orbitofrontal cortex. People vary a lot in this, and the feeling of confidence does not always track actual performance: it is useful, but imperfect. In rats, neurons in the orbitofrontal cortex also follow decision confidence, which reinforces that the idea has a biological basis."
+    },
+    "ai": {
+      "simple": {
+        "name": "When the AI's confidence matches its actual accuracy (Calibration)",
+        "def": "A well-calibrated AI is right about 70% of the time when it says it is 70% sure. This is measured over many examples: gather all the answers where it said 70% and see how many were right. Good calibration lets you trust it more or less according to its certainty, and lets it say \"I don't know\" instead of making up an answer.",
+        "why": "In both cases, what matters is that the feeling of certainty follows the real chance of being right, so you know when to doubt.",
+        "gap": "Calibration is a statistical property, measured over many examples, not a feeling about a single answer. Also, freshly trained models tend to be well calibrated, but the training that makes them good at conversation often worsens this, and many tests reward guessing over admitting doubt. Humans, in turn, also err in their own confidence, so the point of comparison is not perfect."
+      },
+      "advanced": {
+        "name": "Confidence calibration and abstention in LLMs",
+        "def": "Calibration measures whether expressed probability matches the frequency of correctness (for example, via expected calibration error over bins). Kadavath et al. (2022) showed that large pre-trained models are reasonably well calibrated on multiple-choice questions and can be trained to predict P(IK), the probability that they know the answer. According to the GPT-4 technical report, post-training with RLHF reduced the base model's calibration. Kalai et al. (2025) argue that hallucinations persist because training and evaluations reward guessing over abstaining. Abstention, that is, declining when confidence is low, and calibration of verbalized confidence are the practical uses.",
+        "why": "Fleming and Dolan (2012) review evidence that metacognitive ability, the accuracy of the link between confidence and correctness, depends on anterior prefrontal cortex and its connectivity; Kepecs et al. (2008) found orbitofrontal neurons in rats whose activity tracks confidence, support that the brain computes an estimate of the probability of being correct. The goal is the same on both sides: a confidence estimate that predicts accuracy.",
+        "gap": "Calibration is a statistical property of a set of predictions, not an internal state consulted at each answer; the model's verbalized confidence can diverge from its internal probability. Human metacognition has an identified neural basis but is also imperfect and varies across people and contexts; the Dunning-Kruger effect in particular is contested as proof of poor self-assessment. The model has access to its own output probability, while the brain relies on internal signals of fluency and conflict, so the sources of confidence differ."
+      }
+    }
+  },
+  "related": [
+    "proximo-token",
+    "reward-hacking",
+    "confabulacao",
+    "evals-benchmarks",
+    "auto-verificacao"
+  ]
+}

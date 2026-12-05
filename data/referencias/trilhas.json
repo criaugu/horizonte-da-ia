@@ -1,0 +1,354 @@
+{
+  "snapshots": {
+    "roadmap": {
+      "repo": "kamranahmedse/developer-roadmap",
+      "commit": "81bacf4976625797dc199e9055fccba97618dd25",
+      "date": "2026-10-27"
+    },
+    "aifs": {
+      "repo": "rohitg00/ai-engineering-from-scratch",
+      "commit": "3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a",
+      "date": "2026-10-27"
+    }
+  },
+  "stops": {
+    "agi": [
+      {
+        "site": "roadmap",
+        "ref": "ai-vs-agi@5QdihE1lLpMc3DFrGy46M",
+        "title": "AI vs AGI"
+      }
+    ],
+    "ajuste-instrucoes": [
+      {
+        "site": "roadmap",
+        "ref": "fine-tuning@zTvsCNS3ucsZmvy1tHyeI",
+        "title": "Fine-tuning"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/06-instruction-tuning-sft",
+        "title": "Instruction Tuning (SFT)"
+      }
+    ],
+    "alucinacao-avaliacao": [
+      {
+        "site": "roadmap",
+        "ref": "llm-evaluations@FJ3ZwbTdiFyebrFi96tnz",
+        "title": "LLM Evaluations"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/19-capstone-projects/73-perplexity-calibration",
+        "title": "Perplexity and Calibration"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/10-evaluation",
+        "title": "Evaluation & Testing LLM Applications"
+      }
+    ],
+    "atencao": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/02-self-attention-from-scratch",
+        "title": "Self-Attention from Scratch"
+      }
+    ],
+    "bloco-transformer": [
+      {
+        "site": "aifs",
+        "ref": "phases/19-capstone-projects/34-transformer-block",
+        "title": "Transformer Block from Scratch"
+      }
+    ],
+    "camada-saida": [],
+    "ciclo-agente-observabilidade": [
+      {
+        "site": "roadmap",
+        "ref": "ai-agents@Uffu609uQbIzDl88Ddccv",
+        "title": "AI Agents"
+      },
+      {
+        "site": "roadmap",
+        "ref": "tracing--logging@cdapQf0Owxdx6olAHTrbq",
+        "title": "Tracing & Logging"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/14-agent-engineering/01-the-agent-loop",
+        "title": "The Agent Loop: Observe, Think, Act"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/14-agent-engineering/24-agent-observability-platforms",
+        "title": "Agent Observability: Langfuse, Phoenix, Opik"
+      }
+    ],
+    "corpus-curadoria": [
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/03-data-pipelines",
+        "title": "Data Pipelines for Pre-Training"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/18-ethics-safety-alignment/27-data-provenance-training-governance",
+        "title": "Data Provenance and Training-Data Governance"
+      }
+    ],
+    "embeddings": [
+      {
+        "site": "roadmap",
+        "ref": "what-are-embeddings@--ig0Ume_BnXb9K2U7HJN",
+        "title": "What are Embeddings"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/19-capstone-projects/32-token-positional-embeddings",
+        "title": "Token and Positional Embeddings"
+      }
+    ],
+    "funcao-perda": [
+      {
+        "site": "aifs",
+        "ref": "phases/03-deep-learning-core/05-loss-functions",
+        "title": "Loss Functions"
+      }
+    ],
+    "geracao-passo-a-passo": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/07-gpt-causal-language-modeling",
+        "title": "GPT — Causal Language Modeling"
+      },
+      {
+        "site": "roadmap",
+        "ref": "cot@nyBgEHvUhwF-NANMwkRJW",
+        "title": "Chain-of-Thought Prompting"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/02-few-shot-cot",
+        "title": "Few-Shot, Chain-of-Thought, Tree-of-Thought"
+      }
+    ],
+    "guardrails-ataques": [
+      {
+        "site": "roadmap",
+        "ref": "prompt-injection-attacks@cUyLT6ctYQ1pgmodCKREq",
+        "title": "Prompt Injection Attacks"
+      },
+      {
+        "site": "roadmap",
+        "ref": "conducting-adversarial-testing@Pt-AJmSJrOxKvolb5_HEv",
+        "title": "Conducting adversarial testing"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/12-guardrails",
+        "title": "Guardrails, Safety & Content Filtering"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/18-ethics-safety-alignment/15-indirect-prompt-injection",
+        "title": "Indirect Prompt Injection — Production Attack Surface"
+      }
+    ],
+    "mlp-normalizacao": [],
+    "multicabeca-mascara": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/03-multi-head-attention",
+        "title": "Multi-Head Attention"
+      }
+    ],
+    "otimizador": [
+      {
+        "site": "aifs",
+        "ref": "phases/03-deep-learning-core/06-optimizers",
+        "title": "Optimizers"
+      }
+    ],
+    "outras-arquiteturas": [
+      {
+        "site": "aifs",
+        "ref": "phases/04-computer-vision/03-cnns-lenet-to-resnet",
+        "title": "CNNs — LeNet to ResNet"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/08-generative-ai/06-diffusion-ddpm-from-scratch",
+        "title": "Diffusion Models — DDPM from Scratch"
+      }
+    ],
+    "pesos-camadas": [
+      {
+        "site": "aifs",
+        "ref": "phases/03-deep-learning-core/02-multi-layer-networks",
+        "title": "Multi-Layer Networks and Forward Pass"
+      }
+    ],
+    "posicao": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/04-positional-encoding",
+        "title": "Positional Encoding — Sinusoidal, RoPE, ALiBi"
+      }
+    ],
+    "preferencias-alinhamento": [
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/07-rlhf",
+        "title": "RLHF: Reward Model + PPO"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/08-dpo",
+        "title": "DPO: Direct Preference Optimization"
+      }
+    ],
+    "previsao-proximo-token": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/07-gpt-causal-language-modeling",
+        "title": "GPT — Causal Language Modeling"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/04-pre-training-mini-gpt",
+        "title": "Pre-Training a Mini GPT (124M Parameters)"
+      }
+    ],
+    "prompt-contexto": [
+      {
+        "site": "roadmap",
+        "ref": "context-window@SF07y6d-JcE1-pzXeBOU7",
+        "title": "Context Window"
+      },
+      {
+        "site": "roadmap",
+        "ref": "system-prompting@S46Vaq8hYq6Ee1Id_-fSQ",
+        "title": "System Prompting"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/05-context-engineering",
+        "title": "Context Engineering: Windows, Budgets, Memory, and Retrieval"
+      }
+    ],
+    "rag-ferramentas-memoria": [
+      {
+        "site": "roadmap",
+        "ref": "rag@IX1BJWGwGmB4L063g0Frf",
+        "title": "RAG"
+      },
+      {
+        "site": "roadmap",
+        "ref": "function-calling@wFfjHkGLrcCyLyXV4BiFM",
+        "title": "Function Calling"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/06-rag",
+        "title": "RAG (Retrieval-Augmented Generation)"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/11-llm-engineering/09-function-calling",
+        "title": "Function Calling & Tool Use"
+      }
+    ],
+    "regras-e-aprendizado": [
+      {
+        "site": "aifs",
+        "ref": "phases/02-ml-fundamentals/01-what-is-machine-learning",
+        "title": "What Is Machine Learning"
+      }
+    ],
+    "retropropagacao": [
+      {
+        "site": "aifs",
+        "ref": "phases/03-deep-learning-core/03-backpropagation",
+        "title": "Backpropagation from Scratch"
+      }
+    ],
+    "serving-kv-cache": [
+      {
+        "site": "roadmap",
+        "ref": "inference-engineering@G-3TNnrxVEVKc3AbSukWj",
+        "title": "Inference Engineering"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/12-kv-cache-flash-attention",
+        "title": "KV Cache, Flash Attention & Inference Optimization"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/17-infrastructure-and-production/04-vllm-serving-internals",
+        "title": "Serving Engine Internals — PagedAttention, Continuous Batching, Chunked Prefill"
+      }
+    ],
+    "softmax-amostragem": [
+      {
+        "site": "roadmap",
+        "ref": "sampling-parameters@LbB2PeytxRSuU07Bk0KlJ",
+        "title": "Sampling Parameters"
+      },
+      {
+        "site": "roadmap",
+        "ref": "temperature@_bPTciEA1GT1JwfXim19z",
+        "title": "Temperature"
+      }
+    ],
+    "token": [
+      {
+        "site": "roadmap",
+        "ref": "tokens@2WbVpRLqwi3Oeqk1JPui4",
+        "title": "Tokens in Large Language Models"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/01-tokenizers",
+        "title": "Tokenizers: BPE, WordPiece, SentencePiece"
+      }
+    ],
+    "tokenizacao": [
+      {
+        "site": "aifs",
+        "ref": "phases/10-llms-from-scratch/02-building-a-tokenizer",
+        "title": "Building a Tokenizer from Scratch"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/19-capstone-projects/30-bpe-tokenizer-from-scratch",
+        "title": "BPE Tokenizer From Scratch"
+      }
+    ],
+    "imagens-em-retalhos": [
+      {
+        "site": "roadmap",
+        "ref": "multimodal-ai@W7cKPt_UxcUgwp8J6hS4p",
+        "title": "Multimodal AI"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/12-multimodal-ai/01-vision-transformer-patch-tokens",
+        "title": "Vision Transformers and the Patch-Token Primitive"
+      },
+      {
+        "site": "aifs",
+        "ref": "phases/12-multimodal-ai/05-llava-visual-instruction-tuning",
+        "title": "LLaVA and Visual Instruction Tuning"
+      }
+    ],
+    "escala-computacao": [
+      {
+        "site": "aifs",
+        "ref": "phases/07-transformers-deep-dive/13-scaling-laws",
+        "title": "Scaling Laws"
+      }
+    ]
+  }
+}

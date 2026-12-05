@@ -1,0 +1,88 @@
+{
+  "pt": {
+    "takeaway": "Depois do pré-treino, o modelo treina com pares de pedido e boa resposta. Assim, passa a seguir instruções, em vez de só continuar o texto.",
+    "phenomenon": "Na câmara, um modelo recém-saído da forja recebe uma fila de cartões. Cada cartão traz um pedido e, abaixo, uma resposta exemplar. A cada cartão, o modelo é reajustado de leve, e a resposta exemplar fica mais provável. No fim, o mesmo pedido que gerava uma continuação qualquer gera uma resposta organizada.",
+    "intuition": "O pré-treino ensina o modelo a continuar textos da internet. Para ele, um pedido é só o começo de mais um texto. No ajuste por instruções, ele treina com milhares de pares de pedido e boa resposta. Assim, aprende o formato de uma conversa: ler o pedido e entregar o que foi pedido.",
+    "everydayExample": "Pense em alguém que leu centenas de livros de receitas, mas nunca trabalhou numa lanchonete. Se você pede “uma omelete, por favor”, a pessoa pode começar a recitar receitas parecidas. Depois de semanas vendo pedidos e pratos servidos, ela aprende a ouvir o pedido e entregar o prato. O conhecimento de cozinha já existia; mudou o jeito de usá-lo.",
+    "workedExample": {
+      "title": "O mesmo pedido, antes e depois do ajuste",
+      "illustrative": true,
+      "steps": [
+        "Pedido: “Dê três dicas para economizar água em casa.” Exemplo ilustrativo. As saídas abaixo foram escritas para ensinar, não copiadas de um sistema real.",
+        "Modelo base, só pré-treinado: “Dê três dicas para economizar energia. Dê três dicas para reduzir o lixo. Dê três dicas para...” Ele trata o pedido como início de uma lista de exercícios. É um padrão comum na internet.",
+        "O par (pedido, resposta exemplar) entra no treino. A perda, que mede o erro, conta só os tokens da resposta, não os do pedido.",
+        "Depois de milhares de pares parecidos, o modelo ajustado responde: “1. Feche a torneira ao escovar os dentes. 2. Reaproveite a água da máquina de lavar para limpar o quintal. 3. Conserte vazamentos assim que aparecerem.”",
+        "O que mudou: os pesos (os números internos do modelo) foram reajustados. A regra é a do pré-treino, prever o próximo token. Só que agora o texto tem o formato pedido e resposta."
+      ]
+    },
+    "limit": "A fila de cartões sugere que o modelo guarda cada exemplo. Ele não guarda: só reajusta números compartilhados por todas as suas capacidades. Por isso, um ajuste estreito demais pode piorar outras habilidades. Ele só viu respostas exemplares. Por isso, nunca treinou como se recuperar de um erro seu no meio da resposta.",
+    "misconceptions": [
+      {
+        "myth": "O ajuste por instruções ensina ao modelo os fatos que ele usa nas respostas.",
+        "fact": "A maior parte do conhecimento vem do pré-treino. No LIMA (2023), um modelo grande ajustado com só mil exemplos bem escolhidos já deu boas respostas. O ajuste ensina sobretudo formato e estilo."
+      },
+      {
+        "myth": "Um modelo grande o bastante dispensa o ajuste, porque já segue pedidos naturalmente.",
+        "fact": "Tamanho não basta. No InstructGPT, avaliadores preferiram um modelo ajustado de 1,3 bilhão de parâmetros. O outro era um GPT-3 de 175 bilhões, sem ajuste."
+      },
+      {
+        "myth": "O ajuste por instruções é todo o pós-treino de um assistente.",
+        "fact": "Em muitos modelos, ele é só a primeira etapa. Depois costumam vir métodos com preferências ou recompensas, na próxima parada. A combinação varia de uma família de modelos para outra."
+      }
+    ],
+    "check": {
+      "question": "Um modelo base recebe “Traduza para o inglês: bom dia” e responde “Traduza para o inglês: boa noite”. O que mais provavelmente falta a ele: conhecimento de inglês ou outra coisa?",
+      "answer": "Provavelmente falta o formato, não o conhecimento. O modelo base continua o padrão do texto, que parece uma lista de exercícios. Exemplos de pedido e resposta ensinam a entregar a tradução. O vocabulário de inglês já vinha do pré-treino."
+    },
+    "glossary": [
+      { "term": "Modelo base", "def": "Modelo só pré-treinado. Ele continua textos, mas não foi ajustado para seguir pedidos." },
+      { "term": "Ajuste por instruções (SFT)", "def": "Treino extra com pares de pedido e resposta exemplar. A regra é a mesma: prever o próximo token." },
+      { "term": "Demonstração", "def": "Resposta exemplar escrita para um pedido e usada como alvo no treino." },
+      { "term": "Modelo de conversa (chat template)", "def": "Formato fixo que marca no texto quem fala: sistema, usuário ou assistente." },
+      { "term": "Zero-shot", "def": "Resolver uma tarefa sem nenhum exemplo dela no pedido, só com a instrução." }
+    ]
+  },
+  "en": {
+    "takeaway": "After pre-training, the model trains on pairs of a request and a good answer. So it starts following instructions, instead of just continuing the text.",
+    "phenomenon": "In the chamber, a model fresh from the forge receives a queue of cards. Each card has a request and, below it, a model answer. With each card, the model is nudged a little, and the model answer becomes more likely. In the end, the same request that used to get a random continuation gets an organised answer.",
+    "intuition": "Pre-training teaches the model to continue text from the internet. For it, a request is just the start of another text. In instruction tuning, it trains on thousands of pairs of a request and a good answer. So it learns the shape of a conversation: read the request and deliver what was asked.",
+    "everydayExample": "Think of someone who has read hundreds of cookbooks but never worked in a diner. If you say “an omelette, please”, they might start reciting similar recipes. After weeks of watching orders and dishes, they learn to take the order and hand over the dish. The cooking knowledge was already there; the way of using it changed.",
+    "workedExample": {
+      "title": "The same request, before and after tuning",
+      "illustrative": true,
+      "steps": [
+        "Request: “Give me three tips for saving water at home.” Illustrative example. The outputs below were written for teaching, not copied from a real system.",
+        "Base model, only pre-trained: “Give me three tips for saving energy. Give me three tips for reducing waste. Give me three tips for...” It treats the request as the start of a list of exercises. That is a common web pattern.",
+        "The pair (request, model answer) goes into training. The loss, which measures the error, counts only the answer's tokens, not the request's.",
+        "After thousands of similar pairs, the tuned model answers: “1. Turn off the tap while brushing your teeth. 2. Reuse water from the washing machine to clean the yard. 3. Fix leaks as soon as they appear.”",
+        "What changed: the weights (the model's internal numbers) were readjusted. The rule is the pre-training one, predicting the next token. Only now the text has the request-and-answer format."
+      ]
+    },
+    "limit": "The queue of cards suggests the model stores each example. It does not: it only readjusts numbers shared by all of its abilities. That is why tuning that is too narrow can degrade other skills. It only saw model answers. So it never practiced recovering from its own mistake halfway through an answer.",
+    "misconceptions": [
+      {
+        "myth": "Instruction tuning teaches the model the facts it uses in its answers.",
+        "fact": "Most of the knowledge comes from pre-training. In LIMA (2023), a large model tuned on only a thousand well-chosen examples already gave good answers. Tuning mostly teaches format and style."
+      },
+      {
+        "myth": "A big enough model does not need tuning, because it already follows requests naturally.",
+        "fact": "Size is not enough. In InstructGPT, raters preferred a tuned model with 1.3 billion parameters over an untuned GPT-3 with 175 billion."
+      },
+      {
+        "myth": "Instruction tuning is the whole post-training of an assistant.",
+        "fact": "In many models, it is only the first stage. Methods with preferences or rewards usually come after, at the next stop. The combination varies from one model family to another."
+      }
+    ],
+    "check": {
+      "question": "A base model receives “Translate into Portuguese: good morning” and answers “Translate into Portuguese: good night”. What is it most likely missing: knowledge of Portuguese, or something else?",
+      "answer": "Most likely the format, not the knowledge. The base model continues the pattern of the text, which looks like a list of exercises. Examples of a request and an answer teach it to deliver the translation. The Portuguese vocabulary was already there from pre-training."
+    },
+    "glossary": [
+      { "term": "Base model", "def": "A model that is only pre-trained. It continues text but was not tuned to follow requests." },
+      { "term": "Instruction tuning (SFT)", "def": "Extra training on pairs of a request and a model answer. The rule is the same: predict the next token." },
+      { "term": "Demonstration", "def": "A model answer written for a request and used as the target in training." },
+      { "term": "Chat template", "def": "A fixed format that marks in the text who is speaking: system, user or assistant." },
+      { "term": "Zero-shot", "def": "Solving a task with no example of it in the request, only the instruction." }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "alometria",
+  "order": 3070,
+  "layer": "treino",
+  "scale": "organismo",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "core",
+    "pos": {
+      "x": 0,
+      "y": 0.555,
+      "z": 0
+    }
+  },
+  "bodySystem": "endocrino",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.276.5309.122",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1006/jtbi.2000.2238",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2001.08361",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.15556",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Lei de Kleiber (escala metabólica)",
+      "aka": "Por que animais maiores gastam menos energia por quilo",
+      "desc": "Quanto maior o animal, menos energia ele gasta por quilo de corpo. A relação segue uma curva previsível: o gasto total cresce mais devagar que o peso. Pela regra mais citada, um animal com o dobro do peso gasta cerca de 68% a mais de energia, e não o dobro. Vale de camundongos a elefantes, com variações entre grupos."
+    },
+    "ai": {
+      "simple": {
+        "name": "Prever o quanto uma IA maior vai melhorar (Leis de escala)",
+        "def": "São fórmulas que preveem, antes de treinar, quanto o erro de uma IA vai cair se aumentarmos o tamanho dela, a quantidade de dados ou o poder de cálculo usado no treino. A melhora segue uma curva: cada vez que se multiplica o investimento, o erro cai uma fração parecida.",
+        "why": "Nos dois casos, uma fórmula simples liga tamanho a resultado em escalas muito diferentes, e o retorno cresce mais devagar do que o investimento.",
+        "gap": "Não há consenso sobre por que essas curvas existem: na biologia, várias explicações disputam espaço. Na IA, a fórmula prevê o erro na tarefa de adivinhar o próximo pedaço de texto, não quais habilidades novas vão aparecer, e a receita ideal já foi revista: em 2022 descobriu-se que as IAs estavam grandes demais para a quantidade de texto usada no treino."
+      },
+      "advanced": {
+        "name": "Leis de escala (scaling laws)",
+        "def": "Relações empíricas de lei de potência entre a perda de teste (entropia cruzada) e o número de parâmetros N, o número de tokens D e o compute C (Kaplan et al., 2020). Hoffmann et al. (2022, \"Chinchilla\") refizeram a análise e concluíram que, para um compute fixo, N e D devem crescer na mesma proporção (cerca de 20 tokens por parâmetro), invertendo a recomendação anterior de priorizar N.",
+        "why": "Ambas são leis de potência do tipo Y = kX^a, obtidas por ajuste a dados em muitas ordens de grandeza, e não derivadas de primeiros princípios. Com expoente 3/4, dobrar a massa multiplica o metabolismo por 2^0,75, cerca de 1,68; nas leis de escala, dobrar o compute reduz a perda redutível por um fator constante.",
+        "gap": "O expoente de Kleiber é disputado: análises como a de Dodds, Rothman e Weitz (2001) acham 2/3 em mamíferos e aves, e o modelo de rede de distribuição de West, Brown e Enquist (1997) é contestado. Nas leis de IA, os expoentes e a proporção ótima dependem de arquitetura, dados e de como se conta o compute (Kaplan e Chinchilla divergiram em parte por isso). E elas descrevem a perda, não capacidades específicas, que podem surgir de forma irregular; hoje também se fala em escalar o compute de inferência, algo sem paralelo na lei metabólica."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Kleiber's law (metabolic scaling)",
+      "aka": "Why bigger animals use less energy per kilo",
+      "desc": "The bigger the animal, the less energy it uses per kilogram of body. The relationship follows a predictable curve: total energy use grows more slowly than weight. Under the most cited rule, an animal twice as heavy uses about 68% more energy, not twice as much. It holds from mice to elephants, with variation between groups."
+    },
+    "ai": {
+      "simple": {
+        "name": "Predicting how much a bigger AI will improve (Scaling laws)",
+        "def": "These are formulas that predict, before training, how much an AI's error will drop if we increase its size, the amount of data or the computing power used in training. The improvement follows a curve: each time the investment is multiplied, the error drops by a similar fraction.",
+        "why": "In both cases, a simple formula links size to outcome across very different scales, and the return grows more slowly than the investment.",
+        "gap": "There is no consensus on why these curves exist: in biology, several explanations compete. In AI, the formula predicts the error at guessing the next piece of text, not which new skills will appear, and the ideal recipe has already been revised: in 2022 it was found that AIs were too big for the amount of text used in training."
+      },
+      "advanced": {
+        "name": "Scaling laws",
+        "def": "Empirical power-law relationships between test loss (cross-entropy) and the number of parameters N, the number of tokens D and compute C (Kaplan et al., 2020). Hoffmann et al. (2022, \"Chinchilla\") redid the analysis and concluded that, for a fixed compute budget, N and D should grow in equal proportion (about 20 tokens per parameter), reversing the earlier advice to prioritize N.",
+        "why": "Both are power laws of the form Y = kX^a, obtained by fitting data over many orders of magnitude rather than derived from first principles. With a 3/4 exponent, doubling mass multiplies metabolism by 2^0.75, about 1.68; in scaling laws, doubling compute reduces the reducible loss by a constant factor.",
+        "gap": "Kleiber's exponent is disputed: analyses such as Dodds, Rothman and Weitz (2001) find 2/3 in mammals and birds, and the distribution-network model of West, Brown and Enquist (1997) is contested. In AI laws, the exponents and the optimal ratio depend on architecture, data and how compute is counted (Kaplan and Chinchilla diverged partly for that reason). And they describe the loss, not specific capabilities, which may appear irregularly; today there is also talk of scaling inference compute, which has no parallel in the metabolic law."
+      }
+    }
+  },
+  "related": [
+    "gpu-compute",
+    "nutricao"
+  ]
+}

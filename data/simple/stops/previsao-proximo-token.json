@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "No pré-treino, o modelo pratica uma só tarefa em textos reais. Ele dá uma chance a cada próximo token possível, e o próprio texto serve de gabarito.",
+    "phenomenon": "Uma frase chega à bancada da forja com a última peça coberta. Acima da lacuna surgem peças candidatas. Cada uma tem uma barra de altura diferente, que mostra a chance dada a ela. A cobertura se abre e revela a peça que de fato vinha no texto. O jogo se repete na posição seguinte.",
+    "intuition": "Durante o pré-treino, a primeira e mais longa fase do treino, o modelo lê textos reais. A cada ponto, ele dá uma chance a cada token possível. Token é um pedaço de texto: palavra, parte de palavra ou sinal. Ninguém precisa escrever a resposta certa, porque o próprio texto traz a continuação. Por isso esse treino é chamado de auto-supervisionado: o dado serve de gabarito.",
+    "everydayExample": "Pense em completar lacunas num livro. Você cobre a próxima palavra com o dedo, aposta qual é e levanta o dedo para conferir. Ninguém precisa corrigir, porque o livro traz a resposta. Repetindo isso em milhões de páginas, você passaria a apostar melhor em cada contexto. O mecanismo é o mesmo: prever, conferir com o texto e repetir.",
+    "workedExample": {
+      "title": "Uma frase vira várias perguntas",
+      "illustrative": true,
+      "steps": [
+        "Frase do texto de treino: “O gato subiu no telhado”. Suponha 6 tokens, um para cada palavra e um para o ponto. A divisão é simplificada: um tokenizador real pode cortar “telhado” em mais de um pedaço.",
+        "Cada posição vira uma pergunta com resposta conhecida. Depois de “O” vem “gato”, depois de “O gato” vem “subiu”, e assim por diante. Uma frase de 6 tokens rende 5 pares de contexto e resposta.",
+        "Na pergunta “O gato subiu no ___”, o modelo devolve uma lista de chances que soma 100% (valores ilustrativos). Telhado tem 40%, muro 25%, sofá 10% e carro 8%. Todas as outras opções juntas têm 17%.",
+        "O texto mostra que a resposta era “telhado”. O treino mede o tamanho desse erro (próxima parada). Depois ajusta os pesos para dar um pouco mais de chance a “telhado” em contextos parecidos.",
+        "O jogo se repete em todas as posições de textos enormes. A máscara causal esconde as posições futuras, para o modelo não ver a resposta antes de prever."
+      ]
+    },
+    "limit": "A cena mostra uma peça escolhida e conferida, mas no treino o modelo não escolhe nada. Ele só produz as chances, e a conferência usa a chance dada ao token certo. A escolha de um token só acontece na geração, durante o uso. Prever bem o corpus também não garante verdade. Se os textos repetem um erro, prever esse erro baixa a perda.",
+    "misconceptions": [
+      {
+        "myth": "O modelo aprende desde o início com perguntas e respostas escritas por pessoas.",
+        "fact": "No pré-treino, a resposta de cada exemplo é o próprio token seguinte do texto. Exemplos escritos por pessoas, como demonstrações e preferências, entram em geral depois, no pós-treino."
+      },
+      {
+        "myth": "Prever o próximo token é decorar frases e repeti-las.",
+        "fact": "Para dar boas chances em contextos novos, o modelo precisa captar regularidades gerais de gramática, assunto e estilo. Ele pode memorizar trechos muito repetidos, mas a tarefa recompensa generalizar."
+      },
+      {
+        "myth": "Se o objetivo é só prever o próximo token, o modelo só serve para completar frases.",
+        "fact": "Muitas tarefas, como traduzir ou responder, podem ser escritas como continuação de texto. O GPT-3 foi avaliado em tarefas assim sem ajuste de pesos (Brown et al., 2020). Só havia instruções e exemplos no texto de entrada."
+      }
+    ],
+    "check": {
+      "question": "Por que o pré-treino não precisa de pessoas marcando a resposta certa de cada exemplo?",
+      "answer": "Porque a resposta de cada posição é o token que já vem a seguir no próprio texto. Basta esconder o futuro com a máscara causal e comparar a previsão com o que está escrito."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "Pedaço de texto (palavra, parte de palavra ou sinal) que o modelo usa como unidade."
+      },
+      {
+        "term": "Pré-treino",
+        "def": "Primeira fase do treino, com grandes volumes de texto, em que o objetivo é prever o próximo token."
+      },
+      {
+        "term": "Distribuição de probabilidade",
+        "def": "Lista de chances, uma para cada token possível, que somam 100%."
+      },
+      {
+        "term": "Auto-supervisão",
+        "def": "Treino em que o próprio dado traz a resposta esperada, sem marcação feita por pessoas."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que impede cada posição de olhar os tokens que vêm depois dela."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "In pre-training, the model practices a single task on real texts. It gives a chance to every possible next token, and the text itself works as the answer key.",
+    "phenomenon": "A sentence arrives at the forge bench with its last piece covered. Above the gap, candidate pieces appear. Each has a bar of a different height, showing the chance given to it. The cover opens and reveals the piece that actually came in the text. The game repeats at the next position.",
+    "intuition": "During pre-training, the first and longest phase of training, the model reads real texts. At each point, it gives a chance to every possible token. A token is a piece of text: a word, part of a word or a symbol. Nobody needs to write the right answer, because the text itself brings the continuation. That is why this training is called self-supervised: the data works as the answer key.",
+    "everydayExample": "Think of filling in blanks in a book. You cover the next word with your finger and bet on what it is. Then you lift your finger to check. Nobody needs to correct you, because the book has the answer. Repeating this over millions of pages, you would get better at betting in each context. The mechanism is the same: predict, check against the text and repeat.",
+    "workedExample": {
+      "title": "One sentence becomes many questions",
+      "illustrative": true,
+      "steps": [
+        "Sentence from the training text: “The cat climbed onto the roof”. Suppose 7 tokens, one for each word and one for the period. The split is simplified: a real tokenizer can cut a word into more than one piece.",
+        "Each position becomes a question with a known answer. After “The” comes “cat”, after “The cat” comes “climbed”, and so on. A sentence of 7 tokens gives 6 pairs of context and answer.",
+        "For “The cat climbed onto the ___”, the model returns chances that add up to 100% (illustrative values). Roof has 40%, wall 25%, table 10% and fence 8%. All other options together have 17%.",
+        "The text shows that the answer was “roof”. Training measures the size of this error (next stop). Then it adjusts the weights to give “roof” a little more chance in similar contexts.",
+        "The game repeats at every position of huge texts. The causal mask hides the future positions, so the model does not see the answer before predicting."
+      ]
+    },
+    "limit": "The scene shows a piece chosen and checked, but in training the model chooses nothing. It only produces the chances, and the check uses the chance given to the right token. Choosing a token only happens in generation, during use. Predicting the corpus well also does not guarantee truth. If the texts repeat a mistake, predicting that mistake also lowers the loss.",
+    "misconceptions": [
+      {
+        "myth": "The model learns from the start with questions and answers written by people.",
+        "fact": "In pre-training, the answer to each example is the very next token in the text. Examples written by people, such as demonstrations and preferences, usually come later, in post-training."
+      },
+      {
+        "myth": "Predicting the next token means memorizing sentences and repeating them.",
+        "fact": "To give good chances in new contexts, the model must capture general patterns of grammar, topic and style. It can memorize very repeated passages, but the task rewards generalizing."
+      },
+      {
+        "myth": "If the goal is only to predict the next token, the model is only good for finishing sentences.",
+        "fact": "Many tasks, such as translating or answering, can be written as a continuation of text. GPT-3 was evaluated on tasks like this with no weight adjustment (Brown et al., 2020). There were only instructions and examples in the input text."
+      }
+    ],
+    "check": {
+      "question": "Why doesn't pre-training need people to mark the right answer for each example?",
+      "answer": "Because the answer for each position is the token that already comes next in the text itself. Hide the future with the causal mask and compare the prediction with what is written."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "A piece of text, such as a word, part of a word or a symbol. The model uses it as a unit."
+      },
+      {
+        "term": "Pre-training",
+        "def": "The first phase of training, on large volumes of text. The goal is to predict the next token."
+      },
+      {
+        "term": "Probability distribution",
+        "def": "A list of chances, one for each possible token, that add up to 100%."
+      },
+      {
+        "term": "Self-supervision",
+        "def": "Training in which the data itself provides the expected answer, with no labels made by people."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that stops each position from looking at the tokens that come after it."
+      }
+    ]
+  }
+}

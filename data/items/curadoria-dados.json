@@ -1,0 +1,92 @@
+{
+  "id": "curadoria-dados",
+  "order": 1015,
+  "layer": "dados",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2406.17557",
+      "side": "ai"
+    },
+    {
+      "url": "https://aclanthology.org/2022.acl-long.577/",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2012.07805",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.16787",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.18018",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito. A ideia de que a qualidade do que se absorve na fase de formação importa já está em Nutrição no desenvolvimento. O que fica aqui é a parte de engenharia e de governança: filtrar, remover cópias, registrar origem e licença, proteger dados pessoais e separar treino de teste. São decisões de pessoas e regras de lei, sem processo equivalente no corpo."
+    },
+    "ai": {
+      "simple": {
+        "name": "Escolher e cuidar dos dados de treino (Curadoria e governança de dados)",
+        "def": "Antes de treinar uma IA, as equipes escolhem, limpam e documentam o enorme conjunto de textos e outros dados que ela vai usar. Isso inclui tirar páginas de baixa qualidade, apagar cópias repetidas, registrar de onde veio cada parte e sob qual licença, proteger dados pessoais (como e-mails, telefones e dados de saúde) e retirar as questões dos testes que vão avaliar a IA depois.",
+        "why": "Fica fora do corpo porque essas tarefas são escolhas humanas e obrigações legais, como as da LGPD (Lei 13.709/2018), sem equivalente biológico. O paralelo com a dieta da infância está no item Nutrição no desenvolvimento.",
+        "gap": "Nenhum filtro é perfeito ou neutro: filtros de qualidade podem descartar bons textos de grupos e línguas pouco representados, e buscas automáticas deixam passar dados pessoais. E tirar um dado do conjunto não o apaga de uma IA já treinada; para isso, seria preciso treinar de novo."
+      },
+      "advanced": {
+        "name": "Curadoria e governança de dados de pré-treino",
+        "def": "Pipeline que transforma dados brutos em corpus de treino: extração de texto, identificação de idioma, filtros heurísticos e por classificador de qualidade (no FineWeb-Edu, notas de valor educativo dadas por um LLM treinaram o classificador; Penedo et al., 2024), deduplicação exata e aproximada (MinHash), mascaramento de dados pessoais, descontaminação contra benchmarks (sobreposição de n-gramas) e documentação de proveniência e licença. Deduplicar reduz em dez vezes a reprodução de texto memorizado (Lee et al., 2022); auditorias mostram licenças omitidas ou erradas em grande parte dos conjuntos hospedados (Longpre et al., 2023).",
+        "why": "Auxiliar porque deduplicação, rastreio de licenças, descontaminação e base legal para tratar dados pessoais (arts. 7º e 11 da LGPD; ANPD, 2024) são decisões de engenharia e de conformidade, sem correlato neural. O efeito da qualidade dos dados na fase de formação tem paralelo biológico próprio em Nutrição no desenvolvimento.",
+        "gap": "Cada etapa é empírica e pode piorar o resultado: no FineWeb, deduplicar todas as coletas juntas removeu até 90% dos dados antigos sem ganho, enquanto deduplicar por coleta funcionou melhor (Penedo et al., 2024). Mascarar só e-mails e endereços IP com expressões regulares deixa de fora nomes e telefones, que modelos podem memorizar e reproduzir (Carlini et al., 2020), a descontaminação só encontra sobreposições que se sabe procurar (Sainz et al., 2023), e remover dados do corpus não os remove de pesos já treinados."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose. The idea that the quality of what is absorbed during the formative phase matters is already in Nutrition during development. What remains here is the engineering and governance part: filtering, removing copies, recording origin and license, protecting personal data and keeping training separate from testing. These are human decisions and legal rules, with no matching process in the body."
+    },
+    "ai": {
+      "simple": {
+        "name": "Choosing and caring for training data (Data curation and governance)",
+        "def": "Before training an AI, teams choose, clean and document the huge collection of text and other data it will use. This includes removing low-quality pages, deleting repeated copies, recording where each part came from and under which license, protecting personal data (such as emails, phone numbers and health data) and taking out the questions of the tests that will later evaluate the AI.",
+        "why": "It sits outside the body because these tasks are human choices and legal obligations, such as those under Brazil's data protection law (LGPD, Law 13,709/2018), with no biological equivalent. The parallel with childhood diet is in the item Nutrition during development.",
+        "gap": "No filter is perfect or neutral: quality filters can discard good text from under-represented groups and languages, and automatic searches let personal data slip through. And removing data from the collection does not erase it from an AI that is already trained; that would require training again."
+      },
+      "advanced": {
+        "name": "Pre-training data curation and governance",
+        "def": "The pipeline that turns raw data into a training corpus: text extraction, language identification, heuristic and quality-classifier filters (in FineWeb-Edu, educational-value scores given by an LLM trained the classifier; Penedo et al., 2024), exact and approximate deduplication (MinHash), personal-data masking, benchmark decontamination (n-gram overlap) and documentation of provenance and license. Deduplication cuts the emission of memorized text by ten times (Lee et al., 2022); audits show missing or wrong licenses in a large share of hosted datasets (Longpre et al., 2023).",
+        "why": "Auxiliary because deduplication, license tracking, decontamination and a legal basis for processing personal data (articles 7 and 11 of Brazil's LGPD; ANPD, 2024) are engineering and compliance decisions with no neural correlate. The effect of data quality during the formative phase has its own biological parallel in Nutrition during development.",
+        "gap": "Each step is empirical and can make results worse: in FineWeb, deduplicating all snapshots together removed up to 90% of the older data with no gain, while per-snapshot deduplication worked better (Penedo et al., 2024). Masking only emails and IP addresses with regular expressions leaves out names and phone numbers, which models can memorize and reproduce (Carlini et al., 2020), decontamination only finds the overlaps someone knows to look for (Sainz et al., 2023), and removing data from the corpus does not remove it from weights already trained."
+      }
+    }
+  },
+  "related": [
+    "nutricao",
+    "dados-sinteticos",
+    "evals-benchmarks"
+  ]
+}

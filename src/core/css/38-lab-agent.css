@@ -1,0 +1,63 @@
+/* The agent in action (63-labs-agent.js): plan → tool states → the ring of phases, the current step and the
+   trail. Who did each step (model or program) is written as text and also shown by the border style
+   (solid for the model, dashed for the program); failures carry a written mark, never colour alone. */
+.hz-agent-step { font-family: var(--hz-sans); font-size: 14px; font-weight: 600; color: var(--hz-primary); margin: 14px 0 2px; padding: 0; text-transform: none; letter-spacing: 0; }
+.hz-agent-task { font-family: var(--hz-serif); font-size: 16px; line-height: 1.45; color: #fff; margin: 0; }
+
+/* 1. the plan: one line per part of the task, with its tool and its state written out */
+.hz-agent-plan { margin: 4px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; }
+.hz-agent-goal { line-height: 1.4; }
+.hz-agent-goal > span { display: block; }
+.hz-agent-goal-name { color: var(--hz-ink); font-weight: 600; }
+.hz-agent-goal-tool { color: var(--hz-ink-dim); font-family: var(--hz-mono); font-size: 12px; }
+.hz-agent-goal-state { display: inline-block !important; margin-top: 2px; padding: 0 6px; border: 1px dashed var(--hz-muted); border-radius: 4px; font-size: 11.5px; color: var(--hz-ink-dim); }
+.hz-agent-goal.is-now .hz-agent-goal-state { border: 2px solid var(--hz-primary); color: #fff; font-weight: 600; }
+.hz-agent-goal.is-done .hz-agent-goal-state, .hz-agent-goal.is-doneAlt .hz-agent-goal-state { border-style: solid; color: var(--hz-ink); }
+.hz-agent-goal.is-doneAlt .hz-agent-goal-state, .hz-agent-goal.is-stopped .hz-agent-goal-state { border: 2px solid var(--hz-primary); color: #fff; font-weight: 600; }
+
+/* 2. the tool states and the attempt limit */
+.hz-agent-toolrow { display: grid; gap: 4px; }
+.hz-agent-toolrow .hz-field-label { margin: 0; }
+.hz-agent [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+/* 3. the ring of phases: the current one framed and labelled "now" */
+.hz-agent-ring { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 4px; counter-reset: hz-agent-phase; }
+.hz-agent-phase { position: relative; counter-increment: hz-agent-phase; padding: 4px 8px; border: 1px solid var(--hz-line-bright); border-radius: 6px; font-size: 12px; line-height: 1.3; }
+.hz-agent-phase.is-program { border-style: dashed; }
+.hz-agent-phase-name { display: block; color: var(--hz-ink); font-weight: 600; }
+.hz-agent-phase-name::before { content: counter(hz-agent-phase) '. '; color: var(--hz-ink-dim); font-weight: 400; }
+.hz-agent-phase-who { display: block; color: var(--hz-ink-dim); font-size: 11px; }
+.hz-agent-phase.is-now { border: 2px solid var(--hz-primary); background: rgba(255, 255, 255, 0.04); }
+.hz-agent-now { display: inline-block; margin-top: 2px; padding: 0 5px; border-radius: 4px; background: var(--hz-primary); color: var(--hz-panel-solid); font-family: var(--hz-mono); font-size: 10.5px; font-weight: 700; }
+
+/* the current step */
+.hz-agent-card { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--hz-line-bright); border-radius: 8px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.hz-agent-card.is-program { border-style: dashed; }
+.hz-agent-card.is-changed { border: 2px solid var(--hz-primary); }
+.hz-agent-card p { margin: 0; }
+.hz-agent-card-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.hz-agent-card-head strong { color: #fff; }
+.hz-agent-who { font-family: var(--hz-mono); font-size: 11.5px; color: var(--hz-ink-dim); }
+.hz-agent-mark { justify-self: start; padding: 1px 8px; border: 2px solid var(--hz-primary); border-radius: 4px; font-size: 12.5px; font-weight: 700; color: #fff; }
+.hz-agent-form { border: 1px solid var(--hz-edge); border-radius: 6px; padding: 6px 10px; background: rgba(255, 255, 255, 0.03); }
+.hz-agent-fields { margin: 4px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-family: var(--hz-mono); font-size: 12.5px; }
+.hz-agent-fields dt { color: var(--hz-ink-dim); }
+.hz-agent-fields dt::after { content: ':'; }
+.hz-agent-fields dd { margin: 0; color: #fff; overflow-wrap: anywhere; }
+.hz-agent-result { margin: 2px 0 0; font-family: var(--hz-serif); font-size: 16px; color: #fff; border-left: 3px solid var(--hz-representation); padding: 2px 0 2px 10px; }
+.hz-agent-live { margin-top: 6px; }
+
+/* the trail: one record per step, every value written out */
+.hz-agent-trail { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; font-family: var(--hz-mono); font-size: 11.5px; max-height: 280px; overflow-y: auto; }
+.hz-agent-row { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 3px 6px; border-left: 3px solid var(--hz-line-bright); color: var(--hz-ink-dim); }
+.hz-agent-row.is-program { border-left-style: dashed; }
+.hz-agent-row.is-empty { border-left: 0; font-family: var(--hz-sans); }
+.hz-agent-row-n { min-width: 3ch; color: var(--hz-ink); }
+.hz-agent-row-phase { color: var(--hz-ink); font-weight: 600; }
+.hz-agent-row-status { margin-left: auto; color: var(--hz-ink); }
+.hz-agent-row.is-fail .hz-agent-row-status { font-weight: 700; color: #fff; }
+.hz-agent-row.is-break { outline: 2px solid var(--hz-primary); outline-offset: -1px; }
+.hz-agent-row.is-last { background: rgba(255, 255, 255, 0.05); }
+.hz-agent-totals { margin: 6px 0 0; font-size: 13px; color: var(--hz-ink); }
+.hz-agent-break { margin: 2px 0 0; font-size: 13px; color: var(--hz-ink-dim); }
+.hz-agent-break.is-changed { color: var(--hz-primary); font-weight: 600; }

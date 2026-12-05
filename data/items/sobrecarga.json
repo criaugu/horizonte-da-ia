@@ -1,0 +1,77 @@
+{
+  "id": "sobrecarga",
+  "order": 3040,
+  "layer": "treino",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "leg",
+    "pos": {
+      "x": -0.32,
+      "y": 0.4,
+      "z": 0.27
+    }
+  },
+  "bodySystem": "muscular",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1706.02677",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1249/01.MSS.0000121945.36635.61",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Sobrecarga progressiva",
+      "aka": "Aumentar o treino aos poucos",
+      "desc": "Para o músculo da coxa ficar mais forte, a carga do treino precisa crescer aos poucos: começa leve, aumenta conforme o corpo se adapta e, perto de uma competição, costuma ser reduzida para o corpo consolidar o ganho. Carga alta demais logo no começo leva a lesão; carga que nunca aumenta deixa de produzir progresso."
+    },
+    "ai": {
+      "simple": {
+        "name": "O tamanho do passo ao longo do treino (Taxa de aprendizado e seu cronograma)",
+        "def": "A taxa de aprendizado é o tamanho do passo que a IA dá a cada correção. Esse passo não fica igual o treino todo: um cronograma o faz começar pequeno, crescer nos primeiros momentos (o \"aquecimento\") e depois diminuir aos poucos até o fim.",
+        "why": "Nos dois casos, a intensidade segue um plano no tempo: começar leve para não desestabilizar, subir até um pico e reduzir no fim para consolidar o que foi ganho. Exagerar logo de início estraga o treino nos dois.",
+        "gap": "No corpo, a carga só é útil porque o músculo se reconstrói mais forte nos dias de descanso; na IA não há descanso nem reconstrução, e um passo grande demais pode estragar o treino na hora, de um jeito que o sistema não conserta sozinho. Em geral é preciso voltar a um ponto salvo e recomeçar com outro cronograma."
+      },
+      "advanced": {
+        "name": "Taxa de aprendizado, warmup e schedule",
+        "def": "Hiperparâmetro que escala o tamanho da atualização dos pesos a cada passo. Em LLMs, segue um cronograma: warmup linear nos primeiros milhares de passos (Goyal et al., 2017), seguido de decaimento cosseno ou do esquema warmup-estável-decaimento. Otimizadores adaptativos como Adam/AdamW ajustam ainda o passo efetivo de cada parâmetro a partir de médias móveis dos gradientes.",
+        "why": "A sobrecarga progressiva e o schedule de LR resolvem o mesmo problema de controle: o sistema não aguenta a intensidade máxima no início, precisa de intensidade alta para progredir no meio e se beneficia de redução no fim. O warmup evita divergência quando as estatísticas do otimizador ainda são instáveis, e o decaimento final (annealing) tem papel parecido com a redução de carga antes da prova.",
+        "gap": "O cronograma de treino físico é ajustado pela resposta do corpo (dor, fadiga, desempenho), enquanto o schedule de LR é quase sempre fixado antes do treino. O ajuste automático do Adam é por parâmetro e local, não uma leitura do estado global do treino. E a adaptação muscular acontece fora da sessão, na recuperação, enquanto no modelo todo o efeito está no próprio passo: um pico de perda causado por LR alta não se \"recupera\" sozinho e costuma exigir rollback para um checkpoint."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Progressive overload",
+      "aka": "Increasing training little by little",
+      "desc": "For the thigh muscle to get stronger, the training load has to grow gradually: it starts light, increases as the body adapts and, close to a competition, is usually reduced so the body can consolidate the gain. Too much load right at the start leads to injury; a load that never increases stops producing progress."
+    },
+    "ai": {
+      "simple": {
+        "name": "Step size over the course of training (Learning rate and its schedule)",
+        "def": "The learning rate is the size of the step the AI takes with each correction. That step doesn't stay the same for the whole training run: a schedule makes it start small, grow during the first moments (the \"warmup\") and then shrink gradually until the end.",
+        "why": "In both cases, intensity follows a plan over time: start light so as not to destabilize, rise to a peak and taper at the end to consolidate the gains. Overdoing it at the start ruins training in both.",
+        "gap": "In the body, load is only useful because the muscle rebuilds stronger on rest days; in the AI there is no rest and no rebuilding, and a step that is too large can ruin training on the spot, in a way the system doesn't fix by itself. Usually you have to go back to a saved point and restart with a different schedule."
+      },
+      "advanced": {
+        "name": "Learning rate, warmup and schedule",
+        "def": "A hyperparameter that scales the size of the weight update at each step. In LLMs it follows a schedule: linear warmup over the first few thousand steps (Goyal et al., 2017), followed by cosine decay or a warmup-stable-decay scheme. Adaptive optimizers such as Adam/AdamW further adjust each parameter's effective step from moving averages of the gradients.",
+        "why": "Progressive overload and the LR schedule solve the same control problem: the system cannot handle maximum intensity at the start, needs high intensity to progress in the middle, and benefits from tapering at the end. Warmup prevents divergence while the optimizer's statistics are still unstable, and the final decay (annealing) plays a role similar to tapering before a race.",
+        "gap": "A physical training plan is adjusted by the body's response (pain, fatigue, performance), whereas the LR schedule is almost always fixed before training. Adam's adaptivity is per-parameter and local, not a reading of the overall state of training. And muscle adaptation happens outside the session, during recovery, while in the model the whole effect is in the step itself: a loss spike caused by a high LR does not \"recover\" on its own and usually requires rolling back to a checkpoint."
+      }
+    }
+  },
+  "related": [
+    "sangue",
+    "otimizador-gradiente"
+  ]
+}

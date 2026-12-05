@@ -1,0 +1,169 @@
+<!-- ============================================================
+     O Horizonte da IA — journey shell (src/journey/markup.html).
+     Static interface text is filled from data/ui/<lang>.json through data-i18n / data-i18n-aria
+     (attribute: key). Content text (scenes, stops, items) is rendered from the injected JSON.
+     ============================================================ -->
+<div id="hz-app" class="hz" data-state="INTRO">
+  <a class="hz-skip" href="#hz-main" data-i18n="hzSkipToContent">Pular para o conteúdo</a>
+
+  <!-- 3D stage: decorative for assistive tech; its textual equivalent is #hz-phenomenon -->
+  <div id="hz-stage" class="hz-stage" role="img" aria-labelledby="hz-stage-label" aria-describedby="hz-phenomenon">
+    <span id="hz-stage-label" class="hz-sr"></span>
+  </div>
+  <!-- region labels over the 3D scene: a pointer shortcut only. They sit outside the role="img" stage
+       (no controls nested in an image) and outside the tab order; the chapter strip and the map are
+       the keyboard and screen-reader route to the same places. -->
+  <div id="hz-labels" class="hz-labels" aria-hidden="true"></div>
+  <div id="hz-fade" class="hz-fade" aria-hidden="true"></div>
+  <div id="hz-nowebgl-backdrop" class="hz-nowebgl-backdrop" aria-hidden="true" hidden></div>
+
+  <!-- INTRO (§9.1) -->
+  <main id="hz-intro" class="hz-intro" aria-labelledby="hz-intro-title" tabindex="-1">
+    <div class="hz-intro-inner">
+      <p class="hz-eyebrow" data-i18n="hzIntroEyebrow"></p>
+      <h1 id="hz-intro-title" class="hz-intro-title" data-i18n="hzIntroTitle"></h1>
+      <p class="hz-intro-sub" data-i18n="hzIntroSubtitle"></p>
+      <p class="hz-intro-outcome" data-i18n="hzIntroOutcome"></p>
+
+      <div class="hz-intro-actions">
+        <button type="button" id="hz-start" class="hz-btn hz-btn-primary" data-i18n="hzStart"></button>
+        <button type="button" id="hz-resume" class="hz-btn" hidden></button>
+        <button type="button" id="hz-enter-atlas" class="hz-btn" data-i18n="hzExploreAtlas"></button>
+      </div>
+
+      <fieldset class="hz-level-pick">
+        <legend data-i18n="hzLevelLegend"></legend>
+        <label class="hz-level-option">
+          <input type="radio" name="hz-level" value="essential">
+          <span><strong data-i18n="hzLevelEssential"></strong><span class="hz-level-desc" data-i18n="hzLevelEssentialDesc"></span></span>
+        </label>
+        <label class="hz-level-option">
+          <input type="radio" name="hz-level" value="deep">
+          <span><strong data-i18n="hzLevelDeep"></strong><span class="hz-level-desc" data-i18n="hzLevelDeepDesc"></span></span>
+        </label>
+      </fieldset>
+
+      <div class="hz-intro-row">
+        <div class="hz-seg" role="group" data-i18n-aria="aria-label:hzLangGroup">
+          <button type="button" data-hz-lang="pt" lang="pt-BR">PT</button>
+          <button type="button" data-hz-lang="en" lang="en">EN</button>
+        </div>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="reduceMotion"> <span data-i18n="hzReduceMotion"></span></label>
+        <label class="hz-check hz-sound-ctl"><input type="checkbox" data-hz-pref="sound"> <span data-i18n="hzSoundEnable"></span></label>
+      </div>
+      <p class="hz-note hz-sound-ctl" data-i18n="hzSoundIntroNote"></p>
+
+      <div class="hz-loading" id="hz-loading" role="status">
+        <div class="hz-progress" aria-hidden="true"><div class="hz-progress-bar" id="hz-progress-bar"></div></div>
+        <span id="hz-loading-text"></span>
+      </div>
+      <p class="hz-note" id="hz-nowebgl-note" hidden data-i18n="hzNoWebglNote"></p>
+    </div>
+  </main>
+
+  <!-- HUD (§9.2) -->
+  <div id="hz-hud" class="hz-hud" hidden>
+    <h1 class="hz-sr" data-i18n="hzIntroTitle"></h1>
+    <header class="hz-topbar">
+      <div class="hz-where">
+        <button type="button" class="hz-brand" id="hz-home" data-i18n="hzBrand"></button>
+        <p class="hz-kicker"><span id="hz-progress-text"></span><span class="hz-kicker-sep" aria-hidden="true"> · </span><span id="hz-dim-text" class="hz-dim-text"></span></p>
+        <h2 id="hz-scene-title" class="hz-scene-title" tabindex="-1"></h2>
+      </div>
+      <nav class="hz-chapters" data-i18n-aria="aria-label:hzChaptersNav">
+        <ol id="hz-chapter-strip" class="hz-chapter-strip"></ol>
+      </nav>
+      <div class="hz-tools">
+        <button type="button" id="hz-map-btn" class="hz-tool" aria-haspopup="dialog" data-i18n="hzMap"></button>
+        <div class="hz-seg" role="group" data-i18n-aria="aria-label:hzLevelLegend">
+          <button type="button" data-hz-level="essential" data-i18n="hzLevelEssential"></button>
+          <button type="button" data-hz-level="deep" data-i18n="hzLevelDeep"></button>
+        </div>
+        <div class="hz-seg" role="group" data-i18n-aria="aria-label:hzLangGroup">
+          <button type="button" data-hz-lang="pt" lang="pt-BR">PT</button>
+          <button type="button" data-hz-lang="en" lang="en">EN</button>
+        </div>
+        <button type="button" id="hz-pause" class="hz-tool" aria-pressed="false" data-i18n="hzPauseMotion"></button>
+        <button type="button" id="hz-sound-btn" class="hz-tool hz-sound-ctl" aria-pressed="false" data-i18n="hzSound"></button>
+        <button type="button" id="hz-a11y-btn" class="hz-tool" aria-expanded="false" aria-controls="hz-a11y" data-i18n="hzA11yAndSound"></button>
+        <button type="button" id="hz-atlas-btn" class="hz-tool" data-i18n="hzAtlasShort"></button>
+      </div>
+    </header>
+
+    <section id="hz-a11y" class="hz-a11y" hidden aria-labelledby="hz-a11y-title">
+      <h2 id="hz-a11y-title" class="hz-a11y-h" data-i18n="hzA11yAndSound"></h2>
+      <fieldset class="hz-fieldset">
+        <legend data-i18n="hzA11yTitle"></legend>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="reduceMotion"> <span data-i18n="hzReduceMotion"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="largeText"> <span data-i18n="hzLargeText"></span></label>
+        <label class="hz-check"><input type="checkbox" id="hz-describe-toggle"> <span data-i18n="hzTextMode"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="arrowKeys"> <span data-i18n="hzArrowKeys"></span></label>
+      </fieldset>
+      <fieldset class="hz-fieldset hz-sound-ctl">
+        <legend data-i18n="hzSoundTitle"></legend>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="sound"> <span data-i18n="hzSoundEnable"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="soundAmbient"> <span data-i18n="hzSoundAmbient"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="soundEffects"> <span data-i18n="hzSoundEffects"></span></label>
+        <label class="hz-field-label" for="hz-volume"><span data-i18n="hzSoundVolume"></span> <output id="hz-volume-out" for="hz-volume"></output></label>
+        <input type="range" id="hz-volume" class="hz-range" min="0" max="100" step="5">
+        <p class="hz-note" data-i18n="hzSoundNote"></p>
+      </fieldset>
+      <p class="hz-note hz-sound-missing" hidden data-i18n="hzSoundUnsupported"></p>
+      <p class="hz-note" data-i18n="hzKeyboardHelp"></p>
+    </section>
+
+    <main id="hz-main" class="hz-guide" tabindex="-1" aria-labelledby="hz-scene-title">
+      <button type="button" id="hz-guide-toggle" class="hz-guide-toggle" aria-expanded="true" aria-controls="hz-guide-more"></button>
+      <p class="hz-guide-q" id="hz-guide-q"></p>
+      <div id="hz-guide-more" class="hz-guide-more">
+        <p class="hz-guide-take" id="hz-guide-take"></p>
+        <div class="hz-phen">
+          <h3 class="hz-label" data-i18n="hzWhatYouSee"></h3>
+          <p id="hz-phenomenon"></p>
+        </div>
+        <p id="hz-simplified" class="hz-note hz-simplified" hidden data-i18n="hzSimplifiedScene"></p>
+        <div id="hz-lab" class="hz-lab"></div>
+        <div class="hz-stops" id="hz-stops">
+          <h3 class="hz-label" data-i18n="hzStopsHeading"></h3>
+          <ol id="hz-stop-list" class="hz-stop-list"></ol>
+          <p id="hz-stops-note" class="hz-note"></p>
+        </div>
+      </div>
+    </main>
+
+    <nav class="hz-navbar" data-i18n-aria="aria-label:hzJourneyNav">
+      <button type="button" id="hz-prev" class="hz-btn"></button>
+      <span id="hz-step" class="hz-step"></span>
+      <button type="button" id="hz-next" class="hz-btn hz-btn-primary"></button>
+    </nav>
+  </div>
+
+  <!-- CONCEPT CARD (§9.3) -->
+  <aside id="hz-card" class="hz-card" hidden aria-labelledby="hz-card-title" tabindex="-1">
+    <button type="button" id="hz-card-close" class="hz-card-close" data-i18n-aria="aria-label:hzCloseCard"><span aria-hidden="true">&times;</span></button>
+    <div id="hz-card-body" class="hz-card-body"></div>
+  </aside>
+
+  <!-- ATLAS IN TEXT (no-WebGL fallback for ATLAS_BODY) -->
+  <section id="hz-atlas-text" class="hz-atlas-text" hidden aria-labelledby="hz-atlas-text-title">
+    <div class="hz-atlas-text-head">
+      <button type="button" class="hz-btn" id="hz-atlas-text-back"></button>
+      <h2 id="hz-atlas-text-title" data-i18n="hzAtlasTextTitle"></h2>
+      <p class="hz-note" data-i18n="hzAtlasTextNote"></p>
+    </div>
+    <div id="hz-atlas-text-list"></div>
+  </section>
+
+  <!-- CHAPTER MAP (§9.4) -->
+  <dialog id="hz-map" class="hz-map" aria-labelledby="hz-map-title">
+    <div class="hz-map-head">
+      <h2 id="hz-map-title" data-i18n="hzMapTitle"></h2>
+      <button type="button" id="hz-map-close" class="hz-card-close" data-i18n-aria="aria-label:hzCloseMap"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <p class="hz-note" data-i18n="hzMapIntro"></p>
+    <div id="hz-map-legend" class="hz-map-legend"></div>
+    <div id="hz-map-grid" class="hz-map-grid"></div>
+  </dialog>
+
+  <div id="hz-live" class="hz-sr" aria-live="polite"></div>
+</div>

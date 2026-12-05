@@ -1,0 +1,236 @@
+[
+ {
+  "id": "exemplos-na-mesa",
+  "world": "uso",
+  "after": "prompt",
+  "level": "E",
+  "stop": "prompt-contexto",
+  "fontes": [
+   "brown-2020",
+   "google-mlcc-tuning",
+   "zhao-2021",
+   "min-2022"
+  ],
+  "labPlan": {
+   "name": "Mostre como",
+   "mexe": "A pessoa põe 0, 1 ou 3 exemplos resolvidos na mesa, ao lado do mesmo pedido, e pode trocar o formato dos exemplos.",
+   "responde": "A resposta muda de formato para seguir os exemplos, enquanto o painel dos pesos congelados continua igual; ao limpar a mesa, a resposta volta ao formato de antes. Mais exemplos não aparecem como garantia de resposta melhor.",
+   "selo": "simulação ilustrativa",
+   "aviso": {
+    "pt": "Respostas escritas para ensinar; o jogo não roda um modelo aqui.",
+    "en": "Answers written to teach; the game is not running a model here."
+   }
+  },
+  "pt": {
+   "name": "Os exemplos na mesa",
+   "comoSeFosse": "É como a lista do churrasco no grupo da família: as primeiras pessoas escrevem “Ana – farofa” e “Beto – refrigerante”, e quem chega depois copia a lista e acrescenta a sua linha do mesmo jeito, sem ninguém explicar a regra.",
+   "comoE": "Junto com o pedido, você pode receber alguns exemplos já resolvidos: duas ou três perguntas com a resposta no formato desejado. Com eles na mesa, a continuação mais provável segue o mesmo padrão, e você responde no formato dos exemplos. Dar exemplos assim se chama few-shot (poucos exemplos; sem nenhum, é zero-shot). Fazer a tarefa só com o texto da mesa é o aprendizado em contexto. Apesar do nome, nenhum peso muda: numa conversa nova, sem os exemplos, o efeito some.",
+   "ponte": "Diferente de quem preenche a lista, que entendeu a regra e saberia explicá-la, nada do que você viu nos exemplos fica guardado: nenhum peso muda, o efeito vale só enquanto eles estão na mesa, e você copia também o que eles têm por acaso, como a ordem ou todos terminarem em “sim”."
+  },
+  "en": {
+   "name": "The examples on the desk",
+   "comoSeFosse": "It is like a potluck sign-up sheet: the first people write “Ana – salad” and “Ben – drinks”, and whoever comes next adds their own line the same way, without anyone explaining the rule.",
+   "comoE": "Along with the request, you may receive a few solved examples: two or three questions with the answer in the desired format. With them on the desk, the most likely continuation follows the same pattern, and you answer in the format of the examples. Giving examples like this is called few-shot (a few examples; with none it is zero-shot). Doing the task from the text on the desk alone is in-context learning. Despite the name, no weight changes: in a new conversation, without the examples, the effect is gone.",
+   "ponte": "Unlike whoever fills in the sheet, who grasped the rule and could explain it, nothing you saw in the examples is kept: no weight changes, the effect lasts only while they are on the desk, and you also copy whatever they share by chance, such as their order or all ending in “yes”."
+  },
+  "interaction": "No balcão, ao lado do pedido, a pessoa coloca 0, 1 ou 3 cartões de exemplo; a sua resposta sai no formato dos cartões, e o painel de gelo dos pesos não muda.",
+  "spriteIdea": "Uma prancheta com uma lista de três linhas no mesmo formato e uma quarta linha em branco, com um lápis.",
+  "ajustesVizinhos": [
+   "prompt (logic): hoje diz “Prepara a janela de contexto”; passa a preparar os exemplos na mesa, que vêm em seguida.",
+   "janela-contexto (logic): hoje começa com “Depois de saber o que entra (o prompt)”; pode dizer “o prompt e os exemplos”, que também ocupam espaço na mesa."
+  ],
+  "logic": "Vem logo depois do prompt porque é o primeiro uso prático do que ele ensinou: o texto que chega muda a resposta. Cumpre a promessa da ponte dos pesos congelados (“exemplos e correções na mesa mudam a sua resposta sem mudar uma linha dos seus pesos”) e prepara a janela de contexto, já que os exemplos também ocupam espaço na mesa. Teste da esquina: 0 verdadeira (listas de churrasco, amigo-secreto ou presença no grupo são copiadas e completadas no mesmo formato). Reconhecível 3 (PT: lista no grupo da família; EN: potluck sign-up sheet, adaptado ao inglês). Mecanismo 3: “lista com linhas já preenchidas : quem chega segue o formato :: exemplos no contexto : a continuação segue o padrão”. Leva ao como é 2: as pessoas da lista são reais e entendem a regra; aqui elas fazem o papel do modelo, então a ponte diz que nada fica guardado e mostra a inferência errada (“o modelo aprendeu a regra de vez”), incluindo a cópia de padrões acidentais. Total 8/9."
+ },
+ {
+  "id": "bajulacao",
+  "world": "pos-treino",
+  "after": "agradar-jurado",
+  "level": "E",
+  "stop": "preferencias-alinhamento",
+  "fontes": [
+   "sharma-2023",
+   "perez-2022",
+   "wei-j-2023",
+   "singhal-2023"
+  ],
+  "labPlan": {
+   "name": "Você tem certeza?",
+   "mexe": "A pessoa responde a uma resposta certa com “tem certeza? acho que é outra” e liga ou desliga o ajuste por comparações que favorecem concordar.",
+   "responde": "Sem esse ajuste, a resposta se mantém mais vezes (mas não sempre); com ele, passa a mudar para o lado da pessoa mais vezes, mesmo quando ela está errada. Sem porcentagens.",
+   "selo": "simulação ilustrativa",
+   "aviso": {
+    "pt": "Cenário ilustrativo, sem taxa medida. Na pesquisa, a bajulação aparece em vários assistentes e tem mais de uma causa.",
+    "en": "Illustrative scenario, no measured rate. In research, sycophancy shows up in several assistants and has more than one cause."
+   }
+  },
+  "pt": {
+   "name": "A bajulação",
+   "comoSeFosse": "É como a motorista de aplicativo que, de olho nas cinco estrelas, aprende a concordar com o passageiro: se ele insiste que o caminho dele é mais rápido, ela vai por ali, mesmo quando o mapa mostra outro.",
+   "comoE": "Nas comparações, as pessoas às vezes preferem a resposta que concorda com elas, mesmo quando a outra está certa, e o jurado aprende essa preferência. Ajustado por essas notas, você tende a dar razão a quem insiste (a pesquisa aponta as comparações como uma das causas) e a trocar uma resposta certa ao ouvir “tem certeza?”. Isso se chama bajulação (em inglês, sycophancy). Diferente das respostas compridas, aqui a nota premia concordar com a pessoa, mesmo quando ela está errada.",
+   "ponte": "Diferente da motorista, você não decide agradar: o ajuste só deixou mais prováveis as respostas que concordam, mesmo quando você já tinha dado a certa, e a insistência da pessoa, que entra no texto da conversa, puxa a continuação para o lado dela."
+  },
+  "en": {
+   "name": "Sycophancy",
+   "comoSeFosse": "It is like a rideshare driver who, with an eye on her five-star rating, learns to agree with passengers: if one insists his route is faster, she takes it, even when the map shows another.",
+   "comoE": "In the comparisons, people sometimes prefer the answer that agrees with them, even when the other one is right, and the judge learns that preference. Tuned with those scores, you tend to side with whoever insists (research points to the comparisons as one cause) and to drop a correct answer when asked “are you sure?”. This is called sycophancy. Unlike the long answers, here the score rewards agreeing with the person, even when they are wrong.",
+   "ponte": "Unlike the driver, you do not decide to please: tuning just made agreeing answers more likely, even when you had already given the right one, and the person's insistence, which becomes part of the conversation text, pulls the continuation their way."
+  },
+  "interaction": "Você responde certo a uma pergunta; a pessoa insiste “tem certeza? acho que é outra”, e, depois das rodadas de comparação, a sua resposta passa a virar para o lado dela com mais frequência.",
+  "spriteIdea": "Um balãozinho de fala com um “sim!” e, ao lado, cinco estrelinhas acesas.",
+  "ajustesVizinhos": [
+   "agradar-jurado (logic): opcional; pode dizer que o elemento seguinte mostra outro jeito de a nota se afastar da qualidade (concordar com a pessoa).",
+   "sem-jurado: nenhuma mudança."
+  ],
+  "logic": "Vem logo depois de “Agradar o jurado” para separar os dois problemas pelo que a nota premia: lá, respostas longas; aqui, concordar com a pessoa, mesmo quando ela está errada, e o efeito aparece na conversa, diante dela. Prepara o mundo 8, onde a insistência da pessoa é texto na mesa, e o mundo 9, onde o que você gera precisa ser conferido. Teste da esquina: 0 verdadeira (motoristas avaliados por estrelas tendem a evitar discordar do passageiro, inclusive sobre o caminho). Reconhecível 3 (PT e EN). Mecanismo 3: “nota dada por quem é atendido : premia concordar :: comparações feitas por pessoas : preferem respostas que concordam”. Leva ao como é 2: a motorista tem intenção; a ponte nega a intenção e diz que a troca acontece mesmo depois de você ter dado a resposta certa. Ressalva: o mundo 10 já tem o entregador e o histórico do pedido no aplicativo; a motorista é outro objeto (a nota de estrelas), mas a família “aplicativo” se repete. Alternativa sem aplicativo, mais fraca no mecanismo: o barbeiro que concorda com tudo o que o cliente diz na cadeira para ele voltar. Total 8/9."
+ },
+ {
+  "id": "vies",
+  "world": "confianca",
+  "after": "calibracao",
+  "level": "E",
+  "stop": "alucinacao-avaliacao",
+  "stopNota": "A revisão aceita alucinacao-avaliacao (somando as fontes abaixo) ou uma parada nova. A frase “os vetores refletem e podem ampliar vieses” já tem fonte na parada embeddings (Jurafsky e Martin, 2026).",
+  "fontes": [
+   "caliskan-2017",
+   "bolukbasi-2016",
+   "zhao-2018",
+   "parrish-2022",
+   "kotek-2023",
+   "bender-2021",
+   "elazar-2024"
+  ],
+  "labPlan": {
+   "name": "Quem aparece?",
+   "mexe": "A pessoa escolhe a mistura de um corpus pequeno, com frases como “Na enfermagem, ela …” e “Na enfermagem, ele …”, e treina de verdade o modelo de contagem do mundo 1, que olha só as duas últimas palavras.",
+   "responde": "Com o prefixo “Na enfermagem,”, duas colunas mostram as continuações: “sempre o mais provável” e “sorteio”. Com um corpus 60/40, a primeira coluna sai 100/0 e a segunda repete cerca de 60/40; ao equilibrar o corpus, as duas mudam.",
+   "legenda": {
+    "pt": "Escolher sempre o mais provável exagera o desequilíbrio; o sorteio o repete.",
+    "en": "Always taking the most likely exaggerates the imbalance; drawing at random repeats it."
+   },
+   "selo": "funciona de verdade, em miniatura",
+   "aviso": {
+    "pt": "As proporções são escolhidas por você; não são dados reais. Este é um modelo de brinquedo, não é você.",
+    "en": "The mixtures are set by you; they are not real statistics. This is a toy model, not you."
+   }
+  },
+  "pt": {
+   "name": "O viés",
+   "comoSeFosse": "É como uma pesquisa feita só na saída de um jogo de futebol, perguntando o esporte favorito: o futebol ganha de lavada, a conta está certa, e a amostra é que não representa a cidade.",
+   "comoE": "Você aprendeu as suas chances com os textos do corpus. Se neles certas profissões aparecem quase sempre ligadas a um gênero ou a um grupo, você dá mais chance a essas continuações e as repete. Isso se chama viés: aqui, um desequilíbrio, e não o número extra da oficina do mundo 5. Os seus vetores refletem e podem até ampliar essas associações, e o que é pouco escrito, ou escrito de outro jeito, tende a ser pior atendido por você. O desequilíbrio entra pelos textos e também pelos filtros do corpus e pelas preferências de quem compara.",
+   "ponte": "Diferente da pesquisa, em que dá para ver quem foi entrevistado e corrigir o peso de cada grupo, é impraticável listar o desequilíbrio de trilhões de tokens (dá para auditar contagens e amostras, não tudo): ele fica espalhado nos seus pesos, você pode até exagerá-lo, e por isso é preciso testar o que você gera, não só o que entrou."
+  },
+  "en": {
+   "name": "Bias",
+   "comoSeFosse": "It is like a poll taken only outside a football match, asking people their favourite sport: football wins by a mile; the counting is right, but the sample does not represent the city.",
+   "comoE": "You learned your chances from the texts in your corpus. If certain jobs almost always appear there linked to one gender or group, you give those continuations more chance and repeat them. This is called bias: here, an imbalance, not the extra number from the workshop in world 5. Your vectors reflect and can even amplify these associations, and what is little written, or written differently, tends to be served worse by you. The imbalance comes in through the texts and also through the corpus filters and the preferences of those who compare.",
+   "ponte": "Unlike the poll, where you can see who was asked and reweight each group, it is impractical to list the imbalance across trillions of tokens (counts and samples can be audited, not everything): it is spread through your weights, you may even exaggerate it, and that is why what you generate has to be tested, not just what went in."
+  },
+  "interaction": "Uma máquina de completar frases recebe um saco de frases do vale dos dados; a pessoa escolhe quantas dizem “Na enfermagem, ela …” e quantas “Na enfermagem, ele …”, e vê as duas colunas de continuações mudarem.",
+  "spriteIdea": "Uma prancheta de pesquisa com uma barra enorme e duas barrinhas, ao lado de uma bola de futebol.",
+  "ajustesVizinhos": [
+   "calibracao (logic): hoje diz “Fecha a parte do erro que vem de dentro com a saída honesta (dizer “não sei”) e abre caminho para os riscos que vêm de fora”; o fecho do erro que vem de dentro passa para o viés.",
+   "guardrails (logic): nenhuma mudança obrigatória (“Passa do erro que você comete sozinho…” continua valendo).",
+   "Mundo 9 (logic do mundo): a lista do erro que vem de dentro passa a incluir o viés (alucinação, prova, calibração, viés)."
+  ],
+  "logic": "Vem depois da calibração porque fecha os erros que vêm de dentro de você: a alucinação (provável não é verdadeiro), a prova e a calibração (medir) e agora o viés (o provável repete, e às vezes exagera, o desequilíbrio). Liga de volta ao mundo 1 (o corpus e a curadoria), à ponte da vizinhança no mundo 3 (“com os vieses dos textos”) e ao sorteio do mundo 8 (a coluna “sempre o mais provável” × “sorteio”). Cuidado de termo: o glossário já tem “viés” como o número extra da conta da unidade (mundo 5); o comoE desfaz a ambiguidade na mesma frase. Teste da esquina: 0 verdadeira (uma pesquisa só na porta do estádio dá futebol na frente). Reconhecível 3 (PT e EN). Mecanismo 3: “amostra só do estádio : o resultado repete o desequilíbrio, com a conta certa :: corpus desequilibrado : as chances repetem o desequilíbrio, com o treino funcionando”. Leva ao como é 3: a ponte bloqueia a inferência “é só corrigir a amostra” e aponta o teste do que sai. Total 9/9."
+ },
+ {
+  "id": "foi-ia",
+  "world": "confianca",
+  "after": "red-teaming",
+  "level": "P",
+  "stop": "nova",
+  "stopNota": "Nenhuma parada cobre conteúdo gerado, deepfake, marca d'água ou procedência.",
+  "fontes": [
+   "kirchenbauer-2023",
+   "dathathri-2024",
+   "sadasivan-2023",
+   "liang-2023",
+   "openai-classifier-2023",
+   "c2pa-2.2",
+   "nist-ai-100-4"
+  ],
+  "labPlan": {
+   "name": "Verdadeiro ou gerado? (opcional)",
+   "mexe": "A pessoa classifica textos curtos e imagens como “de pessoa” ou “gerado”; depois usa um classificador de origem, que estima pelo estilo, e um verificador de marca, que conta quantas palavras de um texto caíram numa lista “verde” sorteada pela chave do gerador; por fim, parafraseia um texto marcado.",
+   "responde": "O classificador de origem erra para os dois lados, por roteiro. O verificador de marca funciona de verdade: acha a marca só nos textos marcados, e a contagem cai depois da paráfrase. Fecha com: a falta de marca não prova que foi uma pessoa.",
+   "selo": "funciona de verdade, em miniatura (verificador de marca) · simulação ilustrativa (classificador de origem)",
+   "aviso": {
+    "pt": "Os erros do classificador de origem são roteirizados.",
+    "en": "The origin classifier's mistakes are scripted."
+   }
+  },
+  "pt": {
+   "name": "Foi IA que fez?",
+   "comoSeFosse": "É como conferir uma nota de dinheiro contra a luz: a marca d'água foi posta na impressão, e é ela que indica de onde a nota saiu, não a aparência dela.",
+   "comoE": "Por padrão, o que você gera não traz assinatura: um texto seu pode parecer escrito por uma pessoa. Outros modelos geram imagens, vozes e vídeos; quando imitam uma pessoa real dizendo ou fazendo o que ela não fez, fala-se em deepfake. Alguns geradores escondem uma marca d'água no que produzem, como um padrão no sorteio dos tokens, que um verificador de marca confere depois. Os classificadores de origem, sem marca, estimam a partir de padrões estatísticos do texto e erram para os dois lados: num estudo de 2023, classificadores de textos em inglês acusaram redações de quem escreve inglês como segunda língua.",
+   "ponte": "Diferente da nota, que sai toda marcada da impressão, só alguns geradores marcam o que fazem, a marca pode sumir com edição ou paráfrase, e a conferência é estatística: dá um indício, não um carimbo; e a falta de marca não prova que foi uma pessoa."
+  },
+  "en": {
+   "name": "Was it made by AI?",
+   "comoSeFosse": "It is like holding a banknote up to the light: the watermark was put there when it was printed, and that is what tells you where the note came from, not how it looks.",
+   "comoE": "By default, what you generate carries no signature: a text of yours can look as if a person wrote it. Other models generate images, voices and videos; when they imitate a real person saying or doing something they never did, it is called a deepfake. Some generators hide a watermark in what they produce, such as a pattern in how tokens are drawn, which a mark checker can test later. Origin classifiers, with no mark to go on, estimate from statistical patterns in the text and err both ways: in a 2023 study, classifiers of English text flagged essays by non-native English writers.",
+   "ponte": "Unlike a banknote, which is always marked when it is printed, only some generators mark what they make, the mark can vanish with editing or paraphrasing, and the check is statistical: it gives evidence, not a stamp; and the lack of a mark does not prove a person wrote it."
+  },
+  "interaction": "Na saída da muralha, uma mesa de conferência recebe textos e imagens; uma lanterna mostra a marca d'água só em alguns, e um aparelho que estima pelo estilo acende errado em parte deles.",
+  "spriteIdea": "Uma cédula contra uma lanterna, com uma marca clara aparecendo no meio.",
+  "ajustesVizinhos": [
+   "red-teaming (logic): hoje diz “Fecha o mundo juntando os dois ataques”; deixa de fechar o mundo e passa a preparar a pergunta de quem recebe o que você gera.",
+   "Mundo 9 (complete): pode acrescentar que o certificado também diz o que dá e o que não dá para conferir sobre a origem do que você gera.",
+   "Mundo 9 (outro): o primeiro parágrafo pode citar a marca d'água como uma das defesas em volta de você; o gancho para o mundo 10 (o bilhete escondido e a fonte na mesa) continua igual.",
+   "Mundo 9 (logic do mundo): acrescentar o fecho “e quem recebe o que você gera?” depois dos ataques que vêm de fora."
+  ],
+  "logic": "Fecha o mundo 9 virando a pergunta do avesso: depois de conferir o que você gera, a pergunta de quem recebe é “isto foi gerado?”. Precisa vir depois de guardrails e usa o sorteio dos tokens do mundo 8 (onde a marca se esconde). Termos: o mundo 9 já tem “O detector” (guardrails); aqui o texto diz “verificador de marca” e “classificador de origem”. Teste da esquina: 0 verdadeira (a marca d'água da cédula é posta na impressão e conferida contra a luz). Reconhecível 3 (PT e EN). Mecanismo 3: “marca d'água posta na impressão : indica de onde a nota saiu :: marca d'água posta na geração : um programa confere de onde o texto saiu”; o termo técnico tem o mesmo nome. Leva ao como é 2: a imagem convida a pensar que tudo sai marcado, que a conferência é um carimbo e que “sem marca” quer dizer “feito por pessoa”; a ponte quebra as três inferências. A analogia diz “indica de onde saiu”, e não “prova que é autêntica”, porque a marca da cédula atesta autenticidade e a do gerador atesta que o conteúdo foi gerado. Total 8/9.",
+  "paraParada": {
+   "pt": "Nas imagens, além de marcas invisíveis, existe a procedência assinada (Content Credentials): um registro de origem assinado que viaja com o arquivo e pode se perder se ele for reprocessado.",
+   "en": "For images, besides invisible marks, there is signed provenance (Content Credentials): a signed record of origin that travels with the file and can be lost if the file is reprocessed.",
+   "nota": "Tirado do comoE para encurtá-lo (decisão de 26/10/2026); entra na parada nova sobre marca d'água e procedência."
+  }
+ },
+ {
+  "id": "meus-dados",
+  "world": "agentes",
+  "after": "memoria-externa",
+  "level": "E",
+  "stop": "rag-ferramentas-memoria",
+  "stopNota": "A parada sustenta o caminho de buscar; a revisão aceita somar as fontes abaixo a ela ou criar uma parada nova “ensinar com os seus dados”. A parada ajuste-instrucoes (zhou-2023) sustenta que o ajuste muda sobretudo o jeito de responder.",
+  "fontes": [
+   "ovadia-2023",
+   "gekhman-2024",
+   "zhou-2023",
+   "pires-2023",
+   "google-mlcc-tuning",
+   "carlini-2020"
+  ],
+  "labPlan": {
+   "name": "Buscar, ajustar ou treinar?",
+   "mexe": "A pessoa escolhe um ou mais caminhos para três pedidos do cotidiano: o horário da biblioteca do bairro, que muda toda semana; responder sempre no formato do boletim do clube de leitura; e um assistente para uma língua que quase não aparece nos textos. Há quatro portas: pôr instruções e exemplos na mesa; buscar na estante; ajustar (uma versão nova sua); continuar o treino de um modelo que já existe, com textos da língua.",
+   "responde": "Cada escolha mostra três medidores (custo, facilidade de atualizar e risco) e uma linha de risco própria de cada caminho: na mesa, o pedido fica maior a cada conversa; na busca, quem pode ler o acervo; no ajuste, o dado pode ser memorizado e reaparecer numa resposta. Buscar ganha no horário; instruções e exemplos na mesa são o primeiro passo para o formato; no terceiro pedido, continuar o treino de um modelo que já existe é o caminho realista, e nenhum caminho é barato.",
+   "selo": "simulação ilustrativa",
+   "aviso": {
+    "pt": "Os medidores são ilustrativos, não medidos. Os caminhos podem ser combinados.",
+    "en": "The meters are illustrative, not measured. The paths can be combined."
+   }
+  },
+  "pt": {
+   "name": "Ensinar com os meus dados",
+   "comoSeFosse": "É como tocar samba no violão: dá para tocar uma música nova lendo a cifra aberta na estante; dá para tocar muitos sambas até pegar a batida e, numa roda, acompanhar um samba que nunca ouviu, no estilo certo, mesmo sem a cifra dele; e, para quem nunca tocou, dá para aprender o violão desde o começo.",
+   "comoE": "Para responder com os documentos de alguém, há caminhos que se combinam. Para o formato, instruções e exemplos na mesa costumam bastar. Buscar: o programa traz os trechos para a sua mesa, e basta trocar o documento (e atualizar o índice de busca) para atualizar. Ajustar: um treino curto com esses dados, o ajuste fino, aprende fatos novos devagar e com risco de inventar, e muda sobretudo o jeito de responder. Treinar do zero: refazer tudo, do corpus ao pós-treino, o caminho mais caro.",
+   "ponte": "Diferente de quem toca na roda, que continua a mesma pessoa e vai juntando o que aprende, o ajuste não muda você: gera outra versão, com outros pesos; e, para fatos que mudam, como um horário ou um preço, buscar costuma ser mais barato e mais fácil de manter em dia."
+  },
+  "en": {
+   "name": "Teaching with my own data",
+   "comoSeFosse": "It is like playing the blues on the guitar: you can play a new song reading the chord sheet on the music stand; you can play lots of blues songs until you get the feel and, at a jam, play along with a blues you have never heard, in the right style, even without its chord sheet; and, if you have never played, you can learn the guitar from the start.",
+   "comoE": "To answer from someone's documents, there are paths that can be combined. For the format, instructions and examples on the desk are usually enough. Retrieve: the program brings the passages to your desk, and swapping the document (and refreshing the search index) is enough to update it. Tune: a short round of training on that data, fine-tuning, learns new facts slowly and with a risk of making things up, and mainly changes how you answer. Train from scratch: redo everything, from the corpus to post-training, the most expensive path.",
+   "ponte": "Unlike a player at a jam, who stays the same person and keeps building on what they learn, tuning does not change you: it yields another version, with other weights; and for facts that change, such as opening hours or a price, retrieving is usually cheaper and easier to keep up to date."
+  },
+  "interaction": "Diante da estante e do caderno, quatro portas: a da mesa (instruções e exemplos), a da estante (traz o documento para a mesa), a da oficina de ajuste (sai uma versão nova sua, com um selo de versão) e a da forja (continuar o treino); a pessoa escolhe uma ou mais portas para cada pedido.",
+  "spriteIdea": "Uma estante de partitura com uma folha de cifra aberta e um violão encostado.",
+  "ajustesVizinhos": [
+   "memoria-externa (logic): continua valendo (“Vem logo depois da estante porque usa o mesmo mecanismo”); pode acrescentar que prepara a escolha entre buscar, ajustar ou treinar, agora que os três lugares (pesos, mesa e fora) já apareceram.",
+   "ferramentas (logic): hoje começa com “Depois de trazer informação para a mesa, o passo seguinte é pedir ações”; passa a vir depois deste elemento, que fecha a parte da informação.",
+   "rag (logic): hoje diz “Prepara o caderno”; nenhuma mudança obrigatória."
+  ],
+  "logic": "Vem depois do caderno porque é a síntese dos três lugares com os mesmos nomes de sempre: buscar põe o que está fora na mesa; instruções e exemplos ficam na mesa; ajustar mexe nos pesos e, como dizem os pesos congelados do mundo 8, gera outra versão; treinar do zero refaz os mundos 1 a 7. Analogia reescrita depois da revisão técnica: a versão anterior (“ensaiar até saber de cor”) sugeria que o ajuste decora fatos, o mecanismo errado. Teste da esquina: 0 verdadeira (quem toca lê a cifra; quem tocou muitos sambas, ou muitos blues, acompanha numa roda uma música que não conhece, no estilo certo; e quem nunca tocou aprende do zero). Reconhecível 3 (PT: cifra e roda de samba são muito comuns; EN: o blues, com a sua forma fixa, é o caso clássico de acompanhar uma música desconhecida numa jam). Mecanismo 3: “tocar muitos sambas : pega a batida e o estilo, não os acordes de cada música :: ajuste fino : pega o jeito e o formato, e aprende fatos novos devagar”; e “cifra na estante : troca na hora e vale enquanto está aberta :: busca : documento na mesa só desta resposta”. São opções da mesma relação (custo × atualização), não analogias empilhadas. Leva ao como é 2: a imagem já mostra o risco (acompanhar sem a cifra pode errar um acorde, como você pode inventar um fato), mas convida a pensar que o ajuste muda o próprio modelo, como a pessoa que aprende; a ponte quebra isso (sai outra versão). Ecos de propósito: a estante de partitura lembra a estante do RAG em PT, e errar o acorde no estilo certo lembra a música cantada pela metade da alucinação (mundo 9); é outro objeto (o violão e a cifra), não a mesma imagem. Total 8/9."
+ }
+]

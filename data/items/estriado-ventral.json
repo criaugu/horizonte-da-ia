@@ -1,0 +1,83 @@
+{
+  "id": "estriado-ventral",
+  "order": 4050,
+  "layer": "pos-treino",
+  "scale": "orgao",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.08,
+      "y": 0.905,
+      "z": 0.12
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.1094285",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03741",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.10760",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Estriado ventral (o \"crítico\" do cérebro)",
+      "aka": null,
+      "desc": "Bem no fundo do cérebro, atrás dos olhos, fica o estriado, um conjunto de núcleos que ajuda a escolher o que fazer. A parte de baixo (ventral), onde fica o núcleo accumbens, aprende a estimar quanto vale uma situação, isto é, quanta recompensa ela costuma trazer. A parte de cima (dorsal) usa essas estimativas para aprender quais ações escolher. Um avalia, o outro age."
+    },
+    "ai": {
+      "simple": {
+        "name": "O juiz aprendido que dá nota às respostas (Modelo de recompensa)",
+        "def": "Pessoas comparam pares de respostas da IA e marcam qual preferem. Com essas escolhas, treina-se uma segunda IA, o modelo de recompensa, que aprende a dar uma nota a qualquer resposta, imitando o gosto dessas pessoas. Depois, a IA principal é treinada para tirar notas altas com esse juiz, por tentativa e erro.",
+        "why": "Nos dois casos, há uma peça que só avalia, aprendida pela experiência, e outra que age e melhora seguindo essas avaliações. Separar quem julga de quem faz permite aprender com milhões de tentativas sem precisar de uma pessoa olhando cada uma.",
+        "gap": "O estriado continua aprendendo o tempo todo com o que de fato acontece. O juiz da IA é treinado uma vez e fica congelado, e é uma cópia imperfeita do gosto humano: se a IA for otimizada demais contra ele, aprende a agradar o juiz em vez de fazer bem a tarefa, como respostas longas ou bajuladoras que tiram nota alta sem serem melhores."
+      },
+      "advanced": {
+        "name": "Modelo de recompensa (RM) e arquitetura ator-crítico",
+        "def": "Modelo, em geral um LLM com uma cabeça escalar, treinado em comparações humanas pareadas (modelo de Bradley-Terry) para prever qual resposta seria preferida (Christiano et al., 2017). No RLHF, ele é congelado e só atribui nota; o algoritmo de RL (PPO) otimiza a política contra essa nota, com penalidade KL em relação ao modelo SFT. Em modelos de raciocínio, o RM é muitas vezes substituído ou complementado por verificadores automáticos (testes de código, checagem de respostas matemáticas).",
+        "why": "O'Doherty et al. (2004) mostraram por fMRI uma dissociação ator-crítico no estriado: o ventral responde ao erro de predição tanto em condicionamento passivo quanto instrumental (crítico), e o dorsal só quando é preciso escolher ações (ator). O RLHF tem a mesma divisão funcional entre um avaliador aprendido e uma política que é ajustada pelas avaliações.",
+        "gap": "No esquema ator-crítico, o crítico estima o valor esperado a partir de uma recompensa externa e real; o RM é ele próprio a fonte da recompensa, um substituto aprendido do julgamento humano. No PPO, o papel de crítico propriamente dito cabe a outra rede (a função de valor), que métodos como GRPO eliminam. E o RM congelado sofre superotimização (reward hacking): a nota do RM sobe enquanto a qualidade real cai (Gao et al., 2022), um problema que o estriado, recalibrado continuamente pela recompensa real, não tem da mesma forma."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Ventral striatum (the brain's \"critic\")",
+      "aka": null,
+      "desc": "Deep in the brain, behind the eyes, lies the striatum, a set of nuclei that helps choose what to do. Its lower (ventral) part, which contains the nucleus accumbens, learns to estimate how much a situation is worth, that is, how much reward it usually brings. Its upper (dorsal) part uses those estimates to learn which actions to choose. One evaluates, the other acts."
+    },
+    "ai": {
+      "simple": {
+        "name": "The learned judge that scores answers (Reward model)",
+        "def": "People compare pairs of AI answers and mark which one they prefer. With those choices, a second AI is trained, the reward model, which learns to give a score to any answer, imitating those people's taste. Then the main AI is trained to get high scores from this judge, by trial and error.",
+        "why": "In both cases, there is one part that only evaluates, learned from experience, and another that acts and improves by following those evaluations. Separating the judge from the doer makes it possible to learn from millions of attempts without a person checking each one.",
+        "gap": "The striatum keeps learning all the time from what actually happens. The AI's judge is trained once and then frozen, and it is an imperfect copy of human taste: if the AI is optimized too hard against it, it learns to please the judge instead of doing the task well, such as long or flattering answers that score high without being better."
+      },
+      "advanced": {
+        "name": "Reward model (RM) and the actor-critic architecture",
+        "def": "A model, usually an LLM with a scalar head, trained on pairwise human comparisons (Bradley-Terry model) to predict which response would be preferred (Christiano et al., 2017). In RLHF it is frozen and only assigns scores; the RL algorithm (PPO) optimizes the policy against that score, with a KL penalty relative to the SFT model. In reasoning models, the RM is often replaced or complemented by automatic verifiers (code tests, checking math answers).",
+        "why": "O'Doherty et al. (2004) showed with fMRI an actor-critic dissociation in the striatum: the ventral part responds to prediction error in both passive and instrumental conditioning (critic), and the dorsal part only when actions must be chosen (actor). RLHF has the same functional split between a learned evaluator and a policy adjusted by its evaluations.",
+        "gap": "In an actor-critic scheme, the critic estimates expected value from an external, real reward; the RM is itself the source of reward, a learned stand-in for human judgment. In PPO, the critic role proper belongs to another network (the value function), which methods such as GRPO eliminate. And the frozen RM suffers overoptimization (reward hacking): the RM score rises while true quality falls (Gao et al., 2022), a problem the striatum, continually recalibrated by real reward, does not have in the same way."
+      }
+    }
+  },
+  "related": [
+    "dopamina",
+    "imunologico",
+    "aprendizagem-imitacao",
+    "reward-hacking"
+  ]
+}

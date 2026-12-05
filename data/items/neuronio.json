@@ -1,0 +1,80 @@
+{
+  "id": "neuronio",
+  "order": 2030,
+  "layer": "arquitetura",
+  "scale": "celular",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "spine",
+    "pos": {
+      "x": 0.05,
+      "y": 0.83,
+      "z": -0.08
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": true,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.28.061604.135703",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1007/BF02478259",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1037/h0042519",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Neurônio",
+      "aka": null,
+      "desc": "É a célula do sistema nervoso que recebe sinais de milhares de outras, soma esses sinais (uns empurram a favor, outros contra) e, se o total passar de um limiar, dispara impulsos para as próximas. Quanto mais forte a soma, mais impulsos por segundo. Um neurônio motor da medula, por exemplo, junta os comandos que descem do cérebro e define, pela frequência dos seus impulsos, quanto o músculo vai contrair."
+    },
+    "ai": {
+      "simple": {
+        "name": "Neurônio artificial",
+        "def": "É a menor unidade de cálculo dentro da IA: recebe vários números, multiplica cada um por um peso que diz o quanto ele importa, soma tudo e passa o resultado por uma regra simples que decide quanto sinal segue adiante. Funciona mais como um regulador de intensidade de luz (dimmer) do que como um interruptor de liga e desliga.",
+        "why": "Os dois juntam muitos sinais de entrada, alguns a favor e outros contra, e respondem com mais ou menos intensidade conforme o total. Não é coincidência: o neurônio artificial foi inventado nos anos 1940 e 1950 justamente como um modelo simplificado do neurônio de verdade.",
+        "gap": "O neurônio de verdade se comunica por pulsos ao longo do tempo e faz muitos cálculos dentro dos próprios ramos (os dendritos), como se fosse uma pequena rede; o artificial é uma soma seguida de uma curva, calculada de uma vez, sem noção de tempo e sem guardar nada de um uso para o outro."
+      },
+      "advanced": {
+        "name": "Unidade artificial (soma ponderada e ativação)",
+        "def": "Cada unidade calcula uma soma ponderada das entradas mais um viés e aplica uma não linearidade. Nos Transformers atuais isso aparece sobretudo nas camadas MLP, com ativações suaves como GELU ou variantes com portão (SwiGLU), e a saída é um valor contínuo, não binário.",
+        "why": "Inspiração histórica direta: McCulloch e Pitts (1943) modelaram o neurônio como unidade de limiar que soma entradas excitatórias e inibitórias, e o perceptron de Rosenblatt (1958) acrescentou pesos ajustáveis por aprendizado. A taxa de disparo graduada de um neurônio real, como a do motoneurônio que regula a força muscular, corresponde melhor a uma ativação contínua do que a um disparo tudo ou nada.",
+        "gap": "Um único neurônio biológico, graças a dendritos ativos, pode computar funções não lineares que exigiriam uma pequena rede de unidades artificiais (London e Häusser, 2005); além disso, usa pulsos no tempo, adaptação e neuromodulação. A unidade artificial não tem dinâmica temporal nem estado próprio, e em redes grandes unidades isoladas raramente têm significado claro: a informação fica distribuída e em superposição."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Neuron",
+      "aka": null,
+      "desc": "It is the nervous-system cell that receives signals from thousands of others, adds them up (some push in favor, others against) and, if the total crosses a threshold, fires impulses to the next cells. The stronger the sum, the more impulses per second. A motor neuron in the spinal cord, for example, gathers the commands coming down from the brain and sets, through the rate of its impulses, how hard the muscle will contract."
+    },
+    "ai": {
+      "simple": {
+        "name": "Artificial neuron",
+        "def": "It is the smallest unit of calculation inside the AI: it receives several numbers, multiplies each by a weight that says how much it matters, adds everything up and passes the result through a simple rule that decides how much signal moves on. It works more like a light dimmer than an on-off switch.",
+        "why": "Both gather many input signals, some in favor and some against, and respond with more or less intensity depending on the total. This is no coincidence: the artificial neuron was invented in the 1940s and 1950s precisely as a simplified model of the real neuron.",
+        "gap": "A real neuron communicates through pulses over time and does a lot of computation inside its own branches (the dendrites), as if it were a small network; the artificial one is a sum followed by a curve, computed in one go, with no sense of time and nothing kept from one use to the next."
+      },
+      "advanced": {
+        "name": "Artificial unit (weighted sum and activation)",
+        "def": "Each unit computes a weighted sum of its inputs plus a bias and applies a nonlinearity. In current Transformers this mostly appears in the MLP layers, with smooth activations such as GELU or gated variants (SwiGLU), and the output is a continuous value, not a binary one.",
+        "why": "Direct historical inspiration: McCulloch and Pitts (1943) modeled the neuron as a threshold unit summing excitatory and inhibitory inputs, and Rosenblatt's perceptron (1958) added weights adjustable by learning. The graded firing rate of a real neuron, such as the motor neuron that sets muscle force, matches a continuous activation better than an all-or-nothing spike.",
+        "gap": "A single biological neuron, thanks to active dendrites, can compute nonlinear functions that would require a small network of artificial units (London and Häusser, 2005); it also uses spikes in time, adaptation and neuromodulation. The artificial unit has no temporal dynamics or state of its own, and in large networks individual units rarely have a clear meaning: information is distributed and in superposition."
+      }
+    }
+  },
+  "related": [
+    "sinapse-forca"
+  ]
+}

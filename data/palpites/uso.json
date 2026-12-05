@@ -1,0 +1,98 @@
+{
+  "janela-contexto": {
+    "pt": {
+      "question": "Se você puser papéis na mesa até ela encher, o que acontece com o próximo papel?",
+      "options": ["A mesa cresce para ele caber", "O papel não entra", "Os primeiros papéis somem sozinhos"],
+      "reveal": "Com a regra “recusar”, o papel que passa do limite não entra, e o laboratório diz quantos tokens faltam; o espaço da sua resposta também conta. Com as outras regras, o programa tira ou resume os papéis mais antigos para abrir espaço."
+    },
+    "en": {
+      "question": "If you put papers on the table until it is full, what happens to the next paper?",
+      "options": ["The table grows to fit it", "The paper does not get in", "The first papers vanish by themselves"],
+      "reveal": "With the “refuse” rule, the paper that goes over the limit does not get in, and the lab says how many tokens are missing; the room for your answer counts too. With the other rules, the program drops or summarizes the oldest papers to make room."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se a mesa estiver cheia, o que acontece com o próximo papel?",
+        "options": ["A mesa cresce", "O papel não entra", "Os primeiros papéis somem"],
+        "reveal": "Com a regra “recusar”, o papel novo não entra. O espaço da resposta também conta. Com outras regras, o programa tira ou resume os papéis antigos."
+      },
+      "en": {
+        "question": "If the table is full, what happens to the next paper?",
+        "options": ["The table grows", "The paper does not get in", "The first papers vanish"],
+        "reveal": "With the “refuse” rule, the new paper does not get in. The room for the answer counts too. With other rules, the program drops or summarizes old papers."
+      }
+    }
+  },
+  "perdido-no-meio": {
+    "pt": {
+      "question": "Se você mover o papel da resposta do começo para o meio da pilha, o que acontece com a chance de responder bem?",
+      "options": ["Não muda: o texto está todo lá", "Cai no meio", "Sobe no meio"],
+      "reveal": "A chance cai no meio e volta a subir perto do fim, numa curva em U; com mais papéis na pilha, o meio fica ainda mais baixo. A curva é uma simulação ilustrativa, baseada num estudo de 2023."
+    },
+    "en": {
+      "question": "If you move the answer’s paper from the start to the middle of the pile, what happens to the chance of a good answer?",
+      "options": ["No change: the whole text is there", "It drops in the middle", "It rises in the middle"],
+      "reveal": "The chance drops in the middle and rises again near the end, in a U-shaped curve; with more papers in the pile, the middle sinks even lower. The curve is an illustrative simulation, based on a 2023 study."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se o papel da resposta for para o meio da pilha, o que acontece?",
+        "options": ["Nada muda", "A chance de responder bem cai", "A chance de responder bem sobe"],
+        "reveal": "No meio, a chance cai. Perto do fim, ela volta a subir. Com mais papéis, o meio fica ainda pior."
+      },
+      "en": {
+        "question": "If the answer’s paper goes to the middle of the pile, what happens?",
+        "options": ["Nothing changes", "The chance of a good answer drops", "The chance of a good answer rises"],
+        "reveal": "In the middle, the chance drops. Near the end, it rises again. With more papers, the middle gets even worse."
+      }
+    }
+  },
+  "geracao": {
+    "pt": {
+      "question": "Se você gerar o próximo pedaço, o que acontece com ele?",
+      "options": ["A resposta inteira sai de uma vez", "Ele é colado no texto e volta como entrada", "Ele fica guardado fora do texto"],
+      "reveal": "Um pedaço é sorteado e colado no fim do texto, e o texto maior vira a entrada do passo seguinte, com novas chances. A frase cresce um pedaço por vez, até sair um pedaço que encerra a resposta."
+    },
+    "en": {
+      "question": "If you generate the next piece, what happens to it?",
+      "options": ["The whole answer comes out at once", "It is added to the text and goes back in", "It is kept apart from the text"],
+      "reveal": "A piece is drawn and added to the end of the text, and the longer text becomes the input of the next step, with new chances. The sentence grows one piece at a time, until a piece comes out that ends the answer."
+    },
+    "simple": {
+      "pt": {
+        "question": "Quando você gera o próximo pedaço, para onde ele vai?",
+        "options": ["A resposta sai toda de uma vez", "Ele vai para o fim do texto", "Ele fica guardado à parte"],
+        "reveal": "O pedaço sorteado vai para o fim do texto. O texto maior entra de novo no passo seguinte. A frase cresce um pedaço por vez."
+      },
+      "en": {
+        "question": "When you generate the next piece, where does it go?",
+        "options": ["The whole answer comes out at once", "It goes to the end of the text", "It is kept apart"],
+        "reveal": "The drawn piece goes to the end of the text. The longer text goes in again at the next step. The sentence grows one piece at a time."
+      }
+    }
+  },
+  "temperatura": {
+    "pt": {
+      "question": "Se você baixar a temperatura até o mínimo, o que acontece com as chances de cada pedaço?",
+      "options": ["A favorita fica com quase tudo", "Todas ficam parecidas", "A mais rara passa a ganhar"],
+      "reveal": "No mínimo, quase toda a chance vai para “azul”, a favorita. No máximo, as fatias ficam mais parecidas, e até “roxo” ganha espaço."
+    },
+    "en": {
+      "question": "If you lower the temperature all the way down, what happens to each piece’s chance?",
+      "options": ["The favourite gets almost everything", "They all become similar", "The rarest one starts to win"],
+      "reveal": "At the minimum, almost all the chance goes to “blue”, the favourite. At the maximum, the slices become more alike, and even “purple” gets some room."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você baixar a temperatura até o fim, o que acontece?",
+        "options": ["A favorita fica com quase tudo", "Todas ficam parecidas", "A mais rara ganha"],
+        "reveal": "Com a temperatura baixa, quase sempre sai “azul”, a favorita. Com a temperatura alta, até “roxo” passa a ter chance."
+      },
+      "en": {
+        "question": "If you lower the temperature all the way, what happens?",
+        "options": ["The favourite gets almost everything", "They all become similar", "The rarest one wins"],
+        "reveal": "With low temperature, “blue”, the favourite, almost always comes out. With high temperature, even “purple” gets a chance."
+      }
+    }
+  }
+}

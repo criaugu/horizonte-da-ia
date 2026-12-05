@@ -1,0 +1,15 @@
+{
+  "hgGlossHint": "Os termos sublinhados têm explicação: clique ou aperte Enter para ler; depois, eles ficam na sua mochila.",
+  "hgGlossWhat": "o que é?",
+  "hgGlossMore": "Para ler mais:",
+  "hgBag": "Mochila",
+  "hgBagBtn": "Mochila · {{n}}",
+  "hgBagIntro": "Cada termo técnico que você lê ao longo da jornada fica guardado aqui, para reler quando quiser. Atalho: tecla M.",
+  "hgBagCount": "{{n}} de {{m}} termos",
+  "hgBagEmpty": "A mochila ainda está vazia. Nos textos \"Por dentro\", clique num termo sublinhado: depois de ler, ele vem para cá.",
+  "hgBagAdded": "\"{{term}}\" entrou na mochila.",
+  "hgBagAlready": "\"{{term}}\" já está na mochila.",
+  "hgTermToBag": "Ao fechar, este termo vai para a sua mochila.",
+  "hgTermKeep": "Guardar na mochila",
+  "hgBagSearch": "Buscar na mochila"
+}

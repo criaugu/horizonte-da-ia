@@ -1,0 +1,41 @@
+/* ---------- the world's bar: open on arrival, then folded to icons and titles; opens on hover or focus ---------- */
+.hg-tool { display: inline-flex; align-items: center; gap: 7px; }
+.hg-tool-icon { width: 18px; height: 18px; flex: none; }
+.hg-tool-short { display: none; }
+.hg-top-pin { display: none; order: 3; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--hz-edge); background: none; color: var(--hz-ink); cursor: pointer; }
+.hg-top.is-folded .hg-top-pin { display: inline-grid; place-items: center; }
+.hg-top.is-pinned .hg-top-pin span { display: inline-block; transform: rotate(180deg); }
+.hg-top { transition: padding 0.2s ease, box-shadow 0.2s ease; }
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) { padding-top: 8px; padding-bottom: 8px; }
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) .hg-world-name { font-size: 19px; }
+/* folded: the details leave the screen but stay for screen readers */
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) #hg-hello,
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) .hg-mission,
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) .hg-tool-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hg-top.is-folded:not(.is-pinned):not(:hover):not(:focus-within) .hg-tool-short { display: inline; }
+.hg-top.is-folded:hover, .hg-top.is-folded:focus-within { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+.hz-reduced .hg-top { transition: none; }
+.hg-top.is-folded .hg-tools { margin-left: auto; }
+@media (max-width: 760px) {
+  .hg-top.is-folded .hg-top-pin { position: absolute; top: 8px; right: 10px; }
+  .hg-top.is-folded .hg-where { padding-right: 44px; }
+  .hg-top.is-folded .hg-tools { margin-left: 0; }
+}
+/* with a mouse the bar opens on hover: the pin button is only for touch screens, which have no hover */
+@media (hover: hover) and (pointer: fine) {
+  .hg-top.is-folded .hg-top-pin { display: none; }
+  .hg-top.is-folded .hg-where { padding-right: 0; }
+}
+
+/* ---------- widening the element window: a grip on its left edge and a button next to the close one ---------- */
+.hg-dialog .hg-dialog-wide { right: 60px; }
+.hg-dialog-title { padding-right: 96px; }
+.hg-card-grip { display: none; position: fixed; top: var(--hg-head); bottom: 0; right: calc(min(var(--hg-card-w, 440px), 100%) - 6px); z-index: 22; width: 12px; cursor: ew-resize; touch-action: none; }
+.hg-card-grip::after { content: ""; position: absolute; top: 50%; left: 4px; width: 4px; height: 56px; margin-top: -28px; border-radius: 4px; background: var(--hz-edge); }
+.hg-card-grip:hover::after, .hg-card-grip.is-dragging::after, .hg-card-grip:focus-visible::after { background: var(--hz-primary); }
+.hg-dialog:not([hidden]) ~ .hg-card-grip { display: block; }
+@media (max-width: 760px) {
+  .hg-dialog:not([hidden]) ~ .hg-card-grip, .hg-dialog .hg-dialog-wide { display: none; } /* on phones the window is a sheet from the bottom, already full width */
+  .hg-dialog-title { padding-right: 44px; }
+}
+

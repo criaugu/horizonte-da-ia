@@ -1,0 +1,311 @@
+{
+  "id": "multicabeca-mascara",
+  "order": 90,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "vias-visuais",
+    "compreensao-incremental"
+  ],
+  "mirror": "vias-visuais",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-multihead",
+      "url": "https://pt.d2l.ai/chapter_attention-mechanisms/multihead-attention.html",
+      "title": "Dive into Deep Learning (tradução em português), 10.5 Atenção Multi-Head",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "voita-2019",
+      "url": "https://aclanthology.org/P19-1580/",
+      "title": "Analyzing Multi-Head Self-Attention: Specialized Heads Do the Heavy Lifting, the Rest Can Be Pruned",
+      "authors": "Voita, E.; Talbot, D.; Moiseev, F.; Sennrich, R.; Titov, I.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "michel-2019",
+      "url": "https://arxiv.org/abs/1905.10650",
+      "title": "Are Sixteen Heads Really Better than One?",
+      "authors": "Michel, P.; Levy, O.; Neubig, G.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "ainslie-2023",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "authors": "Ainslie, J.; Lee-Thorp, J.; de Jong, M.; Zemlyanskiy, Y.; Lebrón, F.; Sanghai, S.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "whitwell-2014",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4259122/",
+      "title": "The Two Visual Systems Hypothesis: New Challenges and Insights from Visual form Agnosic Patient DF",
+      "authors": "Whitwell, R. L.; Milner, A. D.; Goodale, M. A.",
+      "year": 2014,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kutas-federmeier-2011",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4052444/",
+      "title": "Thirty years and counting: Finding meaning in the N400 component of the event related brain potential (ERP)",
+      "authors": "Kutas, M.; Federmeier, K. D.",
+      "year": 2011,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A atenção multicabeça permite atender, ao mesmo tempo, a informações de diferentes subespaços de representação em diferentes posições; com uma única cabeça, a média inibe isso.",
+      "en": "Multi-head attention lets the model jointly attend to information from different representation subspaces at different positions; with a single head, averaging inhibits this.",
+      "sources": [
+        "vaswani-2017",
+        "d2l-pt-multihead"
+      ]
+    },
+    {
+      "pt": "O Transformer original usa h = 8 cabeças com d_k = d_v = 64 (d = 512); como cada cabeça tem dimensão reduzida, o custo total é parecido com o de uma única cabeça de dimensão cheia. As saídas das cabeças são concatenadas e projetadas por W_O.",
+      "en": "The original Transformer uses h = 8 heads with d_k = d_v = 64 (d = 512); since each head has reduced dimension, the total cost is similar to a single full-dimension head. The heads' outputs are concatenated and projected by W_O.",
+      "sources": [
+        "vaswani-2017",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "O GPT-3 usa 96 cabeças de atenção por camada e o Llama 3.1 405B usa 128. Na atenção por consultas agrupadas (GQA), há menos cabeças de chave e valor do que cabeças de consulta, e cada grupo de cabeças compartilha as mesmas chaves e valores.",
+      "en": "GPT-3 uses 96 attention heads per layer and Llama 3.1 405B uses 128. In grouped-query attention (GQA), there are fewer key-value heads than query heads, and each group of heads shares the same keys and values.",
+      "sources": [
+        "slp3-cap7",
+        "ainslie-2023"
+      ]
+    },
+    {
+      "pt": "Na autoatenção do decodificador, os valores correspondentes a conexões com posições futuras são mascarados (definidos como −∞) antes do softmax, para preservar a propriedade autorregressiva.",
+      "en": "In decoder self-attention, values corresponding to connections to future positions are masked out (set to −∞) before the softmax, to preserve the auto-regressive property.",
+      "sources": [
+        "vaswani-2017",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A máscara causal permite que cada posição da janela sirva como exemplo de treino: as N posições são comparadas com seus próximos tokens verdadeiros numa única passagem pela rede.",
+      "en": "The causal mask lets every position in the window serve as a training example: all N positions are scored against their true next tokens in a single pass through the network.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Modelos de linguagem mascarados, como a família BERT de codificadores bidirecionais, não são causais: usam tokens anteriores e posteriores para prever.",
+      "en": "Masked language models, such as the BERT family of bidirectional encoders, are non-causal: they use both earlier and later tokens to make predictions.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Num Transformer de tradução, podar 38 das 48 cabeças do codificador custou apenas 0,15 BLEU; as cabeças especializadas, muitas vezes interpretáveis linguisticamente, foram as últimas a ser removidas.",
+      "en": "In a translation Transformer, pruning 38 of 48 encoder heads cost only 0.15 BLEU; specialized heads, often linguistically interpretable, were the last to be removed.",
+      "sources": [
+        "voita-2019"
+      ]
+    },
+    {
+      "pt": "Uma grande parte das cabeças de atenção pode ser removida no momento do teste sem impacto significativo no desempenho, e algumas camadas podem ser reduzidas a uma única cabeça.",
+      "en": "A large percentage of attention heads can be removed at test time without significantly impacting performance, and some layers can be reduced to a single head.",
+      "sources": [
+        "michel-2019"
+      ]
+    },
+    {
+      "pt": "Segundo a hipótese dos dois sistemas visuais, a via ventral constrói a percepção dos objetos e a via dorsal controla a ação guiada pela visão, como alcançar e pegar, a partir do mesmo sinal da retina.",
+      "en": "According to the two visual systems hypothesis, the ventral stream builds the perception of objects and the dorsal stream controls visually guided action, such as reaching and grasping, from the same retinal input.",
+      "sources": [
+        "whitwell-2014"
+      ]
+    },
+    {
+      "pt": "A amplitude do componente N400 diminui quanto mais esperada é a palavra no contexto, o que indica que o cérebro pré-ativa palavras prováveis a partir do que já ouviu ou leu.",
+      "en": "The amplitude of the N400 component decreases the more expected a word is in context, indicating that the brain pre-activates likely words from what it has already heard or read.",
+      "sources": [
+        "kutas-federmeier-2011"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Várias cabeças e a máscara causal",
+    "question": "Por que a atenção roda várias vezes em paralelo, e por que o modelo não pode olhar para a frente?",
+    "takeaway": "Várias cabeças de atenção procuram relações diferentes ao mesmo tempo, e a máscara causal garante que cada posição só use o que veio antes dela.",
+    "phenomenon": "No mesmo andar, vários conjuntos de feixes, cada um de uma cor, saem das mesmas palavras: um liga cada palavra à vizinha anterior, outro liga cada substantivo ao verbo que o acompanha. Logo à frente de cada palavra há uma barreira de vidro fosco, e os feixes só alcançam o que está atrás. No fim do andar, as cores se juntam num único fluxo.",
+    "intuition": "Uma rodada de atenção produz uma única mistura por posição, mas uma frase tem muitas relações ao mesmo tempo: quem fez o quê, qual palavra veio logo antes, a quem um pronome se refere. Por isso o bloco roda várias atenções em paralelo, as cabeças, cada uma com seus próprios pesos, e depois junta os resultados. Ninguém programa o papel de cada cabeça: ele surge do treino. A máscara causal é uma regra simples: ao calcular cada posição, as notas das palavras que vêm depois dela são apagadas. Assim, o modelo aprende a prever a próxima palavra sem ver a resposta.",
+    "everydayExample": "Pense numa banca que corrige uma redação: uma pessoa olha a gramática, outra a coerência, outra os argumentos, todas lendo o mesmo texto ao mesmo tempo, e no fim as avaliações são combinadas. Agora imagine que cada pessoa avança linha por linha com uma folha cobrindo o resto: ao avaliar a linha 3, só vê as linhas 1 a 3. As pessoas da banca são as cabeças; a folha que cobre é a máscara.",
+    "workedExample": {
+      "title": "Duas cabeças e uma máscara em “O enfermeiro mediu a pressão”",
+      "illustrative": true,
+      "steps": [
+        "A frase “O enfermeiro mediu a pressão” é dividida em 5 posições (divisão ilustrativa; tokenizadores reais variam).",
+        "Máscara: ao calcular a posição 3 (“mediu”), as notas para “a” e “pressão” recebem menos infinito antes do softmax e viram peso zero. Só “O”, “enfermeiro” e “mediu” contam.",
+        "Na posição 5 (“pressão”), todas as anteriores estão visíveis. A cabeça 1 põe 0,8 do peso em “a”, a palavra imediatamente anterior; a cabeça 2 põe 0,7 em “mediu”, o verbo do qual “pressão” é objeto (padrões ilustrativos).",
+        "Cada cabeça devolve um resumo pequeno, de d/h números. Os resumos são colados lado a lado e uma projeção (W_O) os mistura num único vetor de tamanho d, que é somado ao caminho residual.",
+        "No treino, graças à máscara, uma única passagem pela frase treina várias previsões ao mesmo tempo: depois de “O”, prever “enfermeiro”; depois de “O enfermeiro”, prever “mediu”; e assim por diante."
+      ]
+    },
+    "technical": {
+      "term": "Atenção multicabeça e máscara causal",
+      "def": "Com h cabeças, cada cabeça c tem projeções próprias W_Q^c, W_K^c e W_V^c para um subespaço de dimensão d_k = d/h e calcula sua atenção; as saídas são concatenadas e multiplicadas por W_O, que as leva de volta à dimensão d antes de somá-las ao residual stream. Como cada cabeça trabalha num subespaço menor, o custo total se parece com o de uma única cabeça de dimensão cheia. O Transformer original usava h = 8 e d = 512; o GPT-3 usa 96 cabeças por camada. A máscara causal soma aos escores uma matriz M com M_ij = −∞ quando j vem depois de i e 0 nos demais casos; o softmax transforma −∞ em peso zero. Isso preserva a propriedade autorregressiva e permite que todas as posições sejam exemplos de treino numa única passagem. Variantes de eficiência, como a GQA, compartilham chaves e valores entre grupos de cabeças."
+    },
+    "mirror": "As vias visuais ajudam a ver a ideia de processar o mesmo sinal em paralelo, para finalidades diferentes, e integrar os resultados depois: a mesma imagem alimenta uma via que reconhece objetos e outra que guia a mão. As cabeças também recebem a mesma entrada e a projetam em subespaços diferentes. A máscara tem outro espelho, a compreensão incremental da fala, que prevê a próxima palavra só com o que já ouviu.",
+    "limit": "As cores diferentes sugerem que cada cabeça tem um papel limpo e nomeável. Em modelos reais, muitas cabeças são redundantes ou misturam funções, e boa parte delas pode ser removida depois do treino com pouca perda. Já a barreira de vidro sugere um limite físico: a máscara é uma regra imposta a um texto que, no treino, já está todo disponível, e modelos bidirecionais, como o BERT, não a usam.",
+    "misconceptions": [
+      {
+        "myth": "Cada cabeça foi programada para uma tarefa, como gramática ou pronomes.",
+        "fact": "Os papéis surgem do treino. Algumas cabeças ficam especializadas e interpretáveis, mas muitas são redundantes e podem ser podadas com pouca perda."
+      },
+      {
+        "myth": "Oito cabeças custam oito vezes mais contas do que uma.",
+        "fact": "Cada cabeça trabalha num pedaço menor do vetor (d/h números), então o custo total se parece com o de uma única cabeça grande."
+      },
+      {
+        "myth": "A máscara causal existe porque o texto futuro ainda não foi escrito.",
+        "fact": "No treino, o texto inteiro já está disponível. A máscara esconde o futuro de propósito, para que cada posição treine a previsão da seguinte sem ver a resposta."
+      }
+    ],
+    "check": {
+      "question": "Se você tirasse a máscara causal durante o treino de um modelo de previsão da próxima palavra, o erro de treino cairia muito rápido. Por que isso seria um mau sinal?",
+      "answer": "Porque cada posição poderia copiar a palavra seguinte, que estaria visível. O modelo acertaria no treino sem aprender a prever e falharia na geração, quando a próxima palavra de fato ainda não existe."
+    },
+    "glossary": [
+      {
+        "term": "Cabeça de atenção",
+        "def": "Uma das atenções que rodam em paralelo no mesmo bloco, com suas próprias projeções de consulta, chave e valor."
+      },
+      {
+        "term": "Atenção multicabeça",
+        "def": "Várias cabeças calculadas ao mesmo tempo sobre a mesma entrada, com os resultados combinados numa única saída."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que zera o peso de atenção para posições que vêm depois da posição atual."
+      },
+      {
+        "term": "Autorregressivo",
+        "def": "Que gera uma unidade por vez, usando como entrada tudo o que já foi gerado."
+      },
+      {
+        "term": "Projeção de saída (W_O)",
+        "def": "Matriz que mistura os resultados das cabeças e os devolve ao tamanho do caminho residual."
+      }
+    ]
+  },
+  "en": {
+    "title": "Multiple heads and the causal mask",
+    "question": "Why does attention run several times in parallel, and why can't the model look ahead?",
+    "takeaway": "Several attention heads look for different relationships at the same time, and the causal mask ensures each position only uses what came before it.",
+    "phenomenon": "On the same floor, several sets of beams, each a different color, leave the same words: one links each word to the word just before it, another links each noun to the verb it goes with. Just ahead of each word stands a frosted-glass barrier, and the beams only reach what lies behind. At the end of the floor, the colors merge into a single flow.",
+    "intuition": "One round of attention produces a single mix per position, but a sentence holds many relationships at once: who did what, which word came just before, who a pronoun refers to. So the block runs several attentions in parallel, the heads, each with its own weights, and then combines the results. Nobody programs each head's role: it emerges from training. The causal mask is a simple rule: when computing each position, the scores of the words that come after it are wiped out. This way the model learns to predict the next word without seeing the answer.",
+    "everydayExample": "Think of an exam panel grading an essay: one person checks grammar, another coherence, another the arguments, all reading the same text at the same time, and at the end their assessments are combined. Now imagine each person moves line by line with a sheet covering the rest: when grading line 3, they only see lines 1 to 3. The panel members are the heads; the covering sheet is the mask.",
+    "workedExample": {
+      "title": "Two heads and a mask in “The nurse measured the pressure”",
+      "illustrative": true,
+      "steps": [
+        "The sentence “The nurse measured the pressure” is split into 5 positions (illustrative split; real tokenizers vary).",
+        "Mask: when computing position 3 (“measured”), the scores for “the” and “pressure” get minus infinity before the softmax and become weight zero. Only “The”, “nurse” and “measured” count.",
+        "At position 5 (“pressure”), all earlier positions are visible. Head 1 puts 0.8 of its weight on “the”, the word just before; head 2 puts 0.7 on “measured”, the verb whose object is “pressure” (illustrative patterns).",
+        "Each head returns a small summary of d/h numbers. The summaries are placed side by side and a projection (W_O) mixes them into a single vector of size d, which is added to the residual stream.",
+        "In training, thanks to the mask, a single pass over the sentence trains several predictions at once: after “The”, predict “nurse”; after “The nurse”, predict “measured”; and so on."
+      ]
+    },
+    "technical": {
+      "term": "Multi-head attention and causal mask",
+      "def": "With h heads, each head c has its own projections W_Q^c, W_K^c and W_V^c into a subspace of dimension d_k = d/h and computes its attention; the outputs are concatenated and multiplied by W_O, which maps them back to dimension d before they are added to the residual stream. Because each head works in a smaller subspace, the total cost is similar to a single full-dimension head. The original Transformer used h = 8 and d = 512; GPT-3 uses 96 heads per layer. The causal mask adds to the scores a matrix M with M_ij = −∞ when j comes after i and 0 otherwise; the softmax turns −∞ into zero weight. This preserves the auto-regressive property and lets every position be a training example in a single pass. Efficiency variants such as GQA share keys and values across groups of heads."
+    },
+    "mirror": "The visual pathways help show the idea of processing the same signal in parallel, for different purposes, and integrating the results afterwards: the same image feeds one pathway that recognizes objects and another that guides the hand. Heads also receive the same input and project it into different subspaces. The mask has another mirror, incremental speech comprehension, which predicts the next word using only what has already been heard.",
+    "limit": "The different colors suggest each head has a clean, nameable role. In real models, many heads are redundant or mix functions, and a large share of them can be removed after training with little loss. The glass barrier, in turn, suggests a physical limit: the mask is a rule imposed on a text that, during training, is already fully available, and bidirectional models such as BERT do not use it.",
+    "misconceptions": [
+      {
+        "myth": "Each head was programmed for a task, such as grammar or pronouns.",
+        "fact": "Roles emerge from training. Some heads become specialized and interpretable, but many are redundant and can be pruned with little loss."
+      },
+      {
+        "myth": "Eight heads cost eight times as much computation as one.",
+        "fact": "Each head works on a smaller slice of the vector (d/h numbers), so the total cost is similar to a single large head."
+      },
+      {
+        "myth": "The causal mask exists because the future text has not been written yet.",
+        "fact": "During training, the whole text is already available. The mask hides the future on purpose, so each position trains to predict the next one without seeing the answer."
+      }
+    ],
+    "check": {
+      "question": "If you removed the causal mask while training a next-word prediction model, the training error would drop very quickly. Why would that be a bad sign?",
+      "answer": "Because each position could copy the next word, which would be visible. The model would score well in training without learning to predict, and would fail at generation time, when the next word really does not exist yet."
+    },
+    "glossary": [
+      {
+        "term": "Attention head",
+        "def": "One of the attentions running in parallel in the same block, with its own query, key and value projections."
+      },
+      {
+        "term": "Multi-head attention",
+        "def": "Several heads computed at the same time on the same input, with the results combined into a single output."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that sets the attention weight to zero for positions that come after the current one."
+      },
+      {
+        "term": "Autoregressive",
+        "def": "Generating one unit at a time, using everything generated so far as input."
+      },
+      {
+        "term": "Output projection (W_O)",
+        "def": "A matrix that mixes the heads' results and returns them to the size of the residual stream."
+      }
+    ]
+  }
+}

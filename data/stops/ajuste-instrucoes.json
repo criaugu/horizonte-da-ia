@@ -1,0 +1,265 @@
+{
+  "id": "ajuste-instrucoes",
+  "order": 160,
+  "scene": "alignment-chamber",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "aprendizagem-imitacao",
+    "hipertrofia",
+    "epigenetica",
+    "interferencia-retroativa"
+  ],
+  "mirror": "aprendizagem-imitacao",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "ouyang-2022",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Ouyang, L.; Wu, J.; Jiang, X. et al.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "wei-2021",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "title": "Finetuned Language Models Are Zero-Shot Learners",
+      "authors": "Wei, J.; Bosma, M.; Zhao, V. Y.; Guu, K.; Yu, A. W.; Lester, B.; Du, N.; Dai, A. M.; Le, Q. V.",
+      "year": 2021,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "zhou-2023",
+      "url": "https://arxiv.org/abs/2305.11206",
+      "title": "LIMA: Less Is More for Alignment",
+      "authors": "Zhou, C.; Liu, P.; Xu, P.; Iyer, S.; Sun, J. et al.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "hf-trl-sft",
+      "url": "https://huggingface.co/docs/trl/sft_trainer",
+      "title": "SFT Trainer (TRL documentation)",
+      "authors": "Hugging Face",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "google-mlcc-llm",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=pt-br",
+      "title": "LLMs: o que é um modelo de linguagem grande? (Curso intensivo de machine learning)",
+      "authors": "Google for Developers",
+      "year": 2026,
+      "kind": "course",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "rizzolatti-2004",
+      "drawer": true,
+      "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144230",
+      "title": "The Mirror-Neuron System",
+      "authors": "Rizzolatti, G.; Craighero, L.",
+      "year": 2004,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O objetivo do pré-treino (prever o próximo token de páginas da internet) é diferente de “seguir as instruções de quem usa de forma útil e segura”; por isso, os autores do InstructGPT dizem que esse objetivo está desalinhado.",
+      "en": "The pre-training objective (predicting the next token of web pages) differs from “follow the user's instructions helpfully and safely”; the InstructGPT authors therefore call that objective misaligned.",
+      "sources": [
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "No InstructGPT, o conjunto de ajuste supervisionado teve cerca de 13 mil prompts com demonstrações escritas por uma equipe de cerca de 40 pessoas contratadas, e um modelo ajustado de 1,3 bilhão de parâmetros foi preferido por avaliadores ao GPT-3 de 175 bilhões.",
+      "en": "In InstructGPT, the supervised fine-tuning set had about 13 thousand prompts with demonstrations written by a team of about 40 contractors, and a tuned 1.3-billion-parameter model was preferred by raters over the 175-billion-parameter GPT-3.",
+      "sources": [
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "O ajuste por instruções em mais de 60 tarefas descritas em linguagem natural melhorou o desempenho zero-shot em tarefas não vistas; o FLAN superou o GPT-3 zero-shot em 20 de 25 tarefas avaliadas.",
+      "en": "Instruction tuning on more than 60 tasks described in natural language improved zero-shot performance on unseen tasks; FLAN beat zero-shot GPT-3 on 20 of 25 evaluated tasks.",
+      "sources": [
+        "wei-2021"
+      ]
+    },
+    {
+      "pt": "A perda do ajuste supervisionado é a mesma entropia cruzada do próximo token usada no pré-treino, e pode ser calculada só sobre a resposta do assistente, ignorando os tokens do pedido.",
+      "en": "The supervised fine-tuning loss is the same next-token cross-entropy used in pre-training, and it can be computed only on the assistant's response, ignoring the prompt tokens.",
+      "sources": [
+        "hf-trl-sft"
+      ]
+    },
+    {
+      "pt": "Um modelo de 65 bilhões de parâmetros ajustado com apenas mil pares cuidadosamente escolhidos, sem aprendizado por reforço, gerou respostas de boa qualidade; os autores concluem que quase todo o conhecimento do modelo vem do pré-treino.",
+      "en": "A 65-billion-parameter model tuned on only one thousand carefully curated pairs, with no reinforcement learning, produced good-quality answers; the authors conclude that almost all of the model's knowledge comes from pre-training.",
+      "sources": [
+        "zhou-2023"
+      ]
+    },
+    {
+      "pt": "O curso do Google descreve o ajuste de instruções como uma etapa opcional de treino adicional que melhora a capacidade do LLM de seguir instruções.",
+      "en": "Google's course describes instruction tuning as an optional additional training step that improves an LLM's ability to follow instructions.",
+      "sources": [
+        "google-mlcc-llm"
+      ]
+    },
+    {
+      "pt": "Rizzolatti e Craighero (2004) revisam o sistema de neurônios-espelho, descrito em macacos, e discutem seu papel na compreensão de ações e na imitação.",
+      "en": "Rizzolatti and Craighero (2004) review the mirror-neuron system, described in monkeys, and discuss its role in action understanding and imitation.",
+      "sources": [
+        "rizzolatti-2004"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Ajuste por instruções: de continuar texto a seguir pedidos",
+    "question": "Por que um modelo que só aprendeu a prever texto não responde como um assistente?",
+    "takeaway": "Depois do pré-treino, o modelo é treinado com exemplos de pedido e boa resposta e passa a seguir instruções, em vez de apenas continuar o texto.",
+    "phenomenon": "Na câmara, um modelo recém-saído da forja recebe uma fila de cartões, cada um com um pedido e, logo abaixo, uma resposta exemplar. A cada cartão, a estrutura do modelo é levemente reajustada para que a resposta exemplar fique mais provável. Ao final, o mesmo pedido que antes gerava uma continuação qualquer passa a gerar uma resposta organizada.",
+    "intuition": "O pré-treino ensina o modelo a continuar textos da internet, e um pedido, para ele, é só o começo de mais um texto. No ajuste por instruções (um treino extra com exemplos de pedido seguido de boa resposta), ele vê milhares desses pares. Assim, aprende o formato de uma conversa: ler o pedido e entregar o que foi pedido.",
+    "everydayExample": "Pense em alguém que leu centenas de livros de receitas, mas nunca trabalhou num restaurante. Se você disser “uma omelete, por favor”, a pessoa pode começar a recitar receitas parecidas. Depois de algumas semanas vendo pedidos e os pratos servidos em resposta, ela aprende o formato do serviço: ouvir o pedido e entregar o prato. O conhecimento de cozinha já existia; o que mudou foi a forma de usá-lo.",
+    "workedExample": {
+      "title": "O mesmo pedido, antes e depois do ajuste",
+      "illustrative": true,
+      "steps": [
+        "Pedido: “Dê três dicas para economizar água em casa.” (Exemplo ilustrativo: as saídas abaixo foram escritas para ensinar, não copiadas de um sistema real.)",
+        "Modelo base, só pré-treinado: “Dê três dicas para economizar energia. Dê três dicas para reduzir o lixo. Dê três dicas para...” Ele trata o pedido como o início de uma lista de exercícios, um padrão comum em textos da internet.",
+        "Dado de ajuste: o par (pedido, resposta exemplar) entra no treino. A perda, que mede o erro, é calculada sobre os tokens da resposta, e não sobre os do pedido.",
+        "Depois de milhares de pares parecidos, o modelo ajustado responde: “1. Feche a torneira ao escovar os dentes. 2. Reaproveite a água da máquina de lavar para limpar o quintal. 3. Conserte vazamentos assim que aparecerem.”",
+        "O que mudou: os pesos (os números internos do modelo) foram reajustados com a mesma regra do pré-treino, prever o próximo token, mas agora sobre textos no formato pedido → resposta."
+      ]
+    },
+    "technical": {
+      "term": "Ajuste fino supervisionado (SFT) / instruction tuning",
+      "def": "Etapa de pós-treino que continua o treino de um modelo pré-treinado sobre pares (instrução, resposta-demonstração), minimizando a entropia cruzada do próximo token, em geral só sobre os tokens da resposta (máscara de perda no prompt). Os pares são formatados por um modelo de conversa (chat template) que marca os papéis de sistema, usuário e assistente. No InstructGPT, cerca de 13 mil prompts com demonstrações humanas formaram o conjunto de SFT (Ouyang et al., 2022); no FLAN, o ajuste em mais de 60 tarefas descritas por instruções melhorou o desempenho zero-shot em tarefas não vistas (Wei et al., 2021). O SFT muda sobretudo o formato e o estilo; a maior parte do conhecimento vem do pré-treino (Zhou et al., 2023)."
+    },
+    "mirror": "Aqui o espelho é a imitação: a criança aprende o gesto vendo-o pronto, e o modelo aprende o formato da resposta vendo-a pronta. Isso ajuda a perceber por que o ajuste por instruções costuma vir antes das etapas de tentativa e nota: imitar dá uma primeira versão razoável do comportamento.",
+    "limit": "A fila de cartões sugere que o modelo guarda cada exemplo, mas ele não arquiva os pares: só reajusta números compartilhados por todas as suas capacidades. Por isso, um ajuste estreito demais pode piorar outras habilidades. E, como só viu respostas exemplares, o modelo nunca treinou como se recuperar de um erro que ele mesmo cometeu no meio de uma resposta.",
+    "misconceptions": [
+      {
+        "myth": "O ajuste por instruções ensina ao modelo os fatos que ele usa nas respostas.",
+        "fact": "A maior parte do conhecimento vem do pré-treino. No LIMA (2023), um modelo grande ajustado com só mil exemplos bem escolhidos já gerou boas respostas: o ajuste ensina sobretudo formato e estilo."
+      },
+      {
+        "myth": "Um modelo grande o bastante dispensa o ajuste, porque já segue pedidos naturalmente.",
+        "fact": "Tamanho não basta. No InstructGPT, avaliadores preferiram um modelo ajustado de 1,3 bilhão de parâmetros a um GPT-3 de 175 bilhões sem ajuste."
+      },
+      {
+        "myth": "O ajuste por instruções é todo o pós-treino de um assistente.",
+        "fact": "Em muitos modelos, ele é só a primeira etapa; depois costumam vir métodos com preferências ou recompensas (próxima parada). A combinação varia de uma família de modelos para outra."
+      }
+    ],
+    "check": {
+      "question": "Um modelo base recebe “Traduza para o inglês: bom dia” e responde “Traduza para o inglês: boa noite”. O que mais provavelmente falta a ele: conhecimento de inglês ou outra coisa?",
+      "answer": "Provavelmente falta o formato, não o conhecimento. O modelo base continua o padrão do texto, que parece uma lista de exercícios. Exemplos de pedido seguido de resposta ensinam a entregar a tradução; o vocabulário de inglês já vinha do pré-treino."
+    },
+    "glossary": [
+      {
+        "term": "Modelo base",
+        "def": "Modelo só pré-treinado, que continua textos, mas não foi ajustado para seguir pedidos."
+      },
+      {
+        "term": "Ajuste por instruções (SFT)",
+        "def": "Treino extra com pares de pedido e resposta exemplar, usando a mesma regra de prever o próximo token."
+      },
+      {
+        "term": "Demonstração",
+        "def": "Resposta exemplar escrita para um pedido e usada como alvo no treino."
+      },
+      {
+        "term": "Modelo de conversa (chat template)",
+        "def": "Formato fixo que marca no texto quem fala: sistema, usuário ou assistente."
+      },
+      {
+        "term": "Zero-shot",
+        "def": "Resolver uma tarefa sem nenhum exemplo dela no pedido, só com a instrução."
+      }
+    ]
+  },
+  "en": {
+    "title": "Instruction tuning: from continuing text to following requests",
+    "question": "Why doesn't a model that only learned to predict text answer like an assistant?",
+    "takeaway": "After pre-training, the model is trained on examples of a request followed by a good answer, and it starts following instructions instead of just continuing the text.",
+    "phenomenon": "In the chamber, a model fresh out of the forge receives a queue of cards, each with a request and, right below it, a model answer. With each card, the model's structure is slightly readjusted so that the model answer becomes more likely. In the end, the same request that used to produce an arbitrary continuation now produces an organized answer.",
+    "intuition": "Pre-training teaches the model to continue text from the internet, and to the model a request is just the beginning of yet another text. In instruction tuning (extra training on examples of a request followed by a good answer), it sees thousands of these pairs. That is how it learns the format of a conversation: read the request and deliver what was asked.",
+    "everydayExample": "Think of someone who has read hundreds of cookbooks but never worked in a restaurant. If you say “an omelette, please”, they might start reciting similar recipes. After a few weeks of watching orders and the dishes served in response, they learn the format of the job: take the order and deliver the dish. The cooking knowledge was already there; what changed was how it is used.",
+    "workedExample": {
+      "title": "The same request, before and after tuning",
+      "illustrative": true,
+      "steps": [
+        "Request: “Give me three tips for saving water at home.” (Illustrative example: the outputs below were written for teaching, not copied from a real system.)",
+        "Base model, only pre-trained: “Give me three tips for saving energy. Give me three tips for reducing waste. Give me three tips for...” It treats the request as the start of a list of exercises, a common pattern in web text.",
+        "Tuning data: the pair (request, model answer) goes into training. The loss, which measures the error, is computed on the tokens of the answer, not on those of the request.",
+        "After thousands of similar pairs, the tuned model answers: “1. Turn off the tap while brushing your teeth. 2. Reuse water from the washing machine to clean the yard. 3. Fix leaks as soon as they appear.”",
+        "What changed: the weights (the model's internal numbers) were readjusted with the same rule as pre-training, predicting the next token, but now on text in the request → answer format."
+      ]
+    },
+    "technical": {
+      "term": "Supervised fine-tuning (SFT) / instruction tuning",
+      "def": "A post-training stage that continues training a pre-trained model on (instruction, demonstration answer) pairs, minimizing next-token cross-entropy, usually only on the answer tokens (loss masked on the prompt). The pairs are formatted with a chat template that marks the system, user and assistant roles. In InstructGPT, about 13 thousand prompts with human demonstrations made up the SFT set (Ouyang et al., 2022); in FLAN, tuning on more than 60 tasks described through instructions improved zero-shot performance on unseen tasks (Wei et al., 2021). SFT mostly changes format and style; most of the knowledge comes from pre-training (Zhou et al., 2023)."
+    },
+    "mirror": "Here the mirror is imitation: a child learns a gesture by seeing it done, and the model learns the answer format by seeing it written. This helps explain why instruction tuning usually comes before the try-and-score stages: imitation gives a reasonable first version of the behavior.",
+    "limit": "The queue of cards suggests the model stores each example, but it does not file the pairs away: it only readjusts numbers shared by all of its abilities. That is why tuning that is too narrow can degrade other skills. And since it only ever saw model answers, the model never practiced recovering from a mistake it made itself halfway through an answer.",
+    "misconceptions": [
+      {
+        "myth": "Instruction tuning teaches the model the facts it uses in its answers.",
+        "fact": "Most knowledge comes from pre-training. In LIMA (2023), a large model tuned on only one thousand well-chosen examples already produced good answers: tuning mostly teaches format and style."
+      },
+      {
+        "myth": "A large enough model does not need tuning, because it follows requests naturally.",
+        "fact": "Size is not enough. In InstructGPT, raters preferred a tuned 1.3-billion-parameter model to an untuned 175-billion-parameter GPT-3."
+      },
+      {
+        "myth": "Instruction tuning is the whole post-training of an assistant.",
+        "fact": "In many models it is only the first stage; methods based on preferences or rewards usually follow (next stop). The combination varies from one model family to another."
+      }
+    ],
+    "check": {
+      "question": "A base model receives “Translate into Portuguese: good morning” and answers “Translate into Portuguese: good night”. What is it most likely missing: knowledge of Portuguese, or something else?",
+      "answer": "Most likely the format, not the knowledge. The base model continues the pattern of the text, which looks like a list of exercises. Examples of a request followed by an answer teach it to deliver the translation; the Portuguese vocabulary was already there from pre-training."
+    },
+    "glossary": [
+      {
+        "term": "Base model",
+        "def": "A model that was only pre-trained: it continues text but was not tuned to follow requests."
+      },
+      {
+        "term": "Instruction tuning (SFT)",
+        "def": "Extra training on pairs of a request and a model answer, using the same next-token prediction rule."
+      },
+      {
+        "term": "Demonstration",
+        "def": "A model answer written for a request and used as the training target."
+      },
+      {
+        "term": "Chat template",
+        "def": "A fixed format that marks in the text who is speaking: system, user or assistant."
+      },
+      {
+        "term": "Zero-shot",
+        "def": "Solving a task with no example of it in the request, only the instruction."
+      }
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "id": "pesos-camadas",
+  "order": 60,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "sinapse-forca",
+    "neuronio",
+    "tecido",
+    "dna",
+    "esqueleto"
+  ],
+  "mirror": "sinapse-forca",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "slp3-cap6",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/6.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 6: Neural Networks",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-mlp",
+      "url": "https://pt.d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+      "title": "Dive into Deep Learning (tradução em português), 4.1 Perceptrons Multicamada",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "brown-2020",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": "Brown, T. B. et al.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "grattafiori-2024",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "title": "The Llama 3 Herd of Models",
+      "authors": "Grattafiori, A. et al.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "takeuchi-2014",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3843897/",
+      "title": "The synaptic plasticity and memory hypothesis: encoding, storage and persistence",
+      "authors": "Takeuchi, T.; Duszkiewicz, A. J.; Morris, R. G. M.",
+      "year": 2014,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "deepseek-v3-2024",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "title": "DeepSeek-V3 Technical Report",
+      "authors": "DeepSeek-AI",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Uma unidade de rede neural calcula a soma ponderada das entradas mais um termo de viés e passa o resultado por uma função de ativação não linear.",
+      "en": "A neural network unit computes a weighted sum of its inputs plus a bias term and passes the result through a non-linear activation function.",
+      "sources": [
+        "slp3-cap6",
+        "d2l-pt-mlp"
+      ]
+    },
+    {
+      "pt": "Sem a função de ativação, empilhar camadas não aumenta a expressividade: uma função afim de uma função afim continua sendo uma função afim.",
+      "en": "Without the activation function, stacking layers adds no expressive power: an affine function of an affine function is still an affine function.",
+      "sources": [
+        "d2l-pt-mlp"
+      ]
+    },
+    {
+      "pt": "O GPT-3 é um modelo de linguagem autorregressivo com 175 bilhões de parâmetros, organizado em 96 camadas com dimensão de modelo 12.288.",
+      "en": "GPT-3 is an autoregressive language model with 175 billion parameters, organized in 96 layers with a model dimension of 12,288.",
+      "sources": [
+        "brown-2020",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "O maior modelo Llama 3 é um Transformer denso com 405 bilhões de parâmetros; na tabela de Jurafsky e Martin, modelos abertos vão de cerca de 0,6 bilhão (Qwen3-0.6B) a 405 bilhões (Llama 3.1 405B), e o Llama 3.1 8B tem dimensão de modelo 4.096.",
+      "en": "The largest Llama 3 model is a dense Transformer with 405 billion parameters; in Jurafsky and Martin's table, open models range from about 0.6 billion (Qwen3-0.6B) to 405 billion (Llama 3.1 405B), and Llama 3.1 8B has a model dimension of 4,096.",
+      "sources": [
+        "grattafiori-2024",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Fabricantes de modelos proprietários de fronteira não divulgam a contagem de parâmetros nem outros detalhes de arquitetura.",
+      "en": "Makers of frontier proprietary models do not disclose parameter counts or other architectural details.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "No pré-treino, os parâmetros do modelo (as matrizes de embedding, de atenção, da rede feed-forward e outras) são ajustados por retropropagação do erro com descida do gradiente; a pilha de L blocos tem cerca de 12·L·d² parâmetros, sem contar os embeddings.",
+      "en": "In pretraining, the model's parameters (the embedding, attention, feedforward and other weight matrices) are trained via error backpropagation with gradient descent; a stack of L blocks has about 12·L·d² parameters, not counting embeddings.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Na biologia, mudanças na força das conexões entre neurônios, dependentes da atividade, são consideradas um dos principais mecanismos de armazenamento de memórias.",
+      "en": "In biology, activity-dependent changes in the strength of connections between neurons are considered one of the main mechanisms for storing memories.",
+      "sources": [
+        "takeuchi-2014"
+      ]
+    },
+    {
+      "pt": "O DeepSeek-V3, modelo de pesos abertos com mistura de especialistas, tem 671 bilhões de parâmetros no total, dos quais 37 bilhões são ativados para cada token.",
+      "en": "DeepSeek-V3, an open-weights mixture-of-experts model, has 671 billion total parameters, of which 37 billion are activated for each token.",
+      "sources": [
+        "deepseek-v3-2024"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Pesos e camadas",
+    "question": "Do que o modelo é feito, por dentro?",
+    "takeaway": "Um modelo é uma pilha de camadas de contas simples, e tudo o que ele aprendeu fica guardado em bilhões de números chamados pesos.",
+    "phenomenon": "Na base da torre, você vê uma parede de pequenos mostradores, cada um com um número. Sinais passam por eles, são multiplicados, somados e sobem para o andar de cima, e os mostradores não se mexem enquanto o sinal passa. Andares com a mesma forma se repetem até o alto.",
+    "intuition": "Por dentro, o modelo faz contas muito simples, repetidas em escala enorme. A peça menor é uma unidade. Ela recebe números e multiplica cada um por um peso (um número interno que diz quanto aquela entrada importa). Depois soma tudo e passa o total por uma regra que decide quanto sinal segue. Muitas unidades lado a lado formam uma camada, e camadas empilhadas formam a rede. O treino ajusta os pesos; depois, durante o uso, eles ficam fixos. Por isso se diz que o modelo é, na prática, o seu conjunto de pesos: a mesma estrutura com outros pesos se comporta de outro jeito.",
+    "everydayExample": "Pense na mesa de som de uma banda. Cada canal tem um botão de volume, e o som que sai é a soma dos instrumentos, cada um na sua intensidade. Com os mesmos instrumentos e a mesma mesa, mudar só a posição dos botões muda a música que você ouve. Os pesos são esses botões, só que são bilhões e quem os ajusta é o treino, não uma pessoa.",
+    "workedExample": {
+      "title": "Uma unidade, uma camada e um modelo inteiro",
+      "illustrative": true,
+      "steps": [
+        "Uma unidade recebe as entradas [0,5; −1; 2], com pesos [0,8; 0,3; −0,5] e viés 0,1 (valores ilustrativos). A soma ponderada é 0,4 − 0,3 − 1,0 + 0,1 = −0,8.",
+        "A ativação ReLU (regra que troca negativos por zero) transforma −0,8 em 0: a unidade fica quieta para essa entrada.",
+        "Mude só o terceiro peso para +0,5: a soma vira 0,4 − 0,3 + 1,0 + 0,1 = 1,2, e a saída é 1,2. Mesma entrada, mesma regra, outro comportamento. O que mudou foi um peso.",
+        "Uma camada são muitas unidades lado a lado. Numa matriz em que entram e saem 4.096 números (a largura do Llama 3.1 8B), há 4.096 × 4.096, cerca de 16,8 milhões de pesos.",
+        "Cada bloco Transformer tem cerca de 12·d² pesos (4·d² na atenção e 8·d² na MLP). Para o GPT-3, com d = 12.288 e 96 blocos: 12 × 96 × 12.288² ≈ 174 bilhões, perto dos 175 bilhões divulgados. Os valores da unidade são ilustrativos; as dimensões dos modelos vêm das fontes."
+      ]
+    },
+    "technical": {
+      "term": "Parâmetros (pesos e vieses), unidade artificial e camada",
+      "def": "Uma unidade calcula a = f(w · x + b): o produto escalar entre o vetor de pesos w e a entrada x, mais um viés b, passado por uma não linearidade f (ReLU, GELU ou variantes com portão, como SwiGLU). Uma camada aplica uma matriz de pesos W a todo o vetor de uma vez, y = f(Wx + b). Parâmetros são todos os valores ajustados no treino: matrizes de embedding, de atenção e de MLP, ganhos de normalização e a matriz de saída. A arquitetura (número de blocos L, largura d, número de cabeças) é fixada antes do treino; os valores dos parâmetros são o produto do treino e ficam congelados na inferência. Desconsiderando embeddings, um decodificador Transformer tem cerca de 12·L·d² parâmetros. Em modelos densos abertos de 2019 a 2025, a contagem vai de menos de 1 bilhão a 405 bilhões; modelos abertos com mistura de especialistas passam disso no total (o DeepSeek-V3 tem 671 bilhões, dos quais 37 bilhões ficam ativos por token); fabricantes de modelos proprietários de fronteira não divulgam esse número."
+    },
+    "mirror": "A força sináptica ajuda aqui porque mostra o mesmo princípio de armazenamento: o que foi aprendido não fica dentro de uma célula isolada, e sim na intensidade das ligações entre unidades. Mudar as forças, sem mudar a fiação, muda o comportamento.",
+    "limit": "Os mostradores sugerem que cada peso tem um significado próprio, como o volume de um instrumento. Num modelo treinado, quase nenhum peso isolado tem significado legível: a informação fica espalhada por muitos pesos ao mesmo tempo, e cada peso participa de muitos comportamentos. Além disso, os pesos não mudam enquanto você conversa com o modelo; o que muda a cada pergunta são as ativações, os números que passam pelos mostradores.",
+    "misconceptions": [
+      {
+        "myth": "O modelo guarda os textos de treino como um banco de dados que ele consulta.",
+        "fact": "Ele guarda pesos, números ajustados para prever bem aqueles textos. Não há, dentro do modelo, uma tabela de documentos para consultar; o que foi aprendido está misturado nos pesos."
+      },
+      {
+        "myth": "O neurônio artificial é uma cópia simplificada, mas fiel, do neurônio do cérebro.",
+        "fact": "É uma soma ponderada seguida de uma função. Foi inspirado no neurônio, mas não tem pulsos ao longo do tempo, ramos que fazem contas próprias nem estado guardado entre um uso e outro."
+      },
+      {
+        "myth": "Os pesos mudam enquanto você conversa com a IA, e é assim que ela acompanha a conversa.",
+        "fact": "Durante o uso, os pesos ficam fixos. A conversa entra como contexto e muda as ativações; ajustar pesos é trabalho do treino."
+      }
+    ],
+    "check": {
+      "question": "Duas cópias de um programa com a mesma arquitetura e o mesmo número de camadas respondem de jeitos muito diferentes à mesma frase. O que, por dentro, explica a diferença?",
+      "answer": "Os valores dos pesos. A arquitetura define a forma das contas; os pesos definem o resultado delas. Duas redes com a mesma forma e pesos diferentes são, na prática, modelos diferentes."
+    },
+    "glossary": [
+      {
+        "term": "Peso (parâmetro)",
+        "def": "Número interno, ajustado no treino, que multiplica um sinal e define quanto ele influencia a etapa seguinte."
+      },
+      {
+        "term": "Viés",
+        "def": "Número somado ao resultado de uma unidade antes da ativação; desloca o ponto a partir do qual a unidade responde."
+      },
+      {
+        "term": "Função de ativação",
+        "def": "Regra não linear aplicada à soma de uma unidade, como a ReLU, que troca negativos por zero. Sem ela, empilhar camadas não adiantaria."
+      },
+      {
+        "term": "Camada",
+        "def": "Conjunto de unidades que fazem a mesma forma de conta, em paralelo, sobre a mesma entrada."
+      },
+      {
+        "term": "Arquitetura",
+        "def": "A forma do modelo, decidida antes do treino: quantos blocos, de que largura, como se ligam. Não inclui os valores dos pesos."
+      }
+    ]
+  },
+  "en": {
+    "title": "Weights and layers",
+    "question": "What is the model made of, on the inside?",
+    "takeaway": "A model is a stack of layers of simple arithmetic, and everything it learned is stored in billions of numbers called weights.",
+    "phenomenon": "At the base of the tower you see a wall of small dials, each showing a number. Signals pass through them, get multiplied and added, and rise to the floor above, while the dials stay still as the signal goes by. Floors with the same shape repeat all the way to the top.",
+    "intuition": "Inside, the model does very simple arithmetic, repeated at an enormous scale. The smallest piece is a unit. It takes in numbers and multiplies each one by a weight (an internal number that says how much that input matters). Then it adds everything up and passes the total through a rule that decides how much signal moves on. Many units side by side make a layer, and stacked layers make the network. Training adjusts the weights; afterwards, during use, they stay fixed. That is why people say the model, in practice, is its set of weights: the same structure with different weights behaves differently.",
+    "everydayExample": "Think of a band's mixing desk. Each channel has a volume knob, and the sound that comes out is the sum of the instruments, each at its own level. With the same instruments and the same desk, changing only the knob positions changes the music you hear. Weights are those knobs, except there are billions of them and training sets them, not a person.",
+    "workedExample": {
+      "title": "One unit, one layer and a whole model",
+      "illustrative": true,
+      "steps": [
+        "A unit receives the inputs [0.5, −1, 2], with weights [0.8, 0.3, −0.5] and bias 0.1 (illustrative values). The weighted sum is 0.4 − 0.3 − 1.0 + 0.1 = −0.8.",
+        "The ReLU activation (a rule that turns negatives into zero) turns −0.8 into 0: the unit stays quiet for this input.",
+        "Change only the third weight to +0.5: the sum becomes 0.4 − 0.3 + 1.0 + 0.1 = 1.2, and the output is 1.2. Same input, same rule, different behavior. What changed was one weight.",
+        "A layer is many units side by side. In a matrix where 4,096 numbers go in and 4,096 come out (the width of Llama 3.1 8B), there are 4,096 × 4,096, about 16.8 million weights.",
+        "Each Transformer block has about 12·d² weights (4·d² in attention and 8·d² in the MLP). For GPT-3, with d = 12,288 and 96 blocks: 12 × 96 × 12,288² ≈ 174 billion, close to the published 175 billion. The unit's values are illustrative; the model dimensions come from the sources."
+      ]
+    },
+    "technical": {
+      "term": "Parameters (weights and biases), artificial unit and layer",
+      "def": "A unit computes a = f(w · x + b): the dot product between the weight vector w and the input x, plus a bias b, passed through a non-linearity f (ReLU, GELU or gated variants such as SwiGLU). A layer applies a weight matrix W to the whole vector at once, y = f(Wx + b). Parameters are all the values set during training: embedding, attention and MLP matrices, normalization gains and the output matrix. The architecture (number of blocks L, width d, number of heads) is fixed before training; the parameter values are what training produces, and they are frozen at inference. Ignoring embeddings, a Transformer decoder has about 12·L·d² parameters. In dense open models from 2019 to 2025, counts range from under 1 billion to 405 billion; open mixture-of-experts models go beyond that in total (DeepSeek-V3 has 671 billion, of which 37 billion are active per token); makers of frontier proprietary models do not disclose this number."
+    },
+    "mirror": "Synaptic strength helps here because it shows the same storage principle: what was learned does not sit inside a single cell but in the strength of the connections between units. Changing the strengths, without rewiring, changes the behavior.",
+    "limit": "The dials suggest that each weight has a meaning of its own, like an instrument's volume. In a trained model, almost no single weight has a readable meaning: information is spread across many weights at once, and each weight takes part in many behaviors. Also, the weights do not change while you chat with the model; what changes with each question are the activations, the numbers flowing past the dials.",
+    "misconceptions": [
+      {
+        "myth": "The model stores its training texts like a database it looks things up in.",
+        "fact": "It stores weights, numbers adjusted to predict those texts well. There is no table of documents inside the model to look up; what was learned is blended into the weights."
+      },
+      {
+        "myth": "An artificial neuron is a simplified but faithful copy of a brain neuron.",
+        "fact": "It is a weighted sum followed by a function. It was inspired by the neuron, but it has no pulses over time, no branches doing their own computation and no state kept between uses."
+      },
+      {
+        "myth": "The weights change while you chat with the AI, and that is how it keeps up with the conversation.",
+        "fact": "During use, the weights stay fixed. The conversation enters as context and changes the activations; adjusting weights is the job of training."
+      }
+    ],
+    "check": {
+      "question": "Two copies of a program with the same architecture and the same number of layers answer the same sentence in very different ways. What, on the inside, explains the difference?",
+      "answer": "The values of the weights. The architecture sets the shape of the computation; the weights set its result. Two networks with the same shape and different weights are, in practice, different models."
+    },
+    "glossary": [
+      {
+        "term": "Weight (parameter)",
+        "def": "An internal number, set during training, that multiplies a signal and decides how much it influences the next step."
+      },
+      {
+        "term": "Bias",
+        "def": "A number added to a unit's sum before the activation; it shifts the point at which the unit starts to respond."
+      },
+      {
+        "term": "Activation function",
+        "def": "A non-linear rule applied to a unit's sum, such as ReLU, which turns negatives into zero. Without it, stacking layers would not help."
+      },
+      {
+        "term": "Layer",
+        "def": "A set of units that perform the same kind of computation, in parallel, on the same input."
+      },
+      {
+        "term": "Architecture",
+        "def": "The shape of the model, decided before training: how many blocks, how wide, how they connect. It does not include the weight values."
+      }
+    ]
+  }
+}

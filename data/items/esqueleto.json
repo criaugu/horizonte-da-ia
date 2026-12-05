@@ -1,0 +1,77 @@
+{
+  "id": "esqueleto",
+  "order": 2020,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "skeleton",
+    "pos": {
+      "x": 0.32,
+      "y": 0.4,
+      "z": 0.07
+    }
+  },
+  "bodySystem": "esqueletico",
+  "validity": "weak",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1002/ajpa.20371",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1511.05641",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Esqueleto / ossos",
+      "aka": null,
+      "desc": "Os ossos dão ao corpo uma estrutura firme, que sustenta e dá forma a tudo o que vem por cima; o fêmur, na coxa, é o maior exemplo. Mas o osso é tecido vivo: é desmontado e reconstruído o tempo todo e se adapta à carga que recebe. Ele se reforça onde é mais exigido e perde massa quando fica sem uso, como acontece com astronautas ou com quem passa muito tempo acamado."
+    },
+    "ai": {
+      "simple": {
+        "name": "A estrutura montada da IA (arquitetura fixa)",
+        "def": "Quando a IA é preparada para treinar, sua estrutura (quantas etapas empilhadas, chamadas camadas, de que tamanho, como se ligam) é montada uma vez e fica fixa. O treino só muda os números guardados dentro dela, não o formato.",
+        "why": "Nos dois casos existe uma estrutura que dá forma e sustentação a tudo o que acontece por cima e que não muda a cada movimento ou a cada pergunta.",
+        "gap": "O osso se reforça exatamente onde recebe mais carga; a estrutura da IA não cresce nem se reforça nas partes mais usadas durante o treino. Se for preciso mais capacidade, os engenheiros têm de montar uma IA nova, maior."
+      },
+      "advanced": {
+        "name": "Topologia instanciada (grafo computacional fixo)",
+        "def": "A estrutura concreta do modelo alocada para treino e inferência: número de blocos, formatos dos tensores, conexões entre módulos. Permanece constante ao longo de uma rodada de treino; só os valores dos parâmetros mudam.",
+        "why": "Nos dois casos uma estrutura de suporte restringe o espaço de formas possíveis e é reaproveitada a cada uso sem se reconfigurar. O paralelo é de forma, não de mecanismo, por isso é fraco.",
+        "gap": "O osso faz adaptação funcional: remodela massa e geometria conforme a carga mecânica (a ideia geral da \"lei de Wolff\", hoje entendida como adaptação às deformações sofridas, e não como lei matemática; Ruff et al., 2006). A topologia não responde à \"carga\" do treino; mudanças estruturais exigem intervenção externa, como crescer a rede preservando a função aprendida (Net2Net; Chen et al., 2016), podar ou trocar de arquitetura."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Skeleton / bones",
+      "aka": null,
+      "desc": "Bones give the body a firm structure that supports and shapes everything above it; the femur, in the thigh, is the largest example. But bone is living tissue: it is broken down and rebuilt all the time and adapts to the load it receives. It gets stronger where it is most used and loses mass when unused, as happens to astronauts or to people who spend a long time bedridden."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI's assembled structure (fixed architecture)",
+        "def": "When the AI is set up for training, its structure (how many stacked steps, called layers, how big, how they connect) is assembled once and stays fixed. Training only changes the numbers stored inside it, not its shape.",
+        "why": "In both cases there is a structure that gives shape and support to everything happening on top of it and that does not change with each movement or each question.",
+        "gap": "Bone gets stronger exactly where it bears the most load; the AI's structure does not grow or reinforce the parts used most during training. If more capacity is needed, engineers have to assemble a new, larger AI."
+      },
+      "advanced": {
+        "name": "Instantiated topology (fixed computational graph)",
+        "def": "The model's concrete structure allocated for training and inference: number of blocks, tensor shapes, connections between modules. It stays constant throughout a training run; only the parameter values change.",
+        "why": "In both cases a supporting structure constrains the space of possible shapes and is reused with every use without reconfiguring. The parallel is one of form, not mechanism, which is why it is weak.",
+        "gap": "Bone undergoes functional adaptation: it remodels mass and geometry according to mechanical load (the general idea of \"Wolff's law\", now understood as adaptation to the strains it experiences rather than as a mathematical law; Ruff et al., 2006). The topology does not respond to the \"load\" of training; structural changes require external intervention, such as growing the network while preserving the learned function (Net2Net; Chen et al., 2016), pruning or switching architectures."
+      }
+    }
+  },
+  "related": [
+    "dna",
+    "coluna"
+  ]
+}

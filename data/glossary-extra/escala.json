@@ -1,0 +1,79 @@
+{
+  "terms": [
+    {
+      "id": "leis-escala",
+      "source": "kaplan-2020",
+      "pt": {
+        "term": "Leis de escala",
+        "match": [
+          "leis de escala",
+          "lei de escala"
+        ],
+        "def": "Regularidades medidas em muitos treinos: a perda de um modelo de linguagem cai de forma previsível quando crescem o número de parâmetros, de tokens e a computação, com retornos decrescentes. São ajustes a dados, não leis da natureza, e descrevem a perda, não habilidades específicas."
+      },
+      "en": {
+        "term": "Scaling laws",
+        "match": [
+          "scaling laws",
+          "scaling law"
+        ],
+        "def": "Regularities measured across many training runs: a language model's loss falls predictably as the number of parameters, tokens and compute grow, with diminishing returns. They are fits to data, not laws of nature, and they describe the loss, not specific abilities."
+      }
+    },
+    {
+      "id": "flops",
+      "source": "kaplan-2020",
+      "pt": {
+        "term": "FLOPs (computação de treino)",
+        "match": [
+          "FLOPs"
+        ],
+        "def": "Operações de ponto flutuante, isto é, contas com números decimais. O total de FLOPs mede a computação de um treino; uma estimativa comum é cerca de 6 por parâmetro e por token. Não confundir com FLOP/s, que mede velocidade."
+      },
+      "en": {
+        "term": "FLOPs (training compute)",
+        "match": [
+          "FLOPs"
+        ],
+        "def": "Floating-point operations, that is, calculations with decimal numbers. The total number of FLOPs measures a training run's compute; a common estimate is about 6 per parameter per token. Not to be confused with FLOP/s, which measures speed."
+      }
+    },
+    {
+      "id": "lei-potencia",
+      "source": "kaplan-2020",
+      "pt": {
+        "term": "Lei de potência",
+        "match": [
+          "lei de potência"
+        ],
+        "def": "Relação do tipo y = k·x^a: multiplicar x por um fator multiplica y por outro fator fixo. Com expoente negativo, como na perda, a curva desce cada vez mais devagar."
+      },
+      "en": {
+        "term": "Power law",
+        "match": [
+          "power law",
+          "power-law"
+        ],
+        "def": "A relationship of the form y = k·x^a: multiplying x by a factor multiplies y by another fixed factor. With a negative exponent, as with the loss, the curve falls more and more slowly."
+      }
+    },
+    {
+      "id": "chinchilla",
+      "source": "hoffmann-2022",
+      "pt": {
+        "term": "Chinchilla",
+        "match": [
+          "Chinchilla"
+        ],
+        "def": "Modelo de 70 bilhões de parâmetros treinado em 1,4 trilhão de tokens (Hoffmann et al., 2022). Com a mesma computação do Gopher, quatro vezes maior, teve resultado melhor e deu nome à conclusão: para um orçamento fixo, parâmetros e tokens devem crescer na mesma proporção."
+      },
+      "en": {
+        "term": "Chinchilla",
+        "match": [
+          "Chinchilla"
+        ],
+        "def": "A 70-billion-parameter model trained on 1.4 trillion tokens (Hoffmann et al., 2022). With the same compute as Gopher, four times larger, it did better and gave its name to the conclusion: for a fixed budget, parameters and tokens should grow in the same proportion."
+      }
+    }
+  ]
+}

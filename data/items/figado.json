@@ -1,0 +1,82 @@
+{
+  "id": "figado",
+  "order": 6040,
+  "layer": "avaliacao-seguranca",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": -0.3,
+      "y": 0.67,
+      "z": 0.25
+    }
+  },
+  "bodySystem": "digestivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/j.cld.2016.08.001",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2312.06674",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.18837",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Fígado",
+      "aka": null,
+      "desc": "Tudo o que é absorvido no intestino segue pela veia porta (que leva o sangue do intestino ao fígado) direto para o fígado antes de chegar ao resto do corpo. Lá, enzimas transformam remédios, álcool e toxinas em formas menos ativas ou mais fáceis de eliminar — por isso parte de um remédio engolido nem chega a agir (o \"efeito de primeira passagem\"). Quem de fato filtra o sangue e descarta o que sobra na urina é o rim; o fígado é uma estação de tratamento química."
+    },
+    "ai": {
+      "simple": {
+        "name": "Os filtros de segurança na entrada e na saída da IA (Guardrails)",
+        "def": "São programas separados — muitas vezes outras IAs, menores — que examinam o que entra (o pedido do usuário) e o que sai (a resposta) e bloqueiam, ou às vezes reescrevem, o que for perigoso ou proibido.",
+        "why": "Nos dois casos há uma estação obrigatória no caminho, entre a entrada e o resto do sistema, encarregada de lidar com o que é nocivo antes que cause dano.",
+        "gap": "O fígado transforma a substância — o tóxico vira algo menos tóxico. Os filtros da IA, na maioria das vezes, só decidem deixar passar ou barrar, e às vezes barram pedidos inocentes. E um filtro que procura pedidos perigosos não pega, sozinho, um texto escondido num site ou documento tentando dar ordens à IA: isso exige um detector próprio."
+      },
+      "advanced": {
+        "name": "Guardrails: classificadores de entrada e saída",
+        "def": "Classificadores separados do modelo principal avaliam o prompt e a resposta contra uma taxonomia de riscos e bloqueiam, sinalizam ou editam conteúdo — por exemplo, Llama Guard (Inan et al. 2023), um LLM ajustado para classificar entradas e saídas, ou os Constitutional Classifiers (Sharma et al. 2025), treinados com dados sintéticos gerados a partir de uma constituição para barrar jailbreaks universais. Funcionam como camada sobre o modelo, que também tem recusas aprendidas no pós-treino.",
+        "why": "Metabolismo de primeira passagem: o fígado fica no ponto de passagem obrigatório entre absorção e circulação sistêmica e processa o que chega antes da distribuição. Os classificadores ficam nos pontos obrigatórios entre usuário e modelo e entre modelo e usuário, operando sobre todo o tráfego, independentemente do que o modelo principal \"acha\" do conteúdo.",
+        "gap": "A biotransformação é química e graduada — oxida, conjuga e às vezes até ativa um pró-fármaco ou gera um metabólito mais tóxico, como no excesso de paracetamol —, enquanto o classificador toma decisões discretas sobre texto, com taxas de falso positivo e falso negativo que precisam ser calibradas contra recusas excessivas. E o escopo é específico: classificadores de conteúdo nocivo não detectam prompt injection indireta, que exige classificador próprio sobre dados de terceiros e controles de arquitetura (sandbox, confirmação humana)."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Liver",
+      "aka": null,
+      "desc": "Everything absorbed in the intestine travels through the portal vein (which carries blood from the gut to the liver) straight to the liver before reaching the rest of the body. There, enzymes transform drugs, alcohol and toxins into less active forms or forms that are easier to eliminate — which is why part of a swallowed drug never gets to act (the \"first-pass effect\"). What actually filters the blood and discards the leftovers in urine is the kidney; the liver is a chemical treatment plant."
+    },
+    "ai": {
+      "simple": {
+        "name": "The safety filters on the AI's input and output (Guardrails)",
+        "def": "They're separate programs — often other, smaller AIs — that examine what comes in (the user's request) and what goes out (the answer) and block, or sometimes rewrite, anything dangerous or forbidden.",
+        "why": "In both cases there's a mandatory station on the path, between the input and the rest of the system, in charge of dealing with what's harmful before it does damage.",
+        "gap": "The liver transforms the substance — the toxic becomes something less toxic. The AI's filters, most of the time, only decide to let through or block, and sometimes block innocent requests. And a filter looking for dangerous requests won't, on its own, catch text hidden in a website or document trying to give the AI orders: that requires its own detector."
+      },
+      "advanced": {
+        "name": "Guardrails: input and output classifiers",
+        "def": "Classifiers separate from the main model score the prompt and the response against a risk taxonomy and block, flag or edit content — for example Llama Guard (Inan et al. 2023), an LLM tuned to classify inputs and outputs, or Constitutional Classifiers (Sharma et al. 2025), trained on synthetic data generated from a constitution to stop universal jailbreaks. They work as a layer on top of the model, which also has refusals learned in post-training.",
+        "why": "First-pass metabolism: the liver sits at the mandatory passage between absorption and systemic circulation and processes what arrives before distribution. Classifiers sit at the mandatory points between user and model and between model and user, operating on all traffic regardless of what the main model \"thinks\" of the content.",
+        "gap": "Biotransformation is chemical and graded — it oxidizes, conjugates, and sometimes even activates a prodrug or produces a more toxic metabolite, as with acetaminophen overdose — whereas the classifier makes discrete decisions about text, with false-positive and false-negative rates that must be calibrated against over-refusal. And the scope is specific: harmful-content classifiers don't detect indirect prompt injection, which needs its own classifier over third-party data plus architectural controls (sandboxing, human confirmation)."
+      }
+    }
+  },
+  "related": [
+    "mimetismo-molecular",
+    "infeccao-viral",
+    "tronco-encefalico"
+  ]
+}

@@ -1,0 +1,39 @@
+/* World 5 labs (58-labs-neuron.js): the neuron and normalization. Every number is written as text;
+   bars are decoration (aria-hidden) and "changed" / "unchanged" are written words, never colour alone. */
+.hz-neu-step { margin: 14px 0 4px; font-size: 14px; font-weight: 600; color: var(--hz-primary); }
+.hz-neu-inputs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hz-neu-input { padding: 2px 8px; border: 1px solid var(--hz-edge); border-radius: 6px; font-family: var(--hz-mono); font-size: 13px; color: var(--hz-ink); }
+.hz-neu-controls { display: grid; gap: 4px 16px; }
+@media (min-width: 560px) { .hz-neu-controls { grid-template-columns: 1fr 1fr; } }
+.hz-neu-control { display: grid; gap: 0; }
+.hz-neu-val { font-family: var(--hz-mono); color: var(--hz-ink); font-weight: 600; }
+.hz-neu .hz-range:focus-visible { outline: 2px solid var(--hz-primary); outline-offset: 2px; }
+
+/* the calculation, one line per step */
+.hz-neu-calc { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 4px; }
+.hz-neu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 8px; border: 1px solid var(--hz-line); border-left-width: 3px; border-radius: 6px; font-family: var(--hz-mono); font-size: 12.5px; color: var(--hz-ink-dim); }
+.hz-neu-expr { overflow-wrap: anywhere; }
+.hz-neu-total { color: var(--hz-ink); }
+.hz-neu-result { font-weight: 600; color: #fff; }
+.hz-neu-row.is-changed { border-color: var(--hz-primary); border-left-style: double; border-left-width: 4px; }
+.hz-neu-total .hz-neu-track { flex: 1 1 100%; }
+
+/* the written mark "changed" / "unchanged" */
+.hz-neu-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--hz-primary); border-radius: 4px; font-family: var(--hz-sans); font-size: 11px; font-weight: 600; color: var(--hz-primary); }
+.hz-neu-panel.is-same .hz-neu-tag { border-style: dashed; border-color: var(--hz-ink-dim); color: var(--hz-ink-dim); }
+
+/* signed bars: zero in the middle */
+.hz-neu-track { position: relative; display: block; height: 10px; min-width: 80px; background: var(--hz-line); border-radius: 3px; overflow: hidden; }
+.hz-neu-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--hz-ink-dim); }
+.hz-neu-fill { position: absolute; top: 0; bottom: 0; background: var(--hz-representation); }
+.hz-neu-fill.is-neg { background: var(--hz-muted); }
+
+/* normalization: the input vector, then the two outputs side by side */
+.hz-neu-panel { border: 1px solid var(--hz-line-bright); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+.hz-neu-panel.is-changed { border-color: var(--hz-primary); border-width: 2px; }
+.hz-neu-panel .hz-note, .hz-neu-panel .hz-field-label { margin: 0; }
+.hz-neu-outs { display: grid; gap: 10px; }
+@media (min-width: 560px) { .hz-neu-outs { grid-template-columns: 1fr 1fr; } }
+.hz-neu-vec { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.hz-neu-num { display: grid; grid-template-columns: 1fr 7ch; align-items: center; gap: 6px; font-family: var(--hz-mono); font-size: 12.5px; }
+.hz-neu-numval { text-align: right; color: var(--hz-ink); }

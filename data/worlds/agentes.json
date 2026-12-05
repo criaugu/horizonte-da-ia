@@ -1,0 +1,209 @@
+{
+  "id": "agentes",
+  "kind": "world",
+  "layout": "side",
+  "order": 10,
+  "sound": "agentBridge",
+  "piece": "tools",
+  "theme": {
+    "sky": "#081a1e",
+    "skyLow": "#1f4d4a",
+    "floor": "#5a4632",
+    "floorAlt": "#3b2e22",
+    "wall": "#3d5a66",
+    "wallLine": "#263e47",
+    "accent": "#7ee0c3"
+  },
+  "elements": [
+    {
+      "id": "rag",
+      "type": "element",
+      "sprite": "w10-bookshelf",
+      "level": "E",
+      "main": true,
+      "stop": "rag-ferramentas-memoria",
+      "lab": "agentBridge",
+      "pt": {
+        "name": "A estante",
+        "comoSeFosse": "É como tirar uma dúvida sobre a máquina de lavar com o manual dela aberto na mesa: você responde lendo a página que está aberta, não só de memória.",
+        "comoE": "Antes de você responder, o programa ao seu redor busca trechos de documentos parecidos com a pergunta e os coloca na sua mesa, o contexto. Você gera a resposta a partir deles e pode dizer de onde ela veio: isso é o RAG (geração aumentada por recuperação). Nada disso muda os seus pesos: tirou o documento da mesa, a informação some.",
+        "ponte": "Diferente de quem folheia o manual, não é você quem escolhe o que vai para a sua mesa: é uma busca, às vezes na web, por trechos parecidos com a pergunta. Se ela trouxer uma fonte errada, velha ou pouco confiável, você tende a errar com a mesma confiança."
+      },
+      "en": {
+        "name": "The bookshelf",
+        "comoSeFosse": "It is like sorting out a problem with the washing machine with its manual open on the table: you answer by reading the open page, not just from memory.",
+        "comoE": "Before you answer, the program around you looks up passages of documents similar to the question and puts them on your desk, the context. You generate the answer from them and can say where it came from: this is RAG (retrieval-augmented generation). None of this changes your weights: take the document off the desk and the information is gone.",
+        "ponte": "Unlike someone leafing through the manual, you do not choose what goes on your desk: a search does, sometimes on the web, looking for passages similar to the question. If it brings back a source that is wrong, out of date or unreliable, you tend to be wrong with the same confidence."
+      },
+      "interaction": "Você recebe uma pergunta sobre o horário da biblioteca do bairro e escolhe quais documentos da estante vão para a mesa antes de responder; sem fonte útil, a resposta tende a ser inventada.",
+      "logic": "Abre o mundo porque responde ao problema do mundo 9: sem fonte, você completa com o provável; com a fonte na mesa (a janela de contexto do mundo 8), pode acertar e citar. Prepara o caderno, que funciona pelo mesmo mecanismo."
+    },
+    {
+      "id": "memoria-externa",
+      "type": "element",
+      "sprite": "w10-notebook",
+      "level": "P",
+      "main": false,
+      "stop": "rag-ferramentas-memoria",
+      "pt": {
+        "name": "O caderno de anotações",
+        "comoSeFosse": "É como o caderno de fiado da venda: a dívida não fica na cabeça de ninguém, fica anotada, e só conta quando alguém abre o caderno.",
+        "comoE": "Você não lembra da conversa de ontem: o que estava na mesa sai quando ela termina. A memória externa, nome técnico para anotações guardadas fora de você, é um caderno que o programa ao seu redor grava (às vezes a seu pedido) e consulta. Uma anotação só influencia a resposta quando é buscada e colocada no contexto; se não for, para você ela não existe.",
+        "ponte": "Diferente da dona da venda, que de tanto abrir o caderno acaba sabendo de cor quem deve, você não guarda nada: a anotação fica do lado de fora, e os seus pesos continuam os mesmos."
+      },
+      "en": {
+        "name": "The notebook",
+        "comoSeFosse": "It is like a shopping list on your phone: what you have run out of is not kept in your head but stored, and it only helps at the shop if someone opens the list.",
+        "comoE": "You do not remember yesterday's conversation: what was on the desk goes away when it ends. External memory, the technical name for notes kept outside you, is a notebook the program around you writes (sometimes at your request) and checks. A note only affects an answer when it is fetched and put in the context; otherwise, for you, it does not exist.",
+        "ponte": "Unlike someone who uses the list every week and ends up knowing it by heart, you keep nothing: the note stays outside, and your weights remain the same."
+      },
+      "interaction": "O programa anota algo da conversa num caderno fora de você; numa conversa seguinte, a anotação só ajuda se for buscada e posta na mesa.",
+      "logic": "Vem logo depois da estante porque usa o mesmo mecanismo: algo guardado fora de você só conta quando é trazido à mesa. A diferença é que aqui quem escreve é o programa, durante as conversas."
+    },
+    {
+      "id": "ferramentas",
+      "type": "element",
+      "sprite": "w10-toolbox",
+      "level": "E",
+      "main": true,
+      "stop": "rag-ferramentas-memoria",
+      "lab": "agentLoop",
+      "pt": {
+        "name": "As ferramentas",
+        "comoSeFosse": "É como a comanda da lanchonete: você escreve o pedido num formato combinado, a cozinha prepara e devolve o prato.",
+        "comoE": "Para fazer uma conta ou ver uma data, você escreve um pedido num formato fixo: o nome da ferramenta e os dados de que ela precisa. Quem executa é o programa ao seu redor, que devolve o resultado à sua mesa. Você não roda código nem acessa a internet por conta própria.",
+        "ponte": "Diferente da cozinha, que prepara qualquer prato do cardápio, o programa confere antes se aquele pedido é permitido, e pode negá-lo, demorar ou falhar: é aí que entram as permissões."
+      },
+      "en": {
+        "name": "The tools",
+        "comoSeFosse": "It is like an order slip at a diner: you write the order in an agreed format, the kitchen makes it and sends back the dish.",
+        "comoE": "To do a sum or check a date, you write a request in a fixed format: the tool's name and the data it needs. The program around you is what runs it, and it sends the result back to your desk. You do not run code or go online on your own.",
+        "ponte": "Unlike the kitchen, which makes anything on the menu, the program first checks whether that request is allowed, and it can refuse it, take a while or fail: that is where permissions come in."
+      },
+      "interaction": "Você escreve um pedido para a calculadora ou para a agenda; o programa executa e devolve o resultado na mesa.",
+      "logic": "Depois de trazer informação para a mesa, o passo seguinte é pedir ações: de novo algo fora de você que o programa executa. Prepara as permissões, que decidem quais pedidos o programa aceita."
+    },
+    {
+      "id": "permissoes",
+      "type": "element",
+      "sprite": "w10-kid-phone",
+      "level": "P",
+      "main": false,
+      "stop": "guardrails-ataques",
+      "lab": "inboxGuard",
+      "pt": {
+        "name": "As permissões",
+        "comoSeFosse": "É como o celular configurado para uma criança: alguns aplicativos abrem direto, uma compra pede a senha de um adulto, e o resto nem aparece.",
+        "comoE": "O programa ao seu redor decide o que cada pedido seu pode alcançar: só a pasta do projeto, nada de internet, e-mail só para endereços aprovados. Ações arriscadas, como enviar ou apagar, esperam a confirmação de uma pessoa. Limitar o alcance assim chama-se menor privilégio; isolar arquivos, rede e processos chama-se sandbox. Juntos, eles limitam o estrago quando um bilhete escondido engana você. Esse bilhete pode vir de uma página, de um e-mail ou até da descrição e das respostas de uma ferramenta.",
+        "ponte": "Diferente da criança, você não está sendo castigado nem educado: o limite mora no programa, não em você, e parte da suposição de que qualquer texto na mesa pode enganar você."
+      },
+      "en": {
+        "name": "The permissions",
+        "comoSeFosse": "It is like a phone set up for a child: some apps open straight away, a purchase needs an adult's password, and the rest do not even show up.",
+        "comoE": "The program around you decides what each of your requests can reach: only the project folder, no internet access, email only to approved addresses. Risky actions, such as sending or deleting, wait for a person to confirm. Limiting reach like this is least privilege; isolating files, network and processes is a sandbox. Together they limit the damage when a hidden note fools you. That note can come from a web page, an email or even a tool's description and replies.",
+        "ponte": "Unlike the child, you are not being punished or brought up: the limit lives in the program, not in you, and it starts from the assumption that any text on your desk can trick you."
+      },
+      "interaction": "Você tenta usar ferramentas; o celular configurado mostra quais estão liberadas, quais pedem a confirmação de uma pessoa e quais nem aparecem. No laboratório, o bilhete escondido do mundo 9 volta, com endereços fictícios (exemplo.invalid), e a permissão limitada impede o estrago mesmo quando ele passa pelo filtro.",
+      "logic": "Aprofunda as ferramentas: cada pedido passa pelo programa, e é ali que se decide o que pode ser feito. Retoma o bilhete escondido do mundo 9, agora contido pela permissão e não pelo filtro. Liga-se à parada guardrails-ataques (menor privilégio, sandbox e aprovação humana para ações de alto risco), que cobre o texto final; a parada ciclo-agente-observabilidade também trata de escopo de permissões, mas o elemento só aceita uma parada. A analogia do celular configurado para uma criança substitui o crachá, que a §5 reserva como sinal dos personagens que são modelos."
+    },
+    {
+      "id": "mcp",
+      "type": "element",
+      "sprite": "w10-socket",
+      "level": "P",
+      "main": false,
+      "stop": "rag-ferramentas-memoria",
+      "pt": {
+        "name": "A tomada padrão",
+        "comoSeFosse": "É como o padrão de tomada de um país: os aparelhos são feitos para o mesmo encaixe, e não é preciso um adaptador diferente para cada um.",
+        "comoE": "O MCP (Model Context Protocol, protocolo de contexto do modelo) é um padrão aberto para ligar aplicações de IA a ferramentas e fontes de dados. Quem oferece uma ferramenta monta um servidor uma vez, e ela aparece para você do mesmo jeito em qualquer aplicação compatível. Só que a descrição da ferramenta e as respostas dela também entram na sua mesa como texto, e podem trazer ordens disfarçadas. Por isso, um servidor desconhecido não é confiável por padrão: decidir confiar nele cabe a quem o liga à aplicação, não a você. A especificação (versão 2026-07-28) recomenda pedir a confirmação de uma pessoa em operações sensíveis e que sempre haja alguém capaz de negar uma chamada de ferramenta.",
+        "ponte": "Diferente da tomada, que só passa energia, este encaixe passa texto até você: encaixar não basta para confiar, e o que um servidor desconhecido diz sobre a própria ferramenta não deve ser tomado como verdade."
+      },
+      "en": {
+        "name": "The standard socket",
+        "comoSeFosse": "It is like a country's standard plug: appliances are made for the same socket, so you do not need a different adapter for each one.",
+        "comoE": "MCP (Model Context Protocol) is an open standard for connecting AI applications to tools and data sources. Whoever offers a tool builds a server once, and the tool shows up for you the same way in any compatible application. But the tool's description and its replies also land on your desk as text, and they can carry disguised orders. So an unknown server is not trusted by default: deciding to trust it is up to whoever connects it to the application, not up to you. The specification (version 2026-07-28) recommends asking a person to confirm sensitive operations and always having someone able to deny a tool call.",
+        "ponte": "Unlike a socket, which only carries power, this plug carries text all the way to you: plugging in is not enough to trust it, and what an unknown server says about its own tool should not be taken at face value."
+      },
+      "interaction": "Ferramentas diferentes se encaixam na mesma tomada e aparecem para você do mesmo jeito.",
+      "logic": "Detalhe das ferramentas: depois do pedido e da permissão, mostra como tantas ferramentas chegam a você num formato só. Vem antes do ciclo porque o ciclo usa essas ferramentas em sequência."
+    },
+    {
+      "id": "ciclo-agente",
+      "type": "element",
+      "sprite": "w10-loop",
+      "level": "E",
+      "main": true,
+      "stop": "ciclo-agente-observabilidade",
+      "lab": "agentLoop",
+      "pt": {
+        "name": "O ciclo do agente",
+        "comoSeFosse": "É como o entregador de aplicativo: pega o pedido, escolhe o caminho e desvia da rua fechada. O pedido só se encerra quando o cliente confirma o código de entrega, ou quando o prazo estoura e a central assume.",
+        "comoE": "Um programa coloca você num ciclo: mostra a situação, você propõe a próxima ação, ele executa e devolve o resultado; esse conjunto é um agente. De preferência, um teste de fora confere cada volta, porque a sua avaliação do próprio trabalho é pouco confiável. O ciclo para quando a tarefa está verificada ou bate num limite: passos, custo, tempo ou uma ação que pede a aprovação de uma pessoa.",
+        "ponte": "Diferente do entregador, não é você quem pedala: você indica o próximo passo, e o programa executa. E, de uma volta para outra, você não aprende nada: o que passa adiante está na mesa ou nas anotações que o programa guarda."
+      },
+      "en": {
+        "name": "The agent's cycle",
+        "comoSeFosse": "It is like a delivery rider working for an app: they take the order, pick a route and get around a closed street. The order only closes when the customer confirms the delivery, or when the deadline passes and dispatch takes over.",
+        "comoE": "A program puts you in a cycle: it shows you the situation, you propose the next action, and it carries it out and returns the result; that whole set is an agent. Ideally, an outside test checks each round, because your judgement of your own work is unreliable. The cycle stops when the task is verified or hits a limit: steps, cost, time or an action that needs a person's approval.",
+        "ponte": "Unlike the rider, you are not the one riding: you name the next step, and the program carries it out. And from one round to the next you learn nothing: what carries over is on the desk or in the notes the program keeps."
+      },
+      "interaction": "Você recebe uma tarefa e dá voltas no ciclo (decidir, pedir a ação, ler o resultado, conferir) até a tarefa ficar pronta ou bater num limite; quem executa cada ação é o programa.",
+      "logic": "Junta tudo o que o mundo mostrou: a estante, o caderno, as ferramentas e as permissões viram partes de um ciclo, e o agente é o conjunto (você e o programa), não você sozinho. Vem no fim (e não no começo, como na §5) porque só faz sentido depois de conhecer cada peça; prepara o rastro que registra cada volta."
+    },
+    {
+      "id": "observabilidade",
+      "type": "element",
+      "sprite": "w10-trail",
+      "level": "D",
+      "main": false,
+      "stop": "ciclo-agente-observabilidade",
+      "lab": "agentLoop",
+      "pt": {
+        "name": "O rastro",
+        "comoSeFosse": "É como o histórico do pedido no aplicativo de entrega: cada etapa fica registrada com o horário (aceito, saiu para entrega, entregue), e dá para ver depois onde houve atraso.",
+        "comoE": "Observabilidade é a capacidade de ver depois o que aconteceu dentro do agente (não dentro do modelo). O programa registra cada passo, com a ferramenta usada, quanto tempo levou e os tokens gastos. Quem revisa vê o que foi alterado e em que ordem, sem rodar tudo de novo.",
+        "ponte": "Diferente do histórico do aplicativo, que vem pronto, o rastro só existe se o programa ao seu redor foi montado para gravá-lo; e ele mostra o que você fez, quando e a que custo, não por que propôs cada ação."
+      },
+      "en": {
+        "name": "The trail",
+        "comoSeFosse": "It is like the order history in a delivery app: every stage is logged with its time (accepted, out for delivery, delivered), and you can see afterwards where the delay happened.",
+        "comoE": "Observability is the ability to see afterwards what happened inside the agent (not inside the model). The program records each step, with the tool used, how long it took and the tokens spent. Whoever reviews it sees what was changed and in what order, without running everything again.",
+        "ponte": "Unlike the delivery app's history, which comes built in, the trail only exists if the program around you was set up to record it; and it shows what you did, when and at what cost, not why you proposed each action."
+      },
+      "interaction": "Cada volta do ciclo deixa uma marca luminosa no chão, com a ferramenta usada, o tempo e os tokens gastos.",
+      "logic": "Aprofunda o ciclo: cada volta deixa um registro que permite auditar o agente. Fecha o mundo e a jornada com a ideia de que uma pessoa pode conferir o que foi feito, passo a passo."
+    }
+  ],
+  "pt": {
+    "name": "A fronteira dos agentes",
+    "mission": "Busque a fonte certa, peça uma ferramenta e complete o ciclo de um agente até a hora de parar.",
+    "complete": "Você ganhou ferramentas e memória externa: um programa ao seu redor busca fontes, executa os seus pedidos e guarda anotações, e você vira parte de um agente.",
+    "chapter": "Capítulo 10",
+    "intro": [
+      "Você tem o seu certificado. Até aqui, você só lê o que está na mesa e escreve texto.",
+      "Na fronteira, um programa ao seu redor vai trazer fontes da estante, executar as ferramentas que você pedir e guardar anotações. Com isso, você vira parte de um agente.",
+      "Sua missão: buscar a fonte certa, pedir uma ferramenta e completar o ciclo de um agente, do primeiro passo até a hora de parar."
+    ],
+    "outro": [
+      "Pronto: você ganhou ferramentas e memória externa. Com a estante, as ferramentas e o caderno, você e o programa, juntos, formam um agente, com cada passo registrado.",
+      "Mas repare: nada disso mudou você. Seus pesos estão congelados desde a cidade do uso, e fontes, ferramentas e anotações só chegam a você pela mesa. Antes do horizonte, a estrada passa por uma feira: lá estão outros tipos de IA, alguns bem diferentes de você, e alguns que nem aprendem."
+    ]
+  },
+  "en": {
+    "name": "The agents' frontier",
+    "mission": "Find the right source, ask for a tool and complete an agent's cycle until it is time to stop.",
+    "complete": "You gained tools and external memory: a program around you fetches sources, runs your requests and keeps notes, and you become part of an agent.",
+    "chapter": "Chapter 10",
+    "intro": [
+      "You have your certificate. Until now, you only read what is on the desk and write text.",
+      "At the frontier, a program around you will bring sources from the bookshelf, run the tools you ask for and keep notes. With that, you become part of an agent.",
+      "Your mission: find the right source, ask for a tool and complete an agent's cycle, from the first step to the moment it stops."
+    ],
+    "outro": [
+      "Done: you have tools and external memory. With the bookshelf, the tools and the notebook, you and the program together form an agent, with every step recorded.",
+      "But notice: none of this changed you. Your weights have been frozen since the city of use, and sources, tools and notes only reach you when they are put on your desk. Before the horizon, the road passes through a fair: there you will find other kinds of AI, some very different from you, and some that do not learn at all."
+    ]
+  },
+  "logic": "Vem depois da muralha porque as permissões, que lá apareceram como a defesa mais forte, agora se aplicam às ferramentas que você recebe. O mundo começa pela estante (RAG), que responde à alucinação do mundo 9 com uma fonte na mesa, passa pelo caderno e pelas ferramentas e termina no ciclo que junta tudo; o ciclo foi do primeiro para o penúltimo lugar da §5 porque só faz sentido depois de conhecer cada peça. O elemento \"roteador e multiagente\" da §5 ficou de fora: as fichas ainda não sustentam esse conteúdo. É o último mundo com peça e prepara a feira e o final, em que fica claro que nada disso muda os seus pesos."
+}

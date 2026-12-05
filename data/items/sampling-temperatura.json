@@ -1,0 +1,77 @@
+{
+  "id": "sampling-temperatura",
+  "order": 5060,
+  "layer": "inferencia",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.03,
+      "y": 0.9,
+      "z": -0.14
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.28.061604.135709",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1904.09751",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Locus coeruleus e o dilema explorar ou aproveitar",
+      "aka": null,
+      "desc": "Um pequeno núcleo no tronco encefálico, o locus coeruleus, libera noradrenalina (um mensageiro químico) por quase todo o cérebro em dois modos. No modo fásico, dá rajadas curtas quando surge algo importante para a tarefa — o cérebro foca e aproveita o que já sabe que funciona. No modo tônico alto, mantém uma liberação contínua e elevada — a atenção se espalha e o cérebro fica mais propenso a largar a tarefa e explorar alternativas."
+    },
+    "ai": {
+      "simple": {
+        "name": "O \"controle de ousadia\" da IA (Temperatura)",
+        "def": "Depois que a IA calcula as chances de cada próxima palavra, um número chamado temperatura define quanto ela arrisca no sorteio: com temperatura baixa, ela quase sempre escolhe a palavra mais provável (resposta previsível); com temperatura alta, as menos prováveis ganham mais vez (resposta mais variada, mas mais sujeita a erro).",
+        "why": "Nos dois casos, um único ajuste desloca o sistema inteiro entre dois extremos — ficar com a opção mais segura ou arriscar o incomum — sem mudar o que o sistema sabe, só o quanto ele aposta.",
+        "gap": "A noradrenalina muda sozinha, conforme o cérebro percebe se a tarefa está valendo a pena; a temperatura é um número escolhido por quem configura a IA e costuma ficar igual do começo ao fim da resposta. E o nome \"temperatura\" não veio do cérebro, e sim da física do calor."
+      },
+      "advanced": {
+        "name": "Temperatura e amostragem (top-k, top-p)",
+        "def": "A cada passo, o modelo produz logits sobre o vocabulário; a temperatura T divide os logits antes do softmax (T menor que 1 concentra a massa no token mais provável; T maior que 1 achata a distribuição; T tendendo a 0 equivale à decodificação gulosa). Costuma ser combinada com truncamento top-k ou nucleus/top-p (Holtzman et al. 2019), que corta a cauda improvável antes do sorteio.",
+        "why": "Aston-Jones e Cohen (2005) propõem que o locus coeruleus regula o ganho das redes corticais: no modo fásico, rajadas ligadas a eventos relevantes aumentam seletivamente o ganho e favorecem aproveitar; no modo tônico alto, a responsividade fica difusa e o comportamento mais variável, favorecendo explorar. A temperatura é literalmente um ganho sobre os logits (dividir por T é multiplicar o ganho por 1/T). Nos dois, um parâmetro escalar global muda o quanto a escolha é determinística sem mudar o que o sistema sabe.",
+        "gap": "O ganho noradrenérgico é ajustado em circuito fechado pela própria avaliação de utilidade (no modelo de Aston-Jones e Cohen, córtex orbitofrontal e cingulado anterior sinalizam quando a tarefa deixa de compensar) e é seletivo no tempo; a temperatura é um hiperparâmetro externo, global e em geral constante durante a geração. A analogia também não é histórica: o T da amostragem vem da distribuição de Boltzmann da física estatística, não da neurociência do locus coeruleus."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Locus coeruleus and the explore-or-exploit dilemma",
+      "aka": null,
+      "desc": "A small nucleus in the brainstem, the locus coeruleus, releases norepinephrine (a chemical messenger) across almost the whole brain in two modes. In phasic mode, it fires short bursts when something important for the task shows up — the brain focuses and exploits what it already knows works. In high tonic mode, it keeps a steady, elevated release — attention spreads out and the brain becomes more prone to drop the task and explore alternatives."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI's \"boldness dial\" (Temperature)",
+        "def": "Once the AI has computed the chances of each possible next word, a number called temperature sets how much it risks in the draw: at low temperature, it almost always picks the most likely word (predictable output); at high temperature, less likely words get more of a turn (more varied output, but more error-prone).",
+        "why": "In both cases, a single setting shifts the whole system between two extremes — sticking with the safest option or risking the unusual — without changing what the system knows, only how much it bets.",
+        "gap": "Norepinephrine changes on its own, as the brain senses whether the task is worth it; temperature is a number chosen by whoever configures the AI and usually stays the same from the start to the end of a response. And the name \"temperature\" didn't come from the brain, but from the physics of heat."
+      },
+      "advanced": {
+        "name": "Temperature and sampling (top-k, top-p)",
+        "def": "At each step, the model produces logits over the vocabulary; temperature T divides the logits before softmax (T below 1 concentrates mass on the most likely token; T above 1 flattens the distribution; T approaching 0 amounts to greedy decoding). It's usually combined with top-k or nucleus/top-p truncation (Holtzman et al. 2019), which cuts off the unlikely tail before the draw.",
+        "why": "Aston-Jones and Cohen (2005) propose that the locus coeruleus regulates the gain of cortical networks: in phasic mode, bursts tied to relevant events selectively raise gain and favor exploitation; in high tonic mode, responsiveness becomes diffuse and behavior more variable, favoring exploration. Temperature is literally a gain on the logits (dividing by T multiplies the gain by 1/T). In both, one global scalar parameter changes how deterministic the choice is without changing what the system knows.",
+        "gap": "Noradrenergic gain is tuned in closed loop by the system's own utility assessment (in Aston-Jones and Cohen's model, orbitofrontal and anterior cingulate cortex signal when the task stops paying off) and is selective in time; temperature is an external hyperparameter, global and usually constant during generation. The analogy isn't historical either: the sampling T comes from the Boltzmann distribution of statistical physics, not from locus coeruleus neuroscience."
+      }
+    }
+  },
+  "related": [
+    "normalizacao-divisiva",
+    "musculo"
+  ]
+}

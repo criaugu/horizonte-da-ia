@@ -1,0 +1,78 @@
+{
+  "id": "anticorpos-leite",
+  "order": 4090,
+  "layer": "pos-treino",
+  "scale": "organismo",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": 0.18,
+      "y": 0.665,
+      "z": 0.3
+    }
+  },
+  "bodySystem": "imune",
+  "validity": "weak",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1503.02531",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.3389/fimmu.2020.00555",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Imunidade passada da mãe para o bebê (placenta e leite)",
+      "aka": "Defesas emprestadas da mãe",
+      "desc": "Antes do nascimento, um tipo de anticorpo da mãe (IgG) atravessa a placenta e protege o bebê nos primeiros meses contra doenças que ela já teve ou contra as quais foi vacinada. Depois do parto, o leite materno traz outro tipo (IgA), que forra o intestino e a garganta do bebê e bloqueia micróbios ali. São defesas prontas, que a mãe levou anos para formar, mas emprestadas: o bebê não as fabrica e elas somem em semanas ou meses."
+    },
+    "ai": {
+      "simple": {
+        "name": "IA pequena aprendendo com uma IA grande (Destilação)",
+        "def": "Uma IA pequena e barata é treinada para imitar as respostas de uma IA grande e cara. Ela não aprende só qual é a resposta certa, mas também o quanto a IA grande hesitava entre as outras opções, o que ensina muito mais por exemplo.",
+        "why": "Nos dois casos, quem recebe aproveita o resultado de um aprendizado longo e caro feito por outro, sem precisar passar por todo o caminho.",
+        "gap": "Aqui a comparação é fraca. O bebê recebe as defesas prontas, mas não aprende nada com elas: quando somem, a proteção acaba. A IA pequena faz o oposto: não recebe nenhuma peça da grande, só exemplos, e com eles aprende de verdade, ficando com esse conhecimento para sempre."
+      },
+      "advanced": {
+        "name": "Destilação de conhecimento",
+        "def": "Um modelo menor (aluno) é treinado para reproduzir a distribuição de saída de um modelo maior (professor), minimizando a divergência entre as probabilidades suaves de ambos, muitas vezes com temperatura elevada (Hinton, Vinyals e Dean, 2015). As probabilidades atribuídas às respostas erradas carregam informação de semelhança entre classes, o \"conhecimento escuro\". Em LLMs também se destila por texto gerado pelo professor, usado como dado de SFT.",
+        "why": "Nos dois casos, o receptor se beneficia do produto de uma exposição longa e cara (anos de infecções e vacinas da mãe; o pré-treino do professor) sem repeti-la.",
+        "gap": "A imunidade passiva transfere o produto final (anticorpos prontos), não a capacidade de produzi-lo: o bebê não forma células de memória a partir deles, e a proteção decai com a meia-vida das moléculas. A destilação faz o contrário: não transfere nenhum componente do professor, só sinais de treino, e o aluno aprende pesos próprios e permanentes. O paralelo é de benefício, não de mecanismo; um correlato mais fiel seria o ensino ativo, em que o aprendiz de fato aprende."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Immunity passed from mother to baby (placenta and milk)",
+      "aka": "Defenses borrowed from the mother",
+      "desc": "Before birth, one type of the mother's antibody (IgG) crosses the placenta and protects the baby in its first months against diseases she has had or been vaccinated against. After birth, breast milk brings another type (IgA), which lines the baby's gut and throat and blocks microbes there. These are ready-made defenses the mother took years to build, but they are on loan: the baby doesn't make them and they fade within weeks or months."
+    },
+    "ai": {
+      "simple": {
+        "name": "A small AI learning from a big AI (Distillation)",
+        "def": "A small, cheap AI is trained to imitate the answers of a large, expensive AI. It learns not only which answer is right, but also how much the big AI hesitated between the other options, which teaches much more per example.",
+        "why": "In both cases, the receiver benefits from a long, costly learning process done by someone else, without having to go through the whole path.",
+        "gap": "Here the comparison is weak. The baby receives ready-made defenses but learns nothing from them: when they fade, the protection ends. The small AI does the opposite: it receives no part of the big one, only examples, and from them it truly learns, keeping that knowledge for good."
+      },
+      "advanced": {
+        "name": "Knowledge distillation",
+        "def": "A smaller model (student) is trained to reproduce the output distribution of a larger model (teacher), minimizing the divergence between their soft probabilities, often at a raised temperature (Hinton, Vinyals and Dean, 2015). The probabilities given to wrong answers carry information about similarity between classes, the \"dark knowledge\". In LLMs, distillation is also done through text generated by the teacher, used as SFT data.",
+        "why": "In both cases, the recipient benefits from the product of a long, costly exposure (the mother's years of infections and vaccines; the teacher's pre-training) without repeating it.",
+        "gap": "Passive immunity transfers the end product (ready-made antibodies), not the ability to produce it: the baby forms no memory cells from them, and protection decays with the molecules' half-life. Distillation does the opposite: it transfers no component of the teacher, only training signals, and the student learns weights of its own that are permanent. The parallel is one of benefit, not mechanism; a more faithful correlate would be active teaching, where the learner actually learns."
+      }
+    }
+  },
+  "related": [
+    "poda-sinaptica",
+    "dados-sinteticos",
+    "quantizacao"
+  ]
+}

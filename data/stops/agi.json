@@ -1,0 +1,240 @@
+{
+  "id": "agi",
+  "order": 270,
+  "scene": "horizon-reframed",
+  "dimension": "system",
+  "essential": false,
+  "itemIds": [],
+  "mirror": null,
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "morris-2023",
+      "url": "https://arxiv.org/abs/2311.02462",
+      "title": "Levels of AGI for Operationalizing Progress on the Path to AGI",
+      "authors": "Morris, M. R.; Sohl-Dickstein, J.; Fiedel, N.; Warkentin, T.; Dafoe, A.; Faust, A.; Farabet, C.; Legg, S.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "legg-hutter-2007",
+      "url": "https://arxiv.org/abs/0706.3639",
+      "title": "A Collection of Definitions of Intelligence",
+      "authors": "Legg, S.; Hutter, M.",
+      "year": 2007,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "chollet-2019",
+      "url": "https://arxiv.org/abs/1911.01547",
+      "title": "On the Measure of Intelligence",
+      "authors": "Chollet, F.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "hendrycks-2025",
+      "url": "https://arxiv.org/abs/2510.18212",
+      "title": "A Definition of AGI",
+      "authors": "Hendrycks, D.; et al. (33 autores)",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    },
+    {
+      "id": "blili-hamelin-2025",
+      "url": "https://arxiv.org/abs/2502.03689",
+      "title": "Stop treating 'AGI' as the north-star goal of AI research",
+      "authors": "Blili-Hamelin, B.; Graziul, C.; Hancox-Li, L.; Hazan, H.; El-Mhamdi, E.-M.; Ghosh, A.; Heller, K.; Metcalf, J.; Murai, F.; Salvaggio, E.; Smart, A.; Snider, T.; Tighanimine, M.; Ringer, T.; Mitchell, M.; Dori-Hacohen, S.",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-26"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Morris et al. (2023) chamam a AGI de conceito importante e às vezes controverso e analisam várias definições diferentes, entre elas o teste de Turing, sistemas com consciência, analogias com o cérebro humano, desempenho humano em tarefas cognitivas, capacidade de aprender tarefas e capacidade de fazer trabalho economicamente valioso.",
+      "en": "Morris et al. (2023) call AGI an important and sometimes controversial concept and analyze several different definitions, including the Turing test, systems with consciousness, analogies to the human brain, human-level performance on cognitive tasks, the ability to learn tasks and the ability to do economically valuable work.",
+      "sources": [
+        "morris-2023"
+      ]
+    },
+    {
+      "pt": "Sobre a definição que exige consciência, os mesmos autores registram que não há consenso científico sobre métodos para determinar se máquinas têm esses atributos.",
+      "en": "On the definition that requires consciousness, the same authors note that there is no scientific consensus on methods for determining whether machines have those attributes.",
+      "sources": [
+        "morris-2023"
+      ]
+    },
+    {
+      "pt": "Como proposta própria, Morris et al. classificam sistemas por desempenho (profundidade) e generalidade (amplitude), em níveis de Emergente a Super-humano, sem prever quando cada nível seria alcançado.",
+      "en": "As their own proposal, Morris et al. classify systems by performance (depth) and generality (breadth), in levels from Emerging to Superhuman, without predicting when each level would be reached.",
+      "sources": [
+        "morris-2023"
+      ]
+    },
+    {
+      "pt": "Legg e Hutter (2007) reuniram cerca de 70 definições informais de inteligência e observaram que uma lista completa seria impossível.",
+      "en": "Legg and Hutter (2007) gathered about 70 informal definitions of intelligence and noted that a complete list would be impossible.",
+      "sources": [
+        "legg-hutter-2007"
+      ]
+    },
+    {
+      "pt": "Chollet (2019) argumenta que medir habilidade em tarefas específicas, como jogos, não basta, porque a habilidade depende muito de conhecimento prévio e experiência; ele define inteligência como eficiência em adquirir habilidades e propõe o teste ARC.",
+      "en": "Chollet (2019) argues that measuring skill at specific tasks, such as games, is not enough, because skill depends heavily on prior knowledge and experience; he defines intelligence as skill-acquisition efficiency and proposes the ARC benchmark.",
+      "sources": [
+        "chollet-2019"
+      ]
+    },
+    {
+      "pt": "Hendrycks et al. (2025) partem da falta de uma definição concreta de AGI e propõem uma: a versatilidade e a proficiência cognitivas de um adulto com boa formação, medidas em dez domínios inspirados na teoria psicométrica de Cattell-Horn-Carroll. Eles relatam um perfil irregular nos modelos avaliados, fortes em conhecimento e fracos, por exemplo, em armazenar memória de longo prazo.",
+      "en": "Hendrycks et al. (2025) start from the lack of a concrete definition of AGI and propose one: the cognitive versatility and proficiency of a well-educated adult, measured across ten domains inspired by the Cattell-Horn-Carroll psychometric theory. They report a jagged profile in the models evaluated, strong on knowledge and weak, for example, at storing long-term memory.",
+      "sources": [
+        "hendrycks-2025"
+      ]
+    },
+    {
+      "pt": "Blili-Hamelin et al. (2025) descrevem a AGI como um tema muito disputado e defendem que a pesquisa deixe de tratá-la como meta principal, apontando armadilhas como a \"ilusão de consenso\".",
+      "en": "Blili-Hamelin et al. (2025) describe AGI as a highly contested topic and argue that research should stop treating it as its main goal, pointing to traps such as the \"illusion of consensus\".",
+      "sources": [
+        "blili-hamelin-2025"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "AGI: uma pergunta em aberto",
+    "question": "O que é AGI, e alguém já combinou como saber se ela existe?",
+    "takeaway": "AGI (inteligência artificial geral) é o nome de uma ideia sem definição combinada: grupos sérios de pesquisa propõem critérios e testes diferentes, e o tema é de pesquisa e avaliação, não um produto nem um próximo nível com data.",
+    "phenomenon": "No fim da feira há uma barraca vazia. Na placa, só a sigla AGI. No balcão, várias réguas diferentes, cada uma com uma etiqueta: \"conversa como gente\", \"aprende tarefa nova depressa\", \"faz trabalho que vale dinheiro\", \"passa em testes de adulto\". Ninguém sabe qual régua usar, e cada uma mede a barraca de um jeito.",
+    "intuition": "AGI costuma designar um sistema capaz de dar conta de uma faixa ampla de tarefas, e não de uma só, no nível de pessoas ou acima. O problema está nos detalhes: quais tarefas, que nível, medido como. Há propostas que olham para conversa, para capacidade de aprender coisas novas, para trabalho com valor econômico ou para baterias de testes de capacidades humanas. Cada uma leva a um veredito diferente sobre o mesmo sistema. Por isso a AGI é tema de pesquisa e de avaliação, e não um produto que alguém lança.",
+    "everydayExample": "Pense em quando alguém diz que uma pessoa \"sabe cozinhar\". Fritar um ovo basta? Seguir uma receita nova sem ajuda? Fazer o almoço de domingo para dez pessoas? Cada família põe a linha num lugar diferente, e a mesma pessoa passa num critério e não em outro. Com a AGI acontece algo parecido, só que sem uma família que decida.",
+    "workedExample": {
+      "title": "Um sistema, três réguas",
+      "illustrative": true,
+      "steps": [
+        "Imagine um sistema hipotético: conversa bem, acerta muitas perguntas de conhecimento geral, mas esquece tudo ao fim de cada conversa e erra quebra-cabeças visuais simples de um tipo que nunca viu. Os detalhes são ilustrativos.",
+        "Régua da conversa (ligada ao teste de Turing): em muitas conversas, pessoas podem não distinguir as respostas das de uma pessoa. Por essa régua, ele passaria perto.",
+        "Régua de aprender tarefas novas com pouca experiência (como propõe Chollet, 2019): ele erra os quebra-cabeças inéditos. Por essa régua, fica longe.",
+        "Régua de capacidades cognitivas amplas (como propõem Hendrycks et al., 2025): vai bem em conhecimento e mal em memória de longo prazo. O resultado é um perfil irregular, nem sim nem não.",
+        "Conclusão: o mesmo sistema é \"quase AGI\", \"longe de AGI\" ou \"parcial\", conforme a régua. A discordância está na definição, não só no sistema."
+      ]
+    },
+    "technical": {
+      "term": "Inteligência artificial geral (AGI)",
+      "def": "Termo sem definição operacional consensual. Morris et al. (2023) analisam várias definições, do teste de Turing a desempenho em tarefas cognitivas e trabalho economicamente valioso, e propõem níveis que cruzam desempenho e generalidade. Chollet (2019) define inteligência como eficiência em adquirir habilidades, dados conhecimento prévio e experiência, e propõe o teste ARC. Hendrycks et al. (2025) propõem medir a versatilidade e a proficiência cognitivas de um adulto com boa formação em dez domínios baseados na teoria de Cattell-Horn-Carroll. Blili-Hamelin et al. (2025) argumentam que tratar a AGI como meta principal cria uma ilusão de consenso. Mesmo \"inteligência\", sem o \"artificial\", tem dezenas de definições (Legg e Hutter, 2007). Na prática, sistemas são avaliados por testes de referência (benchmarks) específicos, cada um ligado a uma das definições."
+    },
+    "mirror": null,
+    "limit": "A barraca vazia sugere que falta só uma régua oficial, mas a discordância é mais funda: as propostas partem de ideias diferentes do que conta como inteligência, e cada teste mede uma parte. Também não há uma linha única de progresso: um sistema pode avançar muito numa régua e quase nada em outra. E esta parada não diz se, quando ou como uma AGI surgiria: as fontes usadas descrevem definições e testes, não previsões.",
+    "misconceptions": [
+      {
+        "myth": "AGI é o próximo modelo que uma empresa vai lançar.",
+        "fact": "AGI é o nome de uma ideia, sem definição combinada. Empresas e grupos de pesquisa usam critérios diferentes, e um anúncio de \"AGI\" depende de qual critério foi escolhido."
+      },
+      {
+        "myth": "Existe um teste oficial que diz se um sistema é AGI.",
+        "fact": "Há várias propostas de teste, como o ARC (Chollet, 2019) e baterias inspiradas em testes de capacidades humanas (Hendrycks et al., 2025), e elas podem dar vereditos diferentes para o mesmo sistema."
+      },
+      {
+        "myth": "IA estreita, IA generativa e AGI são degraus de uma escada.",
+        "fact": "São rótulos que respondem a perguntas diferentes: o que o sistema faz, como foi feito e quão ampla é a sua competência. Há propostas de níveis (Morris et al., 2023), mas nenhuma combinada."
+      }
+    ],
+    "check": {
+      "question": "Uma notícia diz: \"novo modelo atinge a AGI\". Que pergunta você faria primeiro para avaliar a frase?",
+      "answer": "Qual definição de AGI e qual teste foram usados. Como não há definição combinada, a frase só tem sentido com o critério junto, e vale conferir se o teste mede aprender coisas novas, amplitude de capacidades ou só desempenho em tarefas já conhecidas."
+    },
+    "glossary": [
+      {
+        "term": "AGI",
+        "def": "Inteligência artificial geral: ideia de um sistema competente numa faixa ampla de tarefas, no nível de pessoas ou acima; não tem definição combinada."
+      },
+      {
+        "term": "Generalidade",
+        "def": "Quão ampla é a faixa de tarefas em que um sistema funciona bem, em oposição a quão bem ele faz uma tarefa só."
+      },
+      {
+        "term": "Teste de referência (benchmark)",
+        "def": "Conjunto fixo de tarefas usado para comparar sistemas; mede o que as tarefas cobrem, não a inteligência em geral."
+      },
+      {
+        "term": "Teste de Turing",
+        "def": "Proposta de avaliar uma máquina pela conversa: se as pessoas não distinguem as respostas dela das de uma pessoa."
+      }
+    ]
+  },
+  "en": {
+    "title": "AGI: an open question",
+    "question": "What is AGI, and has anyone agreed on how to tell whether it exists?",
+    "takeaway": "AGI (artificial general intelligence) is the name of an idea with no agreed definition: serious research groups propose different criteria and tests, and it is a topic of research and evaluation, not a product or a next level with a date.",
+    "phenomenon": "At the end of the fair there is an empty stall. The sign shows only the acronym AGI. On the counter lie several different rulers, each with a label: \"talks like a person\", \"learns a new task quickly\", \"does work worth money\", \"passes adult tests\". Nobody knows which ruler to use, and each one measures the stall differently.",
+    "intuition": "AGI usually refers to a system able to handle a broad range of tasks, not just one, at the level of people or above. The trouble is in the details: which tasks, what level, measured how. Some proposals look at conversation, at the ability to learn new things, at economically valuable work or at batteries of tests of human abilities. Each leads to a different verdict on the same system. That is why AGI is a topic of research and evaluation, not a product someone launches.",
+    "everydayExample": "Think of when someone says a person \"can cook\". Is frying an egg enough? Following a new recipe with no help? Making Sunday lunch for ten people? Each family draws the line in a different place, and the same person passes one test and fails another. Something similar happens with AGI, only there is no family to decide.",
+    "workedExample": {
+      "title": "One system, three rulers",
+      "illustrative": true,
+      "steps": [
+        "Imagine a hypothetical system: it converses well, gets many general knowledge questions right, but forgets everything at the end of each conversation and fails simple visual puzzles of a kind it has never seen. The details are illustrative.",
+        "The conversation ruler (linked to the Turing test): in many conversations, people may not tell its answers from a person's. By this ruler, it would come close.",
+        "The ruler of learning new tasks from little experience (as Chollet, 2019, proposes): it fails the unseen puzzles. By this ruler, it is far off.",
+        "The ruler of broad cognitive abilities (as Hendrycks et al., 2025, propose): it does well on knowledge and poorly on long-term memory. The result is a jagged profile, neither yes nor no.",
+        "Conclusion: the same system is \"almost AGI\", \"far from AGI\" or \"partial\", depending on the ruler. The disagreement lies in the definition, not only in the system."
+      ]
+    },
+    "technical": {
+      "term": "Artificial general intelligence (AGI)",
+      "def": "A term with no consensus operational definition. Morris et al. (2023) analyze several definitions, from the Turing test to performance on cognitive tasks and economically valuable work, and propose levels that cross performance and generality. Chollet (2019) defines intelligence as skill-acquisition efficiency, given prior knowledge and experience, and proposes the ARC benchmark. Hendrycks et al. (2025) propose measuring the cognitive versatility and proficiency of a well-educated adult across ten domains based on Cattell-Horn-Carroll theory. Blili-Hamelin et al. (2025) argue that treating AGI as the main goal creates an illusion of consensus. Even \"intelligence\", without the \"artificial\", has dozens of definitions (Legg and Hutter, 2007). In practice, systems are evaluated with specific benchmarks, each tied to one of the definitions."
+    },
+    "mirror": null,
+    "limit": "The empty stall suggests that only an official ruler is missing, but the disagreement runs deeper: the proposals start from different ideas of what counts as intelligence, and each test measures one part. There is no single line of progress either: a system can advance a lot on one ruler and hardly at all on another. And this stop does not say whether, when or how an AGI would emerge: the sources used describe definitions and tests, not predictions.",
+    "misconceptions": [
+      {
+        "myth": "AGI is the next model a company will release.",
+        "fact": "AGI is the name of an idea, with no agreed definition. Companies and research groups use different criteria, and an announcement of \"AGI\" depends on which criterion was chosen."
+      },
+      {
+        "myth": "There is an official test that says whether a system is AGI.",
+        "fact": "There are several proposed tests, such as ARC (Chollet, 2019) and batteries inspired by tests of human abilities (Hendrycks et al., 2025), and they can give different verdicts for the same system."
+      },
+      {
+        "myth": "Narrow AI, generative AI and AGI are steps on a ladder.",
+        "fact": "They are labels that answer different questions: what the system does, how it was built and how broad its competence is. There are proposals for levels (Morris et al., 2023), but none agreed."
+      }
+    ],
+    "check": {
+      "question": "A news story says: \"new model reaches AGI\". What would you ask first to judge the claim?",
+      "answer": "Which definition of AGI and which test were used. Since there is no agreed definition, the claim only makes sense with the criterion attached, and it is worth checking whether the test measures learning new things, breadth of abilities or just performance on tasks already known."
+    },
+    "glossary": [
+      {
+        "term": "AGI",
+        "def": "Artificial general intelligence: the idea of a system competent across a broad range of tasks, at the level of people or above; it has no agreed definition."
+      },
+      {
+        "term": "Generality",
+        "def": "How broad the range of tasks is on which a system works well, as opposed to how well it does a single task."
+      },
+      {
+        "term": "Benchmark",
+        "def": "A fixed set of tasks used to compare systems; it measures what the tasks cover, not intelligence in general."
+      },
+      {
+        "term": "Turing test",
+        "def": "A proposal to evaluate a machine through conversation: whether people cannot tell its answers from a person's."
+      }
+    ]
+  }
+}

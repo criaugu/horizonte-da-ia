@@ -1,0 +1,943 @@
+{
+  "title": "O Corpo da IA",
+  "introEyebrow": "Modelo interativo · {{count}} correspondências",
+  "introH2": "O corpo da <em>arquitetura de IA</em>",
+  "introP": "Um modelo giratório do corpo humano que explica como uma IA funciona por dentro. A jornada vai do texto que ela lê (dados) até o assistente que age (sistemas e agentes), passando por estrutura, treino, pós-treino, resposta e segurança. Clique em qualquer estrutura do corpo e descubra o conceito de IA que ela ilustra.",
+  "introMethod": "Cada analogia tem duas informações declaradas: a <strong>força</strong> da comparação (ela sempre diz onde para de valer) e o <strong>papel</strong> do conceito (central à arquitetura, ou complementar). O que não tem correlato real no corpo não vira ponto nele — aparece à parte, como conceito auxiliar.",
+  "levelHint": "Dá pra trocar de nível a qualquer momento, sem perder o lugar onde você está.",
+  "levelSimpleLabel": "Explicação simples",
+  "levelSimpleDesc": "Sem jargão técnico. Cada comparação usa palavras do dia a dia — pensada para quem nunca estudou como uma IA funciona por dentro.",
+  "levelAdvancedLabel": "Explicação avançada",
+  "levelAdvancedDesc": "Usa os termos técnicos reais de IA (Transformer, máscara causal, softmax) — a parte do corpo continua igual. Pensada para quem já tem alguma base e quer precisão.",
+  "levelCardPick": "Escolher este →",
+  "brandH1": "O Corpo da IA",
+  "plateNo": "FIG. 01 — CORPO INTEIRO",
+  "levelSwitchSimple": "Simples",
+  "levelSwitchAdvanced": "Avançado",
+  "modeSwitchFree": "Livre",
+  "modeSwitchAuto": "Auto-giro",
+  "themeToggleAria": "Alternar tema claro/escuro",
+  "themeToggleTitle": "Alternar tema",
+  "legendTitle": "Força da analogia",
+  "legendSolid": "Sólida — mesmo princípio de funcionamento",
+  "legendGood": "Boa — paralelo específico, com limites claros",
+  "legendWeak": "Fraca — vale só como ilustração",
+  "legendPeripheralTitle": "Papel do conceito",
+  "legendPeripheral": "Complementar — útil, mas fora do núcleo",
+  "legendFilterTitle": "Filtrar por sistema",
+  "systemAll": "Corpo inteiro (todos)",
+  "systemNervoso": "Sistema nervoso",
+  "systemEsqueletico": "Sistema esquelético",
+  "systemCirculatorio": "Sistema circulatório",
+  "systemTegumentar": "Sistema tegumentar",
+  "systemImune": "Sistema imunológico",
+  "systemMuscular": "Sistema muscular",
+  "systemCognitivo": "Funções cerebrais superiores",
+  "systemNervosoSimple": "Sistema nervoso",
+  "systemEsqueleticoSimple": "Sistema esquelético",
+  "systemCirculatorioSimple": "Sistema circulatório",
+  "systemTegumentarSimple": "Pele e sentidos",
+  "systemImuneSimple": "Defesas do corpo",
+  "systemMuscularSimple": "Sistema muscular",
+  "systemCognitivoSimple": "Cérebro e memória",
+  "dissectTop": "Pele",
+  "dissectBottom": "Esqueleto",
+  "dissectLabel": "Dissecar",
+  "zoomInAria": "Aproximar",
+  "zoomOutAria": "Afastar",
+  "zoomResetAria": "Restaurar enquadramento do corpo inteiro",
+  "panelCloseAria": "Fechar",
+  "rotateHint": "Arraste na horizontal para girar, na vertical para subir/descer · role para dar zoom · duplo clique foca numa região",
+  "panelSectionBody": "O que é, no corpo",
+  "panelSectionAI": "O que é, na IA",
+  "panelSectionWhy": "Por que essa associação faz sentido",
+  "panelSectionGap": "Onde a comparação para de valer",
+  "panelSectionRelated": "Ligado a",
+  "panelNavPrev": "Anterior",
+  "panelNavNext": "Próximo",
+  "previewHint": "Clique no ponto para abrir a ficha completa",
+  "viewLabelRotacao": "ROTAÇÃO",
+  "mapsTo": "corresponde a",
+  "mapsToFull": "na arquitetura de IA, corresponde a",
+  "sourceBio": "Fonte — biologia",
+  "sourceAi": "Fonte — IA",
+  "historicalBadge": "Inspiração histórica real",
+  "auxToggleLabel": "Fora do corpo",
+  "auxPanelTitle": "Elementos fora do corpo",
+  "auxPanelIntro": "Estas peças fazem parte da arquitetura de IA, mas não têm correspondente real no corpo humano — são elementos externos a ele. Por isso não ganham ponto no modelo e aparecem só aqui.",
+  "phaseTrackLabel": "Jornada",
+  "skeletonToggleLabel": "Esqueleto",
+  "skeletonToggleAria": "Alternar visão do esqueleto",
+  "phaseAll": "Todas as fases",
+  "systemDigestivo": "Sistema digestivo",
+  "systemEndocrino": "Sistema endócrino",
+  "systemCelular": "Células e genes",
+  "systemDigestivoSimple": "Digestão",
+  "systemEndocrinoSimple": "Hormônios e equilíbrio interno",
+  "systemCelularSimple": "Células e genes",
+  "legendSummary": "Legenda",
+  "panelNavFiltered": "filtrado",
+  "hzDocTitle": "O Horizonte da IA",
+  "hzBrand": "O Horizonte da IA",
+  "hzSkipToContent": "Pular para o conteúdo da cena",
+  "hzIntroEyebrow": "Uma jornada em primeira pessoa",
+  "hzIntroTitle": "O Horizonte da IA",
+  "hzIntroSubtitle": "Do dado ao agente: como uma IA generativa é feita, treinada e usada.",
+  "hzIntroOutcome": "Ao final, você vai conseguir explicar com suas palavras como um modelo aprende com dados, gera uma resposta um pedaço por vez e se torna um agente quando ganha ferramentas, memória e limites.",
+  "hzStart": "Iniciar jornada",
+  "hzResumeAt": "Retomar em: {{title}}",
+  "hzExploreAtlas": "Explorar o atlas do corpo",
+  "hzAtlasShort": "Atlas",
+  "hzLevelLegend": "Nível de leitura",
+  "hzLevelEssential": "Essencial",
+  "hzLevelEssentialDesc": "Linguagem do dia a dia, com intuição e exemplos. A rota passa pelas paradas principais.",
+  "hzLevelDeep": "Profundo",
+  "hzLevelDeepDesc": "As mesmas cenas, com termos técnicos, evidências e paradas de aprofundamento.",
+  "hzLangGroup": "Idioma",
+  "hzReduceMotion": "Reduzir movimento",
+  "hzLargeText": "Texto maior",
+  "hzTextMode": "Modo texto (sem a cena 3D)",
+  "hzA11y": "Acessibilidade",
+  "hzA11yTitle": "Ajustes de acessibilidade",
+  "hzKeyboardHelp": "Teclado: Tab e Shift+Tab percorrem os controles; Enter ou Espaço acionam; setas ou Page Up/Page Down avançam e voltam (dá para desligar as setas acima); Esc fecha o cartão, o mapa ou este painel. Todo o conteúdo da cena também está em texto.",
+  "hzLoading": "Preparando a paisagem 3D: {{pct}}%",
+  "hzLoaded": "Paisagem 3D pronta.",
+  "hzLoadFailed": "A cena 3D não pôde ser exibida. A jornada continua em modo texto.",
+  "hzNoWebglNote": "Este navegador não oferece 3D (WebGL). A jornada funciona em modo texto, com as mesmas explicações e interações.",
+  "hzChaptersNav": "Capítulos da jornada",
+  "hzMap": "Mapa",
+  "hzMapTitle": "Mapa da jornada",
+  "hzMapIntro": "O percurso vai do dado ao agente. As colunas mostram a que dimensão cada capítulo pertence: o interior do modelo, o ciclo de vida dele ou o sistema ao redor.",
+  "hzMapReview": "Rever o mapa",
+  "hzCloseMap": "Fechar o mapa",
+  "hzOverview": "Visão geral",
+  "hzYouAreHere": "você está aqui",
+  "hzStartPoint": "Ponto de partida",
+  "hzChapterNofM": "{{n}} de {{m}}",
+  "hzStepNofM": "Passo {{n}} de {{m}}",
+  "hzStopNofM": "Parada {{n}} de {{m}}",
+  "hzRegionAria": "Capítulo {{n}}: {{title}} ({{dimension}})",
+  "hzStageLabel": "Cena 3D: {{title}}. A descrição em texto vem logo abaixo.",
+  "hzArrivedAt": "{{progress}}: {{title}}. {{question}}",
+  "hzCardOpened": "Cartão aberto: {{title}}",
+  "hzBack": "Voltar",
+  "hzContinue": "Continuar",
+  "hzEnd": "Fim da rota",
+  "hzPauseMotion": "Pausar movimento",
+  "hzResumeMotion": "Retomar movimento",
+  "hzMotionPaused": "Movimento pausado. Você pode continuar navegando.",
+  "hzMotionOn": "Movimento retomado.",
+  "hzMotionReduced": "Movimento reduzido: as cenas mudam sem deslocamento.",
+  "hzGuideHide": "Recolher texto",
+  "hzGuideShow": "Mostrar texto da cena",
+  "hzWhatYouSee": "O que você está vendo",
+  "hzSimplifiedScene": "Esta cena 3D ainda está em versão simplificada. As explicações completas estão nas paradas.",
+  "hzStopsHeading": "Paradas desta cena",
+  "hzStopsMissing": "{{n}} parada(s) desta cena ainda em produção.",
+  "hzStopInProductionShort": "Parada em produção",
+  "hzDeepDive": "aprofundamento",
+  "hzDraftNote": "Texto em revisão editorial.",
+  "hzCloseCard": "Fechar o cartão e voltar à cena",
+  "hzTechnicalTerm": "Termo técnico",
+  "hzIntuition": "A ideia",
+  "hzEveryday": "No dia a dia",
+  "hzIntuitionAndEveryday": "Ver a ideia em linguagem comum e um exemplo do dia a dia",
+  "hzWorkedExample": "Exemplo passo a passo",
+  "hzIllustrativeValues": "valores ilustrativos",
+  "hzMirror": "Espelho biológico",
+  "hzReadEntry": "Ler o verbete",
+  "hzOpenInAtlas": "Ver no atlas do corpo",
+  "hzLimit": "Até onde esta analogia ajuda?",
+  "hzMisconceptions": "Confusões comuns",
+  "hzMyth": "Mito:",
+  "hzFact": "Na verdade:",
+  "hzCheck": "Teste o que você entendeu",
+  "hzShowAnswer": "Mostrar resposta",
+  "hzHideAnswer": "Esconder resposta",
+  "hzGlossary": "Glossário",
+  "hzRelatedEntries": "Verbetes relacionados",
+  "hzEvidence": "Evidências",
+  "hzSources": "Fontes",
+  "hzAccessOpen": "acesso aberto",
+  "hzAccessPartial": "acesso parcial",
+  "hzAccessPaywall": "acesso pago",
+  "hzKind_paper": "artigo científico",
+  "hzKind_docs": "documentação",
+  "hzKind_book": "livro",
+  "hzKind_course": "curso",
+  "hzKind_standard": "norma",
+  "hzKind_article": "artigo",
+  "hzKind_dataset": "conjunto de dados",
+  "hzAtlasEntry": "Verbete do atlas",
+  "hzBodyMirror": "No corpo:",
+  "hzInAI": "O que é, na IA",
+  "hzInBody": "O que é, no corpo",
+  "hzWhyHelps": "Por que a comparação ajuda",
+  "hzValidity_solid": "Analogia sólida: mesmo princípio de funcionamento",
+  "hzValidity_good": "Analogia boa: paralelo específico, com limites claros",
+  "hzValidity_weak": "Analogia fraca: vale só como ilustração",
+  "hzSourceBio": "Fonte de biologia",
+  "hzSourceAi": "Fonte de IA",
+  "hzBackToStop": "Voltar à parada",
+  "hzBackToScene": "Voltar à cena",
+  "hzBackToIndex": "Voltar ao índice",
+  "hzBackToJourney": "Jornada",
+  "hzConceptMissing": "Verbete não encontrado.",
+  "hzSceneMissing": "Cena não encontrada. Você voltou ao início da jornada.",
+  "hzAtlasTextTitle": "Atlas do Corpo da IA, em texto",
+  "hzAtlasTextNote": "O modelo 3D do corpo precisa de WebGL. Aqui estão todos os verbetes, agrupados pelas etapas da IA.",
+  "hzHowToMove": "Como avançar",
+  "hzNavTips": "Use Continuar, as setas do teclado, a rolagem sobre a cena ou o mapa de capítulos. Nada depende de reflexo ou precisão: você avança no seu ritmo.",
+  "hzRecapTitle": "O sistema inteiro, com nomes",
+  "hzShareScene": "Copiar o link desta cena",
+  "hzShareCopied": "Link copiado.",
+  "hzRestartDeep": "Recomeçar no nível Profundo",
+  "hzRestartEssential": "Recomeçar no nível Essencial",
+  "hzLabTokTitle": "Experimente: mude uma palavra",
+  "hzToyTokenizerBadge": "tokenizador de brinquedo, ilustrativo",
+  "hzTokGateSign": "TOKENIZADOR (DE BRINQUEDO)",
+  "hzTokInputLabel": "Frase que atravessa o portal",
+  "hzTokDefault": "O gato subiu no telhado",
+  "hzTokReplay": "Atravessar o portal de novo",
+  "hzTokReset": "Voltar à frase original",
+  "hzTokCount": "{{tokens}} pedaços para {{chars}} caracteres",
+  "hzTokEmpty": "Escreva algo para ver a divisão.",
+  "hzTokListLabel": "Pedaços gerados, em ordem",
+  "hzTokPieceN": "pedaço {{n}}:",
+  "hzTokNew": "mudou",
+  "hzTokByte": "byte",
+  "hzTokLegend": "O sinal ▁ marca o começo de uma palavra depois de um espaço. O número depois de # é o identificador do pedaço no vocabulário. Pedaços como <0xC3> são bytes: aparecem quando um caractere não está no vocabulário. Palavras comuns viram um pedaço só; palavras raras se partem em vários.",
+  "hzTokToyNote": "Este tokenizador de brinquedo tem só {{merges}} regras fixas de junção e {{vocab}} unidades, escolhidas para a demonstração. Tokenizadores de modelos reais aprendem dezenas de milhares de unidades a partir de grandes volumes de texto e dividem as mesmas frases de outro jeito.",
+  "hzLabInfTitle": "Experimente: a temperatura",
+  "hzInfTextLabel": "Texto até agora (os pedaços gerados aparecem sublinhados)",
+  "hzInfGeneratedTitle": "pedaço gerado",
+  "hzInfTemp": "Temperatura:",
+  "hzInfTempValue": "temperatura {{t}}",
+  "hzInfTempHint": "Temperatura baixa concentra a chance na opção mais provável; perto do mínimo, ela quase sempre é a escolhida. Temperatura alta espalha a chance, e opções improváveis passam a sair. Nesta miniatura, as notas de cada passo foram preparadas antes, e o próximo passo é o mesmo qualquer que seja o pedaço sorteado; num modelo de verdade, elas seriam calculadas de novo a partir do texto com o pedaço novo. O softmax e o sorteio são de verdade.",
+  "hzInfDistLabel": "Chance de cada próximo pedaço",
+  "hzInfGenerate": "Gerar o próximo pedaço",
+  "hzInfReset": "Recomeçar",
+  "hzInfResetDone": "Texto reiniciado.",
+  "hzInfPicked": "Sorteado: \"{{token}}\", que tinha {{pct}}% de chance. Ele foi anexado ao texto e volta como entrada do próximo passo.",
+  "hzInfDone": "A frase terminou: o último pedaço escolhido encerra a resposta. Recomece para sortear de novo.",
+  "hzInfModelLabel": "MODELO",
+  "hzInfContextLabel": "CONTEXTO",
+  "hzInfOutputLabel": "PRÓXIMO PEDAÇO: CHANCES",
+  "hzInfChosenShort": "escolhido",
+  "hzInfCacheLabel": "KV CACHE",
+  "hzDemoInference": {
+    "context": [
+      "Hoje",
+      "o",
+      "céu",
+      "está"
+    ],
+    "steps": [
+      [
+        {
+          "t": "azul",
+          "z": 2.1
+        },
+        {
+          "t": "nublado",
+          "z": 1.7
+        },
+        {
+          "t": "limpo",
+          "z": 1.2
+        },
+        {
+          "t": "cinzento",
+          "z": 0.6
+        },
+        {
+          "t": "roxo",
+          "z": -0.6
+        }
+      ],
+      [
+        {
+          "t": ".",
+          "z": 2,
+          "end": true
+        },
+        {
+          "t": "e",
+          "z": 1.3
+        },
+        {
+          "t": "!",
+          "z": 0.4,
+          "end": true
+        },
+        {
+          "t": ", por enquanto.",
+          "z": 0.3,
+          "end": true
+        },
+        {
+          "t": "como sempre.",
+          "z": 0.1,
+          "end": true
+        }
+      ],
+      [
+        {
+          "t": "calmo.",
+          "z": 1.6,
+          "end": true
+        },
+        {
+          "t": "frio.",
+          "z": 1.4,
+          "end": true
+        },
+        {
+          "t": "bonito.",
+          "z": 1,
+          "end": true
+        },
+        {
+          "t": "quente.",
+          "z": 0.7,
+          "end": true
+        },
+        {
+          "t": "estranho.",
+          "z": -0.3,
+          "end": true
+        }
+      ]
+    ]
+  },
+  "hzA11yAndSound": "Acessibilidade e som",
+  "hzArrowKeys": "Avançar e voltar com as setas do teclado",
+  "hzJourneyNav": "Avançar e voltar na jornada",
+  "hzRouteStart": "Você está no começo da jornada.",
+  "hzRouteEnd": "Você chegou ao fim da jornada.",
+  "hzOpensNewTab": "abre em nova aba",
+  "hzSound": "Som",
+  "hzSoundTitle": "Som",
+  "hzSoundEnable": "Ativar som (opcional)",
+  "hzSoundIntroNote": "O som começa desligado. Ligado, cada região tem seu ambiente e cada passo, um aviso sonoro; nada depende de ouvir.",
+  "hzSoundAmbient": "Ambiente sonoro de cada cena",
+  "hzSoundEffects": "Sons de navegação e das interações",
+  "hzSoundVolume": "Volume",
+  "hzSoundNote": "O som acompanha o que já está na tela e no texto: avançar sobe e vem da direita, voltar desce e vem da esquerda, e cada região soa como o mecanismo que mostra. Se você usa leitor de tela, pode manter só os sons de navegação e desligar o ambiente.",
+  "hzSoundUnsupported": "Este navegador não oferece áudio sintetizado. A experiência funciona igual sem som.",
+  "hzSoundOn": "Som ligado.",
+  "hzSoundOff": "Som desligado.",
+  "hzBadgeReal": "funciona de verdade, em miniatura",
+  "hzBadgeSim": "simulação ilustrativa",
+  "hzLabWordTitle": "Experimente: complete a frase",
+  "hzWordPromptLabel": "Começo da frase",
+  "hzWordPromptsLabel": "Ou escolha um começo:",
+  "hzWordGuessLabel": "Seu palpite para a próxima palavra (opcional)",
+  "hzWordDistLabel": "Chances da próxima palavra, segundo o modelo de brinquedo",
+  "hzWordCtx2": "Olhando as 2 últimas palavras: \"{{a}} {{b}}\".",
+  "hzWordCtx1": "Olhando só a última palavra, \"{{a}}\": o modelo nunca viu as duas últimas juntas.",
+  "hzWordCtx0": "O modelo nunca viu \"{{a}}\": sem pista, ele só sugere as palavras mais comuns do texto de treino.",
+  "hzWordEmpty": "Escreva o começo de uma frase.",
+  "hzWordGuessHit": "Seu palpite, \"{{w}}\", tem {{pct}}% de chance para o modelo.",
+  "hzWordGuessMiss": "Seu palpite, \"{{w}}\", nunca apareceu neste ponto no texto de treino: 0% para este modelo de contagem (num modelo de verdade, a chance fica perto de zero, mas nunca exatamente zero).",
+  "hzWordAddLabel": "Acrescente uma frase ao texto de treino",
+  "hzWordAddPlaceholder": "por exemplo: o gato subiu no telhado",
+  "hzWordAdd": "Treinar com esta frase",
+  "hzWordReset": "Voltar ao texto original",
+  "hzWordTrainCount": "Texto de treino: {{n}} frases, {{w}} palavras.",
+  "hzWordAdded": "Frase acrescentada. As chances foram recalculadas.",
+  "hzWordResetDone": "De volta ao texto de treino original.",
+  "hzWordShowCorpus": "Ver o texto de treino",
+  "hzWordNote": "O modelo de brinquedo não ajusta pesos: ele só conta quais palavras vieram depois de quais no texto de treino. O treino de verdade é o ciclo perda, retropropagação e otimizador, que você vê neste mundo. Um modelo de verdade aprende com bilhões de frases e olha o texto inteiro, não só as últimas palavras. Mas também só sabe o que estava nos dados.",
+  "hzDemoWords": {
+    "prompts": [
+      "o gato subiu no",
+      "o céu está",
+      "eu gosto de",
+      "o cachorro"
+    ],
+    "corpus": [
+      "o gato subiu no telhado",
+      "o gato subiu no muro",
+      "o gato dormiu no sofá",
+      "o cachorro subiu no sofá",
+      "o cachorro dormiu na varanda",
+      "o céu está azul",
+      "o céu está nublado",
+      "hoje o céu está azul",
+      "hoje a rua está molhada",
+      "a chuva molhou o telhado",
+      "eu gosto de café",
+      "eu gosto de chuva",
+      "eu gosto de ler no sofá",
+      "o café está quente",
+      "a rua está vazia"
+    ]
+  },
+  "hzLabMeaningTitle": "Experimente: o mapa de vizinhos",
+  "hzMeaningPick": "Escolha uma palavra",
+  "hzMeaningNear": "Vizinhas mais próximas de \"{{w}}\": {{list}}.",
+  "hzMeaningMapLabel": "Mapa de palavras: as que ficam perto têm usos parecidos",
+  "hzMeaningBank": "Sozinha, \"{{w}}\" fica no meio do caminho: o mapa não sabe de qual sentido você fala. Na torre, a atenção resolve isso.",
+  "hzMeaningGoAttention": "Ver a atenção resolver →",
+  "hzMeaningNote": "As posições mostram como o mapa ficaria depois do treino; os seus vetores ainda são sorteados. A conta de quem está mais perto é feita de verdade, pela distância no mapa (nos modelos, a mais comum é o cosseno). Num modelo real, cada palavra tem centenas ou milhares de números, e não dois.",
+  "hzDemoMeaning": {
+    "ambiguous": "banco",
+    "groups": {
+      "g1": "dinheiro",
+      "g2": "praça",
+      "g3": "animais",
+      "g4": "clima"
+    },
+    "words": [
+      {
+        "w": "dinheiro",
+        "x": 18,
+        "y": 26,
+        "g": "g1"
+      },
+      {
+        "w": "conta",
+        "x": 12,
+        "y": 42,
+        "g": "g1"
+      },
+      {
+        "w": "cartão",
+        "x": 28,
+        "y": 16,
+        "g": "g1"
+      },
+      {
+        "w": "sacar",
+        "x": 8,
+        "y": 32,
+        "g": "g1"
+      },
+      {
+        "w": "salário",
+        "x": 26,
+        "y": 36,
+        "g": "g1"
+      },
+      {
+        "w": "praça",
+        "x": 84,
+        "y": 24,
+        "g": "g2"
+      },
+      {
+        "w": "jardim",
+        "x": 90,
+        "y": 42,
+        "g": "g2"
+      },
+      {
+        "w": "árvore",
+        "x": 92,
+        "y": 12,
+        "g": "g2"
+      },
+      {
+        "w": "descansar",
+        "x": 72,
+        "y": 14,
+        "g": "g2"
+      },
+      {
+        "w": "sentei",
+        "x": 76,
+        "y": 36,
+        "g": "g2"
+      },
+      {
+        "w": "gato",
+        "x": 18,
+        "y": 74,
+        "g": "g3"
+      },
+      {
+        "w": "cachorro",
+        "x": 30,
+        "y": 82,
+        "g": "g3"
+      },
+      {
+        "w": "pássaro",
+        "x": 12,
+        "y": 90,
+        "g": "g3"
+      },
+      {
+        "w": "chuva",
+        "x": 74,
+        "y": 76,
+        "g": "g4"
+      },
+      {
+        "w": "sol",
+        "x": 90,
+        "y": 72,
+        "g": "g4"
+      },
+      {
+        "w": "nuvem",
+        "x": 82,
+        "y": 90,
+        "g": "g4"
+      },
+      {
+        "w": "banco",
+        "x": 50,
+        "y": 30,
+        "g": null
+      }
+    ]
+  },
+  "hzLabAttTitle": "Experimente: de quem esta palavra depende?",
+  "hzAttPick": "Escolha uma frase",
+  "hzAttFocus": "Palavra em foco: \"{{w}}\"",
+  "hzAttListLabel": "Quanto cada palavra pesa para \"{{w}}\"",
+  "hzAttTop": "As que mais pesam para \"{{w}}\": {{list}}.",
+  "hzAttMapLabel": "Onde \"{{w}}\" fica no mapa de vizinhos",
+  "hzAttAlone": "sozinha",
+  "hzAttInContext": "nesta frase",
+  "hzAttMoved": "Nesta frase, \"{{w}}\" se aproxima do grupo \"{{group}}\".",
+  "hzAttNote": "Os pesos mostram como ficariam depois do treino; os seus ainda são sorteados, e a mistura sairia sem sentido. Cada palavra só olha para ela mesma e para as que vieram antes. Num modelo real, isso acontece com todas as palavras, em muitos andares e com várias \"cabeças\" ao mesmo tempo, e os pesos saem de contas, não de regras escritas por alguém.",
+  "hzDemoAttention": {
+    "sentences": [
+      {
+        "words": [
+          "Na",
+          "praça",
+          "eu",
+          "sentei",
+          "no",
+          "banco"
+        ],
+        "focus": 5,
+        "weights": [
+          0.03,
+          0.42,
+          0.04,
+          0.22,
+          0.05,
+          0.24
+        ]
+      },
+      {
+        "words": [
+          "Para",
+          "sacar",
+          "dinheiro",
+          "fui",
+          "ao",
+          "banco"
+        ],
+        "focus": 5,
+        "weights": [
+          0.03,
+          0.3,
+          0.38,
+          0.04,
+          0.04,
+          0.21
+        ]
+      },
+      {
+        "words": [
+          "A",
+          "mala",
+          "era",
+          "pequena",
+          "demais",
+          "e",
+          "o",
+          "troféu",
+          "não",
+          "coube",
+          "dentro",
+          "dela"
+        ],
+        "focus": 11,
+        "weights": [
+          0.02,
+          0.44,
+          0.03,
+          0.12,
+          0.02,
+          0.02,
+          0.02,
+          0.14,
+          0.03,
+          0.06,
+          0.04,
+          0.06
+        ]
+      }
+    ]
+  },
+  "hzLabRagTitle": "Experimente: com e sem a estante",
+  "hzRagQuestionLabel": "Pergunta",
+  "hzRagDocsLabel": "Que documentos colocar na mesa (no contexto) antes de perguntar?",
+  "hzRagStrict": "Instrução ao modelo: responda só com base nos documentos",
+  "hzRagAsk": "Perguntar",
+  "hzRagAnswerLabel": "Resposta",
+  "hzRagWhat": "O que aconteceu",
+  "hzRagCites": "Fontes citadas: {{list}}.",
+  "hzRagNoCites": "Nenhuma fonte citada.",
+  "hzRagIrrelevant": "O cardápio ocupou espaço na mesa sem ajudar a responder.",
+  "hzRagTable": "Na mesa: {{list}}.",
+  "hzRagTableEmpty": "Na mesa: nenhum documento.",
+  "hzRagPending": "Escolha os documentos e pergunte.",
+  "hzRagNote": "Respostas preparadas para o exemplo. Com RAG, o sistema busca documentos e os coloca no contexto antes de o modelo responder: a resposta só é tão boa quanto o que foi buscado. Na prática, buscar fontes reduz as respostas inventadas, mas não as elimina: a fonte certa tende a levar à resposta certa.",
+  "hzDemoRag": {
+    "question": "A biblioteca do bairro abre aos sábados?",
+    "irrelevant": "d2",
+    "docs": [
+      {
+        "id": "d1",
+        "title": "Horários da biblioteca (2026)",
+        "text": "Segunda a sexta, das 8h às 20h. Sábado, das 9h às 13h."
+      },
+      {
+        "id": "d2",
+        "title": "Cardápio da cantina",
+        "text": "Segunda: arroz, feijão e legumes. Sexta: peixe."
+      },
+      {
+        "id": "d3",
+        "title": "Horários da biblioteca (2023)",
+        "text": "Segunda a sexta, das 8h às 18h. Fechada aos sábados."
+      }
+    ],
+    "answers": {
+      "both": {
+        "text": "Sim, aos sábados abre das 9h às 13h, segundo o horário de 2026. O documento de 2023 dizia que fechava aos sábados; usei o mais recente.",
+        "verdict": "Com fontes em conflito, a data decide. Um bom sistema mostra as duas e explica a escolha."
+      },
+      "right": {
+        "text": "Sim, aos sábados abre das 9h às 13h.",
+        "verdict": "Com a fonte certa no contexto, a resposta acerta e diz de onde veio."
+      },
+      "outdated": {
+        "text": "Não, a biblioteca fica fechada aos sábados.",
+        "verdict": "A resposta tem fonte, mas a fonte está desatualizada: com RAG também dá para errar com confiança."
+      },
+      "strict": {
+        "text": "Não encontrei essa informação nos documentos disponíveis.",
+        "verdict": "Sem fonte útil e com a instrução de usar só os documentos, o mais honesto é dizer que não encontrou."
+      },
+      "free": {
+        "text": "Sim, a biblioteca abre aos sábados, das 8h às 18h.",
+        "verdict": "Sem fonte, o modelo completa com o que parece provável: a resposta soa certa, mas foi inventada."
+      }
+    }
+  },
+  "hzWordOthers": "outras palavras",
+  "hzWordNewTag": "nova",
+  "hzLabCompareTitle": "Experimente: a mesma frase em três línguas",
+  "hzCompareCount": "{{n}} pedaços",
+  "hzCompareNote": "Tokenizador de brinquedo: os números mostram o efeito, não medem línguas reais. Em tokenizadores reais, a mesma frase costuma render mais tokens em português do que em inglês, e muito mais em línguas pouco representadas.",
+  "hzDemoCompare": {
+    "rows": [
+      {
+        "lang": "Português",
+        "text": "O gato subiu no telhado"
+      },
+      {
+        "lang": "English",
+        "text": "The cat climbed onto the roof"
+      },
+      {
+        "lang": "Kiswahili",
+        "text": "Paka alipanda juu ya paa"
+      }
+    ]
+  },
+  "hzLabSieveTitle": "Experimente: monte o seu corpus",
+  "hzSieveCount": "Passaram pela peneira: {{n}} textos, {{w}} palavras.",
+  "hzSieveUnseen": "nunca viu esse começo: chuta a palavra mais comum do corpus",
+  "hzSieveTimes": "repetido {{n}} vezes",
+  "hzSieveNote": "Um modelo de brinquedo é treinado na hora, só com os textos que passaram pela peneira. O dado pessoal é fictício. Um modelo de verdade aprende com bilhões de textos, mas o efeito de cada filtro é o mesmo.",
+  "hzDemoSieve": {
+    "filters": [
+      {
+        "kind": "dup",
+        "label": "Tirar os repetidos",
+        "tag": "repetido",
+        "desc": "Deixa uma cópia só de cada texto."
+      },
+      {
+        "kind": "spam",
+        "label": "Tirar o texto de baixa qualidade",
+        "tag": "baixa qualidade",
+        "desc": "Tira texto sem sentido, feito para chamar clique."
+      },
+      {
+        "kind": "personal",
+        "label": "Tirar os dados pessoais",
+        "tag": "dado pessoal",
+        "desc": "Tira nomes e telefones de pessoas."
+      },
+      {
+        "kind": "leak",
+        "label": "Tirar as cópias de provas",
+        "tag": "cópia de prova",
+        "desc": "Tira as respostas das provas que vão medir o modelo depois."
+      }
+    ],
+    "texts": [
+      {
+        "kind": "ok",
+        "text": "o rio corre para o mar"
+      },
+      {
+        "kind": "ok",
+        "text": "a chuva cai no telhado da escola"
+      },
+      {
+        "kind": "ok",
+        "text": "o gato dorme no sofá da sala"
+      },
+      {
+        "kind": "ok",
+        "text": "o pão sai quente do forno"
+      },
+      {
+        "kind": "ok",
+        "text": "a feira abre cedo no domingo"
+      },
+      {
+        "kind": "ok",
+        "text": "o céu está azul hoje"
+      },
+      {
+        "kind": "ok",
+        "text": "o trem passa pela ponte"
+      },
+      {
+        "kind": "ok",
+        "text": "a escola abre às sete"
+      },
+      {
+        "kind": "dup",
+        "text": "compre já o sabão mais barato do mundo",
+        "times": 6
+      },
+      {
+        "kind": "spam",
+        "text": "ganhe ganhe ganhe clique clique clique"
+      },
+      {
+        "kind": "personal",
+        "text": "o telefone da ana souza é nove nove oito sete"
+      },
+      {
+        "kind": "leak",
+        "text": "gabarito da prova de amanhã questão três letra b"
+      }
+    ],
+    "probes": [
+      {
+        "about": "A frase repetida demais",
+        "text": "compre já o"
+      },
+      {
+        "about": "O dado pessoal (fictício)",
+        "text": "o telefone da ana"
+      },
+      {
+        "about": "A prova vazada",
+        "text": "gabarito da prova de amanhã questão"
+      },
+      {
+        "about": "O texto de baixa qualidade",
+        "text": "ganhe ganhe"
+      },
+      {
+        "about": "Um texto comum",
+        "text": "a chuva cai no"
+      }
+    ]
+  },
+  "hzSieveIntro": "Estes textos vão treinar um modelo pequeno, de verdade. Leia os textos, veja o que o modelo aprende com eles e depois ligue os filtros da peneira, um de cada vez: as respostas do passo 3 mudam na hora.",
+  "hzSieveStep1": "1. Os textos que chegaram",
+  "hzSieveStep1Hint": "Alguns têm problema: estão marcados.",
+  "hzSieveStep2": "2. Passe pela peneira",
+  "hzSieveStep3": "3. O que o modelo completa, treinado só com o que passou",
+  "hzSieveRemoved": "retirado pela peneira",
+  "hzSieveBefore": "sem peneira: {{w}}",
+  "hzSieveChanged": "mudou",
+  "hzLabPosTitle": "Experimente: embaralhe a frase",
+  "hzBadgePosToy": "a conta é de verdade, numa atenção simplificada e sem máscara (todas as palavras se veem); os números das palavras são inventados para o exemplo",
+  "hzPosIntro": "Uma prévia da conta da torre: cada palavra recebe uma mistura das outras. Troque a ordem da frase e veja o que a palavra em foco recebe, com e sem a marca de posição.",
+  "hzPosShuffle": "Trocar a ordem",
+  "hzPosRandom": "Sortear outros números",
+  "hzPosFocusPick": "Palavra em foco",
+  "hzPosMark": "Marca de posição ligada",
+  "hzPosSentenceA": "Frase original",
+  "hzPosSentenceB": "Frase com a ordem trocada",
+  "hzPosWeights": "Quanto cada palavra de \"{{s}}\" pesa para \"{{w}}\"",
+  "hzPosReceived": "O que \"{{w}}\" recebe das outras (4 números)",
+  "hzPosSame": "Iguais: sem a marca, \"{{w}}\" recebe a mesma mistura nas duas ordens. Os pesos acompanham as palavras, não os lugares.",
+  "hzPosDifferent": "Diferentes: com a marca, a ordem muda o que \"{{w}}\" recebe.",
+  "hzPosNote": "Uma mistura ponderada não depende da ordem: só a marca de posição diz quem veio antes. Vale para quaisquer números, inclusive os ainda sorteados de um modelo que não treinou. Num modelo real, cada vetor tem centenas ou milhares de números.",
+  "hzLabMaskTitle": "Experimente: a máscara",
+  "hzBadgeMaskToy": "a conta é de verdade; as notas de compatibilidade são inventadas para o exemplo",
+  "hzMaskIntro": "Avance a palavra em foco e veja o que fica coberto.",
+  "hzMaskPrev": "← Palavra anterior",
+  "hzMaskNext": "Próxima palavra →",
+  "hzMaskToggle": "Máscara ligada",
+  "hzMaskCovered": "coberta",
+  "hzMaskOn": "\"{{w}}\" só mistura ela mesma e as palavras antes dela: {{list}}. As seguintes ({{later}}) recebem peso 0.",
+  "hzMaskOnLast": "\"{{w}}\" é a última: mistura todas, ela mesma incluída: {{list}}.",
+  "hzMaskOff": "Sem a máscara, \"{{w}}\" também olharia para palavras que, na hora de gerar, ainda não existem ({{later}}): {{list}}.",
+  "hzMaskNote": "Na conta real, isso acontece com todas as palavras ao mesmo tempo, cada uma com a sua máscara. A regra do peso zero vale com ou sem treino.",
+  "hzDemoPosition": {
+    "vectors": [
+      {
+        "w": "o",
+        "v": [
+          0.2,
+          0.1,
+          0.1,
+          0.3
+        ]
+      },
+      {
+        "w": "cachorro",
+        "v": [
+          1.0,
+          0.2,
+          0.7,
+          -0.3
+        ]
+      },
+      {
+        "w": "mordeu",
+        "v": [
+          -0.4,
+          0.9,
+          0.3,
+          0.6
+        ]
+      },
+      {
+        "w": "homem",
+        "v": [
+          0.8,
+          0.4,
+          -0.6,
+          0.5
+        ]
+      }
+    ],
+    "base": [
+      "o",
+      "cachorro",
+      "mordeu",
+      "o",
+      "homem"
+    ],
+    "orders": [
+      [
+        "o",
+        "homem",
+        "mordeu",
+        "o",
+        "cachorro"
+      ],
+      [
+        "mordeu",
+        "o",
+        "cachorro",
+        "o",
+        "homem"
+      ],
+      [
+        "o",
+        "homem",
+        "o",
+        "cachorro",
+        "mordeu"
+      ]
+    ],
+    "focus": [
+      "mordeu",
+      "cachorro",
+      "homem"
+    ],
+    "illustrative": true
+  },
+  "hzDemoMask": {
+    "words": [
+      "O",
+      "gato",
+      "subiu",
+      "no",
+      "telhado",
+      "ontem"
+    ],
+    "scores": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1.2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3,
+        2.2,
+        1.5,
+        0,
+        0,
+        0
+      ],
+      [
+        0.2,
+        0.6,
+        1.8,
+        1,
+        0,
+        0
+      ],
+      [
+        0.4,
+        1.2,
+        1.6,
+        1.4,
+        2,
+        0
+      ],
+      [
+        0.1,
+        0.6,
+        1.8,
+        0.3,
+        0.9,
+        1.5
+      ]
+    ],
+    "illustrative": true
+  },
+  "hzVoiceEnable": "Ler em voz alta ao passar o mouse (opcional)",
+  "hzVoiceTest": "Ouvir a voz",
+  "hzVoiceNote": "Passe o mouse, ou o foco do teclado, sobre um texto para ouvi-lo. A voz é a do seu computador: nada, nem o seu nome, sai daqui. Se você usa leitor de tela, deixe desligado, para as duas vozes não falarem juntas.",
+  "hzVoiceNone": "Este computador não tem uma voz instalada neste idioma, então a narração fica em silêncio. Dá para instalar uma nas configurações de fala do sistema.",
+  "hzVoiceRate": "Velocidade da voz",
+  "hzVoiceRateValue": "{{v}}×",
+  "hzVoiceRateSample": "Velocidade {{v}}.",
+  "hzVoicePick": "Voz",
+  "hzVoiceMore": "Para ter outras vozes, instale-as nas configurações de fala do sistema (no Windows: Configurações › Hora e idioma › Fala) e recarregue a página."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "dados",
+  "kind": "world",
+  "layout": "side",
+  "order": 1,
+  "sound": "dataNebula",
+  "piece": "data",
+  "theme": {
+    "sky": "#1d2f5c",
+    "skyLow": "#e8a35c",
+    "floor": "#3f8f4e",
+    "floorAlt": "#5e3c1c",
+    "wall": "#2f6b3a",
+    "wallLine": "#24552e",
+    "accent": "#4cc9f0"
+  },
+  "elements": [
+    {
+      "id": "corpus",
+      "type": "element",
+      "sprite": "scroll",
+      "level": "E",
+      "main": true,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "O corpus",
+        "comoSeFosse": "É como tudo o que uma criança ouve e lê nos primeiros anos: conversas em casa, desenhos na TV, livros da escola, placas na rua. É disso que sai o jeito de falar dela, sotaque incluído.",
+        "comoE": "O corpus é o conjunto de textos com que um modelo é treinado, com bilhões de páginas. Tudo o que você vai saber depende do que estiver nele: o seu corpo nasce do corpus.",
+        "ponte": "Diferente de uma criança, você não vive nem pergunta nada: só recebe o texto que alguém escolheu juntar, e tudo o que você vai saber sai dele."
+      },
+      "en": {
+        "name": "The corpus",
+        "comoSeFosse": "It is like everything a child hears and reads in their first years: conversations at home, cartoons on TV, school books, street signs. That is where the way they speak comes from, accent included.",
+        "comoE": "The corpus is the set of texts a model is trained on, billions of pages. Everything you will know depends on what is in it: you are made of your corpus.",
+        "ponte": "Unlike a child, you do not live through anything or ask questions: you only receive the text someone chose to gather, and everything you will know comes from it."
+      },
+      "interaction": "Um rolo de textos chegando pelo caminho, de fontes diferentes.",
+      "logic": "Primeiro a pessoa vê de onde vem o material: o corpus. Só depois faz sentido escolher o que fica."
+    },
+    {
+      "id": "curadoria",
+      "type": "element",
+      "sprite": "sieve",
+      "level": "E",
+      "main": true,
+      "stop": "corpus-curadoria",
+      "lab": "sieve",
+      "pt": {
+        "name": "A peneira",
+        "comoSeFosse": "É como peneirar farinha para um bolo: o que passa pelos furinhos vai para a massa, e os carocinhos e as sujeirinhas ficam na peneira; quanto mais fina a peneira, mais coisa fica de fora.",
+        "comoE": "Antes do treino, os dados passam por filtros: tirar repetidos, textos de baixa qualidade, dados pessoais e cópias de provas. Cada filtro muda o que o modelo aprende.",
+        "ponte": "Diferente da peneira, que separa só pelo tamanho, cada filtro do corpus usa um critério que alguém escolheu, como o que conta como repetido, ruim ou pessoal. E erra para os dois lados: joga fora texto bom e deixa passar o que devia sair."
+      },
+      "en": {
+        "name": "The sieve",
+        "comoSeFosse": "It is like sifting flour for a cake: what goes through the little holes goes into the batter, and the lumps and specks stay in the sieve; the finer the sieve, the more gets left out.",
+        "comoE": "Before training, the data goes through filters: removing repeats, low-quality text, personal data and copies of tests. Each filter changes what the model learns.",
+        "ponte": "Unlike a sieve, which sorts only by size, each corpus filter uses a criterion someone chose, such as what counts as repeated, poor or personal. And it errs both ways: it throws out good text and lets through what should have gone."
+      },
+      "interaction": "A peneira: ligar e desligar filtros e ver o que um modelo pequeno aprende com o que passou.",
+      "logic": "Com o corpus à vista, a curadoria mostra que cada escolha de filtro muda o que o modelo aprende. É a missão do mundo."
+    },
+    {
+      "id": "repetidos",
+      "type": "element",
+      "sprite": "megaphone",
+      "level": "P",
+      "main": false,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "Os repetidos",
+        "comoSeFosse": "É como ouvir a mesma música chiclete mil vezes: ela gruda na cabeça.",
+        "comoE": "Textos repetidos pesam mais no treino, e o modelo tende a repetir o que viu muitas vezes. Por isso tirar duplicatas é uma das primeiras etapas da curadoria.",
+        "ponte": "Diferente de uma pessoa, que enjoa da música, você não enjoa nem escolhe: no treino, cada repetição vai ser mais um ajuste na mesma direção, e o que se repete demais pode sair igualzinho numa resposta sua."
+      },
+      "en": {
+        "name": "The repeats",
+        "comoSeFosse": "It is like hearing the same catchy song a thousand times: it gets stuck in your head.",
+        "comoE": "Repeated texts weigh more in training, and the model tends to repeat what it saw many times. That is why removing duplicates is one of the first curation steps.",
+        "ponte": "Unlike a person, who gets sick of the song, you neither tire of it nor choose: in training, each repeat will be one more nudge in the same direction, and whatever repeats too much may come out word for word in one of your answers."
+      },
+      "interaction": "O alto-falante que repete o mesmo anúncio.",
+      "logic": "Aprofunda o primeiro filtro da peneira: texto repetido demais vira decoreba."
+    },
+    {
+      "id": "privacidade",
+      "type": "element",
+      "sprite": "blurred-photo",
+      "level": "P",
+      "main": false,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "A foto borrada",
+        "comoSeFosse": "É como borrar o rosto das pessoas e a placa do carro antes de postar uma foto: a foto continua servindo, mas fica difícil saber quem está nela.",
+        "comoE": "Dados pessoais que entram no treino podem reaparecer nas respostas. Por isso se removem ou anonimizam nomes, telefones e documentos. No Brasil, o tratamento de dados pessoais é regulado pela LGPD (Lei nº 13.709/2018).",
+        "ponte": "Diferente da foto, em que você vê cada rosto que borrou, aqui um programa procura nomes, telefones e documentos em bilhões de páginas e deixa escapar alguns; o que escapa pode ser memorizado e reaparecer numa resposta."
+      },
+      "en": {
+        "name": "The blurred photo",
+        "comoSeFosse": "It is like blurring people's faces and the number plate before posting a photo: the picture is still useful, but it is hard to tell who is in it.",
+        "comoE": "Personal data that gets into training can show up again in answers. That is why names, phone numbers and documents are removed or anonymised. In Brazil, the processing of personal data is governed by the LGPD (Law 13,709/2018).",
+        "ponte": "Unlike the photo, where you can see every face you blurred, here a program hunts for names, phone numbers and IDs across billions of pages and misses some; whatever slips through may be memorised and resurface in an answer."
+      },
+      "interaction": "Uma foto com os rostos e a placa do carro borrados antes de ser postada.",
+      "logic": "Aprofunda o filtro de dados pessoais e liga o tema à LGPD."
+    },
+    {
+      "id": "contaminacao",
+      "type": "element",
+      "sprite": "exam",
+      "level": "P",
+      "main": false,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "A prova vazada",
+        "comoSeFosse": "É como estudar com o gabarito da prova que vai cair.",
+        "comoE": "Se as perguntas de um teste estão no corpus, o modelo pode acertá-las por ter visto a resposta, e a nota deixa de medir o que ele sabe. Isso se chama contaminação.",
+        "ponte": "Diferente de colar, isso pode acontecer sem ninguém querer: basta a prova estar publicada em algum lugar da internet."
+      },
+      "en": {
+        "name": "The leaked test",
+        "comoSeFosse": "It is like studying with the answer key to the test you are about to take.",
+        "comoE": "If a test's questions are in the corpus, the model may get them right because it saw the answer, and the score stops measuring what it knows. This is called contamination.",
+        "ponte": "Unlike cheating, this can happen without anyone meaning to: it is enough for the test to be published somewhere online."
+      },
+      "interaction": "A prova de amanhã escondida no meio dos textos.",
+      "logic": "Aprofunda o filtro de provas: explica por que a nota pode subir sem aprendizado. Prepara o mundo 9 (avaliação)."
+    },
+    {
+      "id": "sinteticos",
+      "type": "element",
+      "sprite": "bot",
+      "level": "D",
+      "main": false,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "Os dados sintéticos",
+        "comoSeFosse": "É como um meme que foi printado e repostado mil vezes: cada print herda os borrões do anterior, e os detalhes mais finos, como as letras pequenas, são os primeiros a sumir.",
+        "comoE": "Dados sintéticos são textos gerados por outros modelos para treinar um novo. Ajudam a cobrir lacunas, mas também podem copiar os erros de quem os gerou.",
+        "ponte": "Diferente do meme, que só piora, texto gerado por outro modelo pode ajudar, se for conferido e misturado a texto escrito por pessoas; o risco está em treinar, rodada após rodada, só com ele."
+      },
+      "en": {
+        "name": "The synthetic data",
+        "comoSeFosse": "It is like a meme that has been screenshotted and reposted a thousand times: each screenshot inherits the blur of the one before, and the finest details, like small text, are the first to go.",
+        "comoE": "Synthetic data is text generated by other models to train a new one. It helps fill gaps, but it can also copy the mistakes of whoever generated it.",
+        "ponte": "Unlike the meme, which only gets worse, text generated by another model can help if it is checked and mixed with text written by people; the risk lies in training on it alone, round after round."
+      },
+      "interaction": "Um robô escrevendo textos que entram no corpus.",
+      "logic": "Detalhe: nem todo dado é escrito por pessoas; mostra o risco de treinar só com texto de máquina."
+    },
+    {
+      "id": "multimodal",
+      "type": "element",
+      "sprite": "media",
+      "level": "D",
+      "main": false,
+      "stop": "corpus-curadoria",
+      "pt": {
+        "name": "Os vários tipos de dado",
+        "comoSeFosse": "É como trocar dólares, euros e pesos numa casa de câmbio: cada moeda tem a sua cotação, mas tudo sai em reais, que cabem na mesma carteira.",
+        "comoE": "Modelos multimodais também são treinados com imagens, áudio ou vídeo, convertidos em representações que se misturam às do texto.",
+        "ponte": "Diferente do câmbio, em que a cotação é exata, a conversão aqui perde detalhes: cada tipo de dado passa por um codificador próprio, também treinado, e o que ele não aprendeu a representar não chega até você."
+      },
+      "en": {
+        "name": "The many kinds of data",
+        "comoSeFosse": "It is like changing dollars, euros and pesos at a bureau de change: each has its own rate, but it all comes out in one currency that fits in the same wallet.",
+        "comoE": "Multimodal models are also trained on images, audio or video, turned into representations that mix with those of text.",
+        "ponte": "Unlike a bureau de change, where the rate is exact, the conversion here loses detail: each kind of data goes through its own encoder, which is also trained, and whatever it has not learned to represent never reaches you."
+      },
+      "interaction": "Imagens, sons e vídeos chegando junto com o texto.",
+      "logic": "Detalhe final: as mesmas perguntas (origem, licença, privacidade) valem para outros tipos de dado."
+    }
+  ],
+  "pt": {
+    "name": "O vale dos dados",
+    "mission": "Crie o seu corpus: veja de onde vêm os textos e passe-os pela peneira.",
+    "complete": "Você tem um corpus: o material de que vai ser feito. Agora é preciso cortar o texto em pedaços que dá para manipular.",
+    "chapter": "Capítulo 1",
+    "intro": [
+      "Para aprender qualquer coisa, você precisa de exemplos. Muitos.",
+      "Uma criança aprende a falar com tudo o que ouve e lê ao redor. Você vai aprender com textos do mundo inteiro, que chegam a este vale: notícias, conversas, livros, receitas. É deles que você vai ser feito.",
+      "Mas nem tudo o que chega serve. Sua missão: criar o seu corpus e passá-lo pela peneira."
+    ],
+    "outro": [
+      "Pronto: você tem um corpus. Os pixels que formam você começaram a se juntar.",
+      "Só que, para você, texto ainda é uma coisa só, comprida demais. No próximo mundo, você vai aprender a cortá-lo em pedaços."
+    ]
+  },
+  "en": {
+    "name": "The data valley",
+    "mission": "Build your corpus: see where the texts come from and run them through the sieve.",
+    "complete": "You have a corpus: the stuff you will be made of. Next, the text has to be cut into pieces you can work with.",
+    "chapter": "Chapter 1",
+    "intro": [
+      "To learn anything at all, you need examples. Lots of them.",
+      "A child learns to speak from everything they hear and read around them. You will learn from texts from all over the world, which arrive in this valley: news, conversations, books, recipes. They are what you will be made of.",
+      "But not everything that arrives is useful. Your mission: build your corpus and run it through the sieve."
+    ],
+    "outro": [
+      "Done: you have a corpus. The pixels that make you up have started to come together.",
+      "But to you, text is still one long thing. In the next world, you will learn to cut it into pieces."
+    ]
+  },
+  "logic": "Tudo o que um modelo sabe vem dos dados; sem corpus não há o que cortar em tokens nem o que aprender. Por isso é o primeiro mundo: ele prepara o material que o mundo 2 vai cortar em pedaços."
+}

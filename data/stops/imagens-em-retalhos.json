@@ -1,0 +1,234 @@
+{
+  "id": "imagens-em-retalhos",
+  "order": 35,
+  "scene": "token-gate",
+  "dimension": "model",
+  "essential": false,
+  "itemIds": [
+    "multimodalidade"
+  ],
+  "mirror": null,
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "dosovitskiy-2021",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": "Dosovitskiy, A.; Beyer, L.; Kolesnikov, A.; Weissenborn, D.; Zhai, X.; Unterthiner, T.; Dehghani, M.; Minderer, M.; Heigold, G.; Gelly, S.; Uszkoreit, J.; Houlsby, N.",
+      "year": 2021,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "liu-2023-llava",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "title": "Visual Instruction Tuning",
+      "authors": "Liu, H.; Li, C.; Wu, Q.; Lee, Y. J.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "chameleon-2024",
+      "url": "https://arxiv.org/abs/2405.09818",
+      "title": "Chameleon: Mixed-Modal Early-Fusion Foundation Models",
+      "authors": "Chameleon Team",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "gemini-2023",
+      "url": "https://arxiv.org/abs/2312.11805",
+      "title": "Gemini: A Family of Highly Capable Multimodal Models",
+      "authors": "Gemini Team, Google",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O Vision Transformer (ViT) corta a imagem em retalhos (patches) de tamanho fixo, leva cada um a um vetor por uma projeção linear treinável, soma vetores de posição e entrega a sequência a um Transformer comum; o número de retalhos é N = HW/P², que também é o comprimento da sequência.",
+      "en": "The Vision Transformer (ViT) splits the image into fixed-size patches, maps each one to a vector with a trainable linear projection, adds position embeddings and feeds the sequence to a standard Transformer; the number of patches is N = HW/P², which is also the sequence length.",
+      "sources": [
+        "dosovitskiy-2021"
+      ]
+    },
+    {
+      "pt": "No ViT, os vetores de posição são aprendidos e seguem a ordem de leitura da grade; no início do treino, não trazem informação sobre a posição 2D dos retalhos, e as relações espaciais precisam ser aprendidas. Depois do treino, retalhos próximos e da mesma linha ou coluna têm vetores de posição parecidos.",
+      "en": "In ViT, position embeddings are learned and follow the raster order of the grid; at initialization they carry no information about the 2D position of the patches, and spatial relations have to be learned. After training, nearby patches and patches in the same row or column have similar position embeddings.",
+      "sources": [
+        "dosovitskiy-2021"
+      ]
+    },
+    {
+      "pt": "O ViT foi treinado com imagens de 224 pixels de lado; no nome ViT-B/16, o 16 é o tamanho do retalho (16 × 16), e o ViT-Base usa vetores de 768 números. O comprimento da sequência é inversamente proporcional ao quadrado do tamanho do retalho, e uma imagem de resolução maior, com o mesmo retalho, dá uma sequência mais longa.",
+      "en": "ViT was trained on images 224 pixels on a side; in the name ViT-B/16, 16 is the patch size (16 × 16), and ViT-Base uses vectors of 768 numbers. The sequence length is inversely proportional to the square of the patch size, and a higher-resolution image with the same patch size gives a longer sequence.",
+      "sources": [
+        "dosovitskiy-2021"
+      ]
+    },
+    {
+      "pt": "No LLaVA, um codificador de imagem pré-treinado (CLIP ViT-L/14) produz os vetores da imagem, e uma matriz de projeção treinável os converte em tokens visuais com a mesma dimensão do espaço de embeddings de palavras do modelo de linguagem; na primeira etapa de treino, só essa projeção é ajustada.",
+      "en": "In LLaVA, a pre-trained image encoder (CLIP ViT-L/14) produces the image vectors, and a trainable projection matrix converts them into visual tokens with the same dimensionality as the language model's word embedding space; in the first training stage, only this projection is adjusted.",
+      "sources": [
+        "liu-2023-llava"
+      ]
+    },
+    {
+      "pt": "O Chameleon usa outro caminho: um tokenizador de imagem codifica uma imagem de 512 × 512 em 1.024 tokens discretos de um vocabulário de imagem (codebook) de 8.192, e a mesma arquitetura Transformer processa sequências que misturam tokens de imagem e de texto.",
+      "en": "Chameleon takes another route: an image tokenizer encodes a 512 × 512 image into 1,024 discrete tokens from an image codebook of 8,192, and the same Transformer architecture processes sequences that mix image and text tokens.",
+      "sources": [
+        "chameleon-2024"
+      ]
+    },
+    {
+      "pt": "Os modelos Gemini são treinados para receber texto intercalado com entradas de áudio e visuais (fotos, gráficos, capturas de tela, PDFs e vídeos) e são multimodais desde o início do treino.",
+      "en": "Gemini models are trained to take text interleaved with audio and visual inputs (photos, charts, screenshots, PDFs and videos) and are multimodal from the start of training.",
+      "sources": [
+        "gemini-2023"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Imagens em retalhos: como uma foto entra na sequência",
+    "question": "Se o modelo trabalha com uma sequência de pedaços, como uma imagem entra nele?",
+    "takeaway": "A imagem é cortada numa grade de retalhos; cada retalho vira um vetor por uma conta aprendida, recebe uma posição e entra no mesmo tipo de sequência que os tokens, sem virar texto.",
+    "phenomenon": "Ao lado do portal de segmentação, uma foto em pixel art entra numa moldura quadriculada. A moldura corta a foto em quadrados iguais, que saem em fila, linha por linha, cada um com o número da sua posição aceso. O corte passa por cima do desenho: um quadrado leva metade de uma árvore e um pedaço do céu.",
+    "intuition": "Por dentro, um Transformer recebe uma sequência de vetores (listas de números). Para uma imagem entrar, ela é cortada numa grade de quadrados iguais, os retalhos (em inglês, patches), por exemplo de 16 por 16 pixels. Os números de cor de cada retalho passam por uma conta aprendida no treino, a projeção, que devolve um vetor do mesmo tamanho dos vetores dos tokens. Cada vetor recebe também a sua posição, e a fila de retalhos segue como seguiria uma fila de tokens. O retalho não ganha um ID de vocabulário nem vira palavra: vira um vetor. Em modelos de visão e linguagem, um codificador de imagem faz esse trabalho, e mais uma projeção leva os vetores ao espaço que o modelo de linguagem usa para os tokens de texto.",
+    "everydayExample": "Pense em mandar um desenho feito em papel quadriculado por mensagem de texto. Você descreve quadrado por quadrado, linha por linha, da esquerda para a direita: “1: azul; 2: azul; 3: verde…”. Quem recebe remonta o desenho num papel igual, porque a ordem diz onde cada quadrado fica. Ninguém transformou o desenho numa história: ele virou uma fila de descrições numéricas, cada uma com o seu lugar.",
+    "workedExample": {
+      "title": "Uma foto de 224 × 224 pixels num ViT-B/16",
+      "illustrative": false,
+      "steps": [
+        "A foto tem 224 × 224 pixels, com 3 números de cor por pixel (vermelho, verde e azul). É a resolução de treino do ViT (Dosovitskiy et al., 2021).",
+        "Com retalhos de 16 × 16 pixels, cabem 224 ÷ 16 = 14 retalhos por linha e 14 por coluna: 14 × 14 = 196 retalhos. É a fórmula do artigo, N = HW/P².",
+        "Cada retalho tem 16 × 16 × 3 = 768 números de cor. Eles são postos numa lista e passam por uma projeção linear aprendida, que devolve um vetor de 768 números, a largura do ViT-Base. Os dois 768 coincidem só neste modelo.",
+        "A cada vetor se soma um vetor de posição aprendido, de 1 a 196, na ordem de leitura. O ViT ainda põe à frente um vetor extra, usado para classificar a imagem, e a sequência fica com 197 vetores.",
+        "Com retalhos de 32 × 32, a mesma foto daria 7 × 7 = 49 retalhos: uma sequência quatro vezes menor e mais barata, com cada retalho cobrindo uma área maior.",
+        "Num modelo de visão e linguagem como o LLaVA, os vetores que saem do codificador de imagem passam por mais uma projeção, que os deixa do tamanho dos vetores de palavra do modelo de linguagem, e entram na sequência ao lado dos tokens da pergunta (Liu et al., 2023)."
+      ]
+    },
+    "technical": {
+      "term": "Retalhos de imagem (patches), projeção e modelos de visão e linguagem",
+      "def": "No Vision Transformer (ViT), a imagem x ∈ ℝ^(H×W×C) é reorganizada em N = HW/P² retalhos (patches) achatados de P²·C valores; uma projeção linear treinável E leva cada um a D dimensões (patch embeddings), soma-se um embedding de posição 1D aprendido e, no ViT original, um vetor [class] aprendido é posto à frente (Dosovitskiy et al., 2021). Na inicialização, os embeddings de posição não codificam a grade 2D: a vizinhança de linha e coluna é aprendida no treino. Em modelos de visão e linguagem como o LLaVA, um codificador de imagem pré-treinado (CLIP ViT-L/14) produz vetores que uma matriz de projeção treinável W converte para a dimensão do espaço de embeddings de palavras do modelo de linguagem; esses tokens visuais entram na sequência junto com os tokens de texto (Liu et al., 2023). Outras famílias quantizam a imagem em tokens discretos de um codebook, como o Chameleon, que codifica uma imagem de 512 × 512 em 1.024 tokens de um codebook de 8.192 (Chameleon Team, 2024), ou treinam várias modalidades juntas desde o início, como o Gemini (Gemini Team, 2023)."
+    },
+    "mirror": null,
+    "limit": "A cena mostra uma foto pequena e uma fila arrumada. Na prática, o número de retalhos cresce com a resolução, e com ele o custo de cada imagem; muitos sistemas redimensionam a foto antes do corte. A fila também esconde que a grade tinha duas dimensões: quem fica em cima de quem não vem de graça, precisa ser aprendido. E nem todo modelo usa retalhos que viram vetores contínuos: alguns, como o Chameleon, trocam a imagem por tokens de um vocabulário de imagens.",
+    "misconceptions": [
+      {
+        "myth": "O modelo transforma a imagem em texto e depois lê esse texto.",
+        "fact": "Em modelos de visão e linguagem como o LLaVA, os retalhos viram vetores que entram direto na sequência, ao lado dos tokens de texto, sem passar por palavras."
+      },
+      {
+        "myth": "Cada retalho vira um ID de vocabulário, como um token de texto.",
+        "fact": "No ViT e no LLaVA, não: as cores do retalho passam por uma conta aprendida e viram um vetor. Alguns modelos, como o Chameleon, usam um vocabulário de imagens (codebook), mas os tokens vêm de um tokenizador de imagem treinado para isso."
+      },
+      {
+        "myth": "O corte respeita o que há na imagem: um retalho para o rosto, outro para a árvore.",
+        "fact": "A grade é fixa e não olha o conteúdo, assim como o tokenizador não olha o sentido. Um objeto pode ficar dividido entre vários retalhos; juntar as partes é trabalho das camadas seguintes."
+      },
+      {
+        "myth": "Desde o começo, a posição de cada retalho já diz quem fica logo abaixo de quem.",
+        "fact": "No ViT, os vetores de posição começam sem informação sobre a grade. Só depois do treino retalhos vizinhos, da mesma linha ou da mesma coluna, passam a ter posições parecidas (Dosovitskiy et al., 2021)."
+      }
+    ],
+    "check": {
+      "question": "Uma foto de 224 × 224 pixels é cortada em retalhos de 16 × 16. Se a mesma foto for usada com 448 × 448 pixels e o mesmo tamanho de retalho, o que acontece com o número de retalhos, e por quê?",
+      "answer": "Passa de 196 (14 × 14) para 784 (28 × 28), quatro vezes mais: dobrar o lado dobra os retalhos por linha e por coluna. A sequência fica mais longa e a conta mais cara, sem que a imagem tenha virado texto."
+    },
+    "glossary": [
+      {
+        "term": "Retalho (patch)",
+        "def": "Quadrado de tamanho fixo cortado de uma imagem, como 16 × 16 pixels; vira um vetor na sequência."
+      },
+      {
+        "term": "Projeção",
+        "def": "Conta aprendida (multiplicar por uma tabela de pesos) que leva uma lista de números a um vetor de outro tamanho."
+      },
+      {
+        "term": "Codificador de imagem",
+        "def": "Rede treinada que transforma uma imagem em vetores, em geral um por retalho."
+      },
+      {
+        "term": "Modelo de visão e linguagem",
+        "def": "Modelo que recebe imagem e texto na mesma sequência e gera texto a partir dos dois."
+      }
+    ]
+  },
+  "en": {
+    "title": "Images in patches: how a photo enters the sequence",
+    "question": "If the model works with a sequence of pieces, how does an image get in?",
+    "takeaway": "The image is cut into a grid of patches; each patch becomes a vector through a learned calculation, gets a position and joins the same kind of sequence as tokens, without becoming text.",
+    "phenomenon": "Beside the segmentation gate, a pixel-art photo goes into a squared frame. The frame cuts the photo into equal squares, which come out in a line, row by row, each with the number of its position lit up. The cut ignores the drawing: one square carries half a tree and a piece of sky.",
+    "intuition": "Inside, a Transformer receives a sequence of vectors (lists of numbers). For an image to get in, it is cut into a grid of equal squares, the patches, for example 16 by 16 pixels. The colour numbers of each patch go through a calculation learned in training, the projection, which returns a vector the same size as the token vectors. Each vector also gets its position, and the line of patches moves on as a line of tokens would. A patch gets no vocabulary ID and does not become a word: it becomes a vector. In vision-language models, an image encoder does this work, and one more projection brings the vectors into the space the language model uses for text tokens.",
+    "everydayExample": "Think of sending a drawing made on squared paper by text message. You describe it square by square, row by row, left to right: “1: blue; 2: blue; 3: green…”. The person who gets it rebuilds the drawing on the same kind of paper, because the order says where each square goes. Nobody turned the drawing into a story: it became a line of number descriptions, each with its place.",
+    "workedExample": {
+      "title": "A 224 × 224 pixel photo in a ViT-B/16",
+      "illustrative": false,
+      "steps": [
+        "The photo is 224 × 224 pixels, with 3 colour numbers per pixel (red, green and blue). That is ViT's training resolution (Dosovitskiy et al., 2021).",
+        "With 16 × 16 pixel patches, 224 ÷ 16 = 14 patches fit in each row and 14 in each column: 14 × 14 = 196 patches. This is the paper's formula, N = HW/P².",
+        "Each patch has 16 × 16 × 3 = 768 colour numbers. They are laid out in a list and go through a learned linear projection, which returns a vector of 768 numbers, the width of ViT-Base. The two 768s match only in this model.",
+        "A learned position vector, from 1 to 196 in reading order, is added to each vector. ViT also puts one extra vector in front, used to classify the image, so the sequence has 197 vectors.",
+        "With 32 × 32 patches, the same photo would give 7 × 7 = 49 patches: a sequence four times shorter and cheaper, with each patch covering a larger area.",
+        "In a vision-language model such as LLaVA, the vectors coming out of the image encoder go through one more projection, which makes them the size of the language model's word vectors, and join the sequence next to the tokens of the question (Liu et al., 2023)."
+      ]
+    },
+    "technical": {
+      "term": "Image patches, projection and vision-language models",
+      "def": "In the Vision Transformer (ViT), the image x ∈ ℝ^(H×W×C) is reshaped into N = HW/P² flattened patches of P²·C values; a trainable linear projection E maps each one to D dimensions (patch embeddings), a learned 1D position embedding is added and, in the original ViT, a learned [class] vector is prepended (Dosovitskiy et al., 2021). At initialization, the position embeddings do not encode the 2D grid: the row and column neighbourhood is learned in training. In vision-language models such as LLaVA, a pre-trained image encoder (CLIP ViT-L/14) produces vectors that a trainable projection matrix W converts to the dimensionality of the language model's word embedding space; these visual tokens join the sequence together with the text tokens (Liu et al., 2023). Other families quantize the image into discrete tokens from a codebook, such as Chameleon, which encodes a 512 × 512 image into 1,024 tokens from a codebook of 8,192 (Chameleon Team, 2024), or train several modalities together from the start, such as Gemini (Gemini Team, 2023)."
+    },
+    "mirror": null,
+    "limit": "The scene shows a small photo and a tidy line. In practice, the number of patches grows with resolution, and so does the cost of each image; many systems resize the photo before cutting it. The line also hides that the grid had two dimensions: which patch sits above which does not come for free, it has to be learned. And not every model uses patches that become continuous vectors: some, such as Chameleon, swap the image for tokens from an image vocabulary.",
+    "misconceptions": [
+      {
+        "myth": "The model turns the image into text and then reads that text.",
+        "fact": "In vision-language models such as LLaVA, the patches become vectors that go straight into the sequence, next to the text tokens, without passing through words."
+      },
+      {
+        "myth": "Each patch becomes a vocabulary ID, like a text token.",
+        "fact": "In ViT and LLaVA, no: the patch's colours go through a learned calculation and become a vector. Some models, such as Chameleon, do use an image vocabulary (codebook), but the tokens come from an image tokenizer trained for that."
+      },
+      {
+        "myth": "The cut follows what is in the image: one patch for the face, another for the tree.",
+        "fact": "The grid is fixed and ignores the content, just as the tokenizer ignores meaning. An object can end up split across several patches; putting the parts together is the job of the later layers."
+      },
+      {
+        "myth": "From the start, each patch's position already tells which patch sits right below which.",
+        "fact": "In ViT, the position vectors start with no information about the grid. Only after training do neighbouring patches, in the same row or the same column, end up with similar positions (Dosovitskiy et al., 2021)."
+      }
+    ],
+    "check": {
+      "question": "A 224 × 224 pixel photo is cut into 16 × 16 patches. If the same photo is used at 448 × 448 pixels with the same patch size, what happens to the number of patches, and why?",
+      "answer": "It goes from 196 (14 × 14) to 784 (28 × 28), four times as many: doubling the side doubles the patches per row and per column. The sequence gets longer and the calculation more expensive, without the image having become text."
+    },
+    "glossary": [
+      {
+        "term": "Patch",
+        "def": "A fixed-size square cut from an image, such as 16 × 16 pixels; it becomes one vector in the sequence."
+      },
+      {
+        "term": "Projection",
+        "def": "A learned calculation (multiplying by a table of weights) that turns a list of numbers into a vector of another size."
+      },
+      {
+        "term": "Image encoder",
+        "def": "A trained network that turns an image into vectors, usually one per patch."
+      },
+      {
+        "term": "Vision-language model",
+        "def": "A model that takes image and text in the same sequence and generates text from both."
+      }
+    ]
+  }
+}

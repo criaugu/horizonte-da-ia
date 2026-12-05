@@ -1,0 +1,80 @@
+{
+  "id": "liberacao-sinaptica",
+  "order": 3060,
+  "layer": "treino",
+  "scale": "celular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.22,
+      "y": 0.945,
+      "z": -0.1
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nrn2634",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1073/pnas.91.22.10380",
+      "side": "bio"
+    },
+    {
+      "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Falha estocástica de liberação sináptica",
+      "aka": "A sinapse que às vezes não transmite",
+      "desc": "Quando um sinal elétrico chega à ponta de um neurônio no córtex, nem sempre ele libera o mensageiro químico para o neurônio seguinte. Em muitas sinapses do cérebro, a chance de liberação a cada sinal fica tipicamente entre 10% e 50%: na maioria das vezes, a mensagem simplesmente não passa por aquela conexão, e o cérebro funciona bem mesmo assim."
+    },
+    "ai": {
+      "simple": {
+        "name": "Desligar partes da IA ao acaso durante o treino (Dropout)",
+        "def": "É uma técnica que, a cada rodada de treino, desliga ao acaso uma parte das unidades de cálculo da IA (os neurônios artificiais). Assim ela não pode depender de uma única peça para acertar e precisa espalhar o que aprende por várias. Na hora de usar a IA, nada é desligado.",
+        "why": "Nos dois casos, cada conexão falha ao acaso boa parte das vezes, e o sistema precisa funcionar mesmo assim. Isso obriga a informação a ficar distribuída e redundante, em vez de concentrada em poucos caminhos.",
+        "gap": "No cérebro, essa falha acontece o tempo todo, inclusive quando ele está usando o que aprendeu, e a chance de falha de cada sinapse muda com o uso. Na IA, o desligamento é sorteado com uma chance fixa, só durante o treino. E as grandes IAs de texto atuais quase não usam essa técnica, porque treinam com tanto dado que o risco de decorar é menor."
+      },
+      "advanced": {
+        "name": "Dropout (regularização estocástica)",
+        "def": "Durante o treino, cada unidade de uma camada é zerada com probabilidade p a cada passo, e as restantes são reescaladas por 1/(1-p); na inferência, a rede inteira é usada (Srivastava et al., 2014). Equivale a treinar um conjunto implícito de sub-redes que compartilham pesos. A variante DropConnect zera conexões individuais em vez de unidades, o que fica mais perto da falha sináptica. No pré-treino de LLMs grandes, o dropout costuma ser zero ou muito baixo.",
+        "why": "Os dois injetam ruído multiplicativo binário na transmissão (passa ou não passa), e há propostas de que a falha de liberação também regularize o cérebro e economize energia. Em ambos, nenhum caminho individual é confiável, o que favorece códigos distribuídos e robustos.",
+        "gap": "A probabilidade de liberação é plástica e específica de cada sinapse (muda com facilitação, depressão e aprendizado; Branco e Staras, 2009), e a falha continua presente durante o uso. No dropout, p é um hiperparâmetro uniforme por camada e o ruído é removido na inferência, com reescala determinística. A função biológica da falha (economia de energia, codificação, regularização) ainda é debatida, enquanto a do dropout é exclusivamente reduzir sobreajuste."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Stochastic failure of synaptic release",
+      "aka": "The synapse that sometimes doesn't transmit",
+      "desc": "When an electrical signal reaches the tip of a neuron in the cortex, it doesn't always release the chemical messenger to the next neuron. At many synapses in the brain, the chance of release with each signal is typically between 10% and 50%: most of the time the message simply doesn't cross that connection, and the brain works well anyway."
+    },
+    "ai": {
+      "simple": {
+        "name": "Randomly switching off parts of the AI during training (Dropout)",
+        "def": "It's a technique that, at each training round, randomly switches off some of the AI's calculation units (its artificial neurons). That way it can't rely on a single piece to get things right and has to spread what it learns across many. When the AI is actually used, nothing is switched off.",
+        "why": "In both cases, each connection fails at random a good part of the time, and the system has to work anyway. That forces information to be distributed and redundant instead of concentrated in a few pathways.",
+        "gap": "In the brain, this failure happens all the time, including when it is using what it learned, and each synapse's failure chance changes with use. In the AI, the switching-off is drawn with a fixed chance, only during training. And today's large text AIs hardly use this technique, because they train on so much data that the risk of memorizing is lower."
+      },
+      "advanced": {
+        "name": "Dropout (stochastic regularization)",
+        "def": "During training, each unit in a layer is zeroed with probability p at every step, and the remaining ones are rescaled by 1/(1-p); at inference the whole network is used (Srivastava et al., 2014). It amounts to training an implicit ensemble of sub-networks that share weights. The DropConnect variant zeroes individual connections instead of units, which is closer to synaptic failure. In large-LLM pre-training, dropout is usually zero or very low.",
+        "why": "Both inject binary multiplicative noise into transmission (passes or doesn't), and it has been proposed that release failure also regularizes the brain and saves energy. In both, no single pathway is reliable, which favors distributed, robust codes.",
+        "gap": "Release probability is plastic and specific to each synapse (it changes with facilitation, depression and learning; Branco and Staras, 2009), and failure remains present during use. In dropout, p is a uniform per-layer hyperparameter and the noise is removed at inference, with deterministic rescaling. The biological function of failure (energy saving, coding, regularization) is still debated, while dropout's is solely to reduce overfitting."
+      }
+    }
+  },
+  "related": [
+    "pecado-antigenico-original"
+  ]
+}

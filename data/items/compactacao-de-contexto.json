@@ -1,0 +1,90 @@
+{
+  "id": "compactacao-de-contexto",
+  "order": 7060,
+  "layer": "sistemas-agentes",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.12,
+      "y": 0.96,
+      "z": -0.12
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1111/1467-8721.00192",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1037/h0043158",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.08560",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2304.03442",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Guardar a essência e agrupar para caber na cabeça",
+      "aka": null,
+      "desc": "Duas horas depois de um filme, você lembra do enredo e do que sentiu, mas não das falas exatas. O cérebro tende a guardar o sentido (a essência) e deixar o texto literal se perder. Além disso, a memória de trabalho, que segura informação por alguns segundos enquanto você pensa, cabe em poucas unidades; para caber mais, agrupamos: um telefone vira três blocos de números, e não onze dígitos soltos. As áreas da frente e do alto-atrás do cérebro (pré-frontais e parietais) sustentam essa memória de curto prazo."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA resume a conversa quando o espaço enche (Compactação de contexto)",
+        "def": "Uma IA só consegue considerar uma quantidade limitada de texto de cada vez (a janela de contexto). Quando um agente (uma IA que executa tarefas usando ferramentas) trabalha por muito tempo, esse espaço enche. Então ele resume o que aconteceu, joga fora os detalhes literais e continua a partir do resumo, mantendo o que importa: decisões tomadas, problemas em aberto. Muitos agentes também escrevem anotações em arquivos para consultar depois.",
+        "why": "Nos dois casos há um espaço de trabalho pequeno e muita informação: o que cabe é o essencial, agrupado, e o detalhe literal fica de fora.",
+        "gap": "A essência humana é reconstruída a cada lembrança e pode distorcer: nascem as falsas memórias, mas o sentido geral costuma sobreviver. A compactação é um resumo explícito, escrito pela própria IA: se ela omitir um detalhe crucial (um número, uma restrição do pedido), ninguém é avisado e o detalhe não volta, pois não há reconstrução a partir do original descartado."
+      },
+      "advanced": {
+        "name": "Compactação de contexto e engenharia de contexto",
+        "def": "Quando o histórico se aproxima do limite da janela, o agente pede ao modelo um resumo de alta fidelidade (decisões, estado, pendências), descarta saídas antigas de ferramentas e reinicia o contexto com esse resumo. Complementam a técnica as anotações externas (arquivos de notas, listas de tarefas) e a recuperação sob demanda. MemGPT (Packer et al., 2023) trata a janela como memória principal e move conteúdo entre ela e um armazenamento externo; Generative Agents (Park et al., 2023) guardam o histórico, recuperam por relevância, recência e importância, e sintetizam reflexões de nível mais alto. Engenharia de contexto é o ofício de escolher o que entra na janela a cada passo.",
+        "why": "A teoria do traço difuso (Brainerd e Reyna, 2002) propõe que a memória guarda em paralelo um traço literal (verbatim), que decai rápido, e um traço de essência (gist), mais duradouro e usado no raciocínio. Miller (1956) mostrou que a capacidade imediata é limitada a poucos itens, mas o agrupamento (chunking) em unidades maiores amplia o que cabe. A compactação parte da mesma pressão: um espaço limitado exige descartar o literal e manter o sentido em unidades condensadas.",
+        "gap": "Na memória humana, a essência é reconstruída na recordação e sujeita a falsas memórias, mas o literal e o gist coexistem e o traço pode ser reativado por pistas; na compactação, o resumo substitui o original, é uma escolha única feita pelo modelo, e a perda de um detalhe crítico não é sinalizada nem recuperável, a menos que o conteúdo bruto tenha sido guardado fora da janela. Resumos repetidos acumulam erros, e a qualidade depende de prompts ajustados em traços reais de agentes."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Keeping the gist and grouping to fit in your head",
+      "aka": null,
+      "desc": "Two hours after a movie, you remember the plot and how it made you feel, but not the exact lines. The brain tends to keep the meaning (the gist) and let the literal wording fade. Also, working memory, which holds information for a few seconds while you think, fits only a few units; to fit more, we group: a phone number becomes three blocks of digits rather than eleven loose ones. The front and upper-back areas of the brain (prefrontal and parietal) support this short-term memory."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI summarizes the conversation when space runs out (Context compaction)",
+        "def": "An AI can only consider a limited amount of text at a time (the context window). When an agent (an AI that carries out tasks using tools) works for a long time, that space fills up. So it summarizes what happened, throws away the literal details and continues from the summary, keeping what matters: decisions made, open problems. Many agents also write notes to files to consult later.",
+        "why": "In both cases there is a small workspace and a lot of information: what fits is the essential, grouped, and the literal detail is left out.",
+        "gap": "The human gist is rebuilt each time it is recalled and can distort: false memories arise, but the general meaning usually survives. Compaction is an explicit summary written by the AI itself: if it omits a crucial detail (a number, a constraint in the request), nobody is warned and the detail does not come back, since nothing is rebuilt from the discarded original."
+      },
+      "advanced": {
+        "name": "Context compaction and context engineering",
+        "def": "When the history nears the window limit, the agent asks the model for a high-fidelity summary (decisions, state, open items), discards old tool outputs and restarts the context with that summary. The technique is complemented by external notes (note files, to-do lists) and on-demand retrieval. MemGPT (Packer et al., 2023) treats the window as main memory and moves content between it and external storage; Generative Agents (Park et al., 2023) store the history, retrieve it by relevance, recency and importance, and synthesize higher-level reflections. Context engineering is the craft of choosing what enters the window at each step.",
+        "why": "Fuzzy-trace theory (Brainerd and Reyna, 2002) proposes that memory stores in parallel a verbatim trace, which decays quickly, and a gist trace, which is more durable and used in reasoning. Miller (1956) showed that immediate capacity is limited to a few items, but chunking into larger units expands what fits. Compaction starts from the same pressure: limited space forces discarding the literal and keeping the meaning in condensed units.",
+        "gap": "In human memory, the gist is rebuilt at recall and prone to false memories, but verbatim and gist coexist and the trace can be reactivated by cues; in compaction, the summary replaces the original, is a one-shot choice made by the model, and the loss of a critical detail is neither flagged nor recoverable unless the raw content was stored outside the window. Repeated summaries accumulate errors, and quality depends on prompts tuned on real agent traces."
+      }
+    }
+  },
+  "related": [
+    "auto-verificacao",
+    "hipocampo",
+    "planejamento"
+  ]
+}

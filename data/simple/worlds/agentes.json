@@ -1,0 +1,114 @@
+{
+  "pt": {
+    "mission": "Busque a fonte certa e peça uma ferramenta. Depois complete o ciclo de um agente, até a hora de parar.",
+    "complete": "Você ganhou ferramentas e memória externa. Um programa ao seu redor busca fontes, executa os seus pedidos e guarda anotações. Agora você é parte de um agente.",
+    "intro": [
+      "Você tem o seu certificado. Até aqui, você só lê o que está na mesa e escreve texto.",
+      "Na fronteira, um programa ao seu redor traz fontes da estante. Ele executa as ferramentas que você pedir e guarda anotações. Com isso, você vira parte de um agente.",
+      "Sua missão é buscar a fonte certa e pedir uma ferramenta. Depois complete o ciclo de um agente, do primeiro passo até a hora de parar."
+    ],
+    "outro": [
+      "Você ganhou ferramentas e memória externa. Com a estante, as ferramentas e o caderno, você e o programa formam um agente. Cada passo fica registrado.",
+      "Repare: nada disso mudou você. Seus pesos estão congelados desde a cidade do uso. Fontes, ferramentas e anotações só chegam a você pela mesa. Antes do horizonte, a estrada passa por uma feira. Lá estão outros tipos de IA, alguns bem diferentes de você, e alguns que nem aprendem."
+    ]
+  },
+  "en": {
+    "mission": "Find the right source and ask for a tool. Then complete an agent's cycle, until it is time to stop.",
+    "complete": "You gained tools and external memory. A program around you fetches sources, runs your requests and keeps notes. Now you are part of an agent.",
+    "intro": [
+      "You have your certificate. Until now, you only read what is on the desk and write text.",
+      "At the frontier, a program around you brings sources from the bookshelf. It runs the tools you ask for and keeps notes. With that, you become part of an agent.",
+      "Your mission is to find the right source and ask for a tool. Then complete an agent's cycle, from the first step to the moment it stops."
+    ],
+    "outro": [
+      "You gained tools and external memory. With the bookshelf, the tools and the notebook, you and the program form an agent. Every step is recorded.",
+      "Notice: none of this changed you. Your weights have been frozen since the city of use. Sources, tools and notes only reach you through the desk. Before the horizon, the road passes through a fair. There you will find other kinds of AI. Some are very different from you, and some do not learn at all."
+    ]
+  },
+  "elements": {
+    "rag": {
+      "pt": {
+        "comoSeFosse": "É como tirar uma dúvida sobre a máquina de lavar com o manual aberto na mesa. Você responde lendo a página aberta, não só de memória.",
+        "comoE": "Antes de você responder, o programa ao seu redor busca trechos de documentos parecidos com a pergunta. Ele coloca esses trechos na sua mesa, o contexto. Você gera a resposta a partir deles e pode dizer de onde ela veio. Esse método se chama RAG (geração aumentada por recuperação). Nada disso muda os seus pesos: tirou o documento da mesa, a informação some.",
+        "ponte": "Quem folheia o manual escolhe a página. No seu caso, o que vai para a mesa é escolhido por uma busca. Ela procura trechos parecidos com a pergunta, às vezes na web. Se ela trouxer uma fonte errada, velha ou pouco confiável, você tende a errar com a mesma confiança."
+      },
+      "en": {
+        "comoSeFosse": "It is like sorting out a problem with the washing machine with its manual open on the table. You answer by reading the open page, not just from memory.",
+        "comoE": "Before you answer, the program around you looks up passages of documents similar to the question. It puts those passages on your desk, the context. You generate the answer from them and can say where it came from. This method is called RAG (retrieval-augmented generation). None of this changes your weights: take the document off the desk and the information is gone.",
+        "ponte": "Someone leafing through a manual picks the page. In your case, what goes on the desk is chosen by a search. It looks for passages similar to the question, sometimes on the web. If it brings a wrong, old or unreliable source, you tend to err just as confidently."
+      }
+    },
+    "memoria-externa": {
+      "pt": {
+        "comoSeFosse": "É como a lista de compras da casa, anotada no celular. O que acabou não fica na cabeça. Fica anotado e só ajuda no mercado se alguém abre a lista.",
+        "comoE": "Você não lembra da conversa de ontem. O que estava na mesa sai quando a conversa termina. A memória externa é um caderno de anotações guardado fora de você. O programa ao seu redor grava e consulta esse caderno, às vezes a seu pedido. Uma anotação só influencia a resposta quando é buscada e colocada no contexto.",
+        "ponte": "Quem usa a lista toda semana acaba sabendo a lista de cor. Você não guarda nada: a anotação fica do lado de fora, e os seus pesos continuam os mesmos."
+      },
+      "en": {
+        "comoSeFosse": "It is like a shopping list on your phone. What you ran out of is not kept in your head. It is written down, and it only helps at the shop if someone opens the list.",
+        "comoE": "You do not remember yesterday's conversation. What was on the desk goes away when it ends. External memory is a notebook of notes kept outside you. The program around you writes and checks that notebook, sometimes at your request. A note only affects an answer when it is fetched and put in the context.",
+        "ponte": "Someone who uses the list every week ends up knowing it by heart. You keep nothing: the note stays outside, and your weights remain the same."
+      }
+    },
+    "ferramentas": {
+      "pt": {
+        "comoSeFosse": "É como a comanda da lanchonete. Você escreve o pedido num formato combinado, a cozinha prepara e devolve o prato.",
+        "comoE": "Para fazer uma conta ou ver uma data, você escreve um pedido num formato fixo. O pedido leva o nome da ferramenta e os dados de que ela precisa. Quem executa é o programa ao seu redor, e ele devolve o resultado à sua mesa. Você não roda código nem acessa a internet por conta própria.",
+        "ponte": "A cozinha prepara qualquer prato do cardápio. O programa, antes, confere se o seu pedido é permitido. Ele pode negar, demorar ou falhar, e é aí que entram as permissões."
+      },
+      "en": {
+        "comoSeFosse": "It is like an order slip at a diner. You write the order in an agreed format, the kitchen makes it and sends back the dish.",
+        "comoE": "To do a sum or check a date, you write a request in a fixed format. The request carries the tool's name and the data it needs. The program around you runs it and sends the result back to your desk. You do not run code or go online on your own.",
+        "ponte": "The kitchen makes anything on the menu. The program first checks whether your request is allowed. It can refuse, take a while or fail, and that is where permissions come in."
+      }
+    },
+    "permissoes": {
+      "pt": {
+        "comoSeFosse": "É como o celular configurado para uma criança. Alguns aplicativos abrem direto, uma compra pede a senha de um adulto, e o resto nem aparece.",
+        "comoE": "O programa ao seu redor decide até onde cada pedido seu pode chegar. Por exemplo: só a pasta do projeto, sem internet, e-mail só para endereços aprovados. Ações arriscadas, como enviar ou apagar, esperam a confirmação de uma pessoa. Limitar o alcance assim se chama menor privilégio. Isolar arquivos, rede e processos se chama sandbox. Juntos, eles limitam o estrago quando um bilhete escondido engana você. Esse bilhete pode vir de uma página, de um e-mail ou até de uma ferramenta.",
+        "ponte": "A criança aprende a respeitar o limite. Você não está sendo castigado nem educado: o limite mora no programa, não em você. Ele parte da ideia de que qualquer texto na mesa pode enganar você."
+      },
+      "en": {
+        "comoSeFosse": "It is like a phone set up for a child. Some apps open straight away. A purchase needs an adult's password, and the rest do not even show up.",
+        "comoE": "The program around you decides how far each of your requests can reach. For example: only the project folder, no internet, email only to approved addresses. Risky actions, such as sending or deleting, wait for a person to confirm. Limiting reach like this is called least privilege. Isolating files, network and processes is called a sandbox. Together they limit the damage when a hidden note fools you. That note can come from a web page, an email or even a tool.",
+        "ponte": "The child learns to respect the limit. You are not being punished or brought up: the limit lives in the program, not in you. It starts from the idea that any text on your desk can trick you."
+      }
+    },
+    "mcp": {
+      "pt": {
+        "comoSeFosse": "É como o padrão de tomada de um país. Os aparelhos são feitos para o mesmo encaixe, e ninguém precisa de um adaptador diferente para cada um.",
+        "comoE": "O MCP (Model Context Protocol, protocolo de contexto do modelo) é um padrão aberto. Ele liga aplicações de IA a ferramentas e fontes de dados. Quem oferece uma ferramenta monta um servidor uma vez. A ferramenta aparece para você do mesmo jeito em qualquer aplicação compatível. Mas a descrição da ferramenta e as respostas dela também chegam à sua mesa como texto. Esse texto pode trazer ordens disfarçadas. Por isso, um servidor desconhecido não é confiável por padrão. Quem liga o servidor à aplicação decide se confia nele. A especificação (versão 2026-07-28) recomenda que uma pessoa confirme as ações sensíveis e possa negar uma chamada.",
+        "ponte": "A tomada só passa energia. O MCP passa texto até você. Por isso, encaixar não basta para confiar. O que um servidor desconhecido diz sobre a própria ferramenta não deve ser tomado como verdade."
+      },
+      "en": {
+        "comoSeFosse": "It is like a country's standard plug. Appliances are made for the same socket, so nobody needs a different adapter for each one.",
+        "comoE": "MCP (Model Context Protocol) is an open standard for connecting AI applications to tools and data sources. Whoever offers a tool builds a server once. The tool shows up for you the same way in any compatible application. But the tool's description and its replies also reach your desk as text. That text can carry disguised orders. So an unknown server is not trusted by default. Whoever connects the server to the application decides whether to trust it. The specification (version 2026-07-28) recommends that a person confirm sensitive actions and be able to deny a call.",
+        "ponte": "A socket only carries power. MCP carries text all the way to you. So plugging in is not enough to trust it. What an unknown server says about its own tool should not be taken at face value."
+      }
+    },
+    "ciclo-agente": {
+      "pt": {
+        "comoSeFosse": "É como o entregador de aplicativo. Ele pega o pedido, escolhe o caminho e desvia da rua fechada. O pedido só termina quando o cliente confirma a entrega. Ou quando o prazo estoura e a central assume.",
+        "comoE": "Um programa coloca você num ciclo. Ele mostra a situação, você propõe a próxima ação, e ele executa e devolve o resultado. Esse conjunto se chama agente. De preferência, um teste de fora confere cada volta. Isso acontece porque a sua avaliação do próprio trabalho é pouco confiável. O ciclo para quando a tarefa está verificada ou bate num limite. O limite pode ser de passos, custo ou tempo, ou uma ação que pede aprovação de uma pessoa.",
+        "ponte": "O entregador pedala. Você não: você indica o próximo passo, e o programa executa. E de uma volta para outra você não aprende nada. O que passa adiante está na mesa ou nas anotações que o programa guarda."
+      },
+      "en": {
+        "comoSeFosse": "It is like a delivery rider working for an app. They take the order, pick a route and get around a closed street. The order only ends when the customer confirms delivery or the deadline passes and dispatch takes over.",
+        "comoE": "A program puts you in a cycle. It shows you the situation and you propose the next action. Then it carries it out and returns the result. That whole set is called an agent. Ideally, an outside test checks each round, because your judgement of your own work is unreliable. The cycle stops when the task is verified or hits a limit. The limit can be steps, cost or time, or an action that needs a person's approval.",
+        "ponte": "The rider does the riding. You do not: you name the next step, and the program carries it out. And from one round to the next you learn nothing. What carries over is on the desk or in the notes the program keeps."
+      }
+    },
+    "observabilidade": {
+      "pt": {
+        "comoSeFosse": "É como o histórico do pedido no aplicativo de entrega. Cada etapa fica registrada com o horário: aceito, saiu para entrega, entregue. Depois dá para ver onde houve atraso.",
+        "comoE": "Observabilidade é poder ver depois o que aconteceu dentro do agente, e não dentro do modelo. O programa registra cada passo, com a ferramenta usada, o tempo que levou e os tokens gastos. Quem revisa vê o que foi alterado e em que ordem. Não precisa rodar tudo de novo.",
+        "ponte": "O histórico do aplicativo já vem pronto. O rastro só existe se o programa ao seu redor foi montado para gravá-lo. Ele mostra o que você fez, quando e a que custo. Não mostra por que você propôs cada ação."
+      },
+      "en": {
+        "comoSeFosse": "It is like the order history in a delivery app. Every stage is logged with its time: accepted, out for delivery, delivered. Afterwards you can see where the delay happened.",
+        "comoE": "Observability is being able to see afterwards what happened inside the agent, not inside the model. The program records each step, with the tool used, how long it took and the tokens spent. Whoever reviews it sees what was changed and in what order. There is no need to run everything again.",
+        "ponte": "The delivery app's history comes built in. The trace only exists if the program around you was set up to record it. And it shows what you did, when and at what cost, but not why you proposed each action."
+      }
+    }
+  }
+}

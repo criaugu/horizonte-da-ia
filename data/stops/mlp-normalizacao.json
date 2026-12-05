@@ -1,0 +1,364 @@
+{
+  "id": "mlp-normalizacao",
+  "order": 100,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "memoria-semantica",
+    "escalonamento-sinaptico",
+    "ativacao-esparsa",
+    "neuronio"
+  ],
+  "mirror": "memoria-semantica",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "d2l-pt-transformer",
+      "url": "https://pt.d2l.ai/chapter_attention-mechanisms/transformer.html",
+      "title": "Dive into Deep Learning (tradução em português), 10.7 Transformador",
+      "authors": "Zhang, A.; Lipton, Z. C.; Li, M.; Smola, A. J. (trad. Casanova, D.; Hendges, L. V.; Kurpel, F. H.)",
+      "year": 2021,
+      "kind": "book",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "geva-2021",
+      "url": "https://aclanthology.org/2021.emnlp-main.446/",
+      "title": "Transformer Feed-Forward Layers Are Key-Value Memories",
+      "authors": "Geva, M.; Schuster, R.; Berant, J.; Levy, O.",
+      "year": 2021,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "meng-2022",
+      "url": "https://arxiv.org/abs/2202.05262",
+      "title": "Locating and Editing Factual Associations in GPT",
+      "authors": "Meng, K.; Bau, D.; Andonian, A.; Belinkov, Y.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "ba-2016",
+      "url": "https://arxiv.org/abs/1607.06450",
+      "title": "Layer Normalization",
+      "authors": "Ba, J. L.; Kiros, J. R.; Hinton, G. E.",
+      "year": 2016,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "zhang-sennrich-2019",
+      "url": "https://arxiv.org/abs/1910.07467",
+      "title": "Root Mean Square Layer Normalization",
+      "authors": "Zhang, B.; Sennrich, R.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "xiong-2020",
+      "url": "https://arxiv.org/abs/2002.04745",
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "authors": "Xiong, R.; Yang, Y.; He, D.; Zheng, K.; Zheng, S.; Xing, C.; Zhang, H.; Lan, Y.; Wang, L.; Liu, T.-Y.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "shazeer-2017",
+      "url": "https://arxiv.org/abs/1701.06538",
+      "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+      "authors": "Shazeer, N.; Mirhoseini, A.; Maziarz, K.; Davis, A.; Le, Q.; Hinton, G.; Dean, J.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jiang-2024",
+      "url": "https://arxiv.org/abs/2401.04088",
+      "title": "Mixtral of Experts",
+      "authors": "Jiang, A. Q. et al.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "binder-desai-2011",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3350748/",
+      "title": "The Neurobiology of Semantic Memory",
+      "authors": "Binder, J. R.; Desai, R. H.",
+      "year": 2011,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "turrigiano-2008",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2834419/",
+      "title": "The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses",
+      "authors": "Turrigiano, G. G.",
+      "year": 2008,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A rede feed-forward de cada camada é aplicada a cada posição separadamente e da mesma forma: duas transformações lineares com uma ativação no meio, com os mesmos pesos em todas as posições e pesos diferentes de uma camada para outra. No Transformer original, d = 512 e a camada interna tem 2.048 dimensões.",
+      "en": "Each layer's feed-forward network is applied to each position separately and identically: two linear transformations with an activation in between, with the same weights at every position and different weights from layer to layer. In the original Transformer, d = 512 and the inner layer has 2,048 dimensions.",
+      "sources": [
+        "vaswani-2017",
+        "d2l-pt-transformer"
+      ]
+    },
+    {
+      "pt": "A camada feed-forward opera em cada posição de forma independente, em contraste com a atenção, cuja função é misturar informação entre posições; segundo Jurafsky e Martin (2026), a maioria dos LLMs usa camadas feed-forward com portão, com a ativação SwiGLU.",
+      "en": "The feedforward layer operates on each token position independently, in contrast with attention, whose job is to mix information across positions; according to Jurafsky and Martin (2026), most LLMs now use gated feedforward layers, with the SwiGLU activation.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "As camadas feed-forward concentram dois terços dos parâmetros de um Transformer e funcionam como memórias chave-valor: as chaves respondem a padrões do texto e os valores deslocam a distribuição de saída para tokens que costumam seguir esses padrões; camadas baixas captam padrões superficiais e camadas altas, mais semânticos.",
+      "en": "Feed-forward layers make up two-thirds of a Transformer's parameters and act as key-value memories: keys respond to textual patterns and values shift the output distribution toward tokens likely to follow those patterns; lower layers capture shallow patterns and upper layers more semantic ones.",
+      "sources": [
+        "geva-2021",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Por intervenção causal, cálculos decisivos para previsões factuais foram localizados em módulos feed-forward de camadas intermediárias, e editar esses pesos (método ROME) altera associações factuais específicas.",
+      "en": "Through causal intervention, computations decisive for factual predictions were located in mid-layer feed-forward modules, and editing those weights (the ROME method) changes specific factual associations.",
+      "sources": [
+        "meng-2022"
+      ]
+    },
+    {
+      "pt": "A normalização de camada calcula média e variância a partir de todas as entradas somadas de uma camada, para um único exemplo, e reduz o tempo de treino; ela tem ganho e deslocamento aprendidos.",
+      "en": "Layer normalization computes the mean and variance from all summed inputs to a layer, for a single example, and reduces training time; it has a learned gain and offset.",
+      "sources": [
+        "ba-2016",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A RMSNorm dispensa a recentralização da LayerNorm e normaliza só pela raiz da média quadrática; o desempenho é comparável, com redução do tempo de execução entre 7% e 64% conforme o modelo. Muitas redes modernas usam RMSNorm.",
+      "en": "RMSNorm drops LayerNorm's re-centering and normalizes only by the root mean square; performance is comparable, with running time reduced by 7% to 64% depending on the model. Many modern networks use RMSNorm.",
+      "sources": [
+        "zhang-sennrich-2019",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A posição da normalização no bloco importa: com a normalização depois da soma residual (post-norm), os gradientes perto da saída são grandes na inicialização e o treino fica instável sem aquecimento; com a normalização antes da subcamada (pre-norm), os gradientes se comportam melhor.",
+      "en": "Where normalization sits in the block matters: with normalization after the residual addition (post-norm), gradients near the output are large at initialization and training is unstable without warm-up; with normalization before the sublayer (pre-norm), gradients are better behaved.",
+      "sources": [
+        "xiong-2020"
+      ]
+    },
+    {
+      "pt": "A camada de mistura de especialistas (MoE) com portão esparso pode ter até milhares de sub-redes feed-forward, e uma rede de roteamento treinável escolhe uma combinação esparsa delas para cada exemplo.",
+      "en": "The sparsely-gated mixture-of-experts (MoE) layer can have up to thousands of feed-forward sub-networks, and a trainable gating network picks a sparse combination of them for each example.",
+      "sources": [
+        "shazeer-2017"
+      ]
+    },
+    {
+      "pt": "No Mixtral 8x7B, cada camada tem 8 blocos feed-forward (especialistas) e um roteador escolhe 2 por token; cada token tem acesso a 47 bilhões de parâmetros, mas só 13 bilhões ficam ativos na inferência.",
+      "en": "In Mixtral 8x7B, each layer has 8 feed-forward blocks (experts) and a router picks 2 per token; each token has access to 47 billion parameters, but only 13 billion are active at inference.",
+      "sources": [
+        "jiang-2024"
+      ]
+    },
+    {
+      "pt": "A memória semântica humana combina representações próximas dos sistemas sensoriais e motores com zonas de convergência mais abstratas no córtex temporal e parietal; regiões pré-frontais controlam a seleção do conhecimento recuperado.",
+      "en": "Human semantic memory combines representations close to sensory and motor systems with more abstract convergence zones in temporal and parietal cortex; prefrontal regions control the selection of retrieved knowledge.",
+      "sources": [
+        "binder-desai-2011"
+      ]
+    },
+    {
+      "pt": "O escalonamento sináptico ajusta para cima ou para baixo todas as sinapses excitatórias de um neurônio na mesma proporção, estabilizando a atividade sem mudar a força relativa das entradas.",
+      "en": "Synaptic scaling adjusts all of a neuron's excitatory synapses up or down by the same proportion, stabilizing activity without changing the relative strength of the inputs.",
+      "sources": [
+        "turrigiano-2008"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "A oficina de cada posição: MLP e normalização",
+    "question": "Depois que a atenção mistura as palavras, o que acontece com cada posição?",
+    "takeaway": "A MLP transforma cada posição sozinha e guarda boa parte das associações aprendidas. A normalização mantém os números numa escala estável para as contas seguintes.",
+    "phenomenon": "Depois dos feixes, cada trilha passa sozinha por uma oficina. Entra por um funil que ajusta o tamanho do sinal e se espalha numa sala larga, onde muitas lâmpadas acendem ou ficam apagadas. Depois volta estreita para o corredor e deixa ali um acréscimo. As oficinas das trilhas vizinhas são iguais e não trocam nada entre si.",
+    "intuition": "A atenção trouxe informação de outras palavras; agora cada posição trabalha sobre o que recebeu. Esse é o papel da MLP (sigla em inglês para perceptron multicamadas, uma pequena rede de duas camadas): ela abre o vetor numa versão bem mais larga, deixa passar só os padrões que reconhece e volta ao tamanho original. Pesquisas indicam que boa parte das associações aprendidas, como “a capital da França é Paris”, fica guardada nessas MLPs. Antes de cada atenção e de cada MLP, a normalização reescala o vetor para um tamanho padrão (na RMSNorm, sem mudar sua direção); sem ela, os números poderiam crescer ou encolher demais ao longo de dezenas de andares.",
+    "everydayExample": "Antes de juntar gravações feitas em salas diferentes, quem edita o áudio iguala o volume de todas sem mudar o que cada uma diz: isso é a normalização. Depois, cada gravação passa por uma tabela de correspondências: se aparece um padrão conhecido, como “capital da França”, a tabela acrescenta a informação associada, “Paris”. Cada gravação é tratada sozinha, sem consultar as outras: isso é a MLP.",
+    "workedExample": {
+      "title": "Uma posição passando pela oficina",
+      "illustrative": true,
+      "steps": [
+        "Uma posição chega com o vetor [3; 4; 0; 0] (4 números, valores ilustrativos). A RMSNorm divide tudo pela raiz da média dos quadrados: √((9 + 16 + 0 + 0) / 4) = 2,5. O vetor vira [1,2; 1,6; 0; 0].",
+        "Se o vetor tivesse chegado dez vezes maior, [30; 40; 0; 0], o resultado seria o mesmo [1,2; 1,6; 0; 0]. Na RMSNorm, a normalização remove o tamanho e preserva a direção. (A LayerNorm também subtrai a média antes.)",
+        "A MLP multiplica o vetor normalizado por uma primeira matriz e o abre em 16 números, quatro vezes mais largo, a mesma proporção do Transformer original, que vai de 512 para 2.048.",
+        "A ativação zera os valores negativos (ReLU). Suponha que só 3 dos 16 fiquem acesos: cada um funciona como uma chave que reconheceu um padrão na entrada.",
+        "A segunda matriz soma os valores associados às chaves acesas e devolve 4 números, somados ao caminho residual da mesma posição. Nenhuma informação de outras posições entrou nesta etapa: isso é trabalho da atenção."
+      ]
+    },
+    "technical": {
+      "term": "MLP (rede feed-forward por posição) e normalização (LayerNorm e RMSNorm)",
+      "def": "A MLP de cada bloco é aplicada a cada posição separadamente, com os mesmos pesos: FFN(x) = W₂ f(W₁x + b₁) + b₂, com dimensão interna d_ff de cerca de 4d (512 e 2.048 no Transformer original); muitos LLMs usam ativações com portão, como SwiGLU. Ela concentra cerca de dois terços dos parâmetros. Geva et al. (2021) mostraram que W₁ age como um conjunto de chaves que detectam padrões e W₂ como valores que deslocam a distribuição de saída; Meng et al. (2022) localizaram associações factuais em MLPs de camadas intermediárias. A LayerNorm (Ba et al., 2016) subtrai a média e divide pelo desvio-padrão das componentes do vetor de um token, com ganho e deslocamento aprendidos; a RMSNorm (Zhang e Sennrich, 2019) só divide pela raiz da média quadrática. Ambas agem nas ativações, não nos pesos. Aprofundamento: na mistura de especialistas (MoE), a MLP é trocada por vários especialistas e um roteador escolhe poucos por token; o Mixtral 8x7B usa 2 de 8, com 47 bilhões de parâmetros no total e 13 bilhões ativos por token."
+    },
+    "mirror": "A memória semântica ajuda aqui porque também guarda conhecimento geral, separado do episódio em que foi aprendido, e o devolve quando uma pista o aciona. Na MLP, o padrão da posição atual funciona como a pista, e o valor associado é acrescentado ao vetor. A normalização tem espelho próprio no escalonamento sináptico, que ajusta todas as forças de um neurônio na mesma proporção.",
+    "limit": "A oficina sugere gavetas, uma para cada fato. Na prática, as MLPs guardam muitas características sobrepostas nos mesmos neurônios, e recuperar um fato também depende da atenção, que leva a informação até a posição certa. E a normalização não é um termostato que corrige aos poucos, como o escalonamento sináptico: é uma conta instantânea, refeita a cada token, que age sobre os números que passam e nunca sobre os pesos.",
+    "misconceptions": [
+      {
+        "myth": "A MLP mistura informação entre as palavras, como a atenção.",
+        "fact": "Ela opera em cada posição separadamente, com os mesmos pesos. Só a atenção move informação entre posições."
+      },
+      {
+        "myth": "Cada fato fica guardado num neurônio, um por fato.",
+        "fact": "Os fatos ficam distribuídos e sobrepostos. Editar um fato pode afetar outros, e a recuperação depende também da atenção."
+      },
+      {
+        "myth": "A normalização é um detalhe técnico sem efeito no resultado.",
+        "fact": "Ela mantém a escala dos vetores estável ao longo da pilha, e mudar a posição dela no bloco, antes ou depois da subcamada, muda a estabilidade do treino."
+      }
+    ],
+    "check": {
+      "question": "Duas frases diferentes terminam com a mesma palavra. Na MLP de um bloco intermediário, as duas posições finais passam pelos mesmos pesos. Por que a saída da MLP pode ser diferente nos dois casos?",
+      "answer": "Porque a entrada da MLP já não é só a palavra: a atenção dos blocos anteriores somou ao vetor informação do resto da frase. A MLP aplica a mesma função, mas a vetores diferentes."
+    },
+    "glossary": [
+      {
+        "term": "MLP (rede feed-forward)",
+        "def": "Pequena rede de duas camadas aplicada a cada posição separadamente: expande o vetor, aplica uma ativação e o comprime de volta."
+      },
+      {
+        "term": "Dimensão interna (d_ff)",
+        "def": "A largura da camada do meio da MLP, em geral cerca de quatro vezes a largura do caminho residual."
+      },
+      {
+        "term": "LayerNorm",
+        "def": "Normalização que subtrai a média e divide pelo desvio-padrão dos números de um vetor, depois aplica um ganho aprendido."
+      },
+      {
+        "term": "RMSNorm",
+        "def": "Variante mais simples da LayerNorm: só divide pela raiz da média dos quadrados, sem subtrair a média."
+      },
+      {
+        "term": "Mistura de especialistas (MoE)",
+        "def": "Arranjo em que a MLP é trocada por várias MLPs menores e um roteador escolhe poucas delas para cada token."
+      }
+    ]
+  },
+  "en": {
+    "title": "Each position's workshop: MLP and normalization",
+    "question": "After attention mixes the words, what happens to each position?",
+    "takeaway": "The MLP transforms each position on its own and stores much of what was learned. Normalization keeps the numbers at a stable scale for the computations that follow.",
+    "phenomenon": "After the beams, each track goes alone through a workshop. It enters through a funnel that adjusts the size of the signal and spreads into a wide room, where many lamps light up or stay dark. Then it narrows back into the corridor and leaves an addition there. The workshops of neighboring tracks are identical and exchange nothing with one another.",
+    "intuition": "Attention brought in information from other words; now each position works on what it received. That is the MLP's job (multilayer perceptron, a small two-layer network): it opens the vector into a much wider version, lets through only the patterns it recognizes and goes back to the original size. Research suggests that much of the learned associations, such as “the capital of France is Paris”, is stored in these MLPs. Before each attention and each MLP, normalization rescales the vector to a standard size (with RMSNorm, without changing its direction); without it, the numbers could grow or shrink too much over dozens of floors.",
+    "everydayExample": "Before combining recordings made in different rooms, an audio editor evens out their volume without changing what each one says: that is normalization. Then each recording goes through a lookup table: if a known pattern appears, such as “capital of France”, the table adds the associated information, “Paris”. Each recording is handled on its own, without consulting the others: that is the MLP.",
+    "workedExample": {
+      "title": "One position going through the workshop",
+      "illustrative": true,
+      "steps": [
+        "A position arrives with the vector [3, 4, 0, 0] (4 numbers, illustrative values). RMSNorm divides everything by the root mean square: √((9 + 16 + 0 + 0) / 4) = 2.5. The vector becomes [1.2, 1.6, 0, 0].",
+        "Had the vector arrived ten times larger, [30, 40, 0, 0], the result would be the same [1.2, 1.6, 0, 0]. With RMSNorm, normalization removes size and keeps direction. (LayerNorm also subtracts the mean first.)",
+        "The MLP multiplies the normalized vector by a first matrix and opens it into 16 numbers, four times wider, the same ratio as the original Transformer, which goes from 512 to 2,048.",
+        "The activation sets negative values to zero (ReLU). Suppose only 3 of the 16 stay lit: each acts as a key that recognized a pattern in the input.",
+        "The second matrix adds up the values tied to the lit keys and returns 4 numbers, which are added to the residual stream of the same position. No information from other positions entered at this step: that is attention's job."
+      ]
+    },
+    "technical": {
+      "term": "MLP (position-wise feed-forward network) and normalization (LayerNorm and RMSNorm)",
+      "def": "Each block's MLP is applied to each position separately, with the same weights: FFN(x) = W₂ f(W₁x + b₁) + b₂, with an inner dimension d_ff of about 4d (512 and 2,048 in the original Transformer); many LLMs use gated activations such as SwiGLU. It holds about two-thirds of the parameters. Geva et al. (2021) showed that W₁ acts as a set of keys that detect patterns and W₂ as values that shift the output distribution; Meng et al. (2022) located factual associations in mid-layer MLPs. LayerNorm (Ba et al., 2016) subtracts the mean and divides by the standard deviation of a token's vector components, with a learned gain and offset; RMSNorm (Zhang and Sennrich, 2019) only divides by the root mean square. Both act on activations, not on weights. Going deeper: in a mixture of experts (MoE), the MLP is replaced by several experts and a router picks a few per token; Mixtral 8x7B uses 2 of 8, with 47 billion parameters in total and 13 billion active per token."
+    },
+    "mirror": "Semantic memory helps here because it also stores general knowledge, detached from the episode in which it was learned, and returns it when a cue triggers it. In the MLP, the pattern at the current position acts as the cue, and the associated value is added to the vector. Normalization has its own mirror in synaptic scaling, which adjusts all of a neuron's strengths by the same proportion.",
+    "limit": "The workshop suggests drawers, one per fact. In practice, MLPs store many overlapping features in the same neurons, and retrieving a fact also depends on attention, which carries the information to the right position. And normalization is not a thermostat that corrects slowly, like synaptic scaling: it is an instant computation, redone for every token, acting on the numbers flowing through and never on the weights.",
+    "misconceptions": [
+      {
+        "myth": "The MLP mixes information between words, like attention does.",
+        "fact": "It operates on each position separately, with the same weights. Only attention moves information between positions."
+      },
+      {
+        "myth": "Each fact is stored in one neuron, one per fact.",
+        "fact": "Facts are distributed and overlapping. Editing one fact can affect others, and retrieval also depends on attention."
+      },
+      {
+        "myth": "Normalization is a technical detail with no effect on the result.",
+        "fact": "It keeps the vectors' scale stable across the stack, and moving it within the block, before or after the sublayer, changes how stable training is."
+      }
+    ],
+    "check": {
+      "question": "Two different sentences end with the same word. In the MLP of a middle block, both final positions go through the same weights. Why can the MLP's output differ in the two cases?",
+      "answer": "Because the MLP's input is no longer just the word: attention in earlier blocks added information from the rest of the sentence to the vector. The MLP applies the same function, but to different vectors."
+    },
+    "glossary": [
+      {
+        "term": "MLP (feed-forward network)",
+        "def": "A small two-layer network applied to each position separately: it expands the vector, applies an activation and compresses it back."
+      },
+      {
+        "term": "Inner dimension (d_ff)",
+        "def": "The width of the MLP's middle layer, usually about four times the width of the residual stream."
+      },
+      {
+        "term": "LayerNorm",
+        "def": "Normalization that subtracts the mean and divides by the standard deviation of a vector's numbers, then applies a learned gain."
+      },
+      {
+        "term": "RMSNorm",
+        "def": "A simpler variant of LayerNorm: it only divides by the root mean square, without subtracting the mean."
+      },
+      {
+        "term": "Mixture of experts (MoE)",
+        "def": "An arrangement in which the MLP is replaced by several smaller MLPs and a router picks a few of them for each token."
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+  <!-- a technical term, in a window at the left corner; when it closes, the term goes into the backpack -->
+  <dialog id="hg-term" class="hg-modal hg-term" aria-labelledby="hg-term-title">
+    <div class="hg-modal-head"><h2 id="hg-term-title"></h2><button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button></div>
+    <div id="hg-term-body" class="hg-term-body"></div>
+    <p class="hz-note" data-i18n="hgTermToBag"></p>
+    <div class="hg-actions"><button type="button" class="hz-btn hz-btn-primary" data-close data-i18n="hgTermKeep"></button></div>
+  </dialog>
+
+  <!-- the backpack: every term you have read, to read again at any time -->
+  <dialog id="hg-bag" class="hg-modal" aria-labelledby="hg-bag-title">
+    <div class="hg-modal-head"><h2 id="hg-bag-title" data-i18n="hgBag"></h2><button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button></div>
+    <p class="hz-note" data-i18n="hgBagIntro"></p>
+    <div class="hg-search" role="search">
+      <label class="hg-search-label" for="hg-bag-q" data-i18n="hgBagSearch"></label>
+      <input type="search" id="hg-bag-q" class="hz-input hg-search-input" autocomplete="off" spellcheck="false" aria-describedby="hg-bag-found">
+      <p id="hg-bag-found" class="hg-search-found" aria-live="polite"></p>
+    </div>
+    <div id="hg-bag-body"></div>
+  </dialog>
+
+  <dialog id="hg-arch" class="hg-modal" aria-labelledby="hg-arch-title">
+    <div class="hg-modal-head"><h2 id="hg-arch-title" data-i18n="hgArchitecture"></h2><button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button></div>
+    <p class="hz-note" data-i18n="hgArchIntro"></p>
+    <ol id="hg-arch-list" class="hg-arch-list"></ol>
+  </dialog>
+
+  <dialog id="hg-enc" class="hg-modal hg-full" aria-labelledby="hg-enc-title">
+    <div class="hg-modal-head"><h2 id="hg-enc-title" data-i18n="hgEncyclopedia"></h2><button type="button" class="hz-card-close" data-close data-i18n-aria="aria-label:hgClose"><span aria-hidden="true">&times;</span></button></div>
+    <p class="hz-note" data-i18n="hgEncIntro"></p>
+    <div class="hg-search" role="search">
+      <label class="hg-search-label" for="hg-enc-q" data-i18n="hgEncSearch"></label>
+      <input type="search" id="hg-enc-q" class="hz-input hg-search-input" autocomplete="off" spellcheck="false" aria-describedby="hg-enc-found">
+      <p id="hg-enc-found" class="hg-search-found" aria-live="polite"></p>
+    </div>
+    <div id="hg-enc-body" class="hg-enc-body"></div>
+  </dialog>
+

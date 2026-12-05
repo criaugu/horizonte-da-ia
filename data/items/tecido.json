@@ -1,0 +1,85 @@
+{
+  "id": "tecido",
+  "order": 2050,
+  "layer": "arquitetura",
+  "scale": "tecidual",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "leg",
+    "pos": {
+      "x": 0.32,
+      "y": 0.4,
+      "z": 0.2
+    }
+  },
+  "bodySystem": "muscular",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.126.3287.1345",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1002/cphy.c100087",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1605.07146",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1701.06538",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Tecido (o músculo da coxa como exemplo)",
+      "aka": null,
+      "desc": "Tecido é um conjunto organizado de células trabalhando lado a lado, em geral com mais de um tipo de célula: o músculo da coxa tem fibras musculares, mas também vasos, nervos e tecido conjuntivo. E ele não contrai todo de uma vez: o sistema nervoso recruta grupos de fibras aos poucos, primeiro as unidades pequenas e resistentes, depois as maiores e mais fortes, conforme a força necessária."
+    },
+    "ai": {
+      "simple": {
+        "name": "Camada da rede (largura)",
+        "def": "Uma camada é um conjunto de unidades de cálculo (neurônios artificiais) que trabalham lado a lado, ao mesmo tempo, sobre a mesma entrada. Quanto mais unidades lado a lado, mais \"larga\" é a camada e mais coisas diferentes ela consegue detectar de uma só vez.",
+        "why": "Nos dois casos o trabalho é feito por muitas unidades em paralelo, cada uma contribuindo com um pedaço, e é a soma das contribuições que produz o resultado; nenhuma unidade sozinha resolve.",
+        "gap": "O músculo ajusta a força chamando mais ou menos grupos de fibras, conforme a necessidade; numa camada comum da IA, todas as unidades são calculadas sempre, para qualquer entrada, mesmo as que dão resultado zero (só alguns modelos especiais ativam apenas uma parte de cada vez)."
+      },
+      "advanced": {
+        "name": "Camada (largura e paralelismo)",
+        "def": "Conjunto de unidades que aplicam em paralelo a mesma forma de transformação (por exemplo, multiplicação de matriz seguida de não linearidade) à mesma entrada. A largura, isto é, o número de unidades (como a dimensão oculta do MLP), define quantas características podem ser computadas simultaneamente; a profundidade define quantas transformações ocorrem em sequência. Aumentar a largura é uma via de ganho de capacidade alternativa à profundidade (Zagoruyko e Komodakis, 2016).",
+        "why": "Um tecido é uma população de células especializadas atuando em paralelo, cuja saída é a soma de muitas contribuições pequenas; a camada também agrega muitas unidades paralelas, e a capacidade cresce com a largura, como a força muscular cresce com o número de fibras recrutadas.",
+        "gap": "O tecido mistura tipos celulares com papéis distintos (contrátil, vascular, de suporte), e o músculo gradua a força por recrutamento ordenado de unidades motoras, das menores para as maiores (princípio do tamanho; Henneman, 1957), além de variar a frequência de disparo. Uma camada densa calcula todas as unidades em toda passagem; só arquiteturas esparsas, como a mistura de especialistas (Shazeer et al., 2017), ativam um subconjunto, e por roteamento aprendido, não por ordem de tamanho."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Tissue (the thigh muscle as an example)",
+      "aka": null,
+      "desc": "A tissue is an organized group of cells working side by side, usually with more than one cell type: the thigh muscle has muscle fibers, but also vessels, nerves and connective tissue. And it does not contract all at once: the nervous system recruits groups of fibers gradually, first the small, fatigue-resistant units, then the larger and stronger ones, depending on the force needed."
+    },
+    "ai": {
+      "simple": {
+        "name": "Network layer (width)",
+        "def": "A layer is a set of calculation units (artificial neurons) working side by side, at the same time, on the same input. The more units side by side, the \"wider\" the layer and the more different things it can detect at once.",
+        "why": "In both cases the work is done by many units in parallel, each contributing a piece, and it is the sum of the contributions that produces the result; no single unit does it alone.",
+        "gap": "The muscle adjusts its force by calling on more or fewer groups of fibers, as needed; in an ordinary AI layer, every unit is always computed, for any input, even those that come out as zero (only some special models activate just part of the layer at a time)."
+      },
+      "advanced": {
+        "name": "Layer (width and parallelism)",
+        "def": "A set of units that apply the same form of transformation in parallel (for example, a matrix multiplication followed by a nonlinearity) to the same input. Width, that is, the number of units (such as the MLP hidden dimension), sets how many features can be computed simultaneously; depth sets how many transformations happen in sequence. Increasing width is a route to more capacity that is an alternative to depth (Zagoruyko and Komodakis, 2016).",
+        "why": "A tissue is a population of specialized cells acting in parallel, whose output is the sum of many small contributions; a layer also aggregates many parallel units, and capacity grows with width, just as muscle force grows with the number of fibers recruited.",
+        "gap": "Tissue mixes cell types with distinct roles (contractile, vascular, supportive), and muscle grades its force by orderly recruitment of motor units, from smallest to largest (the size principle; Henneman, 1957), as well as by varying firing rate. A dense layer computes every unit on every pass; only sparse architectures, such as mixture of experts (Shazeer et al., 2017), activate a subset, and they do so by learned routing, not by size order."
+      }
+    }
+  },
+  "related": [
+    "sinapse-forca",
+    "coluna"
+  ]
+}

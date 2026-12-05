@@ -1,0 +1,15 @@
+{
+  "hgGlossHint": "Underlined terms have an explanation: click or press Enter to read it; afterwards, it stays in your backpack.",
+  "hgGlossWhat": "what is it?",
+  "hgGlossMore": "To read more:",
+  "hgBag": "Backpack",
+  "hgBagBtn": "Backpack · {{n}}",
+  "hgBagIntro": "Every technical term you read along the journey is kept here, to read again whenever you like. Shortcut: M key.",
+  "hgBagCount": "{{n}} of {{m}} terms",
+  "hgBagEmpty": "The backpack is still empty. In the \"Inside\" texts, click an underlined term: after you read it, it comes here.",
+  "hgBagAdded": "\"{{term}}\" went into the backpack.",
+  "hgBagAlready": "\"{{term}}\" is already in the backpack.",
+  "hgTermToBag": "When you close it, this term goes into your backpack.",
+  "hgTermKeep": "Keep in the backpack",
+  "hgBagSearch": "Search the backpack"
+}

@@ -1,0 +1,91 @@
+{
+  "id": "planejamento",
+  "order": 7040,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": -0.2,
+      "y": 0.958,
+      "z": 0.32
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.24.1.167",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1098/rstb.1982.0082",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.03629",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.04091",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2402.01817",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Córtex pré-frontal (planejamento)",
+      "aka": null,
+      "desc": "O córtex pré-frontal, logo atrás da testa, permite planejar: segurar o objetivo na mente, dividi-lo em etapas e acompanhar em que passo se está. No teste da Torre de Londres, a pessoa precisa rearrumar bolas coloridas em pinos com o menor número de movimentos e tem de planejar a sequência antes de mexer; pessoas com lesão nessa região têm dificuldade específica nessa tarefa."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA divide uma tarefa grande em passos e anota onde está (Planejamento)",
+        "def": "Diante de uma tarefa complicada, a IA escreve um plano com etapas, executa uma de cada vez e mantém uma lista do que já fez e do que falta (um rascunho do estado da tarefa), ajustando o plano quando algo dá errado.",
+        "why": "Nos dois casos, a inteligência aparece antes e durante a ação: segurar o objetivo, dividir em passos e acompanhar o progresso evita se perder no caminho.",
+        "gap": "O cérebro testa mentalmente as consequências de cada passo antes de agir; a IA escreve um plano que parece razoável, mas sem garantia de que funciona — ela pode propor passos impossíveis ou fora de ordem e, muitas vezes, só descobre o erro quando tenta executar."
+      },
+      "advanced": {
+        "name": "Planejamento e estado da tarefa",
+        "def": "O agente decompõe o objetivo em subtarefas antes ou durante a execução (Plan-and-Solve, Wang et al. 2023), intercala raciocínio e ação para replanejar a partir das observações (ReAct, Yao et al. 2022) e mantém um estado explícito da tarefa — lista de afazeres, scratchpad ou arquivo de progresso — que persiste no contexto ou fora dele e é atualizado a cada passo.",
+        "why": "Miller e Cohen (2001) descrevem o córtex pré-frontal como mantenedor ativo de objetivos e regras, que enviesa o processamento em outras áreas na direção da tarefa; lesões frontais prejudicam especificamente o planejamento na Torre de Londres (Shallice 1982). O plano e o estado da tarefa no contexto cumprem papel análogo, mantendo objetivo e progresso disponíveis a cada passo.",
+        "gap": "O planejamento pré-frontal envolve simulação de consequências e monitoramento de erros por sinais internos; o plano gerado por um LLM não tem garantia de validade. Kambhampati et al. (2024) argumentam que LLMs, sozinhos, não planejam de forma confiável em domínios formais e propõem o arranjo LLM-Modulo, com verificadores externos checando os planos. Na prática, agentes robustos combinam o plano do modelo com execução real, testes e replanejamento."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Prefrontal cortex (planning)",
+      "aka": null,
+      "desc": "The prefrontal cortex, just behind the forehead, lets you plan: hold the goal in mind, break it into steps and keep track of which step you're on. In the Tower of London test, the person has to rearrange colored balls on pegs in the fewest moves and must plan the sequence before touching anything; people with damage to this region have specific difficulty with the task."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI breaks a big task into steps and notes where it is (Planning)",
+        "def": "Faced with a complicated task, the AI writes a plan with steps, carries them out one at a time and keeps a list of what's done and what's left (a scratch record of the task's state), adjusting the plan when something goes wrong.",
+        "why": "In both cases, intelligence shows up before and during action: holding the goal, breaking it into steps and tracking progress keeps you from getting lost along the way.",
+        "gap": "The brain mentally tests the consequences of each step before acting; the AI writes a plan that looks reasonable but with no guarantee it works — it may propose impossible or out-of-order steps and often only finds the error when it tries to execute."
+      },
+      "advanced": {
+        "name": "Planning and task state",
+        "def": "The agent decomposes the goal into subtasks before or during execution (Plan-and-Solve, Wang et al. 2023), interleaves reasoning and acting to replan from observations (ReAct, Yao et al. 2022) and keeps an explicit task state — a to-do list, scratchpad or progress file — that persists in or outside the context and is updated at each step.",
+        "why": "Miller and Cohen (2001) describe the prefrontal cortex as the active maintainer of goals and rules, biasing processing elsewhere toward the task; frontal lesions specifically impair planning on the Tower of London (Shallice 1982). The plan and task state in context play an analogous role, keeping goal and progress available at each step.",
+        "gap": "Prefrontal planning involves simulating consequences and monitoring errors through internal signals; a plan generated by an LLM carries no guarantee of validity. Kambhampati et al. (2024) argue that LLMs on their own don't plan reliably in formal domains and propose the LLM-Modulo setup, with external verifiers checking the plans. In practice, robust agents combine the model's plan with real execution, tests and replanning."
+      }
+    }
+  },
+  "related": [
+    "cerebro",
+    "fala-interna",
+    "compactacao-de-contexto",
+    "auto-verificacao"
+  ]
+}

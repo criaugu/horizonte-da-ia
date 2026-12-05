@@ -1,0 +1,4 @@
+# o projeto usa fins de linha LF em todos os textos (scripts, dados e testes comparam texto)
+* text=auto eol=lf
+*.png binary
+*.xlsx binary

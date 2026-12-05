@@ -1,0 +1,100 @@
+{
+  "id": "proximo-token",
+  "order": 3010,
+  "layer": "treino",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.3,
+      "y": 0.952,
+      "z": 0.12
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/4580",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1146/annurev.psych.093008.131123",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1073/pnas.2105646118",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41593-022-01026-4",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/s42003-022-03036-1",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41562-022-01516-2",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.14165",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Codificação preditiva (o cérebro prevendo a próxima palavra)",
+      "aka": null,
+      "desc": "Quando você ouve \"Ele tomou o café com leite e...\", o cérebro já está esperando certas palavras antes de elas chegarem. Segundo a teoria do processamento preditivo, o córtex (a camada externa do cérebro) mantém uma previsão do que vem a seguir e compara com o que de fato chega; a diferença, o erro de previsão, é o que ele usa para se ajustar. Quando uma palavra foge do esperado, como \"café com meias\", aparece uma resposta elétrica característica por volta de 400 milissegundos depois (o N400). Áreas da linguagem na lateral e na frente do hemisfério esquerdo participam desse processo."
+    },
+    "ai": {
+      "simple": {
+        "name": "Aprender a adivinhar a próxima palavra (Previsão do próximo token)",
+        "def": "Durante o treino, a IA lê trilhões de pedaços de texto (cada pedaço, uma palavra ou parte de palavra, é chamado de token). A cada posição, ela tenta adivinhar qual vem a seguir, compara com o que está realmente escrito e ajusta os números internos (os pesos) para errar menos. Esse único jogo, repetido bilhões de vezes, é a base de quase tudo o que o modelo (a IA) sabe: gramática, fatos, estilo, até um pouco de raciocínio.",
+        "why": "Nos dois casos, o sistema aprende prevendo o que vem a seguir e corrigindo o erro. Para prever bem a continuação de um texto sobre qualquer assunto, é preciso absorver muito sobre o mundo.",
+        "gap": "O cérebro não aprende só a prever palavras: ele aprende também por corpo, emoção, ação e interação com pessoas, e faz previsões sobre imagens, sons e movimento ao mesmo tempo. A IA de linguagem aprende quase só com texto e com esse único objetivo; depois, uma segunda etapa de treino a molda para conversar e seguir instruções. Por isso ela pode ser fluente sem ter vivido nada do que descreve."
+      },
+      "advanced": {
+        "name": "Pré-treino auto-supervisionado: perda de entropia cruzada no próximo token",
+        "def": "Dada uma sequência de tokens x_1..x_t, o modelo autorregressivo estima a distribuição P(x_{t+1} | x_1..x_t) e minimiza a entropia cruzada média sobre um corpus enorme, com máscara causal que impede olhar o futuro (Brown et al., 2020). Não há rótulos humanos: o próprio texto fornece o alvo em cada posição, o que permite escalar dados e computação. Capacidades como conhecimento factual, tradução e raciocínio com poucos exemplos emergem desse objetivo; o pós-treino (ajuste supervisionado, RLHF, RL com verificadores) redireciona o comportamento, mas parte do que já foi aprendido no pré-treino.",
+        "why": "Rao e Ballard (1999) propuseram que o córtex visual reduz o erro de previsão entre predições de cima para baixo e a entrada sensorial. Para linguagem, Schrimpf et al. (2021) encontraram que os modelos de linguagem que melhor preveem a próxima palavra são também os que melhor explicam respostas cerebrais a frases, sugerindo que prever é um princípio compartilhado; Goldstein et al. (2022) mostraram que o cérebro prediz a próxima palavra antes de ela ser ouvida, e o N400 refletiria a surpresa (Kutas e Federmeier, 2011). Caucheteux e King (2022) encontraram convergência parcial entre as ativações de modelos e as do cérebro.",
+        "gap": "O cérebro prediz em várias escalas de tempo ao mesmo tempo: Caucheteux et al. (2023) mostraram uma hierarquia, com áreas altas prevendo mais longe e em níveis mais abstratos do que a previsão local de palavras, e o aprendizado usa erros locais, neuromoduladores e muitas outras fontes além do erro de previsão. O LLM otimiza uma única perda via retropropagação, e a correlação entre previsão de modelo e sinal cerebral não prova que o cérebro use o mesmo algoritmo: a convergência é parcial e depende do método de medida."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Predictive coding (the brain predicting the next word)",
+      "aka": null,
+      "desc": "When you hear \"He had his coffee with milk and...\", your brain is already expecting certain words before they arrive. According to predictive processing theory, the cortex (the outer layer of the brain) keeps a prediction of what comes next and compares it with what actually arrives; the difference, the prediction error, is what it uses to adjust itself. When a word breaks expectations, as in \"coffee with socks\", a characteristic electrical response appears about 400 milliseconds later (the N400). Language areas on the side and front of the left hemisphere take part in this process."
+    },
+    "ai": {
+      "simple": {
+        "name": "Learning to guess the next word (Next-token prediction)",
+        "def": "During training, the AI reads trillions of pieces of text (each piece, a word or part of a word, is called a token). At each position, it tries to guess which one comes next, compares with what is actually written, and adjusts its internal numbers (the weights) to be wrong less often. This single game, repeated billions of times, is the basis of almost everything the model (the AI) knows: grammar, facts, style, even some reasoning.",
+        "why": "In both cases, the system learns by predicting what comes next and correcting its error. To predict the continuation of a text on any subject well, you have to absorb a great deal about the world.",
+        "gap": "The brain does not learn only to predict words: it also learns through the body, emotion, action and interaction with people, and makes predictions about images, sounds and movement at the same time. A language AI learns almost only from text and with this single objective; afterwards, a second training stage shapes it to chat and follow instructions. That is why it can be fluent without having lived anything it describes."
+      },
+      "advanced": {
+        "name": "Self-supervised pre-training: cross-entropy loss on the next token",
+        "def": "Given a token sequence x_1..x_t, the autoregressive model estimates the distribution P(x_{t+1} | x_1..x_t) and minimizes the average cross-entropy over a huge corpus, with a causal mask that prevents looking ahead (Brown et al., 2020). There are no human labels: the text itself supplies the target at every position, which lets data and compute scale. Capabilities such as factual knowledge, translation and few-shot reasoning emerge from this objective; post-training (supervised fine-tuning, RLHF, RL with verifiers) redirects behavior, but builds on what pre-training already learned.",
+        "why": "Rao and Ballard (1999) proposed that visual cortex reduces the prediction error between top-down predictions and sensory input. For language, Schrimpf et al. (2021) found that the language models that best predict the next word are also the ones that best explain brain responses to sentences, suggesting prediction is a shared principle; Goldstein et al. (2022) showed that the brain predicts the next word before it is heard, and the N400 would reflect surprise (Kutas and Federmeier, 2011). Caucheteux and King (2022) found partial convergence between model and brain activations.",
+        "gap": "The brain predicts at several timescales at once: Caucheteux et al. (2023) showed a hierarchy, with higher areas predicting farther ahead and at more abstract levels than local word prediction, and learning uses local errors, neuromodulators and many sources besides prediction error. The LLM optimizes a single loss via backpropagation, and a correlation between model predictions and brain signal does not prove the brain uses the same algorithm: the convergence is partial and depends on the measurement method."
+      }
+    }
+  },
+  "related": [
+    "calibracao",
+    "dor",
+    "nutricao",
+    "geracao-autoregressiva",
+    "compreensao-incremental"
+  ]
+}

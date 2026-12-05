@@ -1,0 +1,94 @@
+/* Labs added in 56-labs-more.js: choice buttons, the map of neighbours, attention weights,
+   the training text and the RAG desk. Every value is also written as text, never colour alone. */
+.hz-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.hz-pick-btn {
+  min-height: 32px; padding: 5px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+  border: 1px solid var(--hz-edge); background: transparent; color: var(--hz-ink-dim);
+  font-family: var(--hz-mono); font-size: 12px;
+}
+.hz-pick-btn[aria-pressed="true"] { background: var(--hz-ink); color: var(--hz-panel-solid); font-weight: 600; }
+.hz-pick-btn[aria-pressed="true"]::before { content: '\2713  '; }
+
+/* map of neighbours (SVG, 0–100 coordinates) */
+.hz-map-svg { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; max-height: 330px; background: #070b16; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hz-map-svg text { fill: var(--hz-ink-dim); font-family: var(--hz-mono); font-size: 3.2px; paint-order: stroke; stroke: #070b16; stroke-width: 1.1px; stroke-linejoin: round; }
+.hz-map-svg text.is-group { fill: var(--hz-muted); font-size: 3px; letter-spacing: 0.3px; text-transform: uppercase; }
+.hz-map-svg circle { fill: var(--hz-representation); }
+.hz-map-svg circle.is-ambiguous { fill: var(--hz-primary); }
+.hz-map-svg .is-on text { fill: #fff; font-weight: 600; }
+.hz-map-svg .is-on circle { fill: var(--hz-primary); }
+.hz-map-svg line.is-link { stroke: var(--hz-primary); stroke-width: 0.5; stroke-dasharray: 1.2 0.8; }
+.hz-map-svg .is-point circle { fill: var(--hz-primary); stroke: #fff; stroke-width: 0.5; }
+.hz-map-svg .is-point.is-hollow circle { fill: transparent; stroke: var(--hz-primary); stroke-width: 0.8; }
+.hz-map-svg .is-point text { fill: #fff; font-size: 3.2px; }
+
+/* attention: one column per word, bar height = weight, the percentage written below */
+.hz-att-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: flex-end; }
+.hz-att-word { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 3.4ch; font-family: var(--hz-mono); }
+.hz-att-bar { width: 16px; height: 56px; display: flex; align-items: flex-end; background: var(--hz-line); border-radius: 3px; overflow: hidden; }
+.hz-att-fill { display: block; width: 100%; background: var(--hz-representation); }
+.hz-att-text { font-size: 13px; color: #fff; padding: 1px 4px; border-radius: 4px; }
+.hz-att-pct { font-size: 11px; color: var(--hz-ink-dim); }
+.hz-att-word.is-focus .hz-att-text { outline: 2px solid var(--hz-primary); }
+.hz-att-word.is-focus .hz-att-fill { background: var(--hz-muted); }
+
+/* complete the sentence */
+.hz-dist-row.is-rest .hz-dist-word { color: var(--hz-muted); font-style: italic; }
+.hz-dist-row.is-rest .hz-dist-fill { background: var(--hz-muted); }
+.hz-corpus { margin: 6px 0 0; padding-left: 22px; font-family: var(--hz-mono); font-size: 12.5px; color: var(--hz-ink-dim); display: grid; gap: 2px; }
+.hz-corpus .is-added { color: #fff; }
+
+/* with and without the bookshelf */
+.hz-rag-question { font-family: var(--hz-serif); font-size: 18px; color: #fff; }
+.hz-rag-doc { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-size: 13.5px; min-height: 24px; }
+.hz-rag-doc input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--hz-primary); flex-shrink: 0; }
+.hz-rag-doc strong { display: block; color: var(--hz-ink); font-weight: 600; }
+.hz-rag-doc-text { display: block; color: var(--hz-ink-dim); }
+.hz-rag-result { display: flex; flex-direction: column; gap: 6px; }
+.hz-rag-answer { margin: 0; font-family: var(--hz-serif); font-size: 17px; color: #fff; border-left: 3px solid var(--hz-inference); padding: 4px 0 4px 12px; }
+.hz-rag-answer.is-free, .hz-rag-answer.is-outdated { border-left-style: dashed; border-left-color: var(--hz-evaluation); }
+.hz-rag-verdict { font-size: 14px; color: var(--hz-ink-dim); }
+
+/* the same sentence in three languages */
+.hz-cmp-row { display: grid; gap: 4px; padding-top: 6px; border-top: 1px solid var(--hz-line); }
+.hz-cmp-meter { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.hz-cmp-fill { display: block; height: 100%; background: var(--hz-representation); }
+.hz-cmp-count { font-family: var(--hz-mono); font-size: 12.5px; color: #fff; min-width: 9ch; text-align: right; }
+.hz-cmp-chips .hz-chip { font-size: 11.5px; padding: 1px 5px; }
+
+/* ---------- the sieve: texts → filters → what the model completes ---------- */
+.hz-sieve-intro { font-size: 15px; line-height: 1.5; color: var(--hz-ink); margin: 4px 0 2px; }
+.hz-sieve-step { font-family: var(--hz-sans); font-size: 14px; font-weight: 600; color: var(--hz-primary); margin: 14px 0 2px; padding: 0; text-transform: none; letter-spacing: 0; }
+.hz-sieve-texts li { line-height: 1.5; }
+.hz-sieve-texts li.is-out { color: var(--hz-muted); }
+.hz-sieve-texts del { text-decoration-thickness: 2px; }
+.hz-sieve-tag { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid var(--hz-learning); border-radius: 4px; font-family: var(--hz-sans); font-size: 11px; color: var(--hz-learning); }
+.hz-sieve-filter { display: grid; gap: 0; margin: 4px 0; }
+.hz-sieve-filter .hz-note { margin: 0 0 0 28px; }
+.hz-sieve-probes { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+.hz-sieve-probe { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--hz-line-bright); border-radius: 8px; }
+.hz-sieve-probe.is-changed { border-color: var(--hz-inference); }
+.hz-sieve-line { font-family: var(--hz-mono); font-size: 13px; }
+.hz-sieve-changed { font-family: var(--hz-sans); font-size: 11px; font-weight: 600; color: var(--hz-inference); }
+
+/* shuffle the sentence (57-labs-order.js): the two orders side by side, what the focus word receives as signed bars */
+.hz-ord-rows { display: grid; gap: 10px; margin-top: 8px; }
+@media (min-width: 560px) { .hz-ord-rows { grid-template-columns: 1fr 1fr; } }
+.hz-ord-row { border: 1px solid var(--hz-line-bright); border-radius: 8px; padding: 8px 10px; }
+.hz-ord-row.is-changed { border-color: var(--hz-primary); }
+.hz-ord-words { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--hz-mono); font-size: 13px; }
+.hz-ord-word { padding: 1px 6px; border-radius: 4px; border: 1px solid var(--hz-edge); color: #fff; }
+.hz-ord-word.is-focus { outline: 2px solid var(--hz-primary); font-weight: 600; }
+.hz-ord-nums { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; }
+.hz-ord-num { display: grid; grid-template-columns: 1fr 5.5ch; align-items: center; gap: 6px; font-family: var(--hz-mono); font-size: 12px; }
+.hz-ord-track { position: relative; height: 10px; background: var(--hz-line); border-radius: 3px; overflow: hidden; }
+.hz-ord-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--hz-ink-dim); }
+.hz-ord-fill { position: absolute; top: 0; bottom: 0; background: var(--hz-representation); }
+.hz-ord-fill.is-neg { background: var(--hz-muted); }
+.hz-ord-val { text-align: right; color: var(--hz-ink-dim); }
+.hz-lab-count.is-changed { color: var(--hz-primary); }
+
+/* the mask: words after the focus are covered (frosted, with the word "covered" written below) */
+.hz-att-word.is-masked .hz-att-text { color: var(--hz-muted); background: repeating-linear-gradient(45deg, var(--hz-line) 0 3px, transparent 3px 6px); }
+.hz-att-word.is-masked .hz-att-pct { font-style: italic; }
+.hz-ord-w { display: block; font-size: 10.5px; color: var(--hz-ink-dim); text-align: center; }

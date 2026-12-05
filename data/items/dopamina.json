@@ -1,0 +1,83 @@
+{
+  "id": "dopamina",
+  "order": 4040,
+  "layer": "pos-treino",
+  "scale": "celular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.05,
+      "y": 0.908,
+      "z": -0.04
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "solid",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.275.5306.1593",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1007/BF00115009",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.12948",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Dopamina (erro de predição de recompensa)",
+      "aka": "Neurônios de dopamina",
+      "desc": "Um pequeno grupo de neurônios no meio do cérebro libera dopamina conforme a diferença entre o que você esperava e o que recebeu. Recompensa melhor que o esperado: eles disparam mais. Recompensa exatamente como esperado: quase nada muda. Recompensa pior que o esperado: eles fazem uma pausa e disparam menos que o normal. É um sinal de surpresa, não de prazer puro."
+    },
+    "ai": {
+      "simple": {
+        "name": "O sinal de surpresa que ensina a IA a agir melhor (Aprendizado por reforço)",
+        "def": "Aprendizado por reforço é treinar uma IA por tentativa e erro: ela tenta, recebe uma nota (recompensa) e passa a repetir mais o que deu nota acima do que esperava. É assim que as IAs de texto (os modelos de linguagem) são ajustadas para agradar as pessoas e que as IAs que \"pensam antes de responder\" aprendem a raciocinar, ganhando pontos quando chegam à resposta certa de um problema de matemática ou de código.",
+        "why": "Nos dois casos, o que ensina não é a recompensa em si, e sim a diferença entre o que se esperava e o que aconteceu. Quando o resultado é melhor que a expectativa, o comportamento é reforçado; quando é pior, é enfraquecido.",
+        "gap": "O cérebro aprende assim o tempo todo, enquanto vive, com recompensas reais como comida ou contato social. A IA aprende numa fase de treino separada, com notas definidas por pessoas ou por programas, e depois para de aprender. Se a nota estiver mal definida, a IA aprende a explorar a falha da nota."
+      },
+      "advanced": {
+        "name": "Aprendizado por reforço e erro de diferença temporal (TD)",
+        "def": "Arcabouço em que um agente aprende uma política maximizando a recompensa acumulada esperada. No aprendizado por diferença temporal (Sutton, 1988), a estimativa de valor é atualizada pelo erro δ = r + γV(s') − V(s). Em LLMs, o RL aparece no RLHF (PPO contra um modelo de recompensa) e no RL com recompensas verificáveis dos modelos de raciocínio, em que a recompensa vem de checar a resposta final (DeepSeek-R1, 2025; GRPO usa a média do grupo de respostas como linha de base, em vez de um crítico).",
+        "why": "A correspondência é de mecanismo: Schultz, Dayan e Montague (1997) mostraram que o disparo fásico dos neurônios dopaminérgicos segue o erro TD, inclusive a transferência da resposta da recompensa para o estímulo que a prevê e a pausa quando a recompensa esperada falta. A história, porém, foi na outra direção: o TD foi desenvolvido a partir de modelos do condicionamento animal (Sutton e Barto), e só depois os dados neurais se mostraram compatíveis com ele. O RL ajudou a explicar a dopamina, não o contrário.",
+        "gap": "A dopamina não é um único escalar: há heterogeneidade entre neurônios, sinais de saliência e de movimento, e assimetria entre aumento e pausa (a pausa tem pouca margem abaixo da taxa basal), além de interação com outros neuromoduladores. E em LLMs a recompensa costuma ser dada só no fim da resposta inteira, com linha de base de grupo em vez de um valor aprendido passo a passo, de modo que o erro TD clássico quase não aparece; o paralelo vale para o princípio de aprender pelo erro de predição de recompensa."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Dopamine (reward prediction error)",
+      "aka": "Dopamine neurons",
+      "desc": "A small group of neurons in the middle of the brain releases dopamine according to the difference between what you expected and what you got. Reward better than expected: they fire more. Reward exactly as expected: almost nothing changes. Reward worse than expected: they pause and fire less than usual. It is a surprise signal, not pure pleasure."
+    },
+    "ai": {
+      "simple": {
+        "name": "The surprise signal that teaches an AI to act better (Reinforcement learning)",
+        "def": "Reinforcement learning is training an AI by trial and error: it tries, gets a score (reward) and starts repeating more of whatever scored above what it expected. This is how text AIs (language models) are tuned to please people, and how AIs that \"think before answering\" learn to reason, earning points when they reach the right answer to a math or coding problem.",
+        "why": "In both cases, what teaches is not the reward itself but the difference between what was expected and what happened. When the outcome beats the expectation, the behavior is reinforced; when it is worse, it is weakened.",
+        "gap": "The brain learns this way all the time, while living, with real rewards such as food or social contact. The AI learns in a separate training phase, with scores defined by people or by programs, and then stops learning. If the score is badly defined, the AI learns to exploit the flaw in the score."
+      },
+      "advanced": {
+        "name": "Reinforcement learning and temporal-difference (TD) error",
+        "def": "A framework in which an agent learns a policy by maximizing expected cumulative reward. In temporal-difference learning (Sutton, 1988), the value estimate is updated by the error δ = r + γV(s') − V(s). In LLMs, RL appears in RLHF (PPO against a reward model) and in RL with verifiable rewards for reasoning models, where the reward comes from checking the final answer (DeepSeek-R1, 2025; GRPO uses the mean of a group of responses as the baseline instead of a critic).",
+        "why": "The correspondence is one of mechanism: Schultz, Dayan and Montague (1997) showed that the phasic firing of dopamine neurons follows the TD error, including the transfer of the response from the reward to the stimulus that predicts it, and the pause when an expected reward is missing. The history, however, ran the other way: TD was developed from models of animal conditioning (Sutton and Barto), and only later did neural data prove compatible with it. RL helped explain dopamine, not the reverse.",
+        "gap": "Dopamine is not a single scalar: there is heterogeneity across neurons, salience and movement signals, and asymmetry between bursts and pauses (a pause has little room below the baseline rate), plus interaction with other neuromodulators. And in LLMs the reward is usually given only at the end of the whole response, with a group baseline instead of a value learned step by step, so the classic TD error hardly appears; the parallel holds for the principle of learning from reward prediction error."
+      }
+    }
+  },
+  "related": [
+    "estriado-ventral",
+    "sono-replay",
+    "aprendizagem-imitacao",
+    "imunologico"
+  ]
+}

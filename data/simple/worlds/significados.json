@@ -1,0 +1,90 @@
+{
+  "pt": {
+    "mission": "Dê a cada pedaço um ponto no mapa. Depois do treino, palavras parecidas ficam perto. Marque também a ordem da frase.",
+    "complete": "Cada pedaço agora é um ponto no mapa, com a marca do seu lugar na frase.",
+    "intro": [
+      "Você já sabe cortar o texto em pedaços numerados. Mas o número é só uma etiqueta: não diz o que o pedaço significa.",
+      "Neste campo, cada pedaço ganha um ponto num mapa de muitas dimensões. A ordem da frase também ganha uma marca.",
+      "Sua missão: dar a cada pedaço um ponto, aproximar palavras parecidas e marcar a ordem da frase."
+    ],
+    "outro": [
+      "Pronto: cada pedaço que entra vira um ponto no mapa, com a marca do seu lugar.",
+      "Mas “banco” tem um ponto só, igual em qualquer frase. O mapa não olha o resto da frase. No próximo mundo, na torre da atenção, cada palavra busca informação nas outras."
+    ]
+  },
+  "en": {
+    "mission": "Give each piece a point on the map. After training, similar words sit close together. Also mark the order of the sentence.",
+    "complete": "Each piece is now a point on the map, with the mark of its place in the sentence.",
+    "intro": [
+      "You already know how to cut text into numbered pieces. But the number is just a label: it does not say what the piece means.",
+      "In this field, each piece gets a point on a map with many dimensions. The order of the sentence gets a mark too.",
+      "Your mission: give each piece a point, see training bring similar words close, mark the order."
+    ],
+    "outro": [
+      "Done: every piece that comes in becomes a point on the map, with the mark of its place.",
+      "But “bank” has only one point, the same in every sentence. The map does not look at the rest of the sentence. In the next world, in the tower of attention, each word draws information from the others."
+    ]
+  },
+  "elements": {
+    "embedding": {
+      "pt": {
+        "comoSeFosse": "É como mandar sua localização pelo celular. Em vez do nome da rua, vão dois números que marcam um ponto no mapa.",
+        "comoE": "Você guarda uma tabela com uma linha por pedaço do vocabulário. Cada linha é um vetor: centenas ou milhares de números, as coordenadas do pedaço. Por enquanto eles são sorteados; no treino, serão ajustados.",
+        "ponte": "Sua localização já existe antes de você mandá-la. O lugar do pedaço não: as centenas de coordenadas começam sorteadas, e só o treino as ajusta."
+      },
+      "en": {
+        "comoSeFosse": "It is like sharing your location from your phone. Instead of a street name, two numbers go out that mark a point on the map.",
+        "comoE": "You keep a table with one row for each piece of your vocabulary. Each row is a vector: hundreds or thousands of numbers, the piece's coordinates. For now they are random; training will adjust them.",
+        "ponte": "Your location already exists before you share it. A piece's place does not: its hundreds of coordinates start out random, and only training adjusts them."
+      }
+    },
+    "vizinhanca": {
+      "pt": {
+        "comoSeFosse": "Você ouve a palavra “rambutã” pela primeira vez. Ela aparece onde aparecem manga e goiaba: no pé, no suco, na feira. Você conclui que é fruta.",
+        "comoE": "Depois do treino, pedaços usados em frases parecidas, como “café” e “chá”, ficam perto no mapa. Para medir essa proximidade, você compara a direção de dois vetores. Essa conta se chama cosseno.",
+        "ponte": "Você não guarda o que a fruta é. Perto quer dizer usado de modo parecido nos textos, com os vieses deles."
+      },
+      "en": {
+        "comoSeFosse": "You hear the word “jabuticaba” for the first time. It turns up where mango and guava do: on the tree, in juice, at the market. You work out it is a fruit.",
+        "comoE": "After training, pieces used in similar sentences, like “coffee” and “tea”, end up close on the map. To measure that closeness, you compare the direction of two vectors. That calculation is called cosine.",
+        "ponte": "You do not store what the fruit is. Close means used in a similar way in the texts, biases included."
+      }
+    },
+    "banco": {
+      "pt": {
+        "comoSeFosse": "Você ouve só a palavra “banco”, sem o resto da frase. Pode ser o banco da praça ou o de sacar dinheiro.",
+        "comoE": "O vetor de entrada de “banco” é o mesmo em qualquer frase, da praça ou do dinheiro. Separar os sentidos é trabalho das camadas seguintes. Elas combinam cada pedaço com os vizinhos da frase.",
+        "ponte": "Quem ouve a palavra solta pensa nos dois sentidos. Você tem um ponto só, que mistura os usos, até a torre da atenção."
+      },
+      "en": {
+        "comoSeFosse": "You hear only the word “bank”, without the rest of the sentence. It could be the side of a river or the place where you withdraw money.",
+        "comoE": "The input vector for “bank” is the same in every sentence, river or money. Telling the meanings apart is the job of the next layers. They combine each piece with its neighbours in the sentence.",
+        "ponte": "Someone who hears the word alone thinks of both meanings. You have one point that blends the uses, until the tower of attention."
+      }
+    },
+    "dimensoes": {
+      "pt": {
+        "comoSeFosse": "Pense no endereço de um apartamento. Só com rua e número, moradores de blocos e andares diferentes caem no mesmo lugar. Cada informação a mais separa melhor.",
+        "comoE": "O mapa que você viu tem só dois números por palavra. Os vetores reais têm centenas ou milhares: 512 por pedaço no Transformer original. Todo desenho em duas ou três dimensões é uma sombra achatada e distorce as distâncias.",
+        "ponte": "Num endereço, cada número tem nome, como “andar” ou “bloco”. Nos vetores, nenhuma coordenada tem nome: o sentido se espalha por todas."
+      },
+      "en": {
+        "comoSeFosse": "Think of a flat's address. With only the street and number, people in different blocks and floors land in the same place. Each extra piece of information separates them better.",
+        "comoE": "The map you saw has only two numbers per word. Real vectors have hundreds or thousands: 512 per piece in the original Transformer. Any drawing in two or three dimensions is a flattened shadow and distorts distances.",
+        "ponte": "In an address, each number has a name, like “floor” or “block”. In vectors, no coordinate has a name: the meaning is spread across all of them."
+      }
+    },
+    "posicao": {
+      "pt": {
+        "comoSeFosse": "Você baixa uma temporada de série inteira de uma vez. Os episódios estão todos ali, e só o número diz qual vem antes.",
+        "comoE": "No treino e ao ler o texto que chega, você recebe os pedaços todos ao mesmo tempo, não um por um. Sem ajuda, “o cachorro mordeu o homem” e o inverso pareceriam iguais, com as mesmas peças. Por isso cada vetor ganha uma marca de posição, misturada aos números, que diz seu lugar na fila.",
+        "ponte": "O número do episódio fica no título, separado. A marca de posição se mistura aos números do vetor, somada a eles ou aplicada como um giro."
+      },
+      "en": {
+        "comoSeFosse": "You download a whole TV season at once. Every episode is there, and only the number tells you which comes first.",
+        "comoE": "In training and when reading the text it is given, you receive the pieces all at once, not one by one. Without help, “the dog bit the man” and its reverse would look the same, with the same pieces. So each vector also gets a position mark, blended into its numbers, saying its place.",
+        "ponte": "The episode number sits in the title, apart from the video. The position mark blends into the vector's own numbers, either added to them or applied as a rotation."
+      }
+    }
+  }
+}

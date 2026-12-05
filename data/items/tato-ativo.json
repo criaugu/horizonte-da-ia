@@ -1,0 +1,79 @@
+{
+  "id": "tato-ativo",
+  "order": 7020,
+  "layer": "sistemas-agentes",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": -1.08,
+      "y": 0.465,
+      "z": 0.18
+    }
+  },
+  "bodySystem": "tegumentar",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/0010-0285(87)90008-9",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.11401",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Tato ativo (exploração háptica)",
+      "aka": null,
+      "desc": "Para descobrir se um tecido é seda ou algodão, você não espera ser tocado: desliza os dedos sobre ele. Para saber o peso de uma fruta, você a sopesa na mão; para saber a forma, contorna-a com os dedos. Cada pergunta tem um movimento próprio, e é o movimento dirigido que traz a informação de fora."
+    },
+    "ai": {
+      "simple": {
+        "name": "Ir buscar a informação certa antes de responder (RAG)",
+        "def": "Em vez de responder só com o que aprendeu no treino, a IA primeiro faz uma busca numa coleção de documentos (os arquivos de uma empresa, por exemplo), traz os trechos mais relevantes para a conversa e responde com base neles. A informação usada não fica gravada na IA.",
+        "why": "Nos dois casos, a informação de fora não chega sozinha: é preciso uma consulta dirigida, feita de acordo com o que se quer saber.",
+        "gap": "A mão ajusta o movimento enquanto sente, numa conversa contínua entre gesto e sensação; a busca da IA costuma ser uma consulta única, feita antes de responder. Se a consulta sair mal formulada, os trechos trazidos são ruins e a resposta piora — e a IA nem sempre percebe que pegou o documento errado."
+      },
+      "advanced": {
+        "name": "RAG (geração aumentada por recuperação)",
+        "def": "O sistema converte a necessidade de informação numa consulta a um índice externo — busca vetorial por embeddings densos, busca lexical (BM25) ou híbrida, frequentemente com reranking —, insere os trechos recuperados no contexto e o modelo gera a resposta condicionada a eles (Lewis et al. 2020). Em agentes, a recuperação vira ferramenta: o modelo decide quando buscar e reformula as consultas de forma iterativa.",
+        "why": "Lederman e Klatzky (1987) mostraram que as pessoas escolhem procedimentos exploratórios específicos para cada propriedade — movimento lateral para textura, pressão para dureza, contorno para forma, sopesar para peso. A recuperação também é percepção ativa: a escolha da consulta e do tipo de busca (semântica para sentido, lexical para termos exatos) determina qual informação entra.",
+        "gap": "A exploração háptica é um laço sensório-motor contínuo, ajustado em milissegundos pelo próprio sinal; o RAG clássico é uma consulta única antes da geração, e mesmo o RAG agêntico itera em passos discretos. A qualidade depende de um índice pré-construído e da segmentação dos documentos: o que não foi indexado, ou foi mal fatiado, simplesmente não existe para o sistema, e o modelo pode gerar com confiança a partir de trechos irrelevantes."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Active touch (haptic exploration)",
+      "aka": null,
+      "desc": "To find out whether a fabric is silk or cotton, you don't wait to be touched: you slide your fingers over it. To know a fruit's weight, you heft it in your hand; to know its shape, you trace it with your fingers. Each question has its own movement, and it's the directed movement that brings in information from outside."
+    },
+    "ai": {
+      "simple": {
+        "name": "Going to fetch the right information before answering (RAG)",
+        "def": "Instead of answering only from what it learned in training, the AI first searches a collection of documents (a company's files, for example), brings the most relevant passages into the conversation and answers based on them. The information used isn't stored in the AI.",
+        "why": "In both cases, outside information doesn't arrive on its own: it takes a directed query, shaped by what you want to know.",
+        "gap": "The hand adjusts its movement while it feels, in a continuous dialogue between gesture and sensation; the AI's search is usually a single query made before answering. If the query is poorly phrased, the passages it brings back are bad and the answer gets worse — and the AI doesn't always notice it grabbed the wrong document."
+      },
+      "advanced": {
+        "name": "RAG (retrieval-augmented generation)",
+        "def": "The system turns the information need into a query against an external index — vector search over dense embeddings, lexical search (BM25) or hybrid, often with reranking — inserts the retrieved passages into the context, and the model generates an answer conditioned on them (Lewis et al. 2020). In agents, retrieval becomes a tool: the model decides when to search and reformulates queries iteratively.",
+        "why": "Lederman and Klatzky (1987) showed that people choose specific exploratory procedures for each property — lateral motion for texture, pressure for hardness, contour following for shape, unsupported holding for weight. Retrieval is also active perception: the choice of query and search type (semantic for meaning, lexical for exact terms) determines what information comes in.",
+        "gap": "Haptic exploration is a continuous sensorimotor loop, adjusted within milliseconds by the signal itself; classic RAG is a single query before generation, and even agentic RAG iterates in discrete steps. Quality depends on a prebuilt index and on how documents are chunked: whatever wasn't indexed, or was badly sliced, simply doesn't exist for the system, and the model can generate confidently from irrelevant passages."
+      }
+    }
+  },
+  "related": [
+    "hipocampo",
+    "mapa-semantico",
+    "memoria",
+    "confabulacao"
+  ]
+}

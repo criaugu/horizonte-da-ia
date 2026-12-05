@@ -1,0 +1,83 @@
+{
+  "id": "pele",
+  "order": 7090,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "skin",
+    "pos": {
+      "x": 0,
+      "y": 0.74,
+      "z": -0.38
+    }
+  },
+  "bodySystem": "tegumentar",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1111/j.1600-0625.2008.00786.x",
+      "side": "bio"
+    },
+    {
+      "url": "https://www.anthropic.com/engineering/claude-code-sandboxing",
+      "side": "ai"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Pele (barreira seletiva)",
+      "aka": null,
+      "desc": "A pele não é um muro, é uma barreira seletiva. Sua camada mais externa, feita de células mortas coladas por gorduras, segura a água dentro do corpo e barra a maior parte dos micróbios e substâncias, mas deixa passar algumas coisas — é por isso que existem remédios em adesivo — e deixa sair suor e calor. Quando ela se rompe, por um corte ou uma queimadura, o risco de infecção dispara."
+    },
+    "ai": {
+      "simple": {
+        "name": "O cercado onde a IA trabalha (Sandbox e permissões)",
+        "def": "Quando a IA não só conversa, mas age — roda programas, mexe em arquivos, acessa a internet —, ela é chamada de agente. Para isso ela trabalha dentro de um cercado (sandbox): só enxerga as pastas liberadas, só se conecta a endereços aprovados e precisa de autorização para ações arriscadas, como apagar arquivos ou enviar dados para fora.",
+        "why": "Nos dois casos, a proteção não vem de fechar tudo, e sim de escolher o que passa: o corpo e o agente precisam trocar coisas com o mundo, e a barreira define por onde e quanto.",
+        "gap": "A pele é a mesma para qualquer ameaça e se renova sozinha; o cercado da IA é configurado por pessoas, regra por regra, e um único furo — uma pasta liberada demais, uma permissão concedida sem ler — vale para tudo o que o agente fizer depois. E o perigo muitas vezes vem de dentro: a própria IA, enganada por um texto malicioso, tenta usar uma permissão que já tem."
+      },
+      "advanced": {
+        "name": "Sandbox, permissões e menor privilégio do agente",
+        "def": "O harness do agente impõe isolamento do sistema de arquivos (só diretórios autorizados), isolamento de rede (só domínios aprovados) e uma política de permissões por ferramenta — permitir, pedir confirmação ou negar —, idealmente com o menor privilégio necessário para a tarefa. O isolamento é aplicado por primitivas do sistema operacional e contêineres, não pelo modelo; protocolos como o MCP exigem consentimento explícito do usuário antes de invocar ferramentas.",
+        "why": "Barreira seletiva nos dois lados: a pele separa meio interno e externo e regula fluxos específicos (água, calor, substâncias lipofílicas) em vez de bloquear tudo; o sandbox define quais canais de entrada e saída existem e com que permissões, de modo que mesmo uma decisão errada do modelo fica contida no perímetro.",
+        "gap": "A permeabilidade da pele é uma propriedade física fixa (moléculas pequenas e lipofílicas atravessam, as demais não) e não pode ser enganada por conteúdo; no agente, a ameaça típica é semântica — uma prompt injection faz o próprio modelo, já do lado de dentro, usar canais legítimos (uma ferramenta liberada, um domínio permitido) para exfiltrar dados. Por isso o sandbox depende de combinar isolamento, confirmação humana e limitar o alcance de cada ferramenta, e não tem equivalente à renovação contínua da epiderme: uma regra mal configurada continua errada até alguém corrigi-la."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Skin (selective barrier)",
+      "aka": null,
+      "desc": "Skin isn't a wall, it's a selective barrier. Its outermost layer, made of dead cells glued together by fats, keeps water inside the body and blocks most microbes and substances, but lets a few things through — which is why skin-patch medicines exist — and lets sweat and heat out. When it breaks, through a cut or a burn, the risk of infection soars."
+    },
+    "ai": {
+      "simple": {
+        "name": "The enclosure the AI works in (Sandbox and permissions)",
+        "def": "When the AI doesn't just chat but acts — runs programs, touches files, goes online — it's called an agent. To do that, it works inside an enclosure (a sandbox): it only sees the folders it's allowed to, only connects to approved addresses and needs authorization for risky actions, such as deleting files or sending data out.",
+        "why": "In both cases, protection doesn't come from shutting everything, but from choosing what passes: the body and the agent need to exchange things with the world, and the barrier defines where and how much.",
+        "gap": "Skin is the same against any threat and renews itself; the AI's enclosure is configured by people, rule by rule, and a single hole — an overly open folder, a permission granted without reading — applies to everything the agent does afterwards. And the danger often comes from inside: the AI itself, fooled by malicious text, tries to use a permission it already has."
+      },
+      "advanced": {
+        "name": "Agent sandboxing, permissions and least privilege",
+        "def": "The agent harness enforces filesystem isolation (authorized directories only), network isolation (approved domains only) and a per-tool permission policy — allow, ask for confirmation or deny — ideally with the least privilege the task needs. Isolation is enforced by operating-system primitives and containers, not by the model; protocols such as MCP require explicit user consent before invoking tools.",
+        "why": "A selective barrier on both sides: skin separates inside from outside and regulates specific flows (water, heat, lipophilic substances) instead of blocking everything; the sandbox defines which input and output channels exist and with what permissions, so that even a wrong decision by the model stays contained within the perimeter.",
+        "gap": "Skin permeability is a fixed physical property (small lipophilic molecules get through, others don't) and can't be fooled by content; in an agent, the typical threat is semantic — a prompt injection makes the model itself, already on the inside, use legitimate channels (an allowed tool, a permitted domain) to exfiltrate data. That's why sandboxing depends on combining isolation, human confirmation and limiting each tool's reach, and it has no equivalent of the epidermis's continuous renewal: a misconfigured rule stays wrong until someone fixes it."
+      }
+    }
+  },
+  "related": [
+    "infeccao-viral",
+    "nervos-cranianos",
+    "cortex-motor",
+    "cerebro"
+  ]
+}

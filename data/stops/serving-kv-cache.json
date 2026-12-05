@@ -1,0 +1,386 @@
+{
+  "id": "serving-kv-cache",
+  "order": 205,
+  "scene": "inference-line",
+  "dimension": "lifecycle",
+  "essential": false,
+  "itemIds": [
+    "serving-inferencia",
+    "geracao-autoregressiva"
+  ],
+  "mirror": null,
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "kwon-2023",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": "Kwon, W.; Li, Z.; Zhuang, S. et al.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "pope-2022",
+      "url": "https://arxiv.org/abs/2211.05102",
+      "title": "Efficiently Scaling Transformer Inference",
+      "authors": "Pope, R.; Douglas, S.; Chowdhery, A.; Devlin, J.; Bradbury, J.; Levskaya, A.; Heek, J.; Xiao, K.; Agrawal, S.; Dean, J.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "yu-2022",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "authors": "Yu, G.-I.; Jeong, J. S.; Kim, G.-W.; Kim, S.; Chun, B.-G.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "zheng-2023",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "authors": "Zheng, L.; Yin, L.; Xie, Z. et al.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "verma-2023",
+      "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+      "title": "Mastering LLM Techniques: Inference Optimization",
+      "authors": "Verma, S.; Vaidya, N.",
+      "year": 2023,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "nguyen-2025",
+      "url": "https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts",
+      "title": "LLM Inference Benchmarking: Fundamental Concepts",
+      "authors": "Nguyen, V.; Gao, W.; Apsey, E.; Kudleppanavar, G.; Shah, N.; Bermudez, E.",
+      "year": 2025,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "hf-kv-cache",
+      "url": "https://huggingface.co/docs/transformers/kv_cache",
+      "title": "Cache strategies (Transformers documentation)",
+      "authors": "Hugging Face",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "dettmers-2022",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+      "authors": "Dettmers, T.; Lewis, M.; Belkada, Y.; Zettlemoyer, L.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "frantar-2022",
+      "url": "https://arxiv.org/abs/2210.17323",
+      "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+      "authors": "Frantar, E.; Ashkboos, S.; Hoefler, T.; Alistarh, D.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "leviathan-2022",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": "Leviathan, Y.; Kalman, M.; Matias, Y.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "chen-2023",
+      "url": "https://arxiv.org/abs/2302.01318",
+      "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+      "authors": "Chen, C.; Borgeaud, S.; Irving, G.; Lespiau, J.-B.; Sifre, L.; Jumper, J.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "anthropic-prompt-caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "title": "Prompt caching",
+      "authors": "Anthropic",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "openai-prompt-caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "title": "Prompt caching",
+      "authors": "OpenAI",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Em modelos autorregressivos, as chaves e valores da atenção dos tokens anteriores seriam recalculados a cada novo token; o KV cache guarda esses cálculos para reaproveitá-los, o que reduz o tempo de geração.",
+      "en": "In autoregressive models, the attention keys and values of previous tokens would be recomputed for every new token; the KV cache stores those computations so they can be reused, which reduces generation time.",
+      "sources": [
+        "hf-kv-cache"
+      ]
+    },
+    {
+      "pt": "O tamanho do KV cache por token é 2 × camadas × dimensão oculta × bytes por número, e o total cresce linearmente com o tamanho do lote e com o comprimento da sequência; para o Llama 2 7B em 16 bits, com 4.096 tokens, são cerca de 2 GB.",
+      "en": "The KV cache size per token is 2 × layers × hidden dimension × bytes per number, and the total grows linearly with batch size and sequence length; for Llama 2 7B in 16 bits, with 4,096 tokens, it is about 2 GB.",
+      "sources": [
+        "verma-2023"
+      ]
+    },
+    {
+      "pt": "O prefill processa a entrada em paralelo e satura a GPU; a decodificação gera um token por vez e é limitada pela velocidade de transferência da memória, não pela velocidade de cálculo.",
+      "en": "Prefill processes the input in parallel and saturates the GPU; decoding generates one token at a time and is limited by memory transfer speed, not by compute speed.",
+      "sources": [
+        "verma-2023"
+      ]
+    },
+    {
+      "pt": "No batching estático, todos os pedidos do lote esperam o mais longo terminar; no batching contínuo, o servidor retira do lote as sequências que terminaram e admite pedidos novos enquanto outros seguem em andamento. O Orca introduziu esse escalonamento a cada iteração do modelo, em vez de a cada pedido.",
+      "en": "In static batching, every request in the batch waits for the longest one to finish; in continuous batching, the server evicts finished sequences from the batch and admits new requests while others are still running. Orca introduced this scheduling at each model iteration instead of per request.",
+      "sources": [
+        "verma-2023",
+        "yu-2022"
+      ]
+    },
+    {
+      "pt": "O PagedAttention, base do vLLM, organiza o KV cache em blocos inspirados na paginação de memória virtual, reduz quase a zero o desperdício por fragmentação, permite compartilhar o cache entre pedidos e aumentou a vazão de 2 a 4 vezes com latência equivalente nos testes dos autores.",
+      "en": "PagedAttention, the basis of vLLM, organizes the KV cache in blocks inspired by virtual memory paging, cuts fragmentation waste to near zero, allows the cache to be shared between requests, and raised throughput 2 to 4 times at equivalent latency in the authors' tests.",
+      "sources": [
+        "kwon-2023"
+      ]
+    },
+    {
+      "pt": "O SGLang usa o RadixAttention para reaproveitar o KV cache entre chamadas e relata vazão até 6,4 vezes maior que sistemas de referência em cargas como agentes, RAG e conversa com vários turnos.",
+      "en": "SGLang uses RadixAttention to reuse the KV cache across calls and reports up to 6.4 times higher throughput than reference systems on workloads such as agents, RAG and multi-turn chat.",
+      "sources": [
+        "zheng-2023"
+      ]
+    },
+    {
+      "pt": "Provedores de API cobram menos por prefixos em cache: na tarifa padrão da Anthropic em 2026 (alguns modelos têm desconto maior), a leitura custa 0,1 vez o preço normal de entrada e a escrita de 5 minutos, 1,25 vez; a OpenAI exige que o prefixo seja idêntico e recomenda pôr o conteúdo fixo no início e o variável no fim.",
+      "en": "API providers charge less for cached prefixes: under Anthropic's general rule in 2026, a cache read costs 0.1 times the normal input price and a 5-minute write 1.25 times; OpenAI requires the prefix to be identical and recommends placing static content first and variable content last.",
+      "sources": [
+        "anthropic-prompt-caching",
+        "openai-prompt-caching"
+      ]
+    },
+    {
+      "pt": "Segundo a documentação da Anthropic, o prompt caching não afeta a geração: a resposta é idêntica à que se obteria sem cache.",
+      "en": "According to Anthropic's documentation, prompt caching does not affect generation: the response is identical to what would be obtained without caching.",
+      "sources": [
+        "anthropic-prompt-caching"
+      ]
+    },
+    {
+      "pt": "O tempo até o primeiro token (TTFT) inclui fila, prefill e rede e cresce com o tamanho do prompt; a latência entre tokens (ITL) é o intervalo médio entre tokens consecutivos; a vazão total sobe com mais pedidos simultâneos até saturar perto do tamanho máximo de lote, enquanto a latência continua a subir.",
+      "en": "Time to first token (TTFT) includes queueing, prefill and network time and grows with prompt length; inter-token latency (ITL) is the average gap between consecutive tokens; total throughput rises with more concurrent requests until it saturates near the maximum batch size, while latency keeps rising.",
+      "sources": [
+        "nguyen-2025"
+      ]
+    },
+    {
+      "pt": "Pope et al. (2022) tratam o serving como um compromisso entre latência e utilização do hardware e mostram que a atenção multiquery, por ocupar menos memória, permite contextos até 32 vezes maiores; com o PaLM de 540 bilhões de parâmetros, obtiveram 29 ms por token em lotes pequenos, com pesos quantizados em 8 bits.",
+      "en": "Pope et al. (2022) treat serving as a trade-off between latency and hardware utilization and show that multiquery attention, by using less memory, allows contexts up to 32 times longer; with the 540-billion-parameter PaLM, they reached 29 ms per token at small batch sizes, with weights quantized to 8 bits.",
+      "sources": [
+        "pope-2022"
+      ]
+    },
+    {
+      "pt": "A quantização pós-treino guarda os pesos já treinados com menos bits. Com o LLM.int8(), Dettmers et al. (2022) cortaram pela metade a memória de inferência usando 8 bits, sem perda de desempenho nos seus testes; o GPTQ (Frantar et al., 2022) quantiza os pesos de uma vez, depois do treino, para 3 ou 4 bits com perda de acurácia desprezível e, no regime extremo de 2 bits ou níveis ternários, relata acurácia apenas razoável.",
+      "en": "Post-training quantization stores already-trained weights with fewer bits. With LLM.int8(), Dettmers et al. (2022) halved inference memory using 8 bits, without performance degradation in their tests; GPTQ (Frantar et al., 2022) quantizes the weights in one shot, after training, to 3 or 4 bits with negligible accuracy degradation and, in the extreme regime of 2 bits or ternary levels, reports only reasonable accuracy.",
+      "sources": [
+        "dettmers-2022",
+        "frantar-2022"
+      ]
+    },
+    {
+      "pt": "Na decodificação especulativa, um modelo menor e mais rápido propõe uma continuação curta, e o modelo grande a confere em paralelo, aceitando ou rejeitando cada token. Leviathan et al. (2022) mostram que o método não muda a distribuição de saída e relatam aceleração de 2 a 3 vezes no T5-XXL, com saídas idênticas; Chen et al. (2023), com um esquema de rejeição modificado que preserva a distribuição do modelo grande dentro da precisão numérica do hardware, relatam 2 a 2,5 vezes com o Chinchilla de 70 bilhões de parâmetros.",
+      "en": "In speculative decoding, a smaller and faster model proposes a short continuation, and the large model checks it in parallel, accepting or rejecting each token. Leviathan et al. (2022) show that the method does not change the output distribution and report a 2 to 3 times speed-up on T5-XXL, with identical outputs; Chen et al. (2023), with a modified rejection sampling scheme that preserves the large model's distribution within hardware numerics, report 2 to 2.5 times with the 70-billion-parameter Chinchilla.",
+      "sources": [
+        "leviathan-2022",
+        "chen-2023"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Serving: KV cache, lotes e custo",
+    "question": "O que acontece na infraestrutura para que milhares de pessoas recebam respostas rápidas ao mesmo tempo?",
+    "takeaway": "Servir um modelo é um problema de memória e de fila: guardar cálculos já feitos (KV cache), agrupar pedidos em lotes e reaproveitar prefixos repetidos definem latência, vazão e custo.",
+    "phenomenon": "Ao lado da linha de inferência, faixas de texto de várias pessoas avançam juntas pela mesma máquina, em lotes. Cada faixa deixa atrás de si uma pilha de blocos, o cache dos cálculos já feitos, que cresce a cada token; as faixas que terminam saem e liberam espaço, e faixas novas entram sem esperar as outras. Um painel mostra o tempo até a primeira peça, o intervalo entre peças e o custo por milhão de tokens.",
+    "intuition": "Para gerar cada token, o modelo precisa consultar todo o texto anterior. Em vez de refazer essas contas a cada passo, o servidor guarda resultados intermediários de cada token já processado: o KV cache (memória de chaves e valores da atenção). Esse cache ocupa muita memória e cresce com a conversa. Por isso, o servidor junta pedidos de várias pessoas em lotes, libera espaço assim que um pedido termina e reaproveita o cache quando muitos pedidos começam com o mesmo texto.",
+    "everydayExample": "Pense na cozinha de um restaurante cheio. A equipe deixa molhos e bases prontos e reaproveita a mesma base em todos os pedidos que começam igual. Os pratos saem em levas, mas a cozinha não espera a mesa mais lenta terminar para começar a próxima: assim que uma boca do fogão vaga, entra outro pedido. O limite é o espaço na bancada, como a memória da placa de vídeo.",
+    "workedExample": {
+      "title": "Quanto ocupa o KV cache de um modelo de 7 bilhões de parâmetros",
+      "illustrative": true,
+      "steps": [
+        "Fórmula publicada pela NVIDIA: bytes por token = 2 (chave e valor) × número de camadas × dimensão oculta × bytes por número. Para o Llama 2 7B em 16 bits: 2 × 32 × 4.096 × 2 = 524.288 bytes, cerca de 0,5 MB por token.",
+        "Uma conversa de 4.096 tokens ocupa cerca de 2 GB só de cache, valor que a própria fonte cita para esse modelo, além da memória ocupada pelos pesos.",
+        "Num cenário hipotético, atender 16 conversas desse tamanho ao mesmo tempo exige cerca de 32 GB de cache. É a memória, mais do que o cálculo, que limita quantas pessoas cabem num lote; variantes como a atenção multiquery e o cache quantizado reduzem esse número.",
+        "Ainda no cenário hipotético, se as 16 conversas começam com o mesmo system prompt de 1.000 tokens, um cache de prefixo pode guardar esse trecho uma única vez, poupando cerca de 0,5 GB por conversa (1.000 × 0,5 MB) e o tempo de processá-lo de novo.",
+        "Na conta de quem usa uma API, o efeito aparece no preço: na tarifa padrão da Anthropic em 2026, ler um prefixo em cache custa 0,1 vez o preço normal de entrada; alguns modelos têm desconto maior. (Conta feita com a fórmula da fonte; modelos e provedores reais variam.)"
+      ]
+    },
+    "technical": {
+      "term": "Serving de LLMs: KV cache, batching contínuo, prefix caching, TTFT e ITL",
+      "def": "A inferência em produção tem duas fases: prefill, que processa o prompt em paralelo e é limitado por computação, e decodificação, que gera um token por iteração e é limitada pela largura de banda de memória (Verma e Vaidya, 2023). O KV cache guarda as chaves e valores de cada token e cresce linearmente com o comprimento e com o lote. O PagedAttention (Kwon et al., 2023) aloca o cache em blocos, como a paginação de memória virtual, reduzindo a fragmentação e permitindo compartilhamento; o escalonamento por iteração do Orca (Yu et al., 2022) deixa pedidos entrarem e saírem do lote a cada passo; o prefix caching reaproveita o cache de prefixos idênticos (RadixAttention, Zheng et al., 2023; prompt caching de provedores). As métricas usuais são TTFT, ITL e vazão em tokens por segundo, que satura perto do lote máximo enquanto a latência sobe (Nguyen et al., 2025). A quantização (pós-treino) guarda os pesos já treinados com menos bits: em 8 bits, sem perda medida nos testes de Dettmers et al. (2022); em 3 ou 4 bits, com perda pequena no GPTQ (Frantar et al., 2022); com menos bits, a perda cresce. A decodificação especulativa usa um modelo menor para propor vários tokens que o modelo grande confere de uma vez, o que reduz o tempo sem mudar a distribuição de saída (Leviathan et al., 2022; Chen et al., 2023)."
+    },
+    "mirror": null,
+    "limit": "A cena mostra uma única máquina e uma fila organizada. Serviços reais dividem o modelo entre muitos aceleradores, escolhem entre latência baixa para cada pessoa e vazão alta para todas, e mudam de política conforme a carga; o mesmo pedido pode ter tempos e até tokens diferentes em horários diferentes, porque o tamanho do lote altera os cálculos numéricos. Os números de memória e de preço variam entre modelos e provedores e envelhecem rápido. Para caber mais, um serviço também pode usar uma versão quantizada do modelo, com números guardados em menos bits, o que pode mudar um pouco as respostas; já a decodificação especulativa, em que um modelo pequeno propõe e o grande confere, muda só o tempo.",
+    "misconceptions": [
+      {
+        "myth": "O KV cache é uma memória que guarda a conversa de uma sessão para a outra.",
+        "fact": "O KV cache guarda cálculos intermediários de uma sequência enquanto ela é processada, ou por alguns minutos no cache de prefixo. Não é memória de longo prazo e não altera os pesos."
+      },
+      {
+        "myth": "O cache de prompt muda a resposta, porque o modelo reaproveita o pedido anterior.",
+        "fact": "O cache reaproveita cálculos de um prefixo idêntico, não respostas. Segundo a documentação da Anthropic, a resposta é a mesma que sem cache; mudam só o custo e o tempo de processar a entrada."
+      },
+      {
+        "myth": "Cada pessoa a mais usando o serviço deixa todas as respostas mais lentas na mesma proporção.",
+        "fact": "Como a decodificação é limitada por memória, agrupar pedidos aumenta a vazão total com pouco custo até certo ponto. Perto do tamanho máximo de lote, a vazão satura e a latência passa a subir."
+      }
+    ],
+    "check": {
+      "question": "Duas aplicações usam o mesmo modelo. A primeira envia um system prompt de 5 mil tokens idêntico em todos os pedidos; a segunda insere a data e a hora no início desse mesmo prompt. Qual se beneficia do cache de prefixo, e por quê?",
+      "answer": "A primeira. O cache de prefixo só funciona se o início do texto for idêntico; a data e a hora no começo mudam o prefixo a cada pedido e impedem o reaproveitamento. O certo é pôr o conteúdo fixo primeiro e o variável no fim."
+    },
+    "glossary": [
+      {
+        "term": "KV cache",
+        "def": "Memória das chaves e valores da atenção de cada token já processado, guardada para não refazer contas."
+      },
+      {
+        "term": "Prefill",
+        "def": "Fase em que o modelo lê toda a entrada em paralelo antes de gerar o primeiro token."
+      },
+      {
+        "term": "Batching contínuo",
+        "def": "Agrupar pedidos em lote deixando que entrem e saiam a cada passo, sem esperar o mais longo."
+      },
+      {
+        "term": "Cache de prefixo",
+        "def": "Reaproveitamento do KV cache de um começo de texto idêntico entre pedidos diferentes."
+      },
+      {
+        "term": "TTFT e ITL",
+        "def": "Tempo até o primeiro token e intervalo médio entre tokens: as duas latências que a pessoa percebe."
+      },
+      {
+        "term": "Vazão (throughput)",
+        "def": "Quantidade total de tokens que o servidor gera por segundo, somando todos os pedidos."
+      }
+    ]
+  },
+  "en": {
+    "title": "Serving: KV cache, batches and cost",
+    "question": "What happens in the infrastructure so that thousands of people get fast answers at the same time?",
+    "takeaway": "Serving a model is a memory and queueing problem: storing computations already done (KV cache), grouping requests into batches and reusing repeated prefixes determine latency, throughput and cost.",
+    "phenomenon": "Beside the inference line, strips of text from many people move together through the same machine, in batches. Each strip leaves behind a stack of blocks, the cache of computations already done, which grows with every token; strips that finish leave and free up space, and new strips join without waiting for the others. A panel shows the time to the first piece, the gap between pieces and the cost per million tokens.",
+    "intuition": "To generate each token, the model needs to consult all of the previous text. Instead of redoing those calculations at every step, the server stores intermediate results for each token already processed: the KV cache (the memory of attention keys and values). This cache takes up a lot of memory and grows with the conversation. That is why the server groups requests from many people into batches, frees space as soon as a request finishes and reuses the cache when many requests start with the same text.",
+    "everydayExample": "Think of the kitchen of a busy restaurant. The team keeps sauces and bases ready and reuses the same base for every order that starts the same way. Dishes go out in rounds, but the kitchen does not wait for the slowest table to finish before starting the next: as soon as a burner frees up, another order goes on. The limit is counter space, like the memory on a graphics card.",
+    "workedExample": {
+      "title": "How much KV cache a 7-billion-parameter model takes up",
+      "illustrative": true,
+      "steps": [
+        "Formula published by NVIDIA: bytes per token = 2 (key and value) × number of layers × hidden dimension × bytes per number. For Llama 2 7B in 16 bits: 2 × 32 × 4,096 × 2 = 524,288 bytes, about 0.5 MB per token.",
+        "A 4,096-token conversation takes up about 2 GB of cache alone, a figure the source itself gives for this model, on top of the memory used by the weights.",
+        "In a hypothetical scenario, serving 16 conversations of that size at once requires about 32 GB of cache. It is memory, more than compute, that limits how many people fit in a batch; variants such as multiquery attention and quantized caches reduce that number.",
+        "Still in the hypothetical scenario, if the 16 conversations all start with the same 1,000-token system prompt, a prefix cache can store that section only once, saving about 0.5 GB per conversation (1,000 × 0.5 MB) and the time to process it again.",
+        "For someone paying for an API, the effect shows up in the price: under Anthropic's standard rate in 2026, reading a cached prefix costs 0.1 times the normal input price; some models get a larger discount. (Calculation based on the source's formula; real models and providers vary.)"
+      ]
+    },
+    "technical": {
+      "term": "LLM serving: KV cache, continuous batching, prefix caching, TTFT and ITL",
+      "def": "Production inference has two phases: prefill, which processes the prompt in parallel and is compute-bound, and decoding, which generates one token per iteration and is memory-bandwidth-bound (Verma and Vaidya, 2023). The KV cache stores each token's keys and values and grows linearly with length and batch size. PagedAttention (Kwon et al., 2023) allocates the cache in blocks, like virtual memory paging, reducing fragmentation and enabling sharing; Orca's iteration-level scheduling (Yu et al., 2022) lets requests join and leave the batch at every step; prefix caching reuses the cache for identical prefixes (RadixAttention, Zheng et al., 2023; providers' prompt caching). The usual metrics are TTFT, ITL and throughput in tokens per second, which saturates near the maximum batch size while latency rises (Nguyen et al., 2025). Quantization (post-training) stores the already-trained weights with fewer bits: at 8 bits, with no measured loss in Dettmers et al.'s (2022) tests; at 3 or 4 bits, with a small loss in GPTQ (Frantar et al., 2022); with fewer bits, the loss grows. Speculative decoding uses a smaller model to propose several tokens that the large model checks at once, which cuts time without changing the output distribution (Leviathan et al., 2022; Chen et al., 2023)."
+    },
+    "mirror": null,
+    "limit": "The scene shows a single machine and a tidy queue. Real services split the model across many accelerators, choose between low latency for each person and high throughput for everyone, and change policy with load; the same request can get different timings and even different tokens at different times, because batch size changes the numerical computations. Memory and price figures vary across models and providers and go out of date quickly. To fit more, a service may also run a quantized version of the model, with numbers stored in fewer bits, which can change the answers slightly; speculative decoding, where a small model proposes and the large one checks, changes only the time.",
+    "misconceptions": [
+      {
+        "myth": "The KV cache is a memory that keeps the conversation from one session to the next.",
+        "fact": "The KV cache stores intermediate computations for a sequence while it is being processed, or for a few minutes in a prefix cache. It is not long-term memory and does not change the weights."
+      },
+      {
+        "myth": "Prompt caching changes the answer, because the model reuses the previous request.",
+        "fact": "The cache reuses computations for an identical prefix, not answers. According to Anthropic's documentation, the response is the same as without caching; only the cost and the time to process the input change."
+      },
+      {
+        "myth": "Each additional person using the service makes every answer slower in the same proportion.",
+        "fact": "Because decoding is memory-bound, batching requests raises total throughput at little cost up to a point. Near the maximum batch size, throughput saturates and latency starts to climb."
+      }
+    ],
+    "check": {
+      "question": "Two applications use the same model. The first sends an identical 5,000-token system prompt with every request; the second inserts the date and time at the start of that same prompt. Which one benefits from prefix caching, and why?",
+      "answer": "The first. Prefix caching only works if the start of the text is identical; the date and time at the beginning change the prefix on every request and prevent reuse. The right approach is to put fixed content first and variable content last."
+    },
+    "glossary": [
+      {
+        "term": "KV cache",
+        "def": "Memory of the attention keys and values of each token already processed, kept to avoid redoing calculations."
+      },
+      {
+        "term": "Prefill",
+        "def": "The phase in which the model reads the whole input in parallel before generating the first token."
+      },
+      {
+        "term": "Continuous batching",
+        "def": "Grouping requests into a batch while letting them join and leave at every step, without waiting for the longest one."
+      },
+      {
+        "term": "Prefix cache",
+        "def": "Reusing the KV cache of an identical start of text across different requests."
+      },
+      {
+        "term": "TTFT and ITL",
+        "def": "Time to first token and average gap between tokens: the two latencies a person notices."
+      },
+      {
+        "term": "Throughput",
+        "def": "The total number of tokens the server generates per second, across all requests."
+      }
+    ]
+  }
+}

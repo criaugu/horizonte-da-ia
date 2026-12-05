@@ -1,0 +1,120 @@
+{
+  "pt": {
+    "takeaway": "A ordem das palavras precisa ser acrescentada aos vetores. A atenção, sozinha, trata a frase como um conjunto de peças.",
+    "phenomenon": "Os mesmos pontos agora se acendem em sequência, ligados por uma trilha na ordem da frase. Se as palavras trocam de lugar, os pontos ficam onde estavam, mas a trilha muda de forma. Cada ponto pulsa num ritmo próprio, que marca o seu lugar na fila.",
+    "intuition": "A atenção, que liga cada token aos outros, compara vetores sem depender da ordem em que chegam. Sem ajuda, “o cão mordeu o homem” e “o homem mordeu o cão” teriam as mesmas peças. Por isso cada vetor recebe também uma marca de posição, que diz onde o token está.",
+    "everydayExample": "As fichas de uma receita caíram no chão: “bata os ovos”, “leve ao forno”, “misture a farinha”. Todas as instruções estão ali, mas sem o número das etapas ninguém sabe a ordem. Numerar as fichas acrescenta o lugar de cada uma, como a codificação de posição faz com tokens.",
+    "workedExample": {
+      "title": "Mesmas palavras, ordem diferente",
+      "illustrative": true,
+      "steps": [
+        "Frase A: “o cão mordeu o homem”. Frase B: “o homem mordeu o cão”. As duas têm os mesmos tokens, em ordens diferentes.",
+        "Sem marca de posição e sem máscara, “mordeu” recebe a mesma mistura de vizinhos nas duas frases. A atenção soma as contribuições de todos os tokens, e uma soma não depende da ordem das parcelas.",
+        "No Transformer original, soma-se a cada vetor um padrão de ondas (senos e cossenos) de vários comprimentos. Cada posição recebe um padrão diferente (Vaswani et al., 2017).",
+        "Agora “cão” na posição 2 e “cão” na posição 5 têm vetores diferentes. A atenção pode distinguir quem vem antes do verbo e quem vem depois.",
+        "Uma solução comum em 2026 é a RoPE. Em vez de somar, ela gira pares de números do vetor (Su et al., 2021). O ângulo do giro cresce com a posição.",
+        "Conta com um único par girando 30 graus por posição. As posições 2 e 5 ficam a 90 graus; as 7 e 10 também. Ao comparar dois tokens, conta a distância entre eles, 3 posições, e não onde estão. Valores ilustrativos."
+      ]
+    },
+    "limit": "Na cena a ordem é uma trilha; no modelo, é só um ajuste nos números de cada vetor. Em modelos causais, parte da ordem vem também da máscara que impede olhar adiante. Com posições aprendidas, as finais, vistas menos vezes no treino, tendem a funcionar pior.",
+    "misconceptions": [
+      {
+        "myth": "O modelo lê uma palavra por vez, da esquerda para a direita, então a ordem vem de graça.",
+        "fact": "No treino e na leitura do texto de entrada, os tokens são processados em paralelo. A ordem vem da codificação de posição e, em modelos causais, também da máscara."
+      },
+      {
+        "myth": "A posição fica guardada à parte, separada do vetor do token.",
+        "fact": "No Transformer original, ela é somada ao próprio vetor. Na RoPE, é aplicada como rotação dentro da atenção."
+      },
+      {
+        "myth": "Sem codificação de posição, o modelo de linguagem não capta ordem nenhuma.",
+        "fact": "Modelos causais sem codificação explícita ainda foram competitivos. Provavelmente porque a máscara causal revela quantos tokens vêm antes de cada um (Haviv et al., 2022)."
+      }
+    ],
+    "check": {
+      "question": "Você embaralha as palavras de uma frase. Um modelo sem posição e sem máscara processa as duas versões. O que muda na representação de cada palavra?",
+      "answer": "Nada: cada palavra recebe a mesma mistura de vizinhos, só em outro lugar da fila. Por isso a posição precisa ser acrescentada. Com máscara causal, parte da ordem aparece mesmo assim."
+    },
+    "glossary": [
+      {
+        "term": "Codificação posicional",
+        "def": "Sinal acrescentado aos vetores para indicar o lugar de cada token na sequência."
+      },
+      {
+        "term": "Atenção",
+        "def": "Nome técnico da conta em que cada token calcula quanto aproveitar dos outros. Não é atenção no sentido humano."
+      },
+      {
+        "term": "Codificação senoidal",
+        "def": "Padrão de ondas (senos e cossenos) de vários tamanhos, diferente para cada posição. Foi usado no Transformer original."
+      },
+      {
+        "term": "RoPE",
+        "def": "Codificação posicional rotacional. Gira partes dos vetores por um ângulo que cresce com a posição."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que impede cada token de usar informação dos tokens que vêm depois dele."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "The order of the words has to be added to the vectors. Attention alone treats the sentence as a set of pieces.",
+    "phenomenon": "The same points now light up in sequence, linked by a trail in sentence order. If the words swap places, the points stay where they were, but the trail changes shape. Each point pulses at its own rhythm, marking its place in the line.",
+    "intuition": "Attention, which links each token to the others, compares vectors without depending on the order they arrive in. Without help, “the dog bit the man” and “the man bit the dog” would have the same pieces. So each vector also gets a position mark, which says where the token sits.",
+    "everydayExample": "Recipe cards fell on the floor: “beat the eggs”, “put it in the oven”, “mix the flour”. All the instructions are there, but without step numbers nobody knows the order. Numbering the cards adds each one's place, as position encoding does with tokens.",
+    "workedExample": {
+      "title": "Same words, different order",
+      "illustrative": true,
+      "steps": [
+        "Sentence A: “the dog bit the man”. Sentence B: “the man bit the dog”. Both have the same tokens, in different orders.",
+        "Without a position mark and without a mask, “bit” gets the same mix of neighbours in both sentences. Attention adds up contributions from all tokens, and a sum ignores the order of its terms.",
+        "The original Transformer adds waves of several lengths (sines and cosines) to each vector. Each position gets a different pattern (Vaswani et al., 2017).",
+        "Now “dog” at position 2 and “dog” at position 5 have different vectors. Attention can tell who comes before the verb and who comes after.",
+        "A common solution in 2026 is RoPE. Instead of adding, it rotates pairs of numbers in the vector (Su et al., 2021). The rotation angle grows with position.",
+        "Take a single pair rotating 30 degrees per position. Positions 2 and 5 end up 90 degrees apart, and so do 7 and 10. When comparing two tokens, what counts is the distance between them, 3 positions, not where they sit. Illustrative values."
+      ]
+    },
+    "limit": "In the scene order is a trail; in the model it is an adjustment to each vector's numbers. In causal models, part of the order also comes from the mask that blocks looking ahead. With learned positions, the last ones, seen less often in training, tend to work worse.",
+    "misconceptions": [
+      {
+        "myth": "The model reads one word at a time, left to right, so order comes for free.",
+        "fact": "In training and when reading the input text, tokens are processed in parallel. Order comes from position encoding and, in causal models, from the mask too."
+      },
+      {
+        "myth": "Position is stored apart, separate from the token's vector.",
+        "fact": "In the original Transformer, it is added to the vector itself. In RoPE, it is applied as a rotation inside attention."
+      },
+      {
+        "myth": "Without position encoding, a language model captures no order at all.",
+        "fact": "Causal models without explicit encoding were still competitive. Probably because the causal mask reveals how many tokens come before each one (Haviv et al., 2022)."
+      }
+    ],
+    "check": {
+      "question": "You shuffle the words of a sentence. A model with no position and no mask processes both versions. What changes in each word's representation?",
+      "answer": "Nothing: each word gets the same mix of neighbours, just in another place in the line. That is why position has to be added. With a causal mask, part of the order shows up anyway."
+    },
+    "glossary": [
+      {
+        "term": "Positional encoding",
+        "def": "A signal added to vectors to show each token's place in the sequence."
+      },
+      {
+        "term": "Attention",
+        "def": "A technical name for the calculation of how much each token uses from the others. It is not attention in the human sense."
+      },
+      {
+        "term": "Sinusoidal encoding",
+        "def": "A pattern of waves (sines and cosines) of several sizes, different for each position. It was used in the original Transformer."
+      },
+      {
+        "term": "RoPE",
+        "def": "Rotary positional encoding. It rotates parts of the vectors by an angle that grows with position."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that stops each token from using information from the tokens after it."
+      }
+    ]
+  }
+}

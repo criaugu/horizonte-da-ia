@@ -1,0 +1,13 @@
+{
+  "renomeacoes": [
+    { "cartilagem": "liberacao-sinaptica" },
+    { "calo": "pecado-antigenico-original" },
+    { "catabolismo": "interferencia-retroativa" }
+  ],
+  "novos": [
+    "estriado-ventral"
+  ],
+  "mudancas_de_camada": [
+    { "poda-sinaptica": { "de": "treino", "para": "pos-treino", "order": 4090 } }
+  ]
+}

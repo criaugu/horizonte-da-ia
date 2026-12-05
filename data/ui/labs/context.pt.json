@@ -1,0 +1,165 @@
+{
+  "hzCtxTitle": "Experimente: a mesa cheia",
+  "hzCtxBadge": "funciona de verdade, em miniatura: a contagem, a soma, o limite e as três regras são contas reais (tokenizador de brinquedo, mesa de 300 tokens); os textos e o tamanho do resumo (30% do original) são inventados",
+  "hzCtxIntro": "A sua mesa de trabalho é a janela de contexto: você só consulta o que está em cima dela, inclusive a resposta que vai gerar. Esta mesa cabe 300 tokens; as de verdade vão de alguns milhares a um milhão de tokens ou mais.",
+  "hzCtxStep1": "1. Os papéis que chegam",
+  "hzCtxPapersHelp": "Aperte um papel para pô-lo na mesa ou tirá-lo dela. Cada um mostra quantos tokens ocupa.",
+  "hzCtxPapersLabel": "Papéis que podem ir para a mesa",
+  "hzCtxPaperBtn": "{{name}} · {{n}} tokens",
+  "hzCtxStep2": "2. A sua mesa (janela de contexto)",
+  "hzCtxMeter": "Mesa: {{used}} de {{limit}} tokens · sobram {{free}}",
+  "hzCtxDeskLabel": "Papéis na mesa, na ordem em que você os lê",
+  "hzCtxTokens": "{{n}} tokens",
+  "hzCtxReserveName": "Espaço da sua resposta",
+  "hzCtxReserveTag": "saída (reservado)",
+  "hzCtxReserveText": "A resposta que você vai gerar também ocupa a mesa: este espaço fica guardado para ela, e, se ele acabar, a resposta é cortada no limite.",
+  "hzCtxFlagNew": "acabou de entrar",
+  "hzCtxFlagRefused": "não coube",
+  "hzCtxReady": "Na mesa: {{list}}. Ocupados {{used}} de {{limit}} tokens; sobram {{free}}.",
+  "hzCtxAdded": "Entrou: {{name}} ({{n}} tokens). Mesa: {{used}} de {{limit}} tokens; sobram {{free}}.",
+  "hzCtxRemoved": "Saiu: {{name}}. Mesa: {{used}} de {{limit}} tokens; sobram {{free}}.",
+  "hzCtxRefused": "Não coube: {{name}} ocupa {{n}} tokens e só sobram {{free}} (faltam {{short}}). Com a regra “recusar”, o pedido volta com erro: nada passa do limite. Tire outro papel ou escolha outra regra.",
+  "hzCtxStep3": "3. O papel da resposta na pilha",
+  "hzCtxPileIntro": "Caber na mesa não garante ser bem usado. Agora imagine uma mesa maior, com uma pilha de documentos, e só um deles tem a resposta. Mude esse papel de lugar e mude o tamanho da pilha.",
+  "hzCtxSizePick": "Tamanho da pilha",
+  "hzCtxSizeBtn": "{{n}} papéis",
+  "hzCtxPosLabel": "Lugar do papel da resposta (1 = o primeiro que você lê)",
+  "hzCtxPosOut": "posição {{p}} de {{n}}",
+  "hzCtxPileLabel": "Pilha de {{n}} papéis; o papel da resposta está na posição {{p}}. A altura de cada barra é a chance de acerto se a resposta estivesse naquele lugar.",
+  "hzCtxAnswerMark": "papel da resposta",
+  "hzCtxZone": {
+    "start": "no começo",
+    "middle": "no meio",
+    "end": "no fim"
+  },
+  "hzCtxChance": "Papel da resposta {{zone}} (posição {{p}} de {{n}}): chance de acerto {{pct}}%.",
+  "hzCtxChanceWas": "Papel da resposta {{zone}} (posição {{p}} de {{n}}): chance de acerto {{pct}}%. Mudou: antes, {{was}}%.",
+  "hzCtxEdges": "Nesta pilha: {{first}}% com a resposta no primeiro papel, {{mid}}% no meio e {{last}}% no último.",
+  "hzCtxChanged": "mudou",
+  "hzCtxNote": "A curva tem a forma em U observada por Liu et al. (2023) em modelos de 2023, e essa forma varia de modelo para modelo; os números aqui foram inventados. No estudo, com 20 documentos, um modelo acertou menos com a resposta no meio do que sem documento nenhum (56,1%). O texto do meio continua inteiro na entrada: o que piora é o uso que o modelo faz dele.",
+  "hzCtxRuleLegend": "Quando um papel não cabe, quem decide é o sistema ao redor do modelo, não o modelo. Escolha a regra:",
+  "hzCtxRules": {
+    "refuse": {
+      "name": "Recusar o pedido",
+      "desc": "O papel novo não entra; numa chamada real, o pedido volta com erro."
+    },
+    "drop": {
+      "name": "Cortar os mais antigos",
+      "desc": "Saem os papéis mais antigos, inteiros, até o novo caber. O bilhete da chefia fica. É daí que vem o “esqueceu o começo da conversa”."
+    },
+    "summarize": {
+      "name": "Resumir os mais antigos",
+      "desc": "Os papéis mais antigos viram um resumo menor. O bilhete da chefia fica. O resumo ocupa menos, mas pode perder detalhes."
+    }
+  },
+  "hzCtxRuleSet": "Regra escolhida: {{rule}}. Ponha na mesa um papel que não cabe para ver o efeito.",
+  "hzCtxRefusedAll": "Não coube: {{name}} ocupa {{n}} tokens, mais do que a mesa teria livre mesmo sem os outros papéis. O pedido volta com erro.",
+  "hzCtxDropped": "Não cabia: para pôr {{name}} ({{n}} tokens), o sistema ao redor cortou os papéis mais antigos: {{list}}. Eles saíram inteiros e você não os consulta mais. Mesa: {{used}} de {{limit}} tokens; sobram {{free}}.",
+  "hzCtxSummarized": "Não cabia: para pôr {{name}} ({{n}} tokens), o sistema ao redor trocou os papéis mais antigos ({{list}}) por um resumo de {{s}} tokens. O resumo pode perder detalhes. Mesa: {{used}} de {{limit}} tokens; sobram {{free}}.",
+  "hzCtxSummaryName": "Resumo dos papéis antigos",
+  "hzCtxSummaryTag": "resumo",
+  "hzCtxSummaryText": "Resumo de: {{list}}.",
+  "hzCtxFlagDropped": "caiu da mesa",
+  "hzCtxFlagSummarized": "virou resumo",
+  "hzCtxGoneLabel": "O que mudou nesta jogada",
+  "hzCtxClear": "Nova conversa (limpar a mesa)",
+  "hzCtxCleared": "Conversa nova: a mesa foi limpa e voltou ao começo. Nada do que estava nela ficou nos seus pesos.",
+  "hzCtxDeskNote": "Dentro da conversa, um exemplo ou uma correção na mesa muda a resposta sem mudar os seus pesos. Quando a conversa termina, a mesa é limpa.",
+  "hzCtxPileBadge": "simulação ilustrativa (curva de um estudo de 2023): os números foram inventados para o exemplo",
+  "hzCtxStepPile": "O papel da resposta na pilha",
+  "hzCtxShowDesk": "Ver também a mesa: quanto cabe na janela de contexto",
+  "hzDemoContext": {
+    "illustrative": true,
+    "limit": 300,
+    "reserve": 30,
+    "papers": [
+      {
+        "id": "system",
+        "kind": "system",
+        "name": "Bilhete da chefia",
+        "tag": "system prompt",
+        "start": true,
+        "text": "Você atende a biblioteca da cidade. Responda só com base nos documentos.",
+        "keep": true
+      },
+      {
+        "id": "earlier",
+        "kind": "message",
+        "name": "Mensagem anterior",
+        "tag": "conversa",
+        "start": false,
+        "text": "Oi! Ontem perguntei sobre o museu.",
+        "keep": false
+      },
+      {
+        "id": "bridge",
+        "kind": "doc",
+        "name": "Guia da ponte",
+        "tag": "documento",
+        "start": false,
+        "text": "A ponte velha foi inaugurada em 1974 e liga as duas margens do rio.",
+        "keep": false
+      },
+      {
+        "id": "museum",
+        "kind": "doc",
+        "name": "Horário do museu",
+        "tag": "documento",
+        "start": false,
+        "text": "O museu abre de terça a domingo, das 9h às 17h.",
+        "keep": false
+      },
+      {
+        "id": "weather",
+        "kind": "tool",
+        "name": "Previsão do tempo",
+        "tag": "resultado de ferramenta",
+        "start": false,
+        "text": "Previsão: sol pela manhã, chuva à tarde, 24 graus.",
+        "keep": false
+      },
+      {
+        "id": "rules",
+        "kind": "doc",
+        "name": "Regulamento da biblioteca",
+        "tag": "documento",
+        "start": false,
+        "text": "Cada pessoa pode levar até três livros por vez, por 15 dias. Livros raros ficam na sala de leitura e não saem. Atrasos geram uma semana sem novos empréstimos.",
+        "keep": false
+      },
+      {
+        "id": "question",
+        "kind": "message",
+        "name": "Pergunta da pessoa",
+        "tag": "conversa",
+        "start": true,
+        "text": "Em que ano a ponte velha foi inaugurada?",
+        "keep": false
+      }
+    ],
+    "pile": {
+      "size": 10,
+      "anchors": [
+        {
+          "n": 5,
+          "start": 84,
+          "middle": 76,
+          "end": 81
+        },
+        {
+          "n": 10,
+          "start": 80,
+          "middle": 64,
+          "end": 74
+        },
+        {
+          "n": 20,
+          "start": 76,
+          "middle": 52,
+          "end": 67
+        }
+      ]
+    },
+    "summaryRatio": 0.3
+  }
+}

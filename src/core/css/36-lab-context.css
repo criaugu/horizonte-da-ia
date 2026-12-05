@@ -1,0 +1,65 @@
+/* The full table (61-labs-context.js): papers with their token counts, the rule of the system around,
+   a meter of the table, the papers on it in reading order, and the pile with the U curve.
+   Every state is also written in words ("just came in", "did not fit", the ◆ mark), never colour alone. */
+.hz-ctx-step { margin: 10px 0 0; font-family: var(--hz-sans); font-size: 14px; font-weight: 600; color: var(--hz-primary); }
+.hz-ctx-paper-btn { white-space: normal; }
+
+/* the rule: native radios with their description */
+.hz-ctx-rules legend { font-family: var(--hz-sans); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--hz-ink-dim); }
+.hz-ctx-rule { display: flex; gap: 8px; align-items: flex-start; min-height: 24px; }
+.hz-ctx-rule input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--hz-primary); flex-shrink: 0; }
+.hz-ctx-rule label { cursor: pointer; font-size: 13.5px; }
+.hz-ctx-rule strong { display: block; color: var(--hz-ink); font-weight: 600; }
+.hz-ctx-rule-desc { display: block; color: var(--hz-ink-dim); }
+
+/* the meter: papers (solid) and the room kept for the answer (striped) */
+.hz-ctx-meter-text { margin: 0; font-family: var(--hz-mono); font-size: 13px; color: #fff; }
+.hz-ctx-meter-text.is-changed { color: var(--hz-primary); }
+.hz-ctx-meter { display: flex; height: 14px; border: 1px solid var(--hz-edge); border-radius: 4px; background: var(--hz-line); overflow: hidden; }
+.hz-ctx-fill { display: block; height: 100%; background: var(--hz-representation); }
+.hz-ctx-fill.is-reserve { background: repeating-linear-gradient(45deg, var(--hz-muted) 0 3px, transparent 3px 6px); }
+
+/* the papers on the table, in reading order */
+.hz-ctx-desk { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hz-ctx-item { border: 1px solid var(--hz-line-bright); border-left-width: 4px; border-radius: 6px; padding: 6px 8px; }
+.hz-ctx-item[data-kind="system"] { border-left-color: var(--hz-primary); }
+.hz-ctx-item[data-kind="doc"] { border-left-color: var(--hz-representation); }
+.hz-ctx-item[data-kind="tool"] { border-left-color: var(--hz-data); }
+.hz-ctx-item[data-kind="summary"] { border-left-color: var(--hz-learning); }
+.hz-ctx-item.is-reserve { border-style: dashed; border-left-style: solid; border-left-color: var(--hz-muted); }
+.hz-ctx-item.is-new { border-color: var(--hz-primary); box-shadow: 0 0 0 1px var(--hz-primary); }
+.hz-ctx-item.is-out { border-style: dashed; opacity: 1; }
+.hz-ctx-item.is-out .hz-ctx-text { color: var(--hz-muted); text-decoration: line-through; }
+.hz-ctx-item-head { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 13.5px; }
+.hz-ctx-item-head strong { color: #fff; font-weight: 600; }
+.hz-ctx-tag { font-family: var(--hz-mono); font-size: 11px; color: var(--hz-muted); }
+.hz-ctx-tokens { font-family: var(--hz-mono); font-size: 12px; color: var(--hz-ink-dim); margin-left: auto; }
+.hz-ctx-flag { font-family: var(--hz-sans); font-size: 11px; font-weight: 600; color: var(--hz-primary); border: 1px solid var(--hz-primary); border-radius: 4px; padding: 0 5px; }
+.hz-ctx-item.is-out .hz-ctx-flag { color: var(--hz-evaluation); border-color: var(--hz-evaluation); }
+.hz-ctx-text { margin: 2px 0 0; font-family: var(--hz-mono); font-size: 12px; color: var(--hz-ink-dim); overflow-wrap: anywhere; }
+.hz-ctx-gone { display: grid; gap: 4px; }
+.hz-ctx-out { font-size: 12.5px; line-height: 1.45; }
+
+/* the pile: one column per paper, bar height = chance if the answer were there */
+.hz-ctx-pos-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+.hz-ctx-legend { margin: 0; font-size: 12px; color: var(--hz-ink-dim); }
+.hz-ctx-pile { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; align-items: flex-end; }
+.hz-ctx-slot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hz-ctx-mark { height: 14px; font-size: 12px; line-height: 14px; color: var(--hz-primary); }
+.hz-ctx-bar { width: 100%; max-width: 22px; height: 64px; display: flex; align-items: flex-end; background: var(--hz-line); border-radius: 3px; overflow: hidden; }
+.hz-ctx-bar-fill { display: block; width: 100%; background: var(--hz-representation); }
+.hz-ctx-num { font-family: var(--hz-mono); font-size: 10px; color: var(--hz-ink-dim); }
+.hz-ctx-slot.is-answer .hz-ctx-bar { outline: 2px solid var(--hz-primary); outline-offset: 1px; }
+.hz-ctx-slot.is-answer .hz-ctx-bar-fill { background: var(--hz-primary); }
+.hz-ctx-slot.is-answer .hz-ctx-num { color: #fff; font-weight: 700; }
+
+@media (forced-colors: active) {
+  .hz-ctx-fill, .hz-ctx-bar-fill { forced-color-adjust: none; background: Highlight; }
+  .hz-ctx-slot.is-answer .hz-ctx-bar { outline-color: CanvasText; }
+}
+
+/* opened from "the middle of the table": the table folds below the pile */
+.hz-ctx-more { border-top: 1px solid var(--hz-line); padding-top: 8px; display: block; }
+.hz-ctx-more > summary { cursor: pointer; min-height: 24px; font-size: 13.5px; color: var(--hz-ink); font-weight: 600; }
+.hz-ctx-more[open] > summary { margin-bottom: 8px; }
+.hz-ctx-more > :not(summary) { margin-bottom: 8px; }

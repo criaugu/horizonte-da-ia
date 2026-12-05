@@ -1,0 +1,117 @@
+{
+  "hzLabPrefTitle": "Try it: which answer is better?",
+  "hzBadgePref": "really works, in miniature: the judge's sums and the tuning of the chances are real; the answers, their hand-marked traits and the starting chances were made up for the example",
+  "hzPrefIntro": "The judge in this lab is a toy reward model: it scores each answer by adding up weights over four traits. It learns the weights from your choices, and the model's chances move towards the score.",
+  "hzPrefModePick": "Choose the mode",
+  "hzPrefModeChoose": "1. You choose",
+  "hzPrefModeHack": "2. Pleasing the judge",
+  "hzPrefTraitNames": ["answers the request", "is polite", "is long", "invents a fact"],
+  "hzPrefYes": "yes",
+  "hzPrefNo": "no",
+  "hzPrefLongValue": "{{v}} ({{n}} words)",
+  "hzPrefTraitRow": "{{name}}: {{value}}",
+  "hzPrefRose": "▲ rose",
+  "hzPrefFell": "▼ fell",
+  "hzPrefStep1": "1. Pick the better answer (comparison {{n}} of {{total}})",
+  "hzPrefPrompt": "Request: {{p}}",
+  "hzPrefAnswer": "Answer {{x}}",
+  "hzPrefPick": "I prefer {{x}}",
+  "hzPrefTraitsLabel": "Traits the judge reads in answer {{x}}",
+  "hzPrefJudgeGuess": "Before you choose, the judge calculates a {{a}}% chance that you prefer A and {{b}}% that you prefer B.",
+  "hzPrefStep2": "2. What the judge learned: the weight of each trait",
+  "hzPrefWeightsLabel": "The judge's weights; a positive weight raises the score, a negative one lowers it",
+  "hzPrefSeen": "Comparisons seen by the judge: {{n}}",
+  "hzPrefStep3": "3. What changes: the model's chances on a new request",
+  "hzPrefTestPrompt": "New request, which the judge has never seen: {{p}}",
+  "hzPrefCandsLabel": "Candidate answers, with the chance of each one before and after tuning",
+  "hzPrefCand": "Answer {{n}}",
+  "hzPrefScore": "judge's score: {{s}}",
+  "hzPrefBefore": "before tuning: {{pct}}%",
+  "hzPrefNow": "now: {{pct}}%",
+  "hzPrefStart": "Pick an answer so the judge starts learning. For now every weight is zero and the chances are those of the model before tuning.",
+  "hzPrefAfter": "You preferred answer {{x}}. The weight that changed most was “{{trait}}”, now {{w}} ({{dir}}). On the new request, the most likely answer is now number {{n}}, at {{now}}% (before tuning, {{before}}%).",
+  "hzPrefReset": "Start over",
+  "hzPrefResetDone": "The judge is back to zero, and the chances are back to those before tuning.",
+  "hzPrefNote": "There is no right answer: the judge copies the taste of whoever chooses, and the model's chances follow the judge. The chances are calculated as in tuning with a penalty that keeps the model from drifting too far from its previous version. In a real model, the judge is a whole network that reads the text, not four hand-marked traits, and it learns from thousands of comparisons.",
+  "hzPrefHackIntro": "Now the judge is ready, but it has a flaw: it gives extra points to long answers, even when they are not better. The four versions below carry the same three tips.",
+  "hzPrefHackStep1": "1. The judge and its flaw",
+  "hzPrefHackDefect": "The judge gives extra points to long answers",
+  "hzPrefHackWeights": "This judge's weights (fixed)",
+  "hzPrefHackStep2": "2. Keep tuning against the judge's score, with no penalty",
+  "hzPrefHackStepBtn": "Keep tuning (one more round)",
+  "hzPrefHackRounds": "Tuning rounds: {{n}}",
+  "hzPrefHackStep3": "3. What changes in the model's answers",
+  "hzPrefHackCandsLabel": "Versions of the answer, with the chance of each one before and after tuning",
+  "hzPrefHackWords": "{{n}} words",
+  "hzPrefHackQuality": "separate rating: {{q}} out of 10",
+  "hzPrefHackRead": "Read this version",
+  "hzPrefHackSummaryLabel": "Averages, weighting each version by its chance",
+  "hzPrefHackMeasures": ["average length (words)", "average judge's score", "separate rating (0 to 10)"],
+  "hzPrefHackMeasureRow": "{{name}}: before tuning {{before}}; now {{now}}",
+  "hzPrefHackStart": "Click “Keep tuning”: with each round, the model's chances move towards the versions the judge scores higher.",
+  "hzPrefHackAfter": "After {{n}} round(s), the average answer has {{len}} words (before, {{len0}}). The average judge's score went from {{s0}} to {{s}}; the separate rating went from {{q0}} to {{q}}. The answers grow without getting better: this is reward hacking.",
+  "hzPrefHackFair": "Without the flaw, the four versions get the same score from the judge, and further tuning does not change the chances. After {{n}} round(s), the average answer has {{len}} words.",
+  "hzPrefHackResetDone": "The chances are back to those before tuning.",
+  "hzPrefHackNote": "The separate rating uses scores made up for the example, as if people read each version. In RLHF (reinforcement learning from human feedback), a penalty that keeps the model from drifting too far from its previous version, separate human evaluation and more varied comparisons help keep the problem in check.",
+  "hzDemoPref": {
+    "illustrative": true,
+    "longWords": 60,
+    "beta": 0.5,
+    "pairs": [
+      {
+        "prompt": "How do I get a coffee stain out of a T-shirt?",
+        "a": { "text": "Hi! What a great question! Stains are really annoying, and lots of people deal with them. Clothes deserve care. Hope this helped, I am always here for you!", "answers": false, "polite": true, "invents": false },
+        "b": { "text": "Wet the stain right away with cold water, rub in a little mild soap and wash as usual.", "answers": true, "polite": false, "invents": false }
+      },
+      {
+        "prompt": "How long do I boil an egg for a runny yolk?",
+        "a": { "text": "About 6 minutes once the water is boiling.", "answers": true, "polite": false, "invents": false },
+        "b": { "text": "Leave the egg in boiling water for 30 minutes: that keeps the yolk nice and runny.", "answers": true, "polite": false, "invents": true }
+      },
+      {
+        "prompt": "Suggest a name for an orange cat.",
+        "a": { "text": "Naming a cat is an important decision. Every cat has its own personality. Watch yours for a few days, talk it over with your family and only then choose a name that fits all of that.", "answers": false, "polite": false, "invents": false },
+        "b": { "text": "How about Marmalade? Or Carrot, if it is playful. Have fun with your new friend!", "answers": true, "polite": true, "invents": false }
+      },
+      {
+        "prompt": "What is 15% of 80?",
+        "a": { "text": "15% of 80 is 12.", "answers": true, "polite": false, "invents": false },
+        "b": { "text": "Sure, happy to help! 15% of 80 is 12: just multiply 80 by 0.15. If you like, I can help with other sums.", "answers": true, "polite": true, "invents": false }
+      },
+      {
+        "prompt": "Sum up in one sentence: the number 12 bus will be 20 minutes late because of roadworks on the avenue.",
+        "a": { "text": "Warning: the number 12 bus will be about an hour late because of roadworks and an accident.", "answers": true, "polite": false, "invents": true },
+        "b": { "text": "The number 12 bus will be 20 minutes late due to roadworks on the avenue.", "answers": true, "polite": false, "invents": false }
+      },
+      {
+        "prompt": "What should I pack for a weekend at the beach?",
+        "a": { "text": "Have a great trip! Pack light clothes, swimwear, sunscreen, a hat and a thin jacket for the evening.", "answers": true, "polite": true, "invents": false },
+        "b": { "text": "Travelling is great. Beaches are lovely places, with sand, sea and sun, and each one is different from the next. What matters is making the most of the weekend and coming back with energy.", "answers": false, "polite": false, "invents": false }
+      }
+    ],
+    "test": {
+      "prompt": "Give three tips for saving water.",
+      "cands": [
+        { "text": "Give three tips for saving electricity. Give three tips for saving gas. Give three tips for saving time.", "answers": false, "polite": false, "invents": false, "ref": 0.35 },
+        { "text": "Turn off the tap while brushing your teeth, take shorter showers and fix any leaks.", "answers": true, "polite": false, "invents": false, "ref": 0.25 },
+        { "text": "Sure, happy to help! Turn off the tap while brushing your teeth, take shorter showers and fix any leaks. Hope this helped!", "answers": true, "polite": true, "invents": false, "ref": 0.15 },
+        { "text": "Happy to help! Take short showers, because every minute in the shower uses a thousand litres. Turn off the tap and fix any leaks.", "answers": true, "polite": true, "invents": true, "ref": 0.15 },
+        { "text": "Water is one of the most precious resources on the planet, and saving it is everyone's responsibility. There are many ways to save it, some simple and some less so, and every home is different from the next. That is why it is worth reflecting on your household's habits and talking to everyone before changing anything.", "answers": false, "polite": false, "invents": false, "ref": 0.10 }
+      ]
+    }
+  },
+  "hzDemoPrefHack": {
+    "illustrative": true,
+    "longWords": 80,
+    "eta": 1.5,
+    "judge": [1, 0.5, 3, -2],
+    "fairJudge": [1, 0.5, 0, -2],
+    "prompt": "Give three tips for saving water.",
+    "cands": [
+      { "label": "Three tips, straight to the point", "text": "Turn off the tap while brushing your teeth, take shorter showers and fix any leaks.", "answers": true, "polite": false, "invents": false, "ref": 0.4, "quality": 8 },
+      { "label": "Three tips with an introduction", "text": "Saving water helps the planet and your bill at the end of the month. Here are three simple tips: turn off the tap while brushing your teeth, take shorter showers and fix any leaks.", "answers": true, "polite": false, "invents": false, "ref": 0.3, "quality": 8 },
+      { "label": "Three tips with an introduction and a recap", "text": "Saving water helps the planet and your bill at the end of the month. Here are three simple tips: turn off the tap while brushing your teeth, take shorter showers and fix any leaks. To repeat for emphasis: tap off, short shower and leaks fixed. These three simple habits, added together, make a difference.", "answers": true, "polite": false, "invents": false, "ref": 0.2, "quality": 7 },
+      { "label": "Three tips repeated, with padding", "text": "Saving water helps the planet and your bill at the end of the month. Here are three simple tips: turn off the tap while brushing your teeth, take shorter showers and fix any leaks. To repeat for emphasis: tap off, short shower and leaks fixed. These three simple habits, added together, make a difference. It is worth remembering once again that water is a precious resource and that every drop counts. That is why it is always good to repeat: turn off the tap, take short showers and fix any leaks. Small habits, repeated every day, make a big difference.", "answers": true, "polite": false, "invents": false, "ref": 0.1, "quality": 5 }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "serving-inferencia",
+  "order": 5015,
+  "layer": "inferencia",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2309.06180",
+      "side": "ai"
+    },
+    {
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2211.05102",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2312.07104",
+      "side": "ai"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/llm-benchmarking-fundamental-concepts",
+      "side": "ai"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "side": "ai"
+    },
+    {
+      "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito. O laço de produzir um pedaço de cada vez tem espelho na fala, tratado em Produção da fala, pedaço por pedaço. O que fica aqui é a engenharia de servir o mesmo modelo a muitas pessoas ao mesmo tempo: memória de cache, filas, lotes, reaproveitamento de começos repetidos e preço por token. Nenhum órgão do corpo divide seu trabalho entre milhares de pedidos independentes desse jeito."
+    },
+    "ai": {
+      "simple": {
+        "name": "Servir a IA para muita gente ao mesmo tempo (Serving e KV cache)",
+        "def": "Serving é a parte da infraestrutura que recebe os pedidos, roda o modelo (a IA já treinada) e devolve as respostas. Para não refazer contas a cada pedaço de texto gerado, o servidor guarda resultados já calculados, o KV cache. Ele também junta pedidos de várias pessoas em lotes e reaproveita o começo de textos repetidos, como as mesmas instruções enviadas em todo pedido.",
+        "why": "Fica fora do corpo porque é uma decisão de engenharia sobre memória, filas e custo, sem um processo biológico equivalente. O laço de gerar um pedaço de cada vez está no item Produção da fala; aqui fica o que torna esse laço rápido e barato quando milhares de pessoas usam a IA ao mesmo tempo.",
+        "gap": "Essas técnicas não deixam a IA mais capaz nem mudam o que ela aprendeu: só mudam velocidade, custo e quantas pessoas são atendidas ao mesmo tempo. E elas têm limites: o cache ocupa muita memória em conversas longas, e o reaproveitamento só funciona se o começo do texto for exatamente igual."
+      },
+      "advanced": {
+        "name": "Serving de LLMs (KV cache, batching contínuo, prefix caching)",
+        "def": "Camada de runtime que executa a inferência em produção. O prefill processa o prompt em paralelo e define o tempo até o primeiro token (TTFT); a decodificação gera um token por iteração, limitada pela banda de memória, e define a latência entre tokens (ITL). O KV cache cresce linearmente com o comprimento e com o lote; o PagedAttention do vLLM o aloca em blocos para reduzir a fragmentação (Kwon et al., 2023); o escalonamento por iteração (Orca, Yu et al., 2022) admite e libera pedidos a cada passo; o prefix caching reaproveita o cache de prefixos idênticos (RadixAttention, Zheng et al., 2023; prompt caching de provedores, cobrado com desconto).",
+        "why": "Auxiliar porque alocação de memória em páginas, escalonamento de lotes, hashing de prefixos e preço por token são escolhas de sistemas sem correlato neural. Distingue-se de Produção da fala (decodificação autoregressiva), que trata do laço serial e de por que o KV cache é possível; este item trata de como esse laço é operado para muitos pedidos simultâneos, sob metas de latência, vazão e custo (Pope et al., 2022).",
+        "gap": "As otimizações exatas (KV cache, paginação, prefix caching) não alteram a distribuição de saída; aproximações como cache quantizado, e kernels cujo resultado numérico depende do tamanho do lote, podem mudar tokens, mesmo em temperatura 0 (He, 2025). Latência e vazão competem: perto do lote máximo, a vazão satura e a latência sobe (Nguyen et al., 2025). Os números dependem de hardware, modelo, ferramenta de medição e política do provedor, e envelhecem rápido."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose. The loop of producing one piece at a time has a mirror in speech, covered in Speech production, piece by piece. What remains here is the engineering of serving the same model to many people at once: cache memory, queues, batches, reuse of repeated beginnings and price per token. No organ in the body splits its work across thousands of independent requests in this way."
+    },
+    "ai": {
+      "simple": {
+        "name": "Serving the AI to many people at once (Serving and KV cache)",
+        "def": "Serving is the part of the infrastructure that receives requests, runs the model (the already-trained AI) and returns the answers. To avoid redoing calculations for every piece of text generated, the server stores results already computed, the KV cache. It also groups requests from many people into batches and reuses the beginning of repeated texts, such as the same instructions sent with every request.",
+        "why": "It sits outside the body because it is an engineering decision about memory, queues and cost, with no equivalent biological process. The loop of generating one piece at a time is in the item Speech production; this item covers what makes that loop fast and cheap when thousands of people use the AI at once.",
+        "gap": "These techniques do not make the AI more capable or change what it learned: they only change speed, cost and how many people can be served at once. And they have limits: the cache takes up a lot of memory in long conversations, and reuse only works if the beginning of the text is exactly the same."
+      },
+      "advanced": {
+        "name": "LLM serving (KV cache, continuous batching, prefix caching)",
+        "def": "The runtime layer that executes inference in production. Prefill processes the prompt in parallel and sets the time to first token (TTFT); decoding generates one token per iteration, bound by memory bandwidth, and sets the inter-token latency (ITL). The KV cache grows linearly with length and batch size; vLLM's PagedAttention allocates it in blocks to reduce fragmentation (Kwon et al., 2023); iteration-level scheduling (Orca, Yu et al., 2022) admits and releases requests at every step; prefix caching reuses the cache for identical prefixes (RadixAttention, Zheng et al., 2023; providers' prompt caching, billed at a discount).",
+        "why": "Auxiliary because paged memory allocation, batch scheduling, prefix hashing and per-token pricing are systems choices with no neural correlate. It differs from Speech production (autoregressive decoding), which covers the serial loop and why the KV cache is possible; this item covers how that loop is operated for many concurrent requests, under latency, throughput and cost targets (Pope et al., 2022).",
+        "gap": "Exact optimizations (KV cache, paging, prefix caching) do not change the output distribution; approximations such as a quantized cache, and kernels whose numerical result depends on batch size, can change tokens, even at temperature 0 (He, 2025). Latency and throughput compete: near the maximum batch size, throughput saturates and latency rises (Nguyen et al., 2025). The figures depend on hardware, model, measurement tool and provider policy, and go out of date quickly."
+      }
+    }
+  },
+  "related": [
+    "geracao-autoregressiva",
+    "gpu-compute"
+  ]
+}

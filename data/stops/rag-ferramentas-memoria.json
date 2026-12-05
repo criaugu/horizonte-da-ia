@@ -1,0 +1,329 @@
+{
+  "id": "rag-ferramentas-memoria",
+  "order": 230,
+  "scene": "agent-bridge",
+  "dimension": "system",
+  "essential": true,
+  "itemIds": [
+    "tato-ativo",
+    "cortex-motor",
+    "nervos-cranianos",
+    "hipocampo",
+    "planejamento"
+  ],
+  "mirror": "tato-ativo",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "lewis-2020",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": "Lewis, P.; Perez, E.; Piktus, A.; et al.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "schick-2023",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "authors": "Schick, T.; Dwivedi-Yu, J.; Dessì, R.; Raileanu, R.; Lomeli, M.; Zettlemoyer, L.; Cancedda, N.; Scialom, T.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "yao-2022",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "authors": "Yao, S.; Zhao, J.; Yu, D.; Du, N.; Shafran, I.; Narasimhan, K.; Cao, Y.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "mcp-spec-2026",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "title": "Model Context Protocol Specification (2026-07-28): Tools",
+      "authors": "Model Context Protocol (especificação aberta)",
+      "year": 2026,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "mcp-spec-2026-overview",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "title": "Model Context Protocol Specification (2026-07-28): Security and Trust & Safety",
+      "authors": "Model Context Protocol (especificação aberta)",
+      "year": 2026,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "owasp-mcp-security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html",
+      "title": "MCP Security Cheat Sheet",
+      "authors": "OWASP Cheat Sheet Series Team",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "anthropic-tool-use",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "title": "Tool use with Claude",
+      "authors": "Anthropic",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "packer-2023",
+      "url": "https://arxiv.org/abs/2310.08560",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "authors": "Packer, C.; Wooders, S.; Lin, K.; Fang, V.; Patil, S. G.; Stoica, I.; Gonzalez, J. E.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lederman-klatzky-1987",
+      "drawer": true,
+      "url": "https://doi.org/10.1016/0010-0285(87)90008-9",
+      "title": "Hand movements: A window into haptic object recognition",
+      "authors": "Lederman, S. J.; Klatzky, R. L.",
+      "year": 1987,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kalagher-jones-2011",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3166994/",
+      "title": "Young Children's Haptic Exploratory Procedures",
+      "authors": "Kalagher, H.; Jones, S. S.",
+      "year": 2011,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Lewis et al. (2020) propuseram o RAG combinando uma memória paramétrica (um modelo pré-treinado) com uma memória não paramétrica (um índice vetorial da Wikipédia acessado por um recuperador) e relataram respostas mais específicas, diversas e factuais do que um modelo só paramétrico.",
+      "en": "Lewis et al. (2020) proposed RAG, combining a parametric memory (a pre-trained model) with a non-parametric memory (a dense vector index of Wikipedia accessed by a retriever), and reported more specific, diverse and factual generations than a parametric-only model.",
+      "sources": [
+        "lewis-2020"
+      ]
+    },
+    {
+      "pt": "O Toolformer (Schick et al., 2023) aprendeu de forma autossupervisionada, com poucas demonstrações por ferramenta, a decidir quais ferramentas chamar, quando, com quais argumentos e como usar o resultado; as ferramentas incluíam calculadora, perguntas e respostas, dois buscadores, tradução e calendário.",
+      "en": "Toolformer (Schick et al., 2023) learned in a self-supervised way, from a handful of demonstrations per tool, to decide which tools to call, when, with which arguments and how to use the result; the tools included a calculator, question answering, two search engines, translation and a calendar.",
+      "sources": [
+        "schick-2023"
+      ]
+    },
+    {
+      "pt": "O ReAct (Yao et al., 2022) intercala raciocínio e ações; com acesso a uma API simples da Wikipédia, reduziu alucinações e a propagação de erros em tarefas de perguntas e de checagem de fatos.",
+      "en": "ReAct (Yao et al., 2022) interleaves reasoning and actions; with access to a simple Wikipedia API, it reduced hallucination and error propagation on question answering and fact-verification tasks.",
+      "sources": [
+        "yao-2022"
+      ]
+    },
+    {
+      "pt": "Na documentação da Anthropic, ferramentas do lado do cliente funcionam assim: o modelo responde com um bloco de pedido de uso de ferramenta, o código da aplicação executa a operação e devolve o resultado num bloco de resultado.",
+      "en": "In Anthropic's documentation, client-side tools work like this: the model responds with a tool-use block, the application's code executes the operation and sends back the outcome in a tool-result block.",
+      "sources": [
+        "anthropic-tool-use"
+      ]
+    },
+    {
+      "pt": "A especificação do MCP (versão 2026-07-28) usa mensagens JSON-RPC 2.0, define as ferramentas como controladas pelo modelo, recomenda que sempre haja uma pessoa capaz de negar chamadas de ferramenta e manda tratar as anotações das ferramentas como não confiáveis, salvo quando vierem de servidores confiáveis.",
+      "en": "The MCP specification (version 2026-07-28) uses JSON-RPC 2.0 messages, defines tools as model-controlled, recommends that a human always be able to deny tool invocations, and requires tool annotations to be treated as untrusted unless they come from trusted servers.",
+      "sources": [
+        "mcp-spec-2026"
+      ]
+    },
+    {
+      "pt": "Na mesma versão (2026-07-28), a especificação do MCP diz que ferramentas representam execução arbitrária de código, que descrições do comportamento de uma ferramenta devem ser consideradas não confiáveis, salvo se vierem de um servidor confiável, e recomenda que os clientes peçam confirmação da pessoa em operações sensíveis e validem os resultados antes de passá-los ao modelo. A OWASP chama de tool poisoning (envenenamento de ferramenta) as instruções maliciosas escondidas em descrições, esquemas de parâmetros ou valores de retorno de ferramentas, e recomenda tratar toda resposta de ferramenta como dado não confiável, mesmo de servidores aprovados.",
+      "en": "In the same version (2026-07-28), the MCP specification states that tools represent arbitrary code execution, that descriptions of tool behavior should be considered untrusted unless obtained from a trusted server, and that clients should prompt for user confirmation on sensitive operations and validate tool results before passing them to the model. OWASP calls malicious instructions hidden in tool descriptions, parameter schemas or return values tool poisoning, and recommends treating every tool response as untrusted data, even from approved servers.",
+      "sources": [
+        "mcp-spec-2026-overview",
+        "mcp-spec-2026",
+        "owasp-mcp-security"
+      ]
+    },
+    {
+      "pt": "O MemGPT (Packer et al., 2023) gerencia o contexto como um sistema operacional gerencia memória, movendo informação entre a janela do modelo e um armazenamento externo para sustentar conversas longas e documentos maiores que a janela.",
+      "en": "MemGPT (Packer et al., 2023) manages context the way an operating system manages memory, moving information between the model's window and external storage to support long conversations and documents larger than the window.",
+      "sources": [
+        "packer-2023"
+      ]
+    },
+    {
+      "pt": "Adultos que exploram objetos pelo toque produzem movimentos das mãos que variam de forma sistemática conforme o objetivo, como movimento lateral para avaliar textura e seguir o contorno para avaliar forma (Lederman e Klatzky, 1987; Kalagher e Jones, 2011).",
+      "en": "Adults exploring objects by touch produce hand movements that vary systematically with the goal, such as lateral motion to judge texture and contour following to judge shape (Lederman and Klatzky, 1987; Kalagher and Jones, 2011).",
+      "sources": [
+        "lederman-klatzky-1987",
+        "kalagher-jones-2011"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "RAG, ferramentas e memória",
+    "question": "Como um sistema de IA usa informações e ações que não estão dentro do modelo?",
+    "takeaway": "O que o modelo aprendeu fica nos pesos; o que ele usa agora precisa estar no contexto; documentos, ferramentas e anotações ficam fora e só influenciam a resposta quando o programa ao redor os traz.",
+    "phenomenon": "A sonda, que é o agente inteiro, recebe uma pergunta. Dentro dela, um núcleo luminoso (o modelo) não responde logo: escreve num formulário o que precisa, como buscar documentos ou fazer uma conta. O casco da sonda (o programa ao redor) confere cada pedido, traz três fichas de um arquivo de documentos, roda uma calculadora e coloca os resultados na mesa diante do núcleo. Ao fundo, um armário guarda anotações de conversas antigas, que só chegam à mesa quando o programa as busca.",
+    "intuition": "A informação pode estar em três lugares. Nos pesos (os números internos ajustados no treino) fica o que o modelo aprendeu, de forma difusa e congelada. No contexto (o texto que o modelo considera de uma vez) fica o que ele está usando agora. Fora do modelo ficam documentos, ferramentas e anotações. O RAG (geração aumentada por recuperação) busca trechos de documentos e os coloca no contexto. Na chamada de ferramenta, o modelo escreve um pedido num formato fixo, e quem executa é o programa ao redor. A memória externa é um arquivo de anotações que o programa grava e consulta.",
+    "everydayExample": "Pense numa médica de plantão diante de um caso raro. O que ela estudou na faculdade é como os pesos: está lá, mas pode estar desatualizado. Ela consulta o protocolo mais recente (busca de evidência), pede um exame ao laboratório (ferramenta: ela pede, o laboratório executa) e lê as anotações das consultas anteriores (memória externa). Só o que está diante dela naquele momento entra na decisão.",
+    "workedExample": {
+      "title": "Uma pergunta que exige busca e conta",
+      "illustrative": true,
+      "steps": [
+        "Pergunta: \"Quantos dias faltam para o fim da campanha de vacinação descrita no informe da secretaria?\". O informe não está nos pesos, e a data de hoje não está no contexto.",
+        "Recuperação (RAG): o programa transforma a pergunta numa consulta, busca no acervo de informes e coloca no contexto o trecho mais parecido: \"A campanha vai até 30 de novembro\".",
+        "Ferramenta: o modelo escreve um pedido estruturado, como calendario.dias_ate(\"30/11\"). O programa confere se a ferramenta é permitida, executa e devolve \"43 dias\" ao contexto.",
+        "Resposta: o modelo gera \"Faltam 43 dias, segundo o informe\" e cita o trecho usado. Nada disso alterou os pesos.",
+        "Memória: o programa grava a anotação \"a pessoa acompanha a campanha de vacinação\". Numa conversa futura, ele pode buscá-la e colocá-la no contexto; sem essa busca, a anotação não influencia nada."
+      ]
+    },
+    "technical": {
+      "term": "RAG, chamada de ferramentas, MCP, planejamento e memória externa",
+      "def": "RAG (Lewis et al., 2020): combina memória paramétrica (o modelo) com memória não paramétrica (um índice de documentos consultado por um recuperador, por busca vetorial, lexical ou híbrida) e condiciona a geração aos trechos recuperados. Chamada de ferramentas: o modelo emite uma chamada estruturada (nome e argumentos segundo um esquema declarado); a aplicação valida, executa e devolve o resultado como nova observação. O Toolformer (Schick et al., 2023) mostrou o aprendizado autossupervisionado desse uso, e o ReAct (Yao et al., 2022) intercala raciocínio e ação. MCP (Model Context Protocol): protocolo aberto sobre JSON-RPC 2.0 em que servidores expõem ferramentas, recursos e prompts a clientes dentro de aplicações hospedeiras. Segurança: descrições e respostas de ferramentas entram no contexto como texto e podem carregar instruções; a OWASP chama isso de envenenamento de ferramenta (tool poisoning), e a especificação (versão 2026-07-28) pede que descrições de ferramentas vindas de servidores não confiáveis sejam tratadas como não confiáveis e recomenda confirmação humana em operações sensíveis. Planejamento: decomposição do objetivo em passos, com estado explícito da tarefa. Memória externa: armazenamento persistente fora dos pesos e da janela, gravado e recuperado pelo programa. Distinção: pesos só mudam com treino; o contexto é efêmero e limitado; a memória externa persiste, mas só influencia a resposta quando é recuperada para o contexto."
+    },
+    "mirror": "Para descobrir a textura de um tecido, você move os dedos sobre ele: a informação vem de fora, por uma ação escolhida conforme a pergunta. A busca e a chamada de ferramenta funcionam assim, e a comparação lembra que a resposta depende de qual consulta foi feita.",
+    "limit": "A cena mostra um braço que sempre traz a ficha certa e um armário que nunca esquece. Na prática, a busca pode trazer trechos irrelevantes, e o modelo pode responder com segurança a partir deles; uma anotação que não é recuperada simplesmente não existe para o modelo. E a ferramenta não é uma extensão do corpo: cada chamada é um pedido em texto que o programa pode negar, que pode falhar ou demorar, e cujo resultado só chega depois. O que volta da ferramenta também não é neutro: é texto que entra no contexto e pode trazer ordens escondidas.",
+    "misconceptions": [
+      {
+        "myth": "Com RAG, a IA aprende os documentos.",
+        "fact": "Os trechos entram só no contexto daquela resposta; os pesos não mudam. Se o documento sair do acervo ou não for recuperado, a informação deixa de ser usada."
+      },
+      {
+        "myth": "Quando usa uma ferramenta, o modelo executa o código ou acessa a internet por conta própria.",
+        "fact": "O modelo só gera um pedido em texto estruturado. Quem executa é o programa ao redor, que pode validar, pedir confirmação ou negar. É nesse ponto que ficam as permissões."
+      },
+      {
+        "myth": "Memória do assistente, contexto e conhecimento do modelo são a mesma coisa.",
+        "fact": "São três lugares: pesos (aprendido no treino e fixo durante o uso), contexto (o texto da conversa atual, com tamanho limitado) e memória externa (anotações guardadas fora, que só ajudam quando são buscadas e trazidas ao contexto)."
+      }
+    ],
+    "check": {
+      "question": "Uma empresa muda hoje a política de reembolso. O assistente usa RAG sobre os documentos da empresa. Para ele responder certo amanhã, é preciso retreinar o modelo, atualizar o acervo ou os dois? Se a resposta continuar errada, onde você investigaria primeiro?",
+      "answer": "Basta atualizar o acervo e o índice de busca: o RAG traz o texto novo para o contexto sem mudar os pesos. Se a resposta continuar errada, investigue primeiro a recuperação: o documento novo foi indexado e trazido? Um trecho antigo competiu com ele? Só depois verifique se o modelo ignorou o trecho certo que estava no contexto."
+    },
+    "glossary": [
+      {
+        "term": "Pesos",
+        "def": "Números internos do modelo, ajustados no treino; guardam o que foi aprendido e não mudam durante o uso."
+      },
+      {
+        "term": "Contexto",
+        "def": "Todo o texto que o modelo considera de uma vez numa resposta: instruções, conversa, trechos buscados e resultados de ferramentas."
+      },
+      {
+        "term": "RAG",
+        "def": "Geração aumentada por recuperação: buscar trechos relevantes num acervo e colocá-los no contexto antes de gerar a resposta."
+      },
+      {
+        "term": "Chamada de ferramenta",
+        "def": "Pedido estruturado que o modelo escreve (nome da ferramenta e argumentos) para o programa ao redor executar."
+      },
+      {
+        "term": "MCP",
+        "def": "Model Context Protocol: padrão aberto para conectar aplicações de IA a ferramentas e fontes de dados num formato comum."
+      },
+      {
+        "term": "Memória externa",
+        "def": "Anotações gravadas fora do modelo pelo programa, que voltam ao contexto quando são buscadas."
+      }
+    ]
+  },
+  "en": {
+    "title": "RAG, tools and memory",
+    "question": "How does an AI system use information and actions that are not inside the model?",
+    "takeaway": "What the model learned lives in its weights; what it uses now has to be in its context; documents, tools and notes live outside and only shape the answer when the surrounding program brings them in.",
+    "phenomenon": "The probe, which is the whole agent, receives a question. Inside it, a glowing core (the model) does not answer right away: it writes on a form what it needs, such as looking up documents or doing a calculation. The probe's shell (the surrounding program) checks each request, brings three cards from a document archive, runs a calculator and places the results on the table in front of the core. In the background, a cabinet holds notes from past conversations, which only reach the table when the program looks them up.",
+    "intuition": "Information can live in three places. The weights (the internal numbers adjusted during training) hold what the model learned, in a diffuse and frozen form. The context (the text the model considers at once) holds what it is using right now. Outside the model are documents, tools and notes. RAG (retrieval-augmented generation) searches documents for passages and puts them into the context. In a tool call, the model writes a request in a fixed format, and the surrounding program carries it out. External memory is a store of notes that the program writes and looks up.",
+    "everydayExample": "Think of a doctor on call facing a rare case. What he learned in medical school is like the weights: it is there, but it may be out of date. He checks the latest protocol (searching for evidence), orders a lab test (a tool: he asks, the lab runs it) and reads the notes from earlier visits (external memory). Only what is in front of him at that moment goes into the decision.",
+    "workedExample": {
+      "title": "A question that needs a search and a calculation",
+      "illustrative": true,
+      "steps": [
+        "Question: \"How many days are left until the end of the vaccination campaign described in the health department's bulletin?\". The bulletin is not in the weights, and today's date is not in the context.",
+        "Retrieval (RAG): the program turns the question into a query, searches the bulletin archive and puts the closest passage into the context: \"The campaign runs until November 30\".",
+        "Tool: the model writes a structured request, such as calendar.days_until(\"11/30\"). The program checks that the tool is allowed, runs it and returns \"43 days\" to the context.",
+        "Answer: the model generates \"There are 43 days left, according to the bulletin\" and cites the passage it used. None of this changed the weights.",
+        "Memory: the program saves the note \"this person follows the vaccination campaign\". In a future conversation it can look the note up and put it into the context; without that lookup, the note has no effect."
+      ]
+    },
+    "technical": {
+      "term": "RAG, tool calling, MCP, planning and external memory",
+      "def": "RAG (Lewis et al., 2020): combines parametric memory (the model) with non-parametric memory (a document index queried by a retriever, through vector, lexical or hybrid search) and conditions generation on the retrieved passages. Tool calling: the model emits a structured call (name and arguments following a declared schema); the application validates it, executes it and returns the result as a new observation. Toolformer (Schick et al., 2023) showed this use can be learned in a self-supervised way, and ReAct (Yao et al., 2022) interleaves reasoning and acting. MCP (Model Context Protocol): an open protocol over JSON-RPC 2.0 in which servers expose tools, resources and prompts to clients inside host applications. Security: tool descriptions and replies enter the context as text and can carry instructions; OWASP calls this tool poisoning, and the specification (version 2026-07-28) says tool descriptions not obtained from trusted servers should be considered untrusted and recommends human confirmation for sensitive operations. Planning: breaking the goal into steps, with explicit task state. External memory: persistent storage outside the weights and the window, written and retrieved by the program. Distinction: weights only change through training; context is short-lived and limited; external memory persists, but only shapes the answer when retrieved into the context."
+    },
+    "mirror": "To find out a fabric's texture, you move your fingers across it: the information comes from outside, through an action chosen to fit the question. Search and tool calls work the same way, and the comparison is a reminder that the answer depends on which query was made.",
+    "limit": "The scene shows an arm that always brings back the right card and a cabinet that never forgets. In practice, search can return irrelevant passages, and the model may answer confidently from them; a note that is not retrieved simply does not exist for the model. And a tool is not an extension of the body: each call is a text request that the program can deny, that can fail or be slow, and whose result only arrives afterwards. What comes back from a tool is not neutral either: it is text that enters the context and can carry hidden orders.",
+    "misconceptions": [
+      {
+        "myth": "With RAG, the AI learns the documents.",
+        "fact": "The passages only enter the context of that answer; the weights do not change. If the document leaves the archive or is not retrieved, the information stops being used."
+      },
+      {
+        "myth": "When it uses a tool, the model runs the code or goes online by itself.",
+        "fact": "The model only generates a request as structured text. The surrounding program executes it and can validate, ask for confirmation or deny it. That is where permissions live."
+      },
+      {
+        "myth": "Assistant memory, context and the model's knowledge are the same thing.",
+        "fact": "They are three places: weights (learned in training and fixed during use), context (the current conversation's text, limited in size) and external memory (notes stored outside, which only help when they are looked up and brought into the context)."
+      }
+    ],
+    "check": {
+      "question": "A company changes its refund policy today. Its assistant uses RAG over company documents. For it to answer correctly tomorrow, do you need to retrain the model, update the archive, or both? If the answer is still wrong, where would you look first?",
+      "answer": "Updating the archive and the search index is enough: RAG brings the new text into the context without changing the weights. If the answer is still wrong, check retrieval first: was the new document indexed and retrieved? Did an old passage compete with it? Only then check whether the model ignored the right passage that was in its context."
+    },
+    "glossary": [
+      {
+        "term": "Weights",
+        "def": "The model's internal numbers, adjusted during training; they hold what was learned and do not change during use."
+      },
+      {
+        "term": "Context",
+        "def": "All the text the model considers at once for an answer: instructions, conversation, retrieved passages and tool results."
+      },
+      {
+        "term": "RAG",
+        "def": "Retrieval-augmented generation: searching an archive for relevant passages and putting them in the context before generating the answer."
+      },
+      {
+        "term": "Tool call",
+        "def": "A structured request the model writes (tool name and arguments) for the surrounding program to execute."
+      },
+      {
+        "term": "MCP",
+        "def": "Model Context Protocol: an open standard for connecting AI applications to tools and data sources in a common format."
+      },
+      {
+        "term": "External memory",
+        "def": "Notes the program stores outside the model, which come back into the context when they are looked up."
+      }
+    ]
+  }
+}

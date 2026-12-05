@@ -1,0 +1,259 @@
+{
+  "id": "camada-saida",
+  "order": 110,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "musculo"
+  ],
+  "mirror": "musculo",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "press-wolf-2017",
+      "url": "https://aclanthology.org/E17-2025/",
+      "title": "Using the Output Embedding to Improve Language Models",
+      "authors": "Press, O.; Wolf, L.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "elhage-2021",
+      "url": "https://transformer-circuits.pub/2021/framework/index.html",
+      "title": "A Mathematical Framework for Transformer Circuits",
+      "authors": "Elhage, N.; Nanda, N.; Olsson, C.; Henighan, T.; Joseph, N.; Mann, B. et al.",
+      "year": 2021,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "openstax-musculo",
+      "drawer": true,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension",
+      "title": "Anatomy and Physiology 2e, 10.4 Nervous System Control of Muscle Tension",
+      "authors": "Betts, J. G.; Young, K. A.; Wise, J. A. et al. (OpenStax)",
+      "year": 2022,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Depois dos L blocos, o vetor de saída do último bloco passa por uma matriz linear de unembedding U e por um softmax sobre o vocabulário; esses dois componentes juntos são chamados de cabeça de modelagem de linguagem.",
+      "en": "After the L blocks, the output vector of the final block goes through a linear unembedding matrix U and a softmax over the vocabulary; these two components together are called the language modeling head.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A camada linear projeta o vetor de dimensão d no vetor de logits, ou vetor de escores, com um escore para cada um dos |V| itens do vocabulário.",
+      "en": "The linear layer projects the d-dimensional vector to the logit vector, or score vector, with one score for each of the |V| items in the vocabulary.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "No treino, a cabeça de modelagem de linguagem prevê um token em cada posição; na inferência, basta aplicá-la à última posição para prever o próximo token.",
+      "en": "In training, the language modeling head predicts a token at every position; at inference, it is enough to apply it to the last position to predict the next token.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "O Transformer original compartilha a mesma matriz de pesos entre as camadas de embedding e a transformação linear que antecede o softmax.",
+      "en": "The original Transformer shares the same weight matrix between the embedding layers and the pre-softmax linear transformation.",
+      "sources": [
+        "vaswani-2017",
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A matriz de pesos de saída de um modelo de linguagem funciona como um embedding de palavras válido, e amarrar os embeddings de entrada e de saída (weight tying) reduz a perplexidade em vários modelos.",
+      "en": "The output weight matrix of a language model works as a valid word embedding, and tying input and output embeddings (weight tying) reduces perplexity across several models.",
+      "sources": [
+        "press-wolf-2017"
+      ]
+    },
+    {
+      "pt": "Na descrição do Transformer como circuito, a etapa final, depois do embedding de tokens e dos blocos residuais, é o unembedding de tokens.",
+      "en": "In the description of the Transformer as a circuit, the final step, after token embedding and the residual blocks, is token unembedding.",
+      "sources": [
+        "elhage-2021"
+      ]
+    },
+    {
+      "pt": "Os vocabulários têm dezenas de milhares de itens ou mais: cerca de 50 mil no GPT-3 e 128 mil no Llama 3.1.",
+      "en": "Vocabularies have tens of thousands of items or more: about 50 thousand in GPT-3 and 128 thousand in Llama 3.1.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "A força de um músculo é graduada: o recrutamento progressivo de unidades motoras aumenta a contração, das unidades menores para as maiores, e as maiores podem gerar cerca de 50 vezes mais força que as menores.",
+      "en": "Muscle force is graded: progressive recruitment of motor units increases contraction, from smaller to larger units, and the largest can generate about 50 times more force than the smallest.",
+      "sources": [
+        "openstax-musculo"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "A camada de saída: uma nota para cada token",
+    "question": "Como o vetor que sai do alto da torre vira uma previsão da próxima palavra?",
+    "takeaway": "No alto da torre, uma última multiplicação compara o vetor final com cada token do vocabulário e produz uma nota (logit) para cada um; ainda não há palavra escolhida.",
+    "phenomenon": "No alto da torre, a trilha da última posição chega a um painel enorme, com uma lâmpada para cada token do vocabulário, dezenas de milhares delas. O vetor final é comparado com todas ao mesmo tempo: algumas acendem forte, a maioria fica fraca. O painel não escolhe nada; ele só entrega o brilho de cada lâmpada para a etapa seguinte.",
+    "intuition": "Depois de todos os andares, cada posição tem um vetor que resume o que foi calculado sobre o texto até ali. Falta traduzir isso para o vocabulário. A camada de saída guarda, para cada token possível, um vetor de referência; ela compara o vetor final com cada um (um produto escalar: multiplica número a número e soma) e produz uma nota para cada token, chamada logit. Nota alta quer dizer “este token combina com o contexto”. As notas ainda não são probabilidades nem uma escolha: isso acontece depois, quando as notas viram porcentagens e uma regra escolhe o token (a etapa de softmax e amostragem). Em muitos modelos, essa tabela de referência é a mesma usada na entrada para transformar tokens em vetores.",
+    "everydayExample": "Imagine um processo seletivo em que o perfil de cada pessoa candidata é comparado ponto a ponto com o perfil da vaga. Cada uma recebe uma pontuação de compatibilidade. Ninguém foi contratado ainda: há só uma lista de pontuações, uma por pessoa. A camada de saída faz isso entre o vetor final e cada token do vocabulário; a contratação, isto é, a escolha da palavra, é outra etapa.",
+    "workedExample": {
+      "title": "Notas para continuar “O céu está”",
+      "illustrative": true,
+      "steps": [
+        "Contexto: “O céu está”. O vetor final da última posição é h = [2; 1; −1] (3 números, valores ilustrativos; modelos reais usam milhares).",
+        "Vocabulário de brinquedo com 4 tokens e seus vetores de saída: “azul” [1,5; 0,5; 0], “nublado” [1; 1; 0], “verde” [0,5; −1; 1], “mesa” [−1; 0; 1].",
+        "Logit de cada token = produto escalar com h. Azul: 2 × 1,5 + 1 × 0,5 + (−1) × 0 = 3,5. Nublado: 3,0. Verde: −1,0. Mesa: −3,0.",
+        "Esses quatro números são a saída da camada: notas, não probabilidades. Só depois do softmax, na cena da inferência, eles virariam cerca de 62%, 37,5%, 0,7% e 0,1%.",
+        "Num modelo real, a lista tem uma nota para cada item do vocabulário: cerca de 50 mil no GPT-3 e 128 mil no Llama 3.1, todas calculadas de uma vez."
+      ]
+    },
+    "technical": {
+      "term": "Unembedding (cabeça de modelagem de linguagem) e logits",
+      "def": "Depois do último bloco, o vetor h_L da posição i, de dimensão d, é multiplicado pela matriz de unembedding U, de forma d × |V|, gerando o vetor de logits u = h_L U, com um escore por item do vocabulário V. O softmax sobre u dá a distribuição do próximo token; juntos, U e o softmax formam a cabeça de modelagem de linguagem. No treino, a cabeça prevê o próximo token em todas as posições; na geração, basta aplicá-la à última. É comum amarrar U à transposta da matriz de embedding E (weight tying; Press e Wolf, 2017), e o Transformer original compartilhava essa matriz. Logits são invariantes a deslocamento: somar a mesma constante a todos não muda o softmax. A escolha do token emitido (o mais provável, amostragem com temperatura, top-p) é feita por um procedimento de decodificação fora da camada."
+    },
+    "mirror": "O músculo ajuda a ver que existe um ponto em que toda a computação interna vira algo observável fora do sistema. E, como a força muscular, que cresce com o recrutamento de mais unidades, a saída é graduada: cada token recebe uma intensidade, não um sim ou não.",
+    "limit": "O músculo executa um movimento de cada vez; a camada de saída não executa nada. Ela produz ao mesmo tempo uma nota para cada um das dezenas de milhares de tokens, e a escolha fica para um procedimento separado, cujos ajustes, como a temperatura, mudam o resultado sem tocar nos pesos. O painel de lâmpadas também sugere palavras inteiras, mas os itens do vocabulário são tokens, muitas vezes pedaços de palavra.",
+    "misconceptions": [
+      {
+        "myth": "A camada de saída escolhe a próxima palavra.",
+        "fact": "Ela só produz notas (logits) para todos os tokens. A escolha vem depois, por um procedimento de decodificação, como pegar a nota mais alta ou sortear com chances controladas pela temperatura."
+      },
+      {
+        "myth": "Logits já são probabilidades.",
+        "fact": "São notas sem escala fixa: podem ser negativas e não somam 1. O softmax é que as transforma em probabilidades."
+      },
+      {
+        "myth": "A saída é sempre uma palavra inteira do dicionário.",
+        "fact": "É um item do vocabulário do modelo, que pode ser uma palavra, um pedaço de palavra, um espaço ou um sinal de pontuação."
+      }
+    ],
+    "check": {
+      "question": "Dois tokens recebem logits 5 e 4. Se somarmos 10 a todos os logits, a ordem de preferência muda? E as probabilidades depois do softmax?",
+      "answer": "Nada muda: a ordem continua a mesma, e o softmax depende só das diferenças entre os logits, que continuam iguais. Por isso um logit sozinho não diz quão provável é um token; só a comparação com os outros diz."
+    },
+    "glossary": [
+      {
+        "term": "Camada de saída (unembedding)",
+        "def": "Multiplicação final que leva o vetor do alto da torre para uma nota por item do vocabulário."
+      },
+      {
+        "term": "Logit",
+        "def": "A nota bruta de um token antes do softmax. Pode ser qualquer número, inclusive negativo."
+      },
+      {
+        "term": "Vocabulário",
+        "def": "A lista fixa de tokens que o modelo pode produzir, definida pelo tokenizador antes do treino."
+      },
+      {
+        "term": "Amarração de pesos (weight tying)",
+        "def": "Usar a mesma matriz para transformar tokens em vetores na entrada e para pontuar tokens na saída."
+      },
+      {
+        "term": "Decodificação",
+        "def": "O procedimento, fora da camada de saída, que escolhe o token emitido a partir das notas ou probabilidades."
+      }
+    ]
+  },
+  "en": {
+    "title": "The output layer: one score per token",
+    "question": "How does the vector leaving the top of the tower become a prediction of the next word?",
+    "takeaway": "At the top of the tower, one last multiplication compares the final vector with every token in the vocabulary and produces a score (logit) for each; no word has been chosen yet.",
+    "phenomenon": "At the top of the tower, the track of the last position reaches a huge panel. It has one lamp for each token in the vocabulary, tens of thousands of them. The final vector is compared with all of them at once: some light up brightly, most stay dim. The panel chooses nothing; it only hands each lamp's brightness to the next step.",
+    "intuition": "After all the floors, each position holds a vector summarizing what was computed about the text so far. It still has to be translated into the vocabulary. The output layer stores, for each possible token, a reference vector; it compares the final vector with each one (a dot product: multiply number by number and add up) and produces a score for each token, called a logit. A high score means “this token fits the context”. The scores are not yet probabilities or a choice: that happens later, when the scores become percentages and a rule picks the token (the softmax and sampling step). In many models, this reference table is the same one used at the input to turn tokens into vectors.",
+    "everydayExample": "Imagine a hiring process in which each candidate's profile is compared point by point with the job profile, and each person gets a compatibility score. Nobody has been hired yet: there is only a list of scores, one per person. The output layer does this between the final vector and every token in the vocabulary; the hiring, that is, choosing the word, is a separate step.",
+    "workedExample": {
+      "title": "Scores for continuing “The sky is”",
+      "illustrative": true,
+      "steps": [
+        "Context: “The sky is”. The final vector at the last position is h = [2, 1, −1] (3 numbers, illustrative values; real models use thousands).",
+        "A toy vocabulary of 4 tokens and their output vectors: “blue” [1.5, 0.5, 0], “cloudy” [1, 1, 0], “green” [0.5, −1, 1], “table” [−1, 0, 1].",
+        "Each token's logit = dot product with h. Blue: 2 × 1.5 + 1 × 0.5 + (−1) × 0 = 3.5. Cloudy: 3.0. Green: −1.0. Table: −3.0.",
+        "These four numbers are the layer's output: scores, not probabilities. Only after the softmax, in the inference scene, would they become about 62%, 37.5%, 0.7% and 0.1%.",
+        "In a real model, the list has one score per vocabulary item: about 50 thousand in GPT-3 and 128 thousand in Llama 3.1, all computed at once."
+      ]
+    },
+    "technical": {
+      "term": "Unembedding (language modeling head) and logits",
+      "def": "After the final block, the d-dimensional vector h_L at position i is multiplied by the unembedding matrix U, of shape d × |V|, producing the logit vector u = h_L U, with one score per item in vocabulary V. The softmax over u gives the next-token distribution; together, U and the softmax form the language modeling head. In training, the head predicts the next token at every position; in generation, it only needs to run on the last one. It is common to tie U to the transpose of the embedding matrix E (weight tying; Press and Wolf, 2017), and the original Transformer shared this matrix. Logits are shift-invariant: adding the same constant to all of them does not change the softmax. Choosing the emitted token (most likely, sampling with temperature, top-p) is done by a decoding procedure outside the layer."
+    },
+    "mirror": "The muscle helps show that there is a point where all internal computation becomes something observable outside the system. And, like muscle force, which grows as more units are recruited, the output is graded: each token gets an intensity, not a yes or no.",
+    "limit": "A muscle performs one movement at a time; the output layer performs nothing. It produces a score for each of tens of thousands of tokens at once, and the choice is left to a separate procedure whose settings, such as temperature, change the result without touching the weights. The lamp panel also suggests whole words, but vocabulary items are tokens, often pieces of words.",
+    "misconceptions": [
+      {
+        "myth": "The output layer chooses the next word.",
+        "fact": "It only produces scores (logits) for all tokens. The choice comes later, from a decoding procedure, such as taking the highest score or sampling with odds shaped by temperature."
+      },
+      {
+        "myth": "Logits are already probabilities.",
+        "fact": "They are scores with no fixed scale: they can be negative and do not add up to 1. The softmax is what turns them into probabilities."
+      },
+      {
+        "myth": "The output is always a whole dictionary word.",
+        "fact": "It is an item from the model's vocabulary, which can be a word, a piece of a word, a space or a punctuation mark."
+      }
+    ],
+    "check": {
+      "question": "Two tokens get logits 5 and 4. If we add 10 to every logit, does the order of preference change? What about the probabilities after the softmax?",
+      "answer": "Nothing changes: the order stays the same, and the softmax depends only on the differences between logits, which are unchanged. That is why a single logit does not tell you how likely a token is; only the comparison with the others does."
+    },
+    "glossary": [
+      {
+        "term": "Output layer (unembedding)",
+        "def": "The final multiplication that takes the vector at the top of the tower to one score per vocabulary item."
+      },
+      {
+        "term": "Logit",
+        "def": "A token's raw score before the softmax. It can be any number, including negative."
+      },
+      {
+        "term": "Vocabulary",
+        "def": "The fixed list of tokens the model can produce, set by the tokenizer before training."
+      },
+      {
+        "term": "Weight tying",
+        "def": "Using the same matrix to turn tokens into vectors at the input and to score tokens at the output."
+      },
+      {
+        "term": "Decoding",
+        "def": "The procedure, outside the output layer, that picks the emitted token from the scores or probabilities."
+      }
+    ]
+  }
+}

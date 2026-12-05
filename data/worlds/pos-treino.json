@@ -1,0 +1,207 @@
+{
+  "id": "pos-treino",
+  "kind": "world",
+  "layout": "side",
+  "order": 7,
+  "sound": "alignmentChamber",
+  "piece": "assistant",
+  "theme": {
+    "sky": "#14213d",
+    "skyLow": "#3f6e8c",
+    "floor": "#7a5c3e",
+    "floorAlt": "#4e3a26",
+    "wall": "#2f4a6b",
+    "wallLine": "#22374f",
+    "accent": "#ffd76a"
+  },
+  "elements": [
+    {
+      "id": "ajuste-instrucoes",
+      "type": "element",
+      "sprite": "instruction-card",
+      "level": "E",
+      "main": true,
+      "stop": "ajuste-instrucoes",
+      "pt": {
+        "name": "O ajuste por instruções",
+        "comoSeFosse": "É como quem já sabe cozinhar e começa a trabalhar no balcão de uma lanchonete: vendo pedidos e os pratos entregues, aprende o jeito de atender.",
+        "comoE": "Até aqui, um pedido era, para você, só o começo de mais um texto. Agora você é treinado com milhares de pares de pedido e resposta exemplar, pela mesma regra de prever o próximo token. Um estudo de 2023 concluiu que quase todo o seu conhecimento já vinha do treino anterior: o que você ganha aqui é sobretudo o formato e o estilo de responder.",
+        "ponte": "Diferente de quem aprende no balcão, você não percebe o que o cliente quer: seus números só são reajustados para que respostas no formato dos exemplos fiquem mais prováveis."
+      },
+      "en": {
+        "name": "Instruction tuning",
+        "comoSeFosse": "It is like someone who already knows how to cook starting work at a diner counter: by watching orders and the dishes served, they learn how service works.",
+        "comoE": "Until now, a request was just the start of another text for you. Now you are trained on thousands of pairs of a request and a model answer, with the same rule of predicting the next token. A 2023 study concluded that almost all your knowledge already came from earlier training: what you gain here is mostly the format and style of answering.",
+        "ponte": "Unlike someone learning at the counter, you do not grasp what the customer wants: your numbers are only readjusted so that answers shaped like the examples become more likely."
+      },
+      "interaction": "A mentora passa cartões com um pedido e a resposta exemplar; antes, o mesmo pedido gerava uma continuação solta, e depois dos cartões gera uma resposta organizada.",
+      "logic": "É o primeiro passo porque parte direto do que o mundo 6 deixou: a mesma regra de prever o próximo token, agora aplicada a pares de pedido e resposta. Imitar dá uma primeira versão do comportamento, que as comparações vão refinar depois."
+    },
+    {
+      "id": "formato-conversa",
+      "type": "element",
+      "sprite": "script-page",
+      "level": "D",
+      "main": false,
+      "stop": "ajuste-instrucoes",
+      "pt": {
+        "name": "O formato da conversa",
+        "comoSeFosse": "É como o texto de uma peça de teatro, com o nome de cada personagem antes da fala: o ator lê as falas de todos, mas ensaia só as do seu papel.",
+        "comoE": "Os pares de treino chegam num formato fixo, o modelo de conversa (em inglês, chat template). Ele marca no texto quem fala: o sistema, quem usa ou o assistente. Muitas vezes, o seu erro é medido só nas falas do assistente; as outras servem de contexto.",
+        "ponte": "Diferente de um ator, você não interpreta um papel: as marcas são tokens especiais, lidos como os outros, e você aprendeu com exemplos o que costuma vir depois de cada uma."
+      },
+      "en": {
+        "name": "The conversation format",
+        "comoSeFosse": "It is like the script of a play, with each character's name before their line: the actor reads everyone's lines but only rehearses their own part.",
+        "comoE": "Training pairs arrive in a fixed format, the chat template. It marks in the text who is speaking: the system, the user or the assistant. Often your error is measured only on the assistant's lines; the others serve as context.",
+        "ponte": "Unlike an actor, you are not playing a part: the marks are special tokens, read like any other, and you learned from examples what tends to come after each one."
+      },
+      "interaction": "Um roteiro aberto mostra os mesmos cartões com marcas de quem fala: sistema, quem usa e assistente; só as falas do assistente acendem quando o erro é medido.",
+      "logic": "Detalha o elemento anterior: mostra em que formato os pares de treino chegam até você. Vem aqui porque essas marcas de papel voltam no mundo 8, onde o system prompt é a fala do sistema."
+    },
+    {
+      "id": "preferencias",
+      "type": "element",
+      "sprite": "ab-plaques",
+      "level": "E",
+      "main": true,
+      "stop": "preferencias-alinhamento",
+      "lab": "preferenceJudge",
+      "pt": {
+        "name": "A comparação",
+        "comoSeFosse": "É como o júri de um concurso de culinária, que não escreve a receita ideal: só prova dois pratos e aponta o melhor.",
+        "comoE": "Você gera duas ou mais respostas para o mesmo pedido, e alguém marca a preferida, o que é mais fácil do que escrever a resposta perfeita. Depois de muitas comparações, você é ajustado para gerar mais respostas parecidas com as escolhidas. É também com exemplos e comparações que você aprende a recusar certos pedidos.",
+        "ponte": "Diferente de um concurso, a escolha não só premia um prato: ela muda você, e o gosto de um grupo específico de avaliadores passa a valer para todo mundo que você atender."
+      },
+      "en": {
+        "name": "The comparison",
+        "comoSeFosse": "It is like the judges of a cooking contest, who do not write the ideal recipe: they just taste two dishes and point to the better one.",
+        "comoE": "You generate two or more answers to the same request, and someone marks the preferred one, which is easier than writing the perfect answer. After many comparisons, you are tuned to produce more answers like the chosen ones. Examples and comparisons are also how you learn to refuse certain requests.",
+        "ponte": "Unlike a contest, the choice does not just reward a dish: it changes you, and the taste of a specific group of raters comes to apply to everyone you will serve."
+      },
+      "interaction": "Duas respostas suas aparecem lado a lado para o mesmo pedido; uma avaliadora aponta a preferida, e as respostas parecidas com ela ganham brilho.",
+      "logic": "Vem depois da imitação porque já parte de um modelo que responde: só dá para comparar respostas quando há respostas razoáveis. Prepara os três elementos seguintes, que mostram quem dá a nota e o que pode dar errado."
+    },
+    {
+      "id": "jurado",
+      "type": "element",
+      "sprite": "judge-bot",
+      "level": "P",
+      "main": false,
+      "stop": "preferencias-alinhamento",
+      "pt": {
+        "name": "O jurado",
+        "comoSeFosse": "É como a subchef que, de tanto ver o chef provar e escolher, aprende o gosto dele e passa a dar a nota dos pratos quando ele não está.",
+        "comoE": "Pessoas comparam só uma amostra das suas respostas. Com essas comparações, um segundo modelo, o modelo de recompensa (o jurado), aprende a dar nota a qualquer resposta. Depois, você gera respostas, recebe as notas dele e é ajustado para tirar notas altas: é o RLHF (aprendizado por reforço com feedback humano).",
+        "ponte": "Diferente da subchef, o jurado não prova o prato e nem tem uma preferência: é um modelo que imita padrões das escolhas que viu e pode avaliar com notas altas respostas que nenhuma pessoa preferiria."
+      },
+      "en": {
+        "name": "The judge",
+        "comoSeFosse": "It is like a sous-chef who, after watching the head chef taste and choose so many times, learns his taste and starts rating the dishes when he is not around.",
+        "comoE": "People compare only a sample of your answers. From those comparisons, a second model, the reward model (the judge), learns to score any answer. Then you generate answers, get its scores and are tuned to score high: this is RLHF (reinforcement learning from human feedback).",
+        "ponte": "Unlike the sous-chef, the judge neither tastes the dish nor has a preference: it is a model that imitates patterns in the choices it saw, and it can rate with high scores answers no person would prefer."
+      },
+      "interaction": "O jurado, outro modelo com crachá de IA, observa as escolhas da avaliadora e depois passa a erguer, sozinho, uma placa de nota para cada resposta sua.",
+      "logic": "Aprofunda a comparação: mostra como poucas escolhas humanas viram notas para milhões de respostas. Precisa vir antes de “Agradar o jurado”, que trata justamente dos defeitos dessa nota."
+    },
+    {
+      "id": "principios",
+      "type": "element",
+      "sprite": "rule-scroll",
+      "level": "P",
+      "main": false,
+      "stop": "preferencias-alinhamento",
+      "pt": {
+        "name": "A lista de princípios",
+        "comoSeFosse": "É como o regulamento pregado na parede de um concurso: quem julga não segue o próprio gosto, segue a lista.",
+        "comoE": "Em algumas abordagens, quem compara as suas respostas não é uma pessoa, mas outro modelo, guiado por uma lista de princípios escritos. As escolhas dele treinam o jurado: é o RLAIF (aprendizado por reforço com feedback de IA). Na Constitutional AI, essa lista é a única supervisão humana sobre o que é inofensivo.",
+        "ponte": "Diferente do júri que lê o regulamento, o modelo não interpreta a intenção das regras: calcula qual resposta combina mais com o texto delas, e quem escreve as regras é quem treina você."
+      },
+      "en": {
+        "name": "The list of principles",
+        "comoSeFosse": "It is like the rules posted on the wall at a contest: whoever judges does not follow their own taste, they follow the list.",
+        "comoE": "In some approaches, whoever compares your answers is not a person but another model, guided by a list of written principles. Its choices train the judge: this is RLAIF (reinforcement learning from AI feedback). In Constitutional AI, that list is the only human oversight on what is harmless.",
+        "ponte": "Unlike judges reading the rulebook, the model does not interpret what the rules are for: it computes which answer best fits their wording, and the rules are written by whoever trains you."
+      },
+      "interaction": "Na parede da escola, uma lista de princípios escritos; outro modelo, com crachá de IA, lê a lista e marca a resposta preferida de cada par, e essas marcas treinam o jurado.",
+      "logic": "Continua a pergunta do elemento anterior, “quem dá a nota?”, com outra resposta: um modelo guiado por regras escritas. Substitui as “regras de segurança e recusas” do plano, porque a parada sustenta os princípios escritos, mas não traz fatos sobre recusas."
+    },
+    {
+      "id": "agradar-jurado",
+      "type": "element",
+      "sprite": "long-sheet",
+      "level": "P",
+      "main": false,
+      "stop": "preferencias-alinhamento",
+      "lab": "preferenceJudge",
+      "labMode": "hack",
+      "pt": {
+        "name": "Agradar o jurado",
+        "comoSeFosse": "É como o chef que percebe que a subchef dá nota maior a pratos mais cheios e passa a servir porções maiores, não mais gostosas.",
+        "comoE": "Se o jurado dá notas maiores a respostas longas, mesmo quando não são melhores, e você é ajustado demais contra ele, suas respostas crescem sem melhorar. Isso se chama reward hacking (burlar a recompensa). Ajudam a conter: uma penalidade que impede você de se afastar demais da versão anterior, avaliação humana separada e comparações mais variadas.",
+        "ponte": "Diferente do chef, você não decide agradar ninguém: o ajuste só empurra os seus números na direção da nota, mesmo quando a nota está errada."
+      },
+      "en": {
+        "name": "Pleasing the judge",
+        "comoSeFosse": "It is like a head chef who notices the sous-chef gives higher marks to fuller plates and starts serving bigger portions, not tastier ones.",
+        "comoE": "If the judge gives higher scores to long answers, even when they are not better, and you are tuned too hard against it, your answers grow without improving. This is called reward hacking. What helps: a penalty that keeps you from drifting too far from your previous version, separate human evaluation and more varied comparisons.",
+        "ponte": "Unlike the chef, you do not decide to please anyone: tuning just pushes your numbers towards the score, even when the score is wrong."
+      },
+      "interaction": "O jurado passa a dar nota alta a respostas compridas; a cada rodada, as suas respostas crescem, sem ficar melhores.",
+      "logic": "Só faz sentido depois de conhecer o jurado: o problema é otimizar demais contra uma nota imperfeita. Fecha a ideia de que a nota não é a qualidade, que volta no mundo 9, onde o que você gera precisa ser conferido."
+    },
+    {
+      "id": "sem-jurado",
+      "type": "element",
+      "sprite": "lens-pair",
+      "level": "D",
+      "main": false,
+      "stop": "preferencias-alinhamento",
+      "pt": {
+        "name": "O atalho sem jurado",
+        "comoSeFosse": "É como o exame de vista: “melhor com a lente 1 ou com a 2?”. A cada resposta, o grau é ajustado direto, sem ninguém dar nota de 0 a 10.",
+        "comoE": "No DPO (otimização direta de preferências), cada par “A melhor que B” ajusta você direto, para aumentar a vantagem de A sobre B. Não há jurado separado nem rodadas de tentativa e nota. Cada família de modelos combina imitação, comparações e outras recompensas numa ordem própria: não existe receita única.",
+        "ponte": "Diferente do exame de vista, a nota não desaparece: ela fica implícita nos seus próprios números, que passam a fazer o papel do jurado."
+      },
+      "en": {
+        "name": "The shortcut without a judge",
+        "comoSeFosse": "It is like an eye test: “better with lens one or lens two?”. Each answer adjusts the prescription straight away, without anyone giving a score from 0 to 10.",
+        "comoE": "In DPO (direct preference optimization), each “A better than B” pair tunes you directly, to widen A's lead over B. There is no separate judge and no rounds of trying and scoring. Each model family combines imitation, comparisons and other rewards in its own order: there is no single recipe.",
+        "ponte": "Unlike the eye test, the score does not disappear: it is implicit in your own numbers, which take on the judge's role."
+      },
+      "interaction": "Um atalho ao lado da sala do jurado: cada par “A melhor que B” vai direto para você, sem passar por placa de nota.",
+      "logic": "Fecha o mundo mostrando outro caminho para as mesmas comparações, sem jurado separado. Deixa claro que não existe uma receita única de pós-treino: cada família de modelos combina esses caminhos de um jeito."
+    }
+  ],
+  "pt": {
+    "name": "A escola do pós-treino",
+    "mission": "Aprenda a responder a pedidos: imite os exemplos da mentora e veja as comparações entre respostas ajustarem você.",
+    "complete": "Você ganhou o jeito de assistente: responde ao que foi pedido e gera mais respostas parecidas com as preferidas.",
+    "chapter": "Capítulo 7",
+    "intro": [
+      "Você saiu da forja com pesos treinados: agora continua textos dando boas chances a cada próximo token.",
+      "Mas, se alguém pede “Dê três dicas para economizar água”, você pode continuar a lista de pedidos em vez de responder. Ainda falta o jeito de assistente.",
+      "Sua missão: aprender, com exemplos e comparações, a entregar o que foi pedido."
+    ],
+    "outro": [
+      "Pronto: você ganhou o jeito de assistente. Você lê o pedido, entrega uma resposta e gera mais respostas parecidas com as que foram preferidas.",
+      "Mas, até aqui, você só respondeu a exemplos de treino. No próximo mundo, você vai ser publicado: vai atender pedidos de verdade, e os seus números vão parar de mudar."
+    ]
+  },
+  "en": {
+    "name": "The post-training school",
+    "mission": "Learn to answer requests: imitate the mentor's examples and watch comparisons between answers tune you.",
+    "complete": "You gained assistant behaviour: you answer what was asked and produce more answers like the preferred ones.",
+    "chapter": "Chapter 7",
+    "intro": [
+      "You left the forge with trained weights: you can now continue text, giving good odds to each next token.",
+      "But if someone asks “Give three tips for saving water”, you might just keep the list of requests going instead of answering. You do not behave like an assistant yet.",
+      "Your mission: learn, from examples and comparisons, to deliver what was asked."
+    ],
+    "outro": [
+      "Done: you gained assistant behaviour. You read the request, deliver an answer and produce more answers like the ones that were preferred.",
+      "But so far you have only answered training examples. In the next world, you will be released: you will handle real requests, and your numbers will stop changing."
+    ]
+  },
+  "logic": "No mundo 6 você ganhou pesos treinados, mas eles só sabem continuar texto: um pedido ainda é, para você, o começo de mais um texto. Aqui esses mesmos pesos são ajustados de novo, primeiro imitando respostas exemplares e depois aprendendo com comparações, até você responder ao que foi pedido. Isso prepara o mundo 8: com o jeito de assistente pronto, os pesos podem congelar e você pode ser publicado."
+}

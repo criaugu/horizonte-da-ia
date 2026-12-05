@@ -1,0 +1,285 @@
+{
+  "id": "prompt-contexto",
+  "order": 190,
+  "scene": "inference-line",
+  "dimension": "system",
+  "essential": true,
+  "itemIds": [
+    "memoria",
+    "system-prompt",
+    "posicao-serial"
+  ],
+  "mirror": "memoria",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "liu-2023",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Liu, N. F.; Lin, K.; Hewitt, J.; Paranjape, A.; Bevilacqua, M.; Petroni, F.; Liang, P.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "brown-2020",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": "Brown, T. B.; Mann, B.; Ryder, N. et al.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N. et al.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "anthropic-context-windows",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "title": "Context windows",
+      "authors": "Anthropic",
+      "year": 2026,
+      "kind": "docs",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "google-mlcc-tuning",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning?hl=pt-br",
+      "title": "LLMs: ajuste fino, destilação e engenharia de comando (Curso intensivo de machine learning)",
+      "authors": "Google for Developers",
+      "year": 2025,
+      "kind": "course",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "baddeley-2003",
+      "drawer": true,
+      "url": "https://doi.org/10.1038/nrn1201",
+      "title": "Working memory: looking back and looking forward",
+      "authors": "Baddeley, A.",
+      "year": 2003,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "murdock-1962",
+      "drawer": true,
+      "url": "https://doi.org/10.1037/h0045106",
+      "title": "The serial position effect of free recall",
+      "authors": "Murdock, B. B.",
+      "year": 1962,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A janela de contexto é todo o texto que o modelo pode consultar ao gerar uma resposta, incluindo a própria resposta; ela é diferente dos dados de treino e funciona como uma “memória de trabalho” do modelo.",
+      "en": "The context window is all the text a model can reference when generating a response, including the response itself; it is different from the training data and works as the model's “working memory”.",
+      "sources": [
+        "anthropic-context-windows"
+      ]
+    },
+    {
+      "pt": "Tudo o que vai na requisição conta para a janela: o system prompt, cada mensagem (inclusive resultados de ferramentas, imagens e documentos), as definições de ferramentas e a saída gerada.",
+      "en": "Everything in the request counts toward the window: the system prompt, every message (including tool results, images and documents), the tool definitions and the generated output.",
+      "sources": [
+        "anthropic-context-windows"
+      ]
+    },
+    {
+      "pt": "Em 2026, há modelos comerciais com janela de até 1 milhão de tokens; mesmo assim, à medida que o número de tokens cresce, a precisão e a recuperação de informação degradam, fenômeno que a documentação da Anthropic chama de context rot.",
+      "en": "In 2026, some commercial models have windows of up to 1 million tokens; even so, as the token count grows, accuracy and recall degrade, a phenomenon Anthropic's documentation calls context rot.",
+      "sources": [
+        "anthropic-context-windows"
+      ]
+    },
+    {
+      "pt": "O GPT-3 realizou tarefas a partir de instruções e exemplos no próprio texto de entrada, sem nenhuma atualização de gradiente nem ajuste fino; e a engenharia de comandos não altera os parâmetros do modelo.",
+      "en": "GPT-3 performed tasks from instructions and examples in the input text itself, without any gradient updates or fine-tuning; and prompt engineering does not change the model's parameters.",
+      "sources": [
+        "brown-2020",
+        "google-mlcc-tuning"
+      ]
+    },
+    {
+      "pt": "Numa camada de autoatenção, o custo cresce com o quadrado do comprimento da sequência, O(n²·d); por isso, Transformers exigem memória e computação que aumentam quadraticamente com o tamanho da entrada.",
+      "en": "In a self-attention layer, cost grows with the square of the sequence length, O(n²·d); that is why Transformers require memory and compute that increase quadratically with input length.",
+      "sources": [
+        "vaswani-2017",
+        "liu-2023"
+      ]
+    },
+    {
+      "pt": "Liu et al. (2023) observaram uma curva em U: o desempenho é maior quando a informação relevante está no início ou no fim do contexto e cai quando está no meio. Com 20 documentos (cerca de 4 mil tokens), o GPT-3.5-Turbo acertou menos com a resposta no meio do que sem documento nenhum (56,1%).",
+      "en": "Liu et al. (2023) observed a U-shaped curve: performance is highest when the relevant information is at the beginning or end of the context and drops when it is in the middle. With 20 documents (about 4 thousand tokens), GPT-3.5-Turbo scored lower with the answer in the middle than with no documents at all (56.1%).",
+      "sources": [
+        "liu-2023"
+      ]
+    },
+    {
+      "pt": "Baddeley (2003) revisa o modelo de memória de trabalho: um sistema de capacidade limitada que mantém e manipula informação temporariamente, distinto da memória de longo prazo.",
+      "en": "Baddeley (2003) reviews the working memory model: a limited-capacity system that temporarily holds and manipulates information, distinct from long-term memory.",
+      "sources": [
+        "baddeley-2003"
+      ]
+    },
+    {
+      "pt": "Murdock (1962) descreveu o efeito de posição serial na recordação livre: itens do início e do fim de uma lista são lembrados melhor que os do meio.",
+      "en": "Murdock (1962) described the serial position effect in free recall: items at the beginning and end of a list are remembered better than those in the middle.",
+      "sources": [
+        "murdock-1962"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Prompt e janela de contexto",
+    "question": "Para responder, o modelo usa o que aprendeu no treino ou o que está escrito na conversa?",
+    "takeaway": "O modelo responde com dois recursos diferentes: os pesos, fixados no treino, e o contexto, o texto da conversa que ele relê a cada passo; mudar o contexto não muda os pesos.",
+    "phenomenon": "Diante da linha de inferência há uma bancada com uma faixa de texto: no início, as instruções do sistema; depois, documentos, mensagens e a pergunta. Quanto mais a faixa cresce, mais lenta e cara fica cada passagem, e os trechos do meio ficam mais apagados que os das pontas. Atrás da bancada, a estrutura do modelo, os pesos, permanece imóvel.",
+    "intuition": "O prompt (o texto que você envia) e o system prompt (instruções que quem desenvolve o produto coloca antes da conversa) formam o contexto: tudo o que o modelo consegue consultar naquela resposta. Esse texto tem um tamanho máximo, a janela de contexto. O que está no contexto vale só para aquela conversa; o que está nos pesos foi aprendido no treino e não muda quando você conversa.",
+    "everydayExample": "Imagine uma consultora experiente que recebe uma pasta de documentos antes de uma reunião. A experiência dela não muda por causa da pasta, mas a pasta orienta o que ela diz naquele dia. Se a pasta tiver 300 páginas, a leitura fica mais demorada, e é mais fácil deixar passar um detalhe enterrado no meio do que um que está na primeira ou na última página.",
+    "workedExample": {
+      "title": "Uma informação escondida entre 20 documentos",
+      "illustrative": true,
+      "steps": [
+        "Um assistente de busca monta o contexto: um system prompt (“Responda só com base nos documentos”), 20 trechos de documentos, cerca de 4 mil tokens, e a pergunta “Em que ano a ponte foi inaugurada?”. (Cenário ilustrativo; os números do passo 2 vêm de Liu et al., 2023.)",
+        "Se o trecho com a resposta é o 1º ou o 20º, o modelo tende a acertar mais. Se é o 10º, o acerto cai: Liu et al. encontraram essa curva em U, e um dos modelos testados acertou menos com a resposta no meio do que sem documento algum (56,1%).",
+        "Custo: dobrar o contexto para 40 trechos não dobra só o trabalho. Na atenção padrão, cada token é comparado com todos os outros, então 2 vezes mais texto significa cerca de 4 vezes mais comparações.",
+        "Depois da resposta, abre-se uma conversa nova, sem os documentos, e repete-se a pergunta. A data da ponte não está mais disponível: ela estava só no contexto, não nos pesos.",
+        "Consequência prática: enviar menos trechos e mais relevantes, e pôr o que mais importa no início ou no fim, costuma funcionar melhor que despejar tudo na janela."
+      ]
+    },
+    "technical": {
+      "term": "Janela de contexto, system prompt e aprendizado em contexto",
+      "def": "A janela de contexto é o número máximo de tokens que o modelo processa numa chamada, somando system prompt, histórico, documentos, resultados de ferramentas, definições de ferramentas e a própria saída. O contexto condiciona a distribuição de saída sem atualizar pesos: o GPT-3 realizou tarefas a partir de exemplos no prompt sem nenhuma atualização de gradiente (Brown et al., 2020). Na atenção padrão, o custo por camada cresce como O(n²·d) no comprimento n (Vaswani et al., 2017), e a memória de chaves e valores guardada para a geração cresce linearmente com n. Em contextos longos, o uso da informação depende da posição (curva em U, Liu et al., 2023) e piora com o total de tokens (context rot)."
+    },
+    "mirror": "O espelho é a divisão entre memória de trabalho e memória de longo prazo. Ele ajuda a separar o que está ativo agora (o contexto) do que foi consolidado ao longo do tempo (os pesos), e a entender por que encerrar a conversa apaga o primeiro sem tocar no segundo.",
+    "limit": "A memória de trabalho humana guarda poucos itens e se apaga com o tempo; a janela de contexto guarda de alguns milhares a, em 2026, um milhão de tokens ou mais, literalmente, e não esquece com o tempo: o que passa do limite não cabe, e o sistema ao redor recusa o pedido, corta as mensagens mais antigas ou as resume. A cena mostra o meio “apagado”, mas o texto do meio continua inteiro na entrada; o que piora é o uso que o modelo faz dele.",
+    "misconceptions": [
+      {
+        "myth": "Se eu conto algo ao modelo numa conversa, ele aprende e se lembra nas próximas.",
+        "fact": "O que está no contexto não altera os pesos. Lembrar entre conversas exige um sistema ao redor, como uma memória externa que reinsere informações no contexto."
+      },
+      {
+        "myth": "Quanto maior o contexto, melhor a resposta.",
+        "fact": "Mais contexto custa mais e pode piorar o resultado: a precisão tende a cair com muitos tokens e quando a informação relevante fica no meio."
+      },
+      {
+        "myth": "O system prompt é uma trava que o modelo não consegue desobedecer.",
+        "fact": "O system prompt é texto no contexto, como o resto. Ele orienta fortemente a resposta, mas não é um mecanismo de bloqueio; por isso produtos também usam filtros e permissões fora do modelo."
+      }
+    ],
+    "check": {
+      "question": "Uma pessoa cola um regulamento de 200 páginas na conversa e pergunta sobre um artigo que está na página 100. Cite dois motivos pelos quais a resposta pode sair pior do que se ela colasse só o artigo.",
+      "answer": "Primeiro, informação no meio de contextos longos tende a ser menos usada (efeito “perdido no meio”). Segundo, muitos tokens irrelevantes degradam a precisão de forma geral; além disso, a resposta fica mais lenta e mais cara."
+    },
+    "glossary": [
+      {
+        "term": "Prompt",
+        "def": "O texto enviado ao modelo numa chamada: pedido, exemplos, documentos e histórico."
+      },
+      {
+        "term": "System prompt",
+        "def": "Instruções colocadas antes da conversa por quem desenvolve o produto, para orientar o comportamento."
+      },
+      {
+        "term": "Janela de contexto",
+        "def": "Quantidade máxima de tokens que o modelo consegue considerar de uma vez, somando entrada e saída."
+      },
+      {
+        "term": "Pesos",
+        "def": "Números internos ajustados no treino; não mudam durante a conversa."
+      },
+      {
+        "term": "Perdido no meio (lost in the middle)",
+        "def": "Queda de desempenho quando a informação relevante fica no meio de um contexto longo."
+      }
+    ]
+  },
+  "en": {
+    "title": "Prompt and context window",
+    "question": "To answer, does the model use what it learned in training or what is written in the conversation?",
+    "takeaway": "The model answers with two different resources: the weights, fixed during training, and the context, the conversation text it rereads at every step; changing the context does not change the weights.",
+    "phenomenon": "In front of the inference line there is a workbench holding a strip of text: first the system instructions, then documents, messages and the question. The longer the strip grows, the slower and more expensive each pass becomes, and the middle sections grow dimmer than the ends. Behind the workbench, the model's structure, the weights, stays still.",
+    "intuition": "The prompt (the text you send) and the system prompt (instructions that the product's developers place before the conversation) make up the context: everything the model can consult for that answer. This text has a maximum size, the context window. What is in the context only applies to that conversation; what is in the weights was learned in training and does not change while you chat.",
+    "everydayExample": "Picture an experienced consultant who receives a folder of documents before a meeting. Her experience does not change because of the folder, but the folder shapes what she says that day. If the folder has 300 pages, reading takes longer, and a detail buried in the middle is easier to miss than one on the first or last page.",
+    "workedExample": {
+      "title": "One fact hidden among 20 documents",
+      "illustrative": true,
+      "steps": [
+        "A search assistant builds the context: a system prompt (“Answer only from the documents”), 20 document passages, about 4 thousand tokens, and the question “In what year was the bridge opened?”. (Illustrative scenario; the numbers in step 2 come from Liu et al., 2023.)",
+        "If the passage with the answer is the 1st or the 20th, the model tends to do better. If it is the 10th, accuracy drops: Liu et al. found this U-shaped curve, and one of the tested models scored lower with the answer in the middle than with no documents at all (56.1%).",
+        "Cost: doubling the context to 40 passages does not just double the work. In standard attention, each token is compared with every other token, so 2 times more text means about 4 times more comparisons.",
+        "After the answer, a new conversation starts without the documents and the question is asked again. The bridge's date is no longer available: it was only in the context, not in the weights.",
+        "Practical consequence: sending fewer, more relevant passages, and putting what matters most at the start or the end, usually works better than pouring everything into the window."
+      ]
+    },
+    "technical": {
+      "term": "Context window, system prompt and in-context learning",
+      "def": "The context window is the maximum number of tokens the model processes in one call, adding up the system prompt, history, documents, tool results, tool definitions and the output itself. The context conditions the output distribution without updating weights: GPT-3 performed tasks from examples in the prompt without any gradient updates (Brown et al., 2020). In standard attention, per-layer cost grows as O(n²·d) in the length n (Vaswani et al., 2017), and the key and value memory kept for generation grows linearly with n. In long contexts, how well information is used depends on its position (U-shaped curve, Liu et al., 2023) and degrades with the total token count (context rot)."
+    },
+    "mirror": "The mirror is the split between working memory and long-term memory. It helps separate what is active now (the context) from what was consolidated over time (the weights), and explains why ending the conversation erases the first without touching the second.",
+    "limit": "Human working memory holds a few items and fades over time; the context window holds from a few thousand to, in 2026, a million tokens or more, verbatim, and does not fade over time: whatever goes past the limit does not fit, and the surrounding system rejects the request, drops the oldest messages or summarizes them. The scene shows the middle “dimmed”, but the middle text is still fully present in the input; what degrades is how the model uses it.",
+    "misconceptions": [
+      {
+        "myth": "If I tell the model something in one conversation, it learns it and remembers it in the next ones.",
+        "fact": "What is in the context does not change the weights. Remembering across conversations requires a surrounding system, such as an external memory that puts information back into the context."
+      },
+      {
+        "myth": "The bigger the context, the better the answer.",
+        "fact": "More context costs more and can make the result worse: accuracy tends to drop with many tokens and when the relevant information sits in the middle."
+      },
+      {
+        "myth": "The system prompt is a lock the model cannot disobey.",
+        "fact": "The system prompt is text in the context, like the rest. It strongly steers the answer, but it is not a blocking mechanism; that is why products also use filters and permissions outside the model."
+      }
+    ],
+    "check": {
+      "question": "Someone pastes a 200-page regulation into the conversation and asks about a clause on page 100. Give two reasons why the answer may be worse than if they had pasted only that clause.",
+      "answer": "First, information in the middle of long contexts tends to be used less (the “lost in the middle” effect). Second, many irrelevant tokens degrade accuracy in general; on top of that, the answer becomes slower and more expensive."
+    },
+    "glossary": [
+      {
+        "term": "Prompt",
+        "def": "The text sent to the model in one call: request, examples, documents and history."
+      },
+      {
+        "term": "System prompt",
+        "def": "Instructions placed before the conversation by the product's developers to steer behavior."
+      },
+      {
+        "term": "Context window",
+        "def": "The maximum number of tokens the model can take into account at once, adding up input and output."
+      },
+      {
+        "term": "Weights",
+        "def": "Internal numbers adjusted in training; they do not change during the conversation."
+      },
+      {
+        "term": "Lost in the middle",
+        "def": "A drop in performance when the relevant information sits in the middle of a long context."
+      }
+    ]
+  }
+}

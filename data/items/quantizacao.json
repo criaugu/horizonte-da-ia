@@ -1,0 +1,85 @@
+{
+  "id": "quantizacao",
+  "order": 4110,
+  "layer": "pos-treino",
+  "scale": "celular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.27,
+      "y": 0.905,
+      "z": -0.09
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "weak",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.7554/eLife.10778",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2210.17323",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2306.00978",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2208.07339",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Precisão limitada das sinapses (cerca de 26 tamanhos)",
+      "aka": null,
+      "desc": "As sinapses, os pontos de contato entre neurônios, mudam de tamanho quando aprendemos, e o tamanho está ligado à força da conexão. Medindo o hipocampo de rato com microscópio eletrônico, pesquisadores encontraram pares de sinapses que usam o mesmo fio de entrada e o mesmo destino e que, mesmo assim, se dividem em cerca de 26 tamanhos distinguíveis. Isso equivale a mais ou menos 4,7 bits de informação por sinapse: o cérebro guarda a força de cada conexão com precisão limitada, não com infinitas casas decimais. Esse resultado vem de roedores; em humanos, é uma extrapolação."
+    },
+    "ai": {
+      "simple": {
+        "name": "Guardar os números da IA com menos casas (Quantização)",
+        "def": "Os pesos de uma IA (os números ajustados no treino) costumam ser guardados com 16 bits cada. A quantização reduz para 8 ou até 4 bits, como arredondar valores para menos casas decimais. O arquivo do modelo fica de 2 a 4 vezes menor e roda mais rápido em computadores mais simples, geralmente com pouca perda de qualidade.",
+        "why": "Nos dois casos, a informação não precisa de precisão infinita: poucos níveis distintos já bastam para o sistema funcionar bem.",
+        "gap": "No cérebro, o limite de precisão é consequência de física e ruído: ele nunca guardou números exatos para depois arredondar. Na IA, a quantização é uma escolha de engenharia feita depois do treino, a partir de números precisos, e exige cuidado: se feita sem critério, a qualidade cai, principalmente com 4 bits ou menos. Por isso se usam métodos que testam o modelo para escolher o que preservar."
+      },
+      "advanced": {
+        "name": "Quantização pós-treino de pesos (INT8, INT4; GPTQ, AWQ)",
+        "def": "Reduz a precisão numérica dos pesos (e às vezes das ativações e do KV cache) de 16 bits para 8 ou 4, com fatores de escala por grupo. Métodos pós-treino calibram para minimizar o erro de saída: o GPTQ usa informação de segunda ordem para arredondar pesos camada a camada (Frantar et al., 2023); o AWQ protege os canais de pesos mais importantes, identificados pela magnitude das ativações (Lin et al., 2024); o LLM.int8() trata separadamente as ativações atípicas de grande magnitude (Dettmers et al., 2022). Também existe treino ciente de quantização (QAT). O ganho é menos memória e maior vazão na inferência, em geral com perda pequena em 8 e 4 bits.",
+        "why": "Bartol et al. (2015), reconstruindo em 3D o hipocampo (CA1) de rato, mediram o tamanho de pares de sinapses com mesmo axônio e mesmo dendrito, que deveriam ter a mesma força: elas se agrupam em cerca de 26 classes de tamanho, o que corresponde a cerca de 4,7 bits de capacidade de armazenamento por sinapse. Isso sugere que a representação de força sináptica tem poucos níveis efetivos, paralelo ao fato de que pesos de redes neurais toleram precisão baixa.",
+        "gap": "O limite biológico é uma estimativa superior da informação distinguível pelo tamanho, em tecido de rato, e vem de ruído e restrições físicas do processo de plasticidade; não é uma compressão aplicada a pesos precisos e não se sabe se o cérebro usa esses níveis como código. A quantização é compressão pós-treino: parte de pesos de alta precisão, e a perda não é uniforme (outliers, camadas sensíveis e tarefas de raciocínio longo sofrem mais em 4 bits ou menos), por isso exige calibração com dados. O paralelo é de ordem de grandeza e de tolerância, não de mecanismo."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Limited synaptic precision (about 26 sizes)",
+      "aka": null,
+      "desc": "Synapses, the contact points between neurons, change size when we learn, and size is linked to the strength of the connection. Measuring rat hippocampus with an electron microscope, researchers found pairs of synapses that use the same input fiber and the same target and yet fall into about 26 distinguishable sizes. This amounts to roughly 4.7 bits of information per synapse: the brain stores the strength of each connection with limited precision, not with endless decimal places. This result comes from rodents; for humans it is an extrapolation."
+    },
+    "ai": {
+      "simple": {
+        "name": "Storing the AI's numbers with fewer digits (Quantization)",
+        "def": "An AI's weights (the numbers adjusted during training) are usually stored with 16 bits each. Quantization reduces this to 8 or even 4 bits, like rounding values to fewer decimal places. The model file becomes 2 to 4 times smaller and runs faster on simpler computers, usually with little loss in quality.",
+        "why": "In both cases, the information does not need infinite precision: a few distinct levels are enough for the system to work well.",
+        "gap": "In the brain, the precision limit comes from physics and noise: it never stored exact numbers to round later. In the AI, quantization is an engineering choice made after training, from precise numbers, and it needs care: done carelessly, quality drops, especially at 4 bits or fewer. That is why methods that test the model to decide what to preserve are used."
+      },
+      "advanced": {
+        "name": "Post-training weight quantization (INT8, INT4; GPTQ, AWQ)",
+        "def": "Reduces the numerical precision of weights (and sometimes activations and the KV cache) from 16 bits to 8 or 4, with per-group scale factors. Post-training methods calibrate to minimize output error: GPTQ uses second-order information to round weights layer by layer (Frantar et al., 2023); AWQ protects the most important weight channels, identified by activation magnitude (Lin et al., 2024); LLM.int8() handles large-magnitude outlier activations separately (Dettmers et al., 2022). Quantization-aware training (QAT) also exists. The gain is lower memory and higher inference throughput, usually with small loss at 8 and 4 bits.",
+        "why": "Bartol et al. (2015), reconstructing rat hippocampus (CA1) in 3D, measured the size of synapse pairs sharing the same axon and the same dendrite, which should have the same strength: they cluster into about 26 size classes, corresponding to about 4.7 bits of storage capacity per synapse. This suggests synaptic strength has few effective levels, parallel to the fact that neural network weights tolerate low precision.",
+        "gap": "The biological limit is an upper bound on the information distinguishable by size, in rat tissue, and arises from noise and physical constraints of the plasticity process; it is not a compression applied to precise weights, and it is not known whether the brain uses those levels as a code. Quantization is post-training compression: it starts from high-precision weights, and the loss is not uniform (outliers, sensitive layers and long reasoning tasks suffer more at 4 bits or fewer), so it requires calibration data. The parallel is one of order of magnitude and tolerance, not of mechanism."
+      }
+    }
+  },
+  "related": [
+    "poda-sinaptica",
+    "anticorpos-leite"
+  ]
+}

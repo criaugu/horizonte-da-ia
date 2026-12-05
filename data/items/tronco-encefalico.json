@@ -1,0 +1,79 @@
+{
+  "id": "tronco-encefalico",
+  "order": 7100,
+  "layer": "sistemas-agentes",
+  "scale": "orgao",
+  "domain": "anatomia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0,
+      "y": 0.888,
+      "z": -0.08
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nrn1871",
+      "side": "bio"
+    },
+    {
+      "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Tronco encefálico",
+      "aka": null,
+      "desc": "Na base do cérebro, o tronco encefálico mantém a respiração e o ritmo do coração funcionando sem que você pense nisso, até dormindo. Ele monitora continuamente o gás carbônico no sangue e, se o nível sobe, acelera a respiração; se você engasga, dispara a tosse. Ele monitora e corrige enquanto o corpo funciona."
+    },
+    "ai": {
+      "simple": {
+        "name": "Monitorar e corrigir enquanto o sistema roda (Verificações de saúde e recuperação automática)",
+        "def": "Em volta da IA, programas checam o tempo todo se cada peça está respondendo. Se um pedido a uma peça falha, tentam de novo depois de uma pausa; se um serviço falha muitas vezes seguidas, param de usá-lo por um tempo (como um disjuntor que desarma) e usam uma alternativa, para que uma falha pequena não derrube tudo.",
+        "why": "Nos dois casos, um controle automático e contínuo mantém o funcionamento básico de pé, corrigindo desvios sem depender da parte que faz o trabalho \"inteligente\".",
+        "gap": "O tronco encefálico vem pronto e faz parte do mesmo corpo que protege; essas checagens são escritas por engenheiros, só cobrem as falhas que alguém previu e, mal ajustadas, podem piorar o problema — tentar de novo sem pausa, por exemplo, sobrecarrega um serviço que já estava mal. E elas só verificam se a peça responde, não se a resposta está certa."
+      },
+      "advanced": {
+        "name": "Health checks, retries e circuit breakers",
+        "def": "Mecanismos de resiliência do runtime de um sistema com LLM: health checks periódicos dos serviços (modelo, ferramentas, servidores MCP), retries com backoff exponencial e jitter para falhas transitórias (limite de taxa, timeout), circuit breakers que abrem após um limiar de erros e desviam para um fallback (outro modelo ou provedor), além de timeouts e limite de passos para o loop do agente.",
+        "why": "Controle em circuito fechado: o tronco encefálico mede uma variável (CO2 e pH, por quimiorreceptores) e ajusta o ritmo respiratório gerado no complexo pré-Bötzinger (Feldman e Del Negro 2006) sem envolver o córtex; os mecanismos de resiliência medem taxa de erros e latência e ajustam o fluxo de chamadas sem envolver o modelo. Nos dois, o controle vital fica separado da computação de alto nível.",
+        "gap": "O controle respiratório é contínuo e graduado (ajusta frequência e amplitude), com redundância e reflexos inatos; retries e circuit breakers são discretos, cobrem apenas modos de falha previstos e operam sobre disponibilidade, não sobre correção: um agente que responde rápido, mas errado, passa em todos os health checks — detectar falha de qualidade é papel de avaliação e moderação, outro problema. E retries mal configurados geram tempestades de requisições: a correção pode amplificar a falha."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Brainstem",
+      "aka": null,
+      "desc": "At the base of the brain, the brainstem keeps breathing and heart rhythm going without you thinking about it, even while asleep. It continuously monitors carbon dioxide in the blood and, if the level rises, speeds up breathing; if you choke, it triggers a cough. It monitors and corrects while the body keeps running."
+    },
+    "ai": {
+      "simple": {
+        "name": "Monitoring and correcting while the system runs (Health checks and automatic recovery)",
+        "def": "Around the AI, programs constantly check whether each part is responding. If a request to a part fails, they retry after a pause; if a service fails many times in a row, they stop using it for a while (like a circuit breaker tripping) and use an alternative, so a small failure doesn't bring everything down.",
+        "why": "In both cases, an automatic, continuous control keeps basic operation going, correcting deviations without depending on the part doing the \"smart\" work.",
+        "gap": "The brainstem comes ready-made and is part of the same body it protects; these checks are written by engineers, only cover failures someone anticipated and, if poorly tuned, can make things worse — retrying without pause, for example, overloads a service that was already struggling. And they only check whether a part responds, not whether the response is right."
+      },
+      "advanced": {
+        "name": "Health checks, retries and circuit breakers",
+        "def": "Resilience mechanisms in an LLM system's runtime: periodic health checks of services (model, tools, MCP servers), retries with exponential backoff and jitter for transient failures (rate limits, timeouts), circuit breakers that open after an error threshold and divert to a fallback (another model or provider), plus timeouts and step limits for the agent loop.",
+        "why": "Closed-loop control: the brainstem measures a variable (CO2 and pH, through chemoreceptors) and adjusts the respiratory rhythm generated in the preBötzinger complex (Feldman and Del Negro 2006) without involving the cortex; resilience mechanisms measure error rates and latency and adjust call flow without involving the model. In both, vital control is kept separate from high-level computation.",
+        "gap": "Respiratory control is continuous and graded (it adjusts rate and depth), with redundancy and innate reflexes; retries and circuit breakers are discrete, cover only anticipated failure modes and act on availability, not correctness: an agent that answers fast but wrong passes every health check — detecting quality failures is the job of evaluation and moderation, a different problem. And misconfigured retries cause request storms: the fix can amplify the failure."
+      }
+    }
+  },
+  "related": [
+    "cerebro",
+    "figado",
+    "evals-benchmarks",
+    "observabilidade-agentes"
+  ]
+}

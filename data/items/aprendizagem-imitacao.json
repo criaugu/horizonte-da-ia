@@ -1,0 +1,83 @@
+{
+  "id": "aprendizagem-imitacao",
+  "order": 4030,
+  "layer": "pos-treino",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.34,
+      "y": 0.93,
+      "z": 0.2
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144230",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2203.02155",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/1011.0686",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Aprendizagem por observação e imitação",
+      "aka": "Aprender vendo alguém fazer",
+      "desc": "Uma criança aprende a usar um talher não só por tentativa e erro, mas principalmente observando um adulto e imitando o movimento. No cérebro, áreas que ficam na lateral e na frente do córtex se ativam tanto quando a pessoa faz um gesto quanto quando vê outra pessoa fazê-lo, o que ajuda a ligar o que se vê ao que se faz."
+    },
+    "ai": {
+      "simple": {
+        "name": "Ensinar a IA mostrando a resposta certa primeiro (Ajuste por instruções)",
+        "def": "Depois de ler uma quantidade enorme de texto, a IA ainda não sabe responder como um assistente: ela só sabe continuar textos. Nesta etapa, ela recebe milhares de exemplos de pedido seguido de uma boa resposta e aprende a imitar esse formato de conversa. Hoje, muitos desses exemplos são escritos por outras IAs e revisados por pessoas.",
+        "why": "Nos dois casos, o aprendizado vem de observar e reproduzir um exemplo pronto do comportamento desejado, e não de tentar sozinho e ser corrigido depois.",
+        "gap": "A criança que imita vai corrigindo o próprio movimento enquanto tenta. A IA só viu respostas prontas e perfeitas: quando ela mesma escreve e erra uma palavra, nunca treinou como se recuperar desse erro, que pode se acumular ao longo da resposta. Por isso esta etapa costuma ser seguida de um treino em que a IA tenta e recebe nota."
+      },
+      "advanced": {
+        "name": "Supervised fine-tuning (SFT) / instruction tuning",
+        "def": "Etapa de pós-treino em que o modelo pré-treinado é ajustado sobre pares (instrução, resposta-exemplo), com a mesma perda de previsão do próximo token, aplicada só aos tokens da resposta. As demonstrações podem ser humanas (como no InstructGPT, Ouyang et al., 2022), mas hoje são muitas vezes sintéticas, geradas por modelos mais fortes e filtradas. O SFT é tipicamente o passo que antecede a otimização por preferência ou por reforço.",
+        "why": "A imitação evita o custo de descobrir um comportamento complexo do zero por tentativa e erro; o sistema aprende a forma correta diretamente da demonstração. O SFT cumpre essa função no pipeline: dá ao modelo uma política inicial razoável, que o RL depois refina, assim como imitar vem antes de aperfeiçoar a habilidade pela prática.",
+        "gap": "O SFT é clonagem de comportamento: o modelo treina sempre condicionado a prefixos perfeitos (teacher forcing), mas na geração condiciona-se às próprias saídas, e os erros se acumulam (exposure bias; Ross et al., 2011, mostram que o erro da imitação pura cresce com o horizonte). A imitação humana é interativa e corrigida na hora. Quanto ao cérebro, os neurônios-espelho (Rizzolatti e Craighero, 2004) foram descritos em macacos, e o papel deles na imitação humana ainda é debatido; não há mecanismo neural específico com que o SFT se pareça."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Observational and imitation learning",
+      "aka": "Learning by watching someone do it",
+      "desc": "A child learns to use a utensil not only by trial and error, but mainly by watching an adult and imitating the movement. In the brain, areas on the side and front of the cortex become active both when a person makes a gesture and when they see someone else make it, which helps link what is seen to what is done."
+    },
+    "ai": {
+      "simple": {
+        "name": "Teaching the AI by showing it the right answer first (Instruction tuning)",
+        "def": "After reading a huge amount of text, the AI still doesn't know how to answer like an assistant: it only knows how to continue text. In this step, it receives thousands of examples of a request followed by a good answer and learns to imitate that conversational format. Today, many of these examples are written by other AIs and reviewed by people.",
+        "why": "In both cases, learning comes from observing and reproducing a ready-made example of the desired behavior, not from trying alone and being corrected afterward.",
+        "gap": "A child who imitates keeps correcting their own movement while trying. The AI has only seen finished, perfect answers: when it writes a word wrong on its own, it never practiced recovering from that mistake, which can pile up through the answer. That is why this step is usually followed by training in which the AI tries and gets a score."
+      },
+      "advanced": {
+        "name": "Supervised fine-tuning (SFT) / instruction tuning",
+        "def": "A post-training stage in which the pre-trained model is tuned on (instruction, example-response) pairs, with the same next-token prediction loss, applied only to the response tokens. Demonstrations can be human-written (as in InstructGPT, Ouyang et al., 2022), but today they are often synthetic, generated by stronger models and filtered. SFT is typically the step that precedes preference or reinforcement optimization.",
+        "why": "Imitation avoids the cost of discovering a complex behavior from scratch by trial and error; the system learns the right form directly from the demonstration. SFT plays this role in the pipeline: it gives the model a reasonable initial policy that RL then refines, just as imitating comes before perfecting a skill through practice.",
+        "gap": "SFT is behavior cloning: the model always trains conditioned on perfect prefixes (teacher forcing), but during generation it conditions on its own outputs, and errors compound (exposure bias; Ross et al., 2011, show that pure imitation error grows with the horizon). Human imitation is interactive and corrected on the spot. As for the brain, mirror neurons (Rizzolatti and Craighero, 2004) were described in monkeys, and their role in human imitation is still debated; there is no specific neural mechanism that SFT resembles."
+      }
+    }
+  },
+  "related": [
+    "hipertrofia",
+    "imunologico",
+    "estriado-ventral",
+    "dopamina"
+  ]
+}

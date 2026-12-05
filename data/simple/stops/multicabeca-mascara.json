@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "Várias cabeças de atenção buscam relações diferentes ao mesmo tempo. A máscara causal faz cada posição usar só o que veio antes dela.",
+    "phenomenon": "No mesmo andar, feixes de várias cores saem das mesmas palavras e se juntam no fim. Um conjunto liga cada palavra à vizinha anterior; outro liga cada substantivo ao verbo. Diante de cada palavra há um vidro fosco: os feixes só alcançam o que está atrás.",
+    "intuition": "Uma frase tem muitas relações ao mesmo tempo: quem fez o quê, a quem “ela” se refere. Por isso o andar roda várias atenções em paralelo: são as cabeças, cada uma com pesos próprios. O papel de cada cabeça surge do treino. Depois o andar junta os resultados. A máscara causal apaga as notas das palavras seguintes, para o modelo não ver a resposta.",
+    "everydayExample": "Três professores corrigem a mesma redação ao mesmo tempo: gramática, coerência e argumentos; no fim, juntam as notas. Cada um cobre o resto com uma folha e na linha 3 vê só até a 3. Os professores são as cabeças; a folha que cobre é a máscara.",
+    "workedExample": {
+      "title": "Duas cabeças e uma máscara em “O enfermeiro mediu a pressão”",
+      "illustrative": true,
+      "steps": [
+        "A frase “O enfermeiro mediu a pressão” tem 5 posições. A divisão é ilustrativa; tokenizadores reais variam.",
+        "Máscara: na posição 3 (“mediu”), as notas de “a” e “pressão” recebem menos infinito antes do softmax. Elas viram peso zero, e só “O”, “enfermeiro” e “mediu” contam.",
+        "Na posição 5 (“pressão”), todas as anteriores estão visíveis. A cabeça 1 põe 0,8 do peso em “a”, a palavra anterior. A cabeça 2 põe 0,7 em “mediu”, o verbo de que “pressão” é objeto. Padrões ilustrativos.",
+        "Cada cabeça devolve um resumo pequeno, de d/h números. Os resumos são colados lado a lado. Uma projeção (W_O) os mistura num vetor único de tamanho d, somado ao caminho residual.",
+        "No treino, a máscara permite que uma só passagem pela frase treine várias previsões. Depois de “O”, prever “enfermeiro”; depois de “O enfermeiro”, prever “mediu”; e assim por diante."
+      ]
+    },
+    "limit": "As cores sugerem que cada cabeça tem um papel limpo e nomeável. Em modelos reais, muitas cabeças são redundantes ou misturam funções, e boa parte sai sem grande perda. A máscara é uma regra, não um limite físico: no treino, o texto já está todo ali.",
+    "misconceptions": [
+      {
+        "myth": "Cada cabeça foi programada para uma tarefa, como gramática ou pronomes.",
+        "fact": "Os papéis surgem do treino. Algumas cabeças ficam especializadas, mas muitas são redundantes e podem ser podadas com pouca perda."
+      },
+      {
+        "myth": "Oito cabeças custam oito vezes mais contas do que uma.",
+        "fact": "Cada cabeça trabalha num pedaço menor do vetor, de d/h números. O custo total fica parecido com o de uma só cabeça grande."
+      },
+      {
+        "myth": "A máscara existe porque o texto futuro ainda não foi escrito.",
+        "fact": "No treino, o texto inteiro já existe. A máscara esconde o futuro de propósito, para cada posição prever a seguinte sem ver a resposta."
+      }
+    ],
+    "check": {
+      "question": "Imagine tirar a máscara causal no treino de um modelo que prevê a próxima palavra. O erro de treino cairia muito rápido. Por que isso seria mau sinal?",
+      "answer": "Porque cada posição poderia copiar a palavra seguinte, que estaria visível. O modelo acertaria no treino sem aprender a prever. Na geração, quando a próxima palavra ainda não existe, ele falharia."
+    },
+    "glossary": [
+      {
+        "term": "Cabeça de atenção",
+        "def": "Uma das atenções que rodam em paralelo no mesmo bloco. Cada uma tem suas próprias projeções de consulta, chave e valor."
+      },
+      {
+        "term": "Atenção multicabeça",
+        "def": "Várias cabeças calculadas ao mesmo tempo sobre a mesma entrada, com os resultados combinados numa só saída."
+      },
+      {
+        "term": "Máscara causal",
+        "def": "Regra que zera o peso de atenção das posições que vêm depois da posição atual."
+      },
+      {
+        "term": "Autorregressivo",
+        "def": "Que gera uma unidade por vez, usando como entrada tudo o que já foi gerado."
+      },
+      {
+        "term": "Projeção de saída (W_O)",
+        "def": "Matriz que mistura os resultados das cabeças e os devolve ao tamanho do caminho residual."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Several attention heads look for different relations at the same time. The causal mask makes each position use only what came before it.",
+    "phenomenon": "On one floor, beams of several colours leave the same words and join at the end. One set links each word to the previous neighbour; another links each noun to its verb. In front of each word there is frosted glass: the beams only reach what is behind.",
+    "intuition": "A sentence has many relations at once: who did what, who “she” refers to. So the floor runs several attentions in parallel: these are the heads, each with its own weights. Each head's role emerges from training. Then the floor joins the results. The causal mask wipes out the scores of later words, so the model does not see the answer.",
+    "everydayExample": "Three teachers grade one essay: grammar, coherence and arguments; in the end, they combine marks. Each covers the rest with a sheet, so at line 3 they see only up to line 3. The teachers are the heads; the covering sheet is the mask.",
+    "workedExample": {
+      "title": "Two heads and a mask in “The nurse measured the pressure”",
+      "illustrative": true,
+      "steps": [
+        "The sentence “The nurse measured the pressure” has 5 positions. The split is illustrative; real tokenizers vary.",
+        "Mask: when computing position 3 (“measured”), the scores for “the” and “pressure” get minus infinity before the softmax. They become weight zero, and only “The”, “nurse” and “measured” count.",
+        "At position 5 (“pressure”), all earlier positions are visible. Head 1 puts 0.8 of its weight on “the”, the previous word. Head 2 puts 0.7 on “measured”, the verb whose object is “pressure”. Illustrative patterns.",
+        "Each head returns a small summary of d/h numbers. The summaries are placed side by side. A projection (W_O) mixes them into a single vector of size d, added to the residual stream.",
+        "In training, the mask lets one pass over the sentence train several predictions. After “The”, predict “nurse”; after “The nurse”, predict “measured”; and so on."
+      ]
+    },
+    "limit": "The colours suggest each head has a clean, nameable role. In real models, many heads are redundant or mix functions, and many can be removed with little loss. The mask is a rule, not a physical limit: in training, the whole text is already there.",
+    "misconceptions": [
+      {
+        "myth": "Each head was programmed for one task, like grammar or pronouns.",
+        "fact": "The roles emerge from training. Some heads become specialised, but many are redundant and can be pruned with little loss."
+      },
+      {
+        "myth": "Eight heads cost eight times more computation than one.",
+        "fact": "Each head works on a smaller slice of the vector, d/h numbers. The total cost ends up similar to one single large head."
+      },
+      {
+        "myth": "The causal mask exists because the future text has not been written yet.",
+        "fact": "In training, the whole text already exists. The mask hides the future on purpose, so each position predicts the next without seeing the answer."
+      }
+    ],
+    "check": {
+      "question": "Imagine removing the causal mask when training a next-word model. Training error would drop very fast. Why would that be a bad sign?",
+      "answer": "Because each position could copy the next word, which would be visible. The model would score well in training without learning to predict. In generation, when the next word does not exist yet, it would fail."
+    },
+    "glossary": [
+      {
+        "term": "Attention head",
+        "def": "One of the attentions that run in parallel in the same block. Each has its own query, key and value projections."
+      },
+      {
+        "term": "Multi-head attention",
+        "def": "Several heads computed at once on the same input. Their results are combined into one output."
+      },
+      {
+        "term": "Causal mask",
+        "def": "A rule that sets to zero the attention weight of positions after the current one."
+      },
+      {
+        "term": "Autoregressive",
+        "def": "Generating one unit at a time, using everything already generated as input."
+      },
+      {
+        "term": "Output projection (W_O)",
+        "def": "A matrix that mixes the heads' results and returns them to the size of the residual stream."
+      }
+    ]
+  }
+}

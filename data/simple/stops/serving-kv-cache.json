@@ -1,0 +1,126 @@
+{
+  "pt": {
+    "takeaway": "Servir um modelo é um problema de memória e de fila. Três coisas importam: guardar cálculos já feitos (o KV cache), agrupar pedidos em lotes e reaproveitar começos repetidos. Elas mudam a espera, o total de tokens por segundo e o custo.",
+    "phenomenon": "Ao lado da linha de inferência, faixas de texto de várias pessoas avançam juntas, em lotes. Cada faixa deixa uma pilha de blocos: os cálculos já feitos, que crescem a cada token. As faixas que terminam saem e liberam espaço. Faixas novas entram sem esperar as outras. Um painel mostra o tempo até a primeira peça, o intervalo entre peças e o custo.",
+    "intuition": "Para gerar cada token, o modelo precisa consultar todo o texto anterior. Em vez de refazer essas contas, o servidor guarda os resultados intermediários de cada token já processado. Essa memória se chama KV cache (chaves e valores da atenção). Ela ocupa muito espaço e cresce com a conversa. Por isso, o servidor junta pedidos de várias pessoas em lotes e libera espaço quando um termina. Também reaproveita o cache quando muitos pedidos começam com o mesmo texto.",
+    "everydayExample": "Pense na cantina da escola no recreio. A equipe deixa molhos e bases prontos. Usa a mesma base nos pedidos que começam igual. Os lanches saem em levas. A cantina não espera o aluno mais lento para atender o próximo. Quando uma chapa vaga, entra outro pedido. O limite é o espaço na bancada, como a memória da placa de vídeo.",
+    "workedExample": {
+      "title": "Quanto ocupa o KV cache de um modelo de 7 bilhões de parâmetros",
+      "illustrative": true,
+      "steps": [
+        "Fórmula publicada pela NVIDIA: bytes por token = 2 (chave e valor) × camadas × dimensão oculta × bytes por número. Para o Llama 2 7B em 16 bits: 2 × 32 × 4.096 × 2 = 524.288 bytes. Isso dá cerca de 0,5 MB por token.",
+        "Uma conversa de 4.096 tokens ocupa cerca de 2 GB só de cache. A própria fonte cita esse valor para o modelo. Os pesos ocupam outra parte da memória.",
+        "Num cenário hipotético, atender 16 conversas desse tamanho ao mesmo tempo exige cerca de 32 GB de cache. A memória, mais do que o cálculo, limita quantas pessoas cabem num lote. Variantes como a atenção multiquery e o cache quantizado reduzem esse número.",
+        "Ainda no cenário hipotético, as 16 conversas começam com o mesmo system prompt de 1.000 tokens. Um cache de prefixo guarda esse trecho uma única vez. Poupa cerca de 0,5 GB por conversa (1.000 × 0,5 MB). Poupa também o tempo de processá-lo de novo.",
+        "Para quem usa uma API, o efeito aparece no preço. Na tarifa padrão da Anthropic em 2026, ler um prefixo em cache custa 0,1 vez o preço normal de entrada. Alguns modelos têm desconto maior. Conta feita com a fórmula da fonte; modelos e provedores reais variam."
+      ]
+    },
+    "limit": "A cena mostra uma única máquina e uma fila organizada. Serviços reais dividem o modelo entre muitos aceleradores. Escolhem entre pouca espera para cada pessoa e muitos tokens por segundo no total. A política muda conforme a carga. O mesmo pedido pode ter tempos e até tokens diferentes em horários diferentes. O tamanho do lote altera os cálculos numéricos. Números de memória e de preço variam entre modelos e provedores e envelhecem rápido. Um serviço pode guardar os números do modelo com menos bits. Isso se chama quantização e pode mudar um pouco as respostas. Na decodificação especulativa, um modelo pequeno propõe e o grande confere: muda só o tempo.",
+    "misconceptions": [
+      {
+        "myth": "O KV cache é uma memória que guarda a conversa de uma sessão para a outra.",
+        "fact": "O KV cache guarda cálculos intermediários enquanto uma sequência é processada. No cache de prefixo, guarda por alguns minutos. Não é memória de longo prazo e não altera os pesos."
+      },
+      {
+        "myth": "O cache de prompt muda a resposta, porque o modelo reaproveita o pedido anterior.",
+        "fact": "O cache reaproveita cálculos de um começo idêntico, não respostas. Segundo a documentação da Anthropic, a resposta é a mesma que sem cache. Mudam só o custo e o tempo de processar a entrada."
+      },
+      {
+        "myth": "Cada pessoa a mais usando o serviço deixa todas as respostas mais lentas na mesma proporção.",
+        "fact": "A decodificação é limitada por memória. Por isso, agrupar pedidos aumenta a vazão total com pouco custo até certo ponto. Perto do tamanho máximo de lote, a vazão satura e a espera passa a subir."
+      }
+    ],
+    "check": {
+      "question": "Duas aplicações usam o mesmo modelo. A primeira envia um system prompt de 5 mil tokens idêntico em todos os pedidos; a segunda insere a data e a hora no início desse mesmo prompt. Qual se beneficia do cache de prefixo, e por quê?",
+      "answer": "A primeira. O cache de prefixo só funciona se o começo do texto for idêntico. A data e a hora no início mudam o prefixo a cada pedido e impedem o reaproveitamento. O certo é pôr o conteúdo fixo primeiro e o variável no fim."
+    },
+    "glossary": [
+      {
+        "term": "KV cache",
+        "def": "Memória das chaves e valores da atenção de cada token já processado, guardada para não refazer contas."
+      },
+      {
+        "term": "Prefill",
+        "def": "Fase em que o modelo lê toda a entrada de uma vez, antes de gerar o primeiro token."
+      },
+      {
+        "term": "Batching contínuo",
+        "def": "Agrupar pedidos em lote, deixando que entrem e saiam a cada passo, sem esperar o mais longo."
+      },
+      {
+        "term": "Cache de prefixo",
+        "def": "Reaproveitamento do KV cache de um começo de texto idêntico entre pedidos diferentes."
+      },
+      {
+        "term": "TTFT e ITL",
+        "def": "Tempo até o primeiro token e intervalo médio entre tokens: as duas esperas que a pessoa percebe."
+      },
+      {
+        "term": "Vazão (throughput)",
+        "def": "Total de tokens que o servidor gera por segundo, somando todos os pedidos."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Serving a model is a memory and queue problem. Three things matter: keeping calculations already done (the KV cache), grouping requests into batches and reusing repeated beginnings. They change the waiting time, the total tokens per second and the cost.",
+    "phenomenon": "Beside the inference line, strips of text from several people move together through the same machine, in batches. Each strip leaves behind a stack of blocks: the calculations already done, which grow with every token. Strips that finish leave and free up space. New strips enter without waiting for the others. A panel shows the time to the first piece, the gap between pieces and the cost.",
+    "intuition": "To generate each token, the model must consult all the text before it. Instead of redoing those calculations, the server keeps the intermediate results of every token already processed. That memory is called the KV cache (the attention's keys and values). It takes up a lot of space and grows with the conversation. So the server groups requests from many people into batches and frees space when one finishes. It also reuses the cache when many requests start with the same text.",
+    "everydayExample": "Think of the school canteen at break time. The staff keep sauces and bases ready. They use the same base for orders that start the same way. Snacks go out in rounds. The canteen does not wait for the slowest student to serve the next. When a grill spot frees up, another order goes on. The limit is counter space, like the memory on a graphics card.",
+    "workedExample": {
+      "title": "How much KV cache a 7-billion-parameter model takes up",
+      "illustrative": true,
+      "steps": [
+        "Formula published by NVIDIA: bytes per token = 2 (key and value) × layers × hidden dimension × bytes per number. For Llama 2 7B in 16 bits: 2 × 32 × 4,096 × 2 = 524,288 bytes, about 0.5 MB per token.",
+        "A 4,096-token conversation takes up about 2 GB of cache alone. The source itself gives that figure for this model. The weights use another part of the memory.",
+        "In a hypothetical scenario, serving 16 conversations of that size at once requires about 32 GB of cache. Memory, more than compute, limits how many people fit in a batch. Variants such as multiquery attention and quantized caches reduce that number.",
+        "Still in the hypothetical scenario, the 16 conversations all start with the same 1,000-token system prompt. A prefix cache stores that section only once and saves about 0.5 GB per conversation (1,000 × 0.5 MB). It also saves the time to process it again.",
+        "For someone paying for an API, the effect shows up in the price. Under Anthropic's standard rate in 2026, reading a cached prefix costs 0.1 times the normal input price. Some models get a larger discount. Calculation based on the source's formula; real models and providers vary."
+      ]
+    },
+    "limit": "The scene shows a single machine and a tidy queue. Real services split the model across many accelerators. They choose between little waiting for each person and many tokens per second overall. The policy changes with load. The same request can get different timings and even different tokens at different times. Batch size changes the numerical computations. Memory and price figures vary across models and providers and go out of date quickly. A service can store the model's numbers with fewer bits. This is called quantization, and it can change the answers slightly. In speculative decoding, a small model proposes and the large one checks: only the time changes.",
+    "misconceptions": [
+      {
+        "myth": "The KV cache is a memory that keeps the conversation from one session to the next.",
+        "fact": "The KV cache keeps intermediate calculations while a sequence is processed. In the prefix cache, it keeps them for a few minutes. It is not long-term memory and does not change the weights."
+      },
+      {
+        "myth": "Prompt caching changes the answer, because the model reuses the earlier request.",
+        "fact": "The cache reuses calculations from an identical beginning, not answers. According to Anthropic's documentation, the answer is the same as without a cache. Only the cost and the time to process the input change."
+      },
+      {
+        "myth": "Each extra person using the service slows every answer down in the same proportion.",
+        "fact": "Decoding is limited by memory. So grouping requests raises total throughput at little cost up to a point. Near the maximum batch size, throughput saturates and waiting starts to rise."
+      }
+    ],
+    "check": {
+      "question": "Two applications use the same model. The first sends an identical 5,000-token system prompt with every request; the second inserts the date and time at the start of that same prompt. Which one benefits from prefix caching, and why?",
+      "answer": "The first. Prefix caching only works if the start of the text is identical. The date and time at the beginning change the prefix on every request and prevent reuse. The right approach is to put fixed content first and variable content last."
+    },
+    "glossary": [
+      {
+        "term": "KV cache",
+        "def": "Memory of the attention keys and values of every token already processed, kept so calculations are not redone."
+      },
+      {
+        "term": "Prefill",
+        "def": "The phase in which the model reads the whole input at once, before generating the first token."
+      },
+      {
+        "term": "Continuous batching",
+        "def": "Grouping requests into a batch that they enter and leave at every step, without waiting for the longest."
+      },
+      {
+        "term": "Prefix cache",
+        "def": "Reusing the KV cache of an identical beginning of text across different requests."
+      },
+      {
+        "term": "TTFT and ITL",
+        "def": "Time to first token and average gap between tokens: the two waits a person notices."
+      },
+      {
+        "term": "Throughput",
+        "def": "The total number of tokens the server generates per second, across all requests."
+      }
+    ]
+  }
+}

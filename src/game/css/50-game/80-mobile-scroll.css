@@ -1,0 +1,37 @@
+/* ---------- phones and touch screens: the reading screens (welcome, opening, profile) scroll as a normal page ----------
+   On desktop each screen is its own box that fits the window. On a phone, a scroll box inside a fixed app is fragile
+   (iOS can refuse to scroll it, and the browser bars change the height), so there the page itself scrolls: the most
+   reliable scrolling a phone has. The play screen stays fixed: it is a game stage, not a page. */
+@media (max-width: 760px), (pointer: coarse) {
+  .hg:not([data-screen="play"]) { position: relative; inset: auto; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible;
+    box-sizing: border-box; padding-top: var(--hg-head); display: flex; flex-direction: column; }
+  .hg:not([data-screen="play"]) .hg-welcome,
+  .hg:not([data-screen="play"]) .hg-intro,
+  .hg:not([data-screen="play"]) .hg-home { position: relative; inset: auto; overflow: visible; flex: 1 0 auto; }
+  .hg:not([data-screen="play"]) .hg-footer { position: relative; }
+  .hg:not([data-screen="play"]) .hg-welcome, .hg:not([data-screen="play"]) .hg-intro, .hg:not([data-screen="play"]) .hg-home { padding-bottom: 24px; }
+}
+/* windows and panels use the height that is really visible (dvh: without the browser bars), where supported */
+@supports (height: 100dvh) {
+  .hg-modal { max-height: calc(100dvh - 32px); }
+  .hg-modal.hg-full { height: 100dvh; max-height: 100dvh; }
+  .hg-options { max-height: calc(100dvh - var(--hg-head) - 24px); }
+  .hz-map { max-height: calc(100dvh - 32px); }
+}
+
+/* ---------- play on a phone: moving on the right, acting on the left ----------
+   the direction pad goes to the right thumb; on the left, two round buttons of the same family: Interact (bottom)
+   and the backpack (above it). The game stage never scrolls sideways (a wide line of text cannot push it). */
+.hg { overflow: hidden; overflow: clip; }
+.hg-mission { max-width: 100%; }
+.hg-pad-a-icon { display: none; }
+@media (pointer: coarse), (max-width: 760px) {
+  .hg-dpad { left: auto; right: 14px; bottom: 16px; }
+  .hg-pad-a { left: 16px; right: auto; bottom: 16px; width: 64px; min-width: 0; height: 64px; padding: 0; border-radius: 50%;
+    display: grid; place-items: center; background: var(--hz-panel-solid); border: 2px solid var(--hz-primary);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(6, 9, 18, 0.6); }
+  .hg-pad-a:active { background: #17213f; }
+  .hg-pad-a-icon { display: block; width: 36px; height: 36px; }
+  .hg-pad-a-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hg-bag-btn { left: 20px; bottom: 96px; width: 56px; height: 56px; }
+}

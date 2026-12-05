@@ -1,0 +1,83 @@
+{
+  "id": "sangue",
+  "order": 3030,
+  "layer": "treino",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": 0.1,
+      "y": 0.715,
+      "z": 0.18
+    }
+  },
+  "bodySystem": "circulatorio",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/323533a0",
+      "side": "ai"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Circulatory_system",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41583-020-0277-3",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Sangue / circulação",
+      "aka": null,
+      "desc": "O coração empurra o sangue pelas artérias, levando oxigênio a cada parte do corpo, e o sangue volta por outro caminho, as veias, trazendo gás carbônico e resíduos. São dois caminhos de ida e volta espelhados, que acompanham um ao outro pelo corpo todo, mas não são o mesmo cano."
+    },
+    "ai": {
+      "simple": {
+        "name": "Ida e volta do aprendizado (Backpropagation)",
+        "def": "Primeiro, a pergunta atravessa a IA em uma direção, etapa por etapa (as camadas), até virar uma resposta. Depois, a medida do erro dessa resposta volta pelo caminho contrário e calcula quanto cada conexão contribuiu para o erro. Com essa conta pronta, outra etapa faz o ajuste de cada conexão.",
+        "why": "Nos dois casos há uma ida e uma volta que percorrem o mesmo território em sentidos opostos: a ida entrega algo (oxigênio ou a resposta) e a volta traz de cada ponto a informação que o sistema precisa (resíduos ou a parcela de culpa de cada conexão).",
+        "gap": "O sangue que volta é o mesmo sangue que foi, só que mudado; na IA, o que volta é outra coisa, uma conta calculada a partir do erro. Além disso, a volta só calcula a correção: quem de fato mexe nas conexões é uma etapa separada. E o cérebro provavelmente não aprende desse jeito exato, o que limita a ideia de que a IA aprende como nós."
+      },
+      "advanced": {
+        "name": "Forward pass e retropropagação do gradiente",
+        "def": "No forward pass, a entrada atravessa a rede camada por camada até produzir a saída e a perda. Na retropropagação (Rumelhart, Hinton e Williams, 1986), a regra da cadeia é aplicada de trás para a frente para obter o gradiente da perda em relação a cada peso, reaproveitando as ativações guardadas na ida. O backprop só calcula gradientes; quem atualiza os pesos é o otimizador (SGD, AdamW), usando a taxa de aprendizado.",
+        "why": "Os dois são circuitos de ida e volta espelhados: o caminho de volta acompanha, camada por camada (ou órgão por órgão), o caminho de ida, e cada ponto recebe na volta exatamente o que precisa a partir do que fez na ida. No backprop, o gradiente de cada camada depende da ativação que ela mesma produziu no forward.",
+        "gap": "As veias são vasos distintos das artérias, mas o backprop exige que a volta use exatamente os mesmos pesos da ida, transpostos (o problema do transporte de pesos). O cérebro não tem canal conhecido para isso. Por isso a neurociência estuda variantes de backprop aproximado, como feedback alignment e aprendizado por predição local (Lillicrap et al., 2020). Elas mostram que sinais de erro aproximados podem bastar, mas nenhuma está comprovada no córtex. Também falta à circulação o equivalente do otimizador: a volta do sangue não decide o tamanho de nenhuma mudança."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Blood / circulation",
+      "aka": null,
+      "desc": "The heart pushes blood through the arteries, carrying oxygen to every part of the body, and the blood comes back by another route, the veins, bringing carbon dioxide and waste. They are two mirrored outbound and return routes that run alongside each other through the whole body, but they are not the same pipe."
+    },
+    "ai": {
+      "simple": {
+        "name": "Learning's round trip (Backpropagation)",
+        "def": "First, the question travels through the AI in one direction, step by step (the layers), until it becomes an answer. Then the measure of that answer's error travels back the opposite way and works out how much each connection contributed to the error. With that calculation done, a separate step adjusts each connection.",
+        "why": "In both cases there is an outbound trip and a return trip covering the same territory in opposite directions: the outbound trip delivers something (oxygen or the answer) and the return trip brings back from each point the information the system needs (waste, or each connection's share of the blame).",
+        "gap": "The blood that comes back is the same blood that went out, only changed; in the AI, what comes back is something else, a calculation derived from the error. Also, the return trip only calculates the correction: a separate step actually changes the connections. And the brain probably doesn't learn in exactly this way, which limits the idea that AI learns the way we do."
+      },
+      "advanced": {
+        "name": "Forward pass and gradient backpropagation",
+        "def": "In the forward pass, the input goes through the network layer by layer until it produces the output and the loss. In backpropagation (Rumelhart, Hinton and Williams, 1986), the chain rule is applied from back to front to obtain the gradient of the loss with respect to each weight, reusing the activations stored on the way forward. Backprop only computes gradients; the optimizer (SGD, AdamW) updates the weights, using the learning rate.",
+        "why": "Both are mirrored outbound-and-return circuits: the return path follows the outbound path layer by layer (or organ by organ), and each point receives on the way back exactly what it needs given what it did on the way out. In backprop, each layer's gradient depends on the activation that layer itself produced in the forward pass.",
+        "gap": "Veins are vessels distinct from arteries, but backprop requires the return path to use exactly the same weights as the forward path, transposed (the weight transport problem). The brain has no known channel for that. That is why neuroscience studies approximate-backprop variants, such as feedback alignment and local predictive learning (Lillicrap et al., 2020). They show approximate error signals can suffice, but none is established in the cortex. Circulation also lacks the optimizer's counterpart: returning blood does not set the size of any change."
+      }
+    }
+  },
+  "related": [
+    "dor",
+    "sobrecarga",
+    "sinapse-forca",
+    "otimizador-gradiente"
+  ]
+}

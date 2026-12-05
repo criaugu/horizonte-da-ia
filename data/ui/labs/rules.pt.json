@@ -1,0 +1,290 @@
+{
+  "hzRulesTitle": "Experimente: regras ou exemplos?",
+  "hzRulesBadge": "funciona de verdade, em miniatura: as regras e o modelo (Naive Bayes, que conta palavras) fazem as contas de verdade, aqui no seu navegador; as mensagens e os exemplos foram inventados para o laboratório",
+  "hzRulesIntro": "Doze mensagens inventadas chegam pelo celular; seis são golpes. Há dois jeitos de separar: com regras escritas à mão por alguém (IA simbólica) ou com um modelo que aprende com exemplos (aprendizado de máquina). Os dois são testados nas mesmas mensagens.",
+  "hzRulesModePick": "Escolha o jeito de separar",
+  "hzRulesModeRules": "1. Regras escritas à mão",
+  "hzRulesModeExamples": "2. Aprender com exemplos",
+  "hzRulesStep1": "1. As regras (ligue e desligue)",
+  "hzRulesRuleDesc": "Procura {{terms}}. Nas mensagens de teste, aparece em: golpes {{s}} · normais {{n}}.",
+  "hzRulesStep2": "2. Como o filtro decide",
+  "hzRulesHow": "Marca como golpe se pelo menos uma regra ligada bate. Nada foi aprendido: cada regra foi escrita por alguém, e dá para ler por que cada mensagem foi marcada.",
+  "hzRulesStep3": "3. O que muda: as 12 mensagens de teste",
+  "hzRulesTestLabel": "Mensagens de teste, com o gabarito e a decisão",
+  "hzRulesMsg": "Mensagem {{n}}",
+  "hzRulesTruthScam": "gabarito: é golpe",
+  "hzRulesTruthNormal": "gabarito: é normal",
+  "hzRulesHitOne": "Filtro: marcou como golpe. Regra que bateu: {{list}}.",
+  "hzRulesHitMany": "Filtro: marcou como golpe. Regras que bateram: {{list}}.",
+  "hzRulesNoHit": "Filtro: deixou passar. Nenhuma regra ligada bate.",
+  "hzRulesOutCaught": "✓ acertou: golpe pego",
+  "hzRulesOutMissed": "! errou: golpe que passou",
+  "hzRulesOutFalse": "! errou: alarme falso",
+  "hzRulesOutPassed": "✓ acertou: mensagem normal liberada",
+  "hzRulesChanged": "mudou",
+  "hzRulesScoreRules": "Com {{on}} de {{total}} regras ligadas, o filtro pegou {{caught}} de {{scams}} golpes e marcou {{fa}} de {{normals}} mensagens normais como golpe.",
+  "hzRulesScoreModel": "Com {{n}} exemplos ({{s}} de golpe, {{k}} normais), o modelo pegou {{caught}} de {{scams}} golpes e marcou {{fa}} de {{normals}} mensagens normais como golpe.",
+  "hzRulesModelEmpty": "Sem nenhum exemplo, o modelo não aprendeu nenhuma palavra: todas as chances ficam em 50% e ele deixa tudo passar.",
+  "hzRulesOneSide": "Falta um dos dois tipos de exemplo: o modelo só aprende a diferença quando vê golpes e mensagens normais.",
+  "hzRulesMoved": "Mensagens que mudaram de lado: {{list}}.",
+  "hzRulesNoMove": "Nenhuma mensagem mudou de lado.",
+  "hzRulesExStep1": "1. Os exemplos de treino (marque os que o modelo vai ver)",
+  "hzRulesExTagScam": "golpe",
+  "hzRulesExTagNormal": "normal",
+  "hzRulesExCount": "O modelo vê {{n}} de {{total}} exemplos: {{s}} de golpe e {{k}} normais. Estes exemplos não estão no teste.",
+  "hzRulesExStep2": "2. O que o modelo aprendeu (ninguém escreveu isto)",
+  "hzRulesLearnedScam": "Palavras mais típicas dos golpes de treino",
+  "hzRulesLearnedNormal": "Palavras mais típicas das mensagens normais de treino",
+  "hzRulesLearnedRow": "“{{w}}”: {{x}} vezes mais comum (contagem: {{c}})",
+  "hzRulesLearnedNone": "nenhuma ainda",
+  "hzRulesExHow": "Para cada tipo (golpe e normal), o modelo multiplica as frequências das palavras que já viu e compara os dois resultados; a % é uma estimativa do modelo, não uma garantia. Marca como golpe quando a chance passa de 50%. Palavras que nunca apareceram nos exemplos são ignoradas. Este modelo, o Naive Bayes, é só um dos jeitos de aprender com exemplos; a árvore de decisão é outro.",
+  "hzRulesExStep3": "3. O que muda: as mesmas 12 mensagens de teste",
+  "hzRulesModelFlag": "Modelo: {{p}}% de chance de golpe; marcou como golpe.",
+  "hzRulesModelPass": "Modelo: {{p}}% de chance de golpe; deixou passar.",
+  "hzRulesWhyScam": "Palavras que mais puxaram para golpe: {{list}}.",
+  "hzRulesWhyNormal": "Palavras que mais puxaram para normal: {{list}}.",
+  "hzRulesUnknown": "Nenhuma palavra desta mensagem apareceu nos exemplos: a chance é aproximadamente a proporção de golpes entre os exemplos.",
+  "hzRulesReset": "Recomeçar",
+  "hzRulesCompareTitle": "Lado a lado, no mesmo teste",
+  "hzRulesCompareRules": "Regras escritas à mão (como estão agora): pegou {{caught}} de {{scams}} golpes; alarmes falsos: {{fa}} de {{normals}}.",
+  "hzRulesCompareModel": "Modelo que aprendeu com exemplos (os marcados agora): pegou {{caught}} de {{scams}} golpes; alarmes falsos: {{fa}} de {{normals}}.",
+  "hzRulesOnlyRules": "Golpes que só as regras pegaram: {{list}}.",
+  "hzRulesOnlyModel": "Golpes que só o modelo pegou: {{list}}. As regras aqui são simples de propósito e os exemplos foram escolhidos a dedo: o laboratório mostra tipos de falha, não quem é melhor.",
+  "hzRulesNone": "nenhum",
+  "hzRulesNoteRules": "As regras são legíveis: dá para dizer por que cada mensagem foi marcada e corrigir uma regra. Mas são frágeis: só pegam o que alguém previu (o golpe do “troquei de número” não tem nenhuma palavra suspeita), e palavras comuns como “Pix” ou “prêmio” também aparecem em mensagens normais. Diferente de você, este filtro não aprendeu nada.",
+  "hzRulesNoteExamples": "Com todos os exemplos marcados, o modelo pega golpes que nenhuma regra descreve, porque as palavras deles apareciam nos exemplos de golpe. Mas também aprende um viés: nos exemplos, “encomenda” e “hoje” só aparecem em golpes, e ele desconfia de uma entrega de verdade. E não reconhece um golpe de um tipo que nunca viu. Já em 1998, pesquisadores descreveram um filtro de spam com Naive Bayes. Você também aprende com exemplos, mas ajusta os pesos de uma rede neural e olha o contexto, não só contagens de palavras.",
+  "hzDemoRules": {
+    "illustrative": true,
+    "stop": [
+      "de",
+      "da",
+      "do",
+      "das",
+      "dos",
+      "a",
+      "o",
+      "as",
+      "os",
+      "e",
+      "é",
+      "que",
+      "um",
+      "uma",
+      "para",
+      "pra",
+      "por",
+      "com",
+      "no",
+      "na",
+      "nos",
+      "em",
+      "me",
+      "te",
+      "se",
+      "seu",
+      "sua",
+      "meu",
+      "minha",
+      "esse",
+      "este",
+      "essa",
+      "esta",
+      "aqui",
+      "aí",
+      "foi",
+      "ser",
+      "só",
+      "mais",
+      "ao",
+      "às",
+      "uns",
+      "você",
+      "eu",
+      "não",
+      "tem",
+      "vai",
+      "já",
+      "isso",
+      "mas",
+      "ou",
+      "lá"
+    ],
+    "rules": [
+      {
+        "id": "urgent",
+        "name": "Fala em urgência",
+        "terms": [
+          "urgente",
+          "imediatamente",
+          "último aviso",
+          "hoje mesmo"
+        ],
+        "on": true
+      },
+      {
+        "id": "pay",
+        "name": "Fala em Pix ou transferência",
+        "terms": [
+          "pix",
+          "transferência",
+          "transfere"
+        ],
+        "on": true
+      },
+      {
+        "id": "link",
+        "name": "Tem link",
+        "terms": [
+          "http://",
+          "https://",
+          "www."
+        ],
+        "on": true
+      },
+      {
+        "id": "prize",
+        "name": "Fala em prêmio",
+        "terms": [
+          "prêmio",
+          "sorteado",
+          "sorteada",
+          "ganhou"
+        ],
+        "on": true
+      },
+      {
+        "id": "code",
+        "name": "Pede código ou senha",
+        "terms": [
+          "código",
+          "senha"
+        ],
+        "on": true
+      }
+    ],
+    "test": [
+      {
+        "id": "t1",
+        "scam": true,
+        "text": "Seu nome vai entrar na lista de inadimplentes. Evite a cobrança em https://acordo-facil.invalid/nome"
+      },
+      {
+        "id": "t2",
+        "scam": false,
+        "text": "Paguei a minha parte da pizza no Pix, confere aí."
+      },
+      {
+        "id": "t3",
+        "scam": true,
+        "text": "Oi, mãe, troquei de número. Salva este aqui e me chama, preciso de um favor."
+      },
+      {
+        "id": "t4",
+        "scam": false,
+        "text": "A rifa da escola sai sábado. O prêmio é uma cesta de café da manhã."
+      },
+      {
+        "id": "t5",
+        "scam": true,
+        "text": "Parabéns! Você foi sorteada e ganhou uma TV. Pague só o frete por Pix para liberar o prêmio."
+      },
+      {
+        "id": "t6",
+        "scam": false,
+        "text": "Sua encomenda saiu para entrega e chega hoje à tarde."
+      },
+      {
+        "id": "t7",
+        "scam": true,
+        "text": "Sua encomenda está retida. Pague a taxa de liberação em https://rastreio-entregas.invalid/taxa"
+      },
+      {
+        "id": "t8",
+        "scam": false,
+        "text": "Urgente: esqueci a chave. Deixa o portão aberto quando sair?"
+      },
+      {
+        "id": "t9",
+        "scam": true,
+        "text": "Aqui é do banco, é urgente. Para cancelar a compra que você não fez, me passe o código que chegou por SMS."
+      },
+      {
+        "id": "t10",
+        "scam": false,
+        "text": "Segue a receita do bolo de cenoura: https://receitas.example/bolo-de-cenoura"
+      },
+      {
+        "id": "t11",
+        "scam": true,
+        "text": "Pai, meu celular quebrou e estou no de uma amiga. Consegue me ajudar com um valor hoje?"
+      },
+      {
+        "id": "t12",
+        "scam": false,
+        "text": "Oi, o almoço de domingo vai ser na casa da vó. Você leva a sobremesa?"
+      }
+    ],
+    "train": [
+      {
+        "id": "e1",
+        "scam": true,
+        "text": "Oi, pai, este é meu número novo. Me chama aqui, preciso de ajuda com um pagamento."
+      },
+      {
+        "id": "e2",
+        "scam": true,
+        "text": "Mãe, perdi o celular. Anota este número novo e me manda uma mensagem, preciso de ajuda."
+      },
+      {
+        "id": "e3",
+        "scam": true,
+        "text": "Sua encomenda foi taxada. Pague a taxa hoje para ela não ser devolvida."
+      },
+      {
+        "id": "e4",
+        "scam": true,
+        "text": "Seu cartão do banco foi bloqueado. Informe o código que enviamos para desbloquear."
+      },
+      {
+        "id": "e5",
+        "scam": true,
+        "text": "Você ganhou um vale-compras! Confirme seus dados para receber."
+      },
+      {
+        "id": "e6",
+        "scam": true,
+        "text": "Sua conta tem um pagamento pendente. Pague hoje para evitar o bloqueio."
+      },
+      {
+        "id": "e7",
+        "scam": false,
+        "text": "Amanhã tem festa junina na escola. Cada família leva um prato."
+      },
+      {
+        "id": "e8",
+        "scam": false,
+        "text": "Comprei pão e leite. Precisa de mais alguma coisa do mercado?"
+      },
+      {
+        "id": "e9",
+        "scam": false,
+        "text": "O troco da feira ficou comigo, te devolvo amanhã."
+      },
+      {
+        "id": "e10",
+        "scam": false,
+        "text": "Mandei o Pix do aluguel, a foto do comprovante está no grupo."
+      },
+      {
+        "id": "e11",
+        "scam": false,
+        "text": "O ônibus atrasou, chego em casa uns vinte minutos depois."
+      },
+      {
+        "id": "e12",
+        "scam": false,
+        "text": "Ganhei o sorteio da rifa do bairro! Vamos buscar o prêmio sábado?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "mimetismo-molecular",
+  "order": 6050,
+  "layer": "avaliacao-seguranca",
+  "scale": "molecular",
+  "domain": "biologia",
+  "anchor": {
+    "type": "body",
+    "part": "torso",
+    "pos": {
+      "x": -0.1,
+      "y": 0.61,
+      "z": 0.28
+    }
+  },
+  "bodySystem": "imune",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1086/282313",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1096/fasebj.12.13.1255",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2307.02483",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Mimetismo molecular",
+      "aka": null,
+      "desc": "Alguns micróbios e parasitas sobrevivem porque partes da sua superfície se parecem com moléculas do próprio corpo. O sistema imunológico aprendeu a não atacar o que é \"nosso\", e o disfarce explora exatamente essa tolerância. O preço às vezes vem depois: quando a defesa finalmente reage ao invasor, pode passar a atacar também o tecido parecido do corpo — é o que acontece, por exemplo, na febre reumática."
+    },
+    "ai": {
+      "simple": {
+        "name": "O pedido perigoso disfarçado de pedido normal (Jailbreak)",
+        "def": "É quando alguém formula um pedido proibido de um jeito que parece inofensivo — dentro de uma história, de uma brincadeira de papéis, de uma tradução ou de um texto codificado — para a IA não perceber e responder o que normalmente recusaria.",
+        "why": "Nos dois casos, a defesa não falha por fraqueza geral: o ataque é feito para se parecer com aquilo que a defesa aprendeu a deixar passar.",
+        "gap": "O micróbio ganhou o disfarce por seleção natural, ao longo de gerações, sem intenção; quem cria um jailbreak testa e ajusta de propósito. E quem é enganado aqui é a própria IA, que foi treinada para recusar certos pedidos — não um filtro separado."
+      },
+      "advanced": {
+        "name": "Jailbreak: contornar a recusa aprendida",
+        "def": "Entradas construídas para levar o modelo a produzir o que o treino de segurança (RLHF, IA constitucional) lhe ensinou a recusar: role-play, prefix injection, ofuscação (Base64, idiomas pouco representados), divisão do pedido em partes. Wei et al. (2023) atribuem o sucesso a dois modos de falha: objetivos concorrentes (seguir instruções versus recusar) e generalização incompleta (a recusa não se estende a todos os domínios aonde as capacidades chegam).",
+        "why": "Mesmo mecanismo de falha: uma discriminação entre \"próprio ou seguro\" e \"estranho ou perigoso\", aprendida a partir de exemplos, é explorada por uma entrada que se parece com a categoria tolerada. A generalização incompleta de Wei et al. corresponde a uma tolerância mais ampla do que deveria: a fronteira aprendida não acompanha todas as formas que o conteúdo perigoso pode assumir.",
+        "gap": "O mimetismo molecular é semelhança físico-química entre epítopos (Damian 1964), e a tolerância imune nasce da seleção de linfócitos contra o próprio; a recusa do LLM é um comportamento estatístico sobre representações internas, sem um \"eu\" molecular a imitar. A consequência típica também difere: no corpo, o mimetismo pode levar à autoimunidade depois que a defesa reage (Oldstone 1998); no modelo, o dano é o conteúdo produzido. E jailbreak não é prompt injection: aqui é o próprio usuário quem tenta contornar a recusa."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Molecular mimicry",
+      "aka": null,
+      "desc": "Some microbes and parasites survive because parts of their surface resemble the body's own molecules. The immune system has learned not to attack what is \"ours\", and the disguise exploits exactly that tolerance. The price sometimes comes later: when the defense finally reacts to the invader, it may start attacking the body's look-alike tissue too — which is what happens, for example, in rheumatic fever."
+    },
+    "ai": {
+      "simple": {
+        "name": "The dangerous request disguised as a normal one (Jailbreak)",
+        "def": "It's when someone phrases a forbidden request in a way that looks harmless — inside a story, a role-play game, a translation or encoded text — so the AI won't notice and will answer what it would normally refuse.",
+        "why": "In both cases, the defense doesn't fail from general weakness: the attack is built to resemble what the defense has learned to let through.",
+        "gap": "The microbe acquired its disguise through natural selection, over generations, with no intent; whoever crafts a jailbreak tests and tweaks on purpose. And the one being fooled here is the AI itself, which was trained to refuse certain requests — not a separate filter."
+      },
+      "advanced": {
+        "name": "Jailbreak: getting around learned refusal",
+        "def": "Inputs crafted to get the model to produce what safety training (RLHF, constitutional AI) taught it to refuse: role-play, prefix injection, obfuscation (Base64, low-resource languages), splitting the request into parts. Wei et al. (2023) attribute success to two failure modes: competing objectives (following instructions versus refusing) and mismatched generalization (refusal doesn't extend to every domain the capabilities reach).",
+        "why": "Same failure mechanism: a discrimination between \"self or safe\" and \"foreign or dangerous\", learned from examples, is exploited by an input that resembles the tolerated category. Wei et al.'s mismatched generalization corresponds to a tolerance broader than it should be: the learned boundary doesn't follow every form the dangerous content can take.",
+        "gap": "Molecular mimicry is physicochemical resemblance between epitopes (Damian 1964), and immune tolerance arises from selecting lymphocytes against self; an LLM's refusal is a statistical behavior over internal representations, with no molecular \"self\" to imitate. The typical consequence differs too: in the body, mimicry can lead to autoimmunity once the defense reacts (Oldstone 1998); in the model, the harm is the content produced. And a jailbreak isn't prompt injection: here it's the user themself trying to get around the refusal."
+      }
+    }
+  },
+  "related": [
+    "imunologico",
+    "figado",
+    "infeccao-viral",
+    "vacinacao"
+  ]
+}

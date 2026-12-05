@@ -1,0 +1,82 @@
+{
+  "id": "hipertrofia",
+  "order": 4010,
+  "layer": "pos-treino",
+  "scale": "tecidual",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": -0.89,
+      "y": 0.69,
+      "z": 0.24
+    }
+  },
+  "bodySystem": "muscular",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/1801.06146",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2106.09685",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1007/s40279-015-0320-0",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Hipertrofia muscular",
+      "aka": "Músculo que cresce com treino",
+      "desc": "Quem treina só o braço fica com o bíceps maior e a perna igual: o corpo reforça exatamente o músculo que é exigido. As fibras musculares que já existiam passam a fabricar mais proteína e ficam mais grossas, sem que o corpo precise criar um músculo novo."
+    },
+    "ai": {
+      "simple": {
+        "name": "Treino extra especializado (Fine-tuning)",
+        "def": "Fine-tuning (ajuste fino) é dar à IA já pronta um treino extra, com exemplos de uma tarefa específica, como escrever código ou responder em um certo estilo.",
+        "why": "Nos dois casos, pega-se algo já formado e o especializa com prática repetida e dirigida, sem precisar reconstruir a base, mas esse treino pode piorar o resto: a IA pode perder um pouco do que sabia fazer em outras tarefas.",
+        "gap": "O músculo cresce porque as fibras que já existem ganham mais proteína; a IA não ganha peça nenhuma, só tem seus números reajustados. E, ao contrário do músculo, que fica do mesmo tamanho nos outros lugares, o ajuste da IA pode apagar habilidades antigas, porque são os mesmos números servindo a tudo."
+      },
+      "advanced": {
+        "name": "Fine-tuning",
+        "def": "Continuação do treino de um modelo pré-treinado sobre um conjunto de dados menor e mais específico, atualizando todos os pesos (full fine-tuning) ou só uma pequena parte deles. Métodos eficientes como LoRA (Hu et al., 2021) congelam a base e treinam matrizes de baixo posto somadas aos pesos; ULMFiT (Howard e Ruder, 2018) consolidou a receita de pré-treinar e depois ajustar em NLP.",
+        "why": "Os dois especializam uma estrutura genérica já formada por uso repetido e dirigido, sem reconstruí-la. É o termo guarda-chuva para qualquer continuação do treino sobre dados específicos; o ajuste por instruções (SFT, ver \"aprendizagem por imitação\") é um caso particular, focado no formato de seguir instruções.",
+        "gap": "A hipertrofia acrescenta material (mais miofibrilas e proteína contrátil nas fibras existentes) e o resto do corpo fica intacto. O full fine-tuning não muda o número de parâmetros e reescreve pesos compartilhados por todas as capacidades, por isso pode degradar o que não foi treinado (esquecimento catastrófico). O LoRA fica mais perto da hipertrofia, ao somar uma pequena parcela de pesos novos sobre a base congelada."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Muscle hypertrophy",
+      "aka": "A muscle that grows with training",
+      "desc": "Someone who only trains their arm ends up with a bigger biceps and the same legs: the body reinforces exactly the muscle being worked. The muscle fibers that already existed start making more protein and get thicker, without the body needing to build a new muscle."
+    },
+    "ai": {
+      "simple": {
+        "name": "Extra specialized training (Fine-tuning)",
+        "def": "Fine-tuning is giving an already finished AI extra training, with examples of a specific task, such as writing code or answering in a certain style.",
+        "why": "In both cases, something already formed gets specialized through repeated, targeted practice, without having to rebuild the base, but that training can make the rest worse: the AI may lose some of what it could do on other tasks.",
+        "gap": "Muscle grows because the fibers that already exist gain more protein; the AI gains no new parts, its numbers are just readjusted. And unlike a muscle, which leaves the rest of the body the same size, the AI's adjustment can erase old skills, because the same numbers serve everything."
+      },
+      "advanced": {
+        "name": "Fine-tuning",
+        "def": "Continuing the training of a pre-trained model on a smaller, more specific dataset, updating all the weights (full fine-tuning) or only a small part of them. Efficient methods such as LoRA (Hu et al., 2021) freeze the base and train low-rank matrices added to the weights; ULMFiT (Howard and Ruder, 2018) established the pre-train-then-tune recipe in NLP.",
+        "why": "Both specialize an already-formed generic structure through repeated, targeted use, without rebuilding it. It's the umbrella term for any continued training on specific data; instruction tuning (SFT, see \"imitation learning\") is one particular case, focused on the format of following instructions.",
+        "gap": "Hypertrophy adds material (more myofibrils and contractile protein in existing fibers) and leaves the rest of the body intact. Full fine-tuning doesn't change the parameter count and rewrites weights shared by every capability, so it can degrade what wasn't trained (catastrophic forgetting). LoRA is closer to hypertrophy, adding a small set of new weights on top of the frozen base."
+      }
+    }
+  },
+  "related": [
+    "aprendizagem-imitacao",
+    "interferencia-retroativa",
+    "epigenetica"
+  ]
+}

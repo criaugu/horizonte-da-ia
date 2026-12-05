@@ -1,0 +1,2222 @@
+{
+  "about": "Glossary for the technical layer ('Por dentro' / 'Inside'). Each term is found in the text by its 'match' forms (first occurrence per paragraph) and becomes a button that opens a short definition and, when there is one, a source to read more. 'source' is either the id of a source already listed in data/stops (reused, already verified) or an inline source. Definitions in plain language, one or two sentences.",
+  "terms": [
+    {
+      "id": "pre-treino",
+      "source": "radford-2018",
+      "pt": {
+        "term": "Pré-treino",
+        "match": [
+          "pré-treino"
+        ],
+        "def": "A primeira e mais longa fase de treino de um modelo de linguagem: ele lê uma quantidade enorme de texto tentando adivinhar o próximo pedaço. É dali que vem a maior parte do que ele 'sabe'."
+      },
+      "en": {
+        "term": "Pre-training",
+        "match": [
+          "pre-training"
+        ],
+        "def": "The first and longest training phase of a language model: it reads a huge amount of text trying to guess the next piece. Most of what it 'knows' comes from there."
+      }
+    },
+    {
+      "id": "corpus",
+      "source": "cs324-2022",
+      "pt": {
+        "term": "Corpus",
+        "match": [
+          "corpus"
+        ],
+        "def": "O conjunto de textos usado para treinar um modelo. É o 'material de leitura' dele: o que não está no corpus, o modelo não tem como aprender."
+      },
+      "en": {
+        "term": "Corpus",
+        "match": [
+          "corpus"
+        ],
+        "def": "The collection of texts used to train a model. It is the model's 'reading material': what is not in the corpus, the model has no way to learn."
+      }
+    },
+    {
+      "id": "common-crawl",
+      "source": {
+        "title": "Common Crawl: Open Repository of Web Crawl Data",
+        "url": "https://commoncrawl.org/",
+        "authors": "Common Crawl Foundation",
+        "lang": "en"
+      },
+      "pt": {
+        "term": "Common Crawl",
+        "match": [
+          "Common Crawl"
+        ],
+        "def": "Organização sem fins lucrativos que copia páginas públicas da internet há anos e publica esses arquivos de graça. É a matéria-prima de boa parte dos corpus de treino."
+      },
+      "en": {
+        "term": "Common Crawl",
+        "match": [
+          "Common Crawl"
+        ],
+        "def": "A non-profit that has been copying public web pages for years and publishes the archives for free. It is the raw material of many training corpora."
+      }
+    },
+    {
+      "id": "identificacao-idioma",
+      "source": {
+        "title": "Bag of Tricks for Efficient Text Classification",
+        "url": "https://arxiv.org/abs/1607.01759",
+        "authors": "Joulin, A.; Grave, E.; Bojanowski, P.; Mikolov, T.",
+        "year": 2016,
+        "lang": "en"
+      },
+      "pt": {
+        "term": "Identificação de idioma",
+        "match": [
+          "identificação de idioma"
+        ],
+        "def": "Um classificador automático diz em que língua cada página está escrita, para separar o português do inglês, do espanhol e assim por diante. A fonte descreve o fastText, ferramenta muito usada para isso."
+      },
+      "en": {
+        "term": "Language identification",
+        "match": [
+          "language identification"
+        ],
+        "def": "An automatic classifier tells which language each page is written in, to separate Portuguese from English, Spanish and so on. The source describes fastText, a tool widely used for this."
+      }
+    },
+    {
+      "id": "filtros-heuristicos",
+      "source": "penedo-2024",
+      "pt": {
+        "term": "Filtros heurísticos",
+        "match": [
+          "filtros heurísticos"
+        ],
+        "def": "Regras simples, escritas à mão, que descartam texto ruim: página com poucas palavras, muitos símbolos, linhas repetidas, frases sem pontuação final."
+      },
+      "en": {
+        "term": "Heuristic filters",
+        "match": [
+          "heuristic"
+        ],
+        "def": "Simple hand-written rules that discard bad text: pages with too few words, too many symbols, repeated lines, sentences with no final punctuation."
+      }
+    },
+    {
+      "id": "classificador-qualidade",
+      "source": "penedo-2024",
+      "pt": {
+        "term": "Classificador de qualidade",
+        "match": [
+          "classificador de qualidade"
+        ],
+        "def": "Um modelo menor, treinado para dar uma nota a cada texto (por exemplo, 'quanto isto parece material educativo?'). Só os textos com nota alta seguem para o treino."
+      },
+      "en": {
+        "term": "Quality classifier",
+        "match": [
+          "quality-classifier",
+          "quality classifier"
+        ],
+        "def": "A smaller model trained to score each text (for example, 'how much does this look like educational material?'). Only high-scoring texts go on to training."
+      }
+    },
+    {
+      "id": "deduplicacao",
+      "source": "lee-2022",
+      "pt": {
+        "term": "Deduplicação exata e aproximada",
+        "match": [
+          "deduplicação exata e aproximada",
+          "deduplicação",
+          "deduplicar"
+        ],
+        "def": "Retirar cópias. A exata acha textos idênticos; a aproximada acha os quase iguais, como a mesma notícia republicada com outro título. Texto repetido demais o modelo acaba decorando."
+      },
+      "en": {
+        "term": "Exact and approximate deduplication",
+        "match": [
+          "exact and approximate deduplication",
+          "deduplication",
+          "deduplicating"
+        ],
+        "def": "Removing copies. Exact deduplication finds identical texts; approximate finds near-identical ones, such as the same news story republished under another headline. Text repeated too often ends up memorised."
+      }
+    },
+    {
+      "id": "minhash",
+      "source": "lee-2022",
+      "pt": {
+        "term": "MinHash",
+        "match": [
+          "MinHash"
+        ],
+        "def": "Um truque para comparar milhões de documentos rápido: cada texto vira uma 'impressão digital' curta, e textos com impressões parecidas são marcados como quase iguais."
+      },
+      "en": {
+        "term": "MinHash",
+        "match": [
+          "MinHash"
+        ],
+        "def": "A trick to compare millions of documents quickly: each text becomes a short 'fingerprint', and texts with similar fingerprints are flagged as near-duplicates."
+      }
+    },
+    {
+      "id": "n-grama",
+      "source": {
+        "title": "Speech and Language Processing (3rd ed. draft)",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/",
+        "authors": "Jurafsky, D.; Martin, J. H.",
+        "year": 2026,
+        "lang": "en"
+      },
+      "pt": {
+        "term": "N-grama",
+        "match": [
+          "n-gramas",
+          "n-grama"
+        ],
+        "def": "Uma sequência de n palavras (ou pedaços) seguidas. 'a chuva cai' é um 3-grama. Comparar n-gramas é um jeito simples de ver se dois textos dizem a mesma coisa com as mesmas palavras."
+      },
+      "en": {
+        "term": "N-gram",
+        "match": [
+          "n-grams",
+          "n-gram"
+        ],
+        "def": "A sequence of n consecutive words (or pieces). 'the rain falls' is a 3-gram. Comparing n-grams is a simple way to see whether two texts say the same thing in the same words."
+      }
+    },
+    {
+      "id": "dados-pessoais",
+      "source": "lgpd-2018",
+      "pt": {
+        "term": "Dados pessoais",
+        "match": [
+          "dados pessoais"
+        ],
+        "def": "Pela LGPD (Lei nº 13.709/2018, art. 5º, I), é toda informação relacionada a pessoa natural identificada ou identificável: nome, telefone, endereço, CPF e o que permita chegar a alguém."
+      },
+      "en": {
+        "term": "Personal data",
+        "match": [
+          "personal data"
+        ],
+        "def": "Under Brazil's data protection law (LGPD, Law 13,709/2018, art. 5, I) and the EU's GDPR, any information related to an identified or identifiable natural person: name, phone number, address, ID number and anything that leads to someone."
+      }
+    },
+    {
+      "id": "mascaramento",
+      "pt": {
+        "term": "Mascaramento",
+        "match": [
+          "mascaramento"
+        ],
+        "def": "Trocar o dado por um marcador, como [TELEFONE] ou [EMAIL], em vez de apagar o texto inteiro. A frase continua útil para o treino, sem a informação da pessoa."
+      },
+      "en": {
+        "term": "Masking",
+        "match": [
+          "masking"
+        ],
+        "def": "Replacing the data with a placeholder, such as [PHONE] or [EMAIL], instead of deleting the whole text. The sentence stays useful for training, without the person's information."
+      }
+    },
+    {
+      "id": "descontaminacao",
+      "source": "sainz-2023",
+      "pt": {
+        "term": "Descontaminação",
+        "match": [
+          "descontaminação"
+        ],
+        "def": "Tirar do corpus as perguntas e respostas das provas que vão medir o modelo depois. Se a prova vaza para o treino, a nota sobe sem que o modelo tenha aprendido de verdade."
+      },
+      "en": {
+        "term": "Decontamination",
+        "match": [
+          "decontamination"
+        ],
+        "def": "Removing from the corpus the questions and answers of the tests that will measure the model later. If a test leaks into training, the score goes up without the model having really learned."
+      }
+    },
+    {
+      "id": "conjunto-avaliacao",
+      "source": "sainz-2023",
+      "pt": {
+        "term": "Conjunto de avaliação",
+        "match": [
+          "conjuntos de avaliação",
+          "conjunto de avaliação"
+        ],
+        "def": "Uma prova padronizada (em inglês, benchmark): perguntas com respostas conhecidas, usadas para comparar modelos. Só vale se o modelo nunca a viu antes."
+      },
+      "en": {
+        "term": "Evaluation set",
+        "match": [
+          "evaluation sets",
+          "evaluation set"
+        ],
+        "def": "A standardised test (a benchmark): questions with known answers, used to compare models. It only counts if the model has never seen it before."
+      }
+    },
+    {
+      "id": "proveniencia",
+      "source": "longpre-2023",
+      "pt": {
+        "term": "Proveniência",
+        "match": [
+          "proveniência"
+        ],
+        "def": "De onde veio cada dado, quem o criou e com que permissão. Sem esse registro não dá para saber se o uso respeita a licença nem para corrigir problemas depois."
+      },
+      "en": {
+        "term": "Provenance",
+        "match": [
+          "provenance"
+        ],
+        "def": "Where each piece of data came from, who created it and under what permission. Without that record you cannot tell whether its use respects the license, nor fix problems later."
+      }
+    },
+    {
+      "id": "datasheets",
+      "source": {
+        "title": "Datasheets for Datasets",
+        "url": "https://arxiv.org/abs/1803.09010",
+        "authors": "Gebru, T.; Morgenstern, J.; Vecchione, B.; Vaughan, J. W.; Wallach, H.; Daumé III, H.; Crawford, K.",
+        "year": 2018,
+        "lang": "en"
+      },
+      "pt": {
+        "term": "Datasheets (fichas de dados)",
+        "match": [
+          "datasheets"
+        ],
+        "def": "Uma 'bula' do conjunto de dados: para que foi feito, como foi coletado, o que contém, o que ficou de fora e quais usos não são recomendados."
+      },
+      "en": {
+        "term": "Datasheets",
+        "match": [
+          "datasheets"
+        ],
+        "def": "A 'package insert' for a dataset: why it was made, how it was collected, what it contains, what was left out and which uses are not recommended."
+      }
+    },
+    {
+      "id": "fineweb",
+      "source": "penedo-2024",
+      "pt": {
+        "term": "FineWeb",
+        "match": [
+          "FineWeb"
+        ],
+        "def": "Um corpus aberto de cerca de 15 trilhões de tokens, montado a partir do Common Crawl, cujos autores publicaram cada etapa de limpeza e o efeito dela no modelo."
+      },
+      "en": {
+        "term": "FineWeb",
+        "match": [
+          "FineWeb"
+        ],
+        "def": "An open corpus of about 15 trillion tokens built from Common Crawl, whose authors published every cleaning step and its effect on the model."
+      }
+    },
+    {
+      "id": "coleta",
+      "source": "penedo-2024",
+      "pt": {
+        "term": "Coleta (snapshot)",
+        "match": [
+          "coleta"
+        ],
+        "def": "Cada rodada em que o Common Crawl copia a internet. Há dezenas delas, de anos diferentes; muitas páginas aparecem em várias."
+      },
+      "en": {
+        "term": "Snapshot",
+        "match": [
+          "snapshot"
+        ],
+        "def": "Each round in which Common Crawl copies the web. There are dozens of them, from different years; many pages appear in several."
+      }
+    },
+    {
+      "id": "dados-sinteticos",
+      "source": "shumailov-2024",
+      "pt": {
+        "term": "Dados sintéticos",
+        "match": [
+          "dados sintéticos"
+        ],
+        "def": "Texto produzido por outro modelo de IA, e não escrito por pessoas. Ajuda a cobrir lacunas, mas treinar só com isso, geração após geração, empobrece o modelo."
+      },
+      "en": {
+        "term": "Synthetic data",
+        "match": [
+          "synthetic data"
+        ],
+        "def": "Text produced by another AI model rather than written by people. It helps fill gaps, but training only on it, generation after generation, makes the model poorer."
+      }
+    },
+    {
+      "id": "dados-multimodais",
+      "pt": {
+        "term": "Dados multimodais",
+        "match": [
+          "dados multimodais"
+        ],
+        "def": "Dados que misturam tipos: imagem com legenda, áudio com transcrição, vídeo. Passam pelas mesmas perguntas de origem, licença e privacidade, e um rosto numa foto também é dado pessoal."
+      },
+      "en": {
+        "term": "Multimodal data",
+        "match": [
+          "multimodal data"
+        ],
+        "def": "Data mixing types: images with captions, audio with transcripts, video. They face the same questions about origin, license and privacy, and a face in a photo is personal data too."
+      }
+    },
+    {
+      "id": "vocabulario",
+      "source": "jurafsky-martin-cap2",
+      "pt": {
+        "term": "Vocabulário",
+        "match": [
+          "vocabulário"
+        ],
+        "def": "A lista fixa de todos os pedaços (tokens) que um tokenizador conhece, em geral algumas dezenas ou centenas de milhares. Cada um tem um número."
+      },
+      "en": {
+        "term": "Vocabulary",
+        "match": [
+          "vocabulary"
+        ],
+        "def": "The fixed list of every piece (token) a tokenizer knows, usually tens or hundreds of thousands. Each one has a number."
+      }
+    },
+    {
+      "id": "tokenizador",
+      "source": "jurafsky-martin-cap2",
+      "pt": {
+        "term": "Tokenizador",
+        "match": [
+          "tokenizador"
+        ],
+        "def": "O programa que corta o texto em pedaços (tokens) e troca cada pedaço pelo número dele no vocabulário. Roda antes do modelo e sempre do mesmo jeito."
+      },
+      "en": {
+        "term": "Tokenizer",
+        "match": [
+          "tokenizer"
+        ],
+        "def": "The program that cuts text into pieces (tokens) and swaps each piece for its number in the vocabulary. It runs before the model, always the same way."
+      }
+    },
+    {
+      "id": "embeddings",
+      "source": "jurafsky-martin-cap5",
+      "pt": {
+        "term": "Embedding",
+        "match": [
+          "matriz de embeddings",
+          "embeddings",
+          "embedding"
+        ],
+        "def": "Uma lista de números que representa cada token. A 'matriz de embeddings' é a tabela com uma dessas listas por token do vocabulário; tokens de sentido parecido acabam com listas parecidas."
+      },
+      "en": {
+        "term": "Embedding",
+        "match": [
+          "embedding matrix",
+          "embeddings",
+          "embedding"
+        ],
+        "def": "A list of numbers that stands for each token. The 'embedding matrix' is the table with one such list per vocabulary token; tokens with similar meanings end up with similar lists."
+      }
+    },
+    {
+      "id": "rede-neural",
+      "source": "slp3-cap6",
+      "pt": {
+        "term": "Rede neural",
+        "match": [
+          "rede neural",
+          "rede"
+        ],
+        "def": "O modelo em si: camadas de contas simples (multiplicar e somar) com bilhões de números ajustáveis, os pesos, que o treino calibra."
+      },
+      "en": {
+        "term": "Neural network",
+        "match": [
+          "neural network",
+          "network"
+        ],
+        "def": "The model itself: layers of simple arithmetic (multiply and add) with billions of adjustable numbers, the weights, which training calibrates."
+      }
+    },
+    {
+      "id": "deterministico-reversivel",
+      "pt": {
+        "term": "Determinístico e reversível",
+        "match": [
+          "determinístico e reversível"
+        ],
+        "def": "Determinístico: o mesmo texto vira sempre a mesma sequência de números. Reversível: dá para voltar dos números ao texto original, sem perder nada."
+      },
+      "en": {
+        "term": "Deterministic and reversible",
+        "match": [
+          "deterministic, reversible"
+        ],
+        "def": "Deterministic: the same text always becomes the same sequence of numbers. Reversible: you can go back from the numbers to the original text, losing nothing."
+      }
+    },
+    {
+      "id": "bpe",
+      "source": "sennrich-2016",
+      "pt": {
+        "term": "BPE (Byte Pair Encoding)",
+        "match": [
+          "BPE"
+        ],
+        "def": "Um jeito de montar o vocabulário: começa com letras soltas e vai juntando o par vizinho mais frequente no corpus ('d'+'e' vira 'de'), muitas vezes, até chegar ao tamanho desejado."
+      },
+      "en": {
+        "term": "BPE (Byte Pair Encoding)",
+        "match": [
+          "BPE"
+        ],
+        "def": "A way to build the vocabulary: start from single letters and keep joining the most frequent neighbouring pair in the corpus ('t'+'h' becomes 'th'), many times, until the target size is reached."
+      }
+    },
+    {
+      "id": "byte-utf8",
+      "source": {
+        "title": "RFC 3629: UTF-8, a transformation format of ISO 10646",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629",
+        "authors": "Yergeau, F. (IETF)",
+        "year": 2003,
+        "lang": "en"
+      },
+      "pt": {
+        "term": "Byte e UTF-8",
+        "match": [
+          "nível de byte",
+          "UTF-8"
+        ],
+        "def": "No computador, todo texto é guardado como bytes (números de 0 a 255). O UTF-8 é a regra que diz quais bytes formam cada letra: 'a' usa 1 byte, 'ã' usa 2, um emoji comum usa 4 ou mais. Partir dos bytes garante que qualquer texto possa ser cortado."
+      },
+      "en": {
+        "term": "Byte and UTF-8",
+        "match": [
+          "byte level",
+          "UTF-8"
+        ],
+        "def": "In a computer, all text is stored as bytes (numbers from 0 to 255). UTF-8 is the rule saying which bytes make each character: 'a' takes 1 byte, 'ã' takes 2, a typical emoji takes 4 or more. Starting from bytes guarantees that any text can be cut."
+      }
+    },
+    {
+      "id": "token-desconhecido",
+      "source": "jurafsky-martin-cap2",
+      "pt": {
+        "term": "Token desconhecido",
+        "match": [
+          "token desconhecido"
+        ],
+        "def": "Um marcador do tipo [UNK] que tokenizadores antigos usavam para palavras fora do vocabulário: a palavra se perdia. Com bytes, isso não acontece."
+      },
+      "en": {
+        "term": "Unknown token",
+        "match": [
+          "unknown token"
+        ],
+        "def": "A placeholder such as [UNK] that older tokenizers used for words outside the vocabulary: the word was lost. With bytes, that does not happen."
+      }
+    },
+    {
+      "id": "pre-tokenizacao",
+      "pt": {
+        "term": "Pré-tokenização",
+        "match": [
+          "pré-tokenização"
+        ],
+        "def": "Um corte grosso feito antes do BPE: separa palavras, espaços, pontuação e números, para que os pedaços nunca misturem, por exemplo, o fim de uma palavra com a vírgula seguinte."
+      },
+      "en": {
+        "term": "Pre-tokenization",
+        "match": [
+          "pre-tokenization"
+        ],
+        "def": "A rough cut made before BPE: it splits words, spaces, punctuation and numbers, so that pieces never mix, say, the end of a word with the comma after it."
+      }
+    },
+    {
+      "id": "expressao-regular",
+      "source": "jurafsky-martin-cap2",
+      "pt": {
+        "term": "Expressão regular",
+        "match": [
+          "expressões regulares",
+          "expressão regular"
+        ],
+        "def": "Uma linguagem curta para descrever padrões de texto, como 'uma sequência de dígitos' ou 'um espaço seguido de letras'. Serve para achar e cortar trechos automaticamente."
+      },
+      "en": {
+        "term": "Regular expression",
+        "match": [
+          "regular-expression",
+          "regular expressions",
+          "regular expression"
+        ],
+        "def": "A short language for describing text patterns, such as 'a run of digits' or 'a space followed by letters'. It is used to find and cut pieces of text automatically."
+      }
+    },
+    {
+      "id": "unigram",
+      "source": {
+        "title": "Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates",
+        "url": "https://arxiv.org/abs/1804.10959",
+        "authors": "Kudo, T.",
+        "year": 2018,
+        "lang": "en"
+      },
+      "pt": {
+        "term": "Unigram",
+        "match": [
+          "Unigram"
+        ],
+        "def": "Outro jeito de montar o vocabulário: começa com uma lista grande de pedaços e vai tirando os menos úteis, guiado pela probabilidade de cada um. É o contrário do BPE, que vai juntando."
+      },
+      "en": {
+        "term": "Unigram",
+        "match": [
+          "Unigram"
+        ],
+        "def": "Another way to build the vocabulary: start from a big list of pieces and keep removing the least useful ones, guided by each piece's probability. It is the opposite of BPE, which keeps joining."
+      }
+    },
+    {
+      "id": "sentencepiece",
+      "source": "kudo-2018",
+      "pt": {
+        "term": "SentencePiece",
+        "match": [
+          "SentencePiece"
+        ],
+        "def": "Uma ferramenta aberta do Google que treina e aplica tokenizadores (BPE ou Unigram) direto no texto cru, tratando o espaço como um caractere comum. Funciona em qualquer língua, inclusive sem espaços, como o japonês."
+      },
+      "en": {
+        "term": "SentencePiece",
+        "match": [
+          "SentencePiece"
+        ],
+        "def": "An open tool from Google that trains and applies tokenizers (BPE or Unigram) directly on raw text, treating the space as an ordinary character. It works in any language, including those without spaces, such as Japanese."
+      }
+    },
+    {
+      "id": "hipotese-distribucional",
+      "source": "jurafsky-martin-cap5",
+      "pt": {
+        "term": "Hipótese distribucional",
+        "match": [
+          "hipótese distribucional"
+        ],
+        "def": "A ideia de que palavras usadas nos mesmos contextos tendem a ter sentidos parecidos. É por isso que, depois do treino, palavras usadas de modo parecido acabam perto umas das outras no mapa de vetores."
+      },
+      "en": {
+        "term": "Distributional hypothesis",
+        "match": [
+          "distributional hypothesis"
+        ],
+        "def": "The idea that words used in the same contexts tend to have similar meanings. That is why, after training, words used in similar ways end up close to one another on the map of vectors."
+      }
+    },
+    {
+      "id": "cosseno",
+      "source": "jurafsky-martin-cap5",
+      "pt": {
+        "term": "Cosseno (semelhança)",
+        "match": [
+          "cosseno"
+        ],
+        "def": "Uma conta que compara a direção de dois vetores: dá 1 quando apontam para o mesmo lado e 0 quando não têm nada em comum. É a forma mais usada de medir se duas palavras estão \"perto\" no mapa."
+      },
+      "en": {
+        "term": "Cosine (similarity)",
+        "match": [
+          "cosine"
+        ],
+        "def": "A calculation that compares the direction of two vectors: it gives 1 when they point the same way and 0 when they have nothing in common. It is the most common way to measure whether two words are \"close\" on the map."
+      }
+    },
+    {
+      "id": "retropropagacao",
+      "source": "rumelhart-1986",
+      "pt": {
+        "term": "Retropropagação",
+        "match": [
+          "retropropagação"
+        ],
+        "def": "O método que calcula, de trás para a frente, quanto a perda mudaria se cada número do modelo mudasse um pouco: é o gradiente, uma seta para cada peso. Calcular as setas ainda não muda nada; quem dá o passo é o otimizador (mundo 6)."
+      },
+      "en": {
+        "term": "Backpropagation",
+        "match": [
+          "backpropagation"
+        ],
+        "def": "The method that works out, from back to front, how much the loss would change if each number in the model changed slightly: that is the gradient, one arrow per weight. Working out the arrows changes nothing yet; the optimizer takes the step (world 6)."
+      }
+    },
+    {
+      "id": "representacao-contextual",
+      "source": "jurafsky-martin-cap7",
+      "pt": {
+        "term": "Representação contextual",
+        "match": [
+          "representações contextuais",
+          "representação contextual"
+        ],
+        "def": "O vetor de uma palavra depois de ela ter sido misturada com as outras palavras da frase. Diferente do vetor de entrada, ele muda de frase para frase."
+      },
+      "en": {
+        "term": "Contextual representation",
+        "match": [
+          "contextual representations",
+          "contextual representation"
+        ],
+        "def": "The vector of a word after it has been mixed with the other words of the sentence. Unlike the input vector, it changes from sentence to sentence."
+      }
+    },
+    {
+      "id": "autoatencao",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Autoatenção",
+        "match": [
+          "autoatenção"
+        ],
+        "def": "A atenção em que cada palavra de uma frase é comparada com as palavras da mesma frase, e recebe uma mistura delas."
+      },
+      "en": {
+        "term": "Self-attention",
+        "match": [
+          "self-attention"
+        ],
+        "def": "Attention in which each word of a sentence is compared with the words of the same sentence, and receives a mix of them."
+      }
+    },
+    {
+      "id": "equivariante-permutacao",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Equivariante a permutações",
+        "match": [
+          "equivariante a permutações"
+        ],
+        "def": "Quando embaralhar a entrada só embaralha a saída do mesmo jeito, sem mudar mais nada. É por isso que, sem marca de posição, a atenção não percebe a ordem das palavras."
+      },
+      "en": {
+        "term": "Permutation-equivariant",
+        "match": [
+          "permutation-equivariant"
+        ],
+        "def": "When shuffling the input only shuffles the output in the same way, changing nothing else. That is why, without a position mark, attention cannot tell the order of the words."
+      }
+    },
+    {
+      "id": "codificacao-senoidal",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Codificação senoidal",
+        "match": [
+          "senoidal"
+        ],
+        "def": "A marca de posição do Transformer original: para cada lugar na frase, ondas de seno e cosseno de tamanhos diferentes geram números que são somados ao vetor da palavra."
+      },
+      "en": {
+        "term": "Sinusoidal encoding",
+        "match": [
+          "sinusoidal"
+        ],
+        "def": "The position mark of the original Transformer: for each place in the sentence, sine and cosine waves of different lengths produce numbers that are added to the word's vector."
+      }
+    },
+    {
+      "id": "rope",
+      "source": "su-2021",
+      "pt": {
+        "term": "RoPE (posição por rotação)",
+        "match": [
+          "RoPE"
+        ],
+        "def": "Uma marca de posição que, em vez de somar números, gira a consulta e a chave de cada palavra por um ângulo que depende do seu lugar. Assim, a comparação entre duas palavras passa a depender da distância entre elas."
+      },
+      "en": {
+        "term": "RoPE (rotary position)",
+        "match": [
+          "RoPE"
+        ],
+        "def": "A position mark that, instead of adding numbers, rotates each word's query and key by an angle that depends on its place. That way, comparing two words depends on the distance between them."
+      }
+    },
+    {
+      "id": "conexao-residual",
+      "source": "he-2015",
+      "pt": {
+        "term": "Conexão residual",
+        "match": [
+          "conexão residual"
+        ],
+        "def": "Um atalho que soma a entrada de uma etapa à sua saída, em vez de trocar uma pela outra. Assim, o que entrou nunca se perde, mesmo com muitas etapas empilhadas."
+      },
+      "en": {
+        "term": "Residual connection",
+        "match": [
+          "residual connection"
+        ],
+        "def": "A shortcut that adds a step's input to its output instead of replacing one with the other. That way, what came in is never lost, even with many steps stacked up."
+      }
+    },
+    {
+      "id": "residual-stream",
+      "source": "elhage-2021",
+      "pt": {
+        "term": "Residual stream (corredor central)",
+        "match": [
+          "residual stream"
+        ],
+        "def": "A trilha de números de cada pedaço que sobe pela torre inteira. Cada andar lê essa trilha e soma a ela o que calculou; no topo, ela carrega a soma de tudo."
+      },
+      "en": {
+        "term": "Residual stream (central corridor)",
+        "match": [
+          "residual stream"
+        ],
+        "def": "The track of numbers for each piece that runs up the whole tower. Each floor reads this track and adds what it computed; at the top, it carries the sum of everything."
+      }
+    },
+    {
+      "id": "layernorm",
+      "source": "xiong-2020",
+      "pt": {
+        "term": "LayerNorm (normalização de camada)",
+        "match": [
+          "LayerNorm"
+        ],
+        "def": "Uma conta que traz os números de um vetor para uma escala parecida antes de cada etapa, para que nenhum fique grande ou pequeno demais."
+      },
+      "en": {
+        "term": "LayerNorm (layer normalization)",
+        "match": [
+          "LayerNorm"
+        ],
+        "def": "A calculation that brings a vector's numbers to a similar scale before each step, so none of them gets too large or too small."
+      }
+    },
+    {
+      "id": "pre-norm",
+      "source": "xiong-2020",
+      "pt": {
+        "term": "Pre-norm",
+        "match": [
+          "pre-norm"
+        ],
+        "def": "O arranjo em que a normalização vem antes de cada etapa do andar, e não depois. Deixa o treino mais estável e é o mais usado hoje."
+      },
+      "en": {
+        "term": "Pre-norm",
+        "match": [
+          "pre-norm"
+        ],
+        "def": "The arrangement in which normalization comes before each step of the floor, not after. It makes training more stable and is the most common today."
+      }
+    },
+    {
+      "id": "atencao-multicabeca",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Atenção multicabeça",
+        "match": [
+          "atenção multicabeça"
+        ],
+        "def": "Várias atenções rodando lado a lado no mesmo andar, cada uma com seus próprios números, que podem ligar tipos diferentes de relação entre as palavras. No fim, os resultados são juntados."
+      },
+      "en": {
+        "term": "Multi-head attention",
+        "match": [
+          "multi-head attention"
+        ],
+        "def": "Several attentions running side by side on the same floor, each with its own numbers, which can link different kinds of relation between words. In the end, the results are joined."
+      }
+    },
+    {
+      "id": "softmax",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Softmax",
+        "match": [
+          "softmax"
+        ],
+        "def": "A conta que transforma uma lista de notas em proporções que somam 100%: a nota mais alta fica com a maior fatia, e nenhuma fica negativa."
+      },
+      "en": {
+        "term": "Softmax",
+        "match": [
+          "softmax"
+        ],
+        "def": "The calculation that turns a list of scores into proportions that add up to 100%: the highest score gets the largest share, and none is negative."
+      }
+    },
+    {
+      "id": "consulta",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Consulta (query)",
+        "match": [
+          "consulta"
+        ],
+        "def": "Na atenção, a versão do vetor de uma palavra que representa \"o que estou procurando\". Ela é comparada com a chave de cada palavra para dar as notas."
+      },
+      "en": {
+        "term": "Query",
+        "match": [
+          "query"
+        ],
+        "def": "In attention, the version of a word's vector that stands for \"what I am looking for\". It is compared with each word's key to give the scores."
+      }
+    },
+    {
+      "id": "mascara-causal",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Máscara causal",
+        "match": [
+          "máscara causal"
+        ],
+        "def": "A regra que cobre as palavras que vêm depois: cada palavra só pode olhar para si mesma e para as anteriores. As notas das seguintes viram peso zero."
+      },
+      "en": {
+        "term": "Causal mask",
+        "match": [
+          "causal mask"
+        ],
+        "def": "The rule that covers the words that come after: each word can only look at itself and the earlier ones. The scores of the later ones become zero weight."
+      }
+    },
+    {
+      "id": "autorregressivo",
+      "source": "vaswani-2017",
+      "pt": {
+        "term": "Autorregressivo",
+        "match": [
+          "autorregressiva",
+          "autorregressivo"
+        ],
+        "def": "Que gera um pedaço por vez, usando os pedaços já gerados para escolher o próximo."
+      },
+      "en": {
+        "term": "Auto-regressive",
+        "match": [
+          "auto-regressive"
+        ],
+        "def": "Generating one piece at a time, using the pieces already generated to choose the next one."
+      }
+    },
+    {
+      "id": "gqa",
+      "source": "ainslie-2023",
+      "pt": {
+        "term": "GQA (atenção com consultas agrupadas)",
+        "match": [
+          "GQA"
+        ],
+        "def": "Um truque de eficiência em que grupos de cabeças compartilham as mesmas chaves e valores. Gasta menos memória na hora de gerar, com pouca perda de qualidade."
+      },
+      "en": {
+        "term": "GQA (grouped-query attention)",
+        "match": [
+          "GQA"
+        ],
+        "def": "An efficiency trick in which groups of heads share the same keys and values. It uses less memory at generation time, with little loss of quality."
+      }
+    },
+    {
+      "id": "produto-escalar",
+      "source": "slp3-cap6",
+      "pt": {
+        "term": "Produto escalar",
+        "match": [
+          "produto escalar"
+        ],
+        "def": "Multiplicar dois vetores número a número e somar tudo. O resultado é um número só: é a conta de cada unidade, entradas vezes pesos."
+      },
+      "en": {
+        "term": "Dot product",
+        "match": [
+          "dot product"
+        ],
+        "def": "Multiplying two vectors number by number and adding everything up. The result is a single number: it is the sum each unit computes, inputs times weights."
+      }
+    },
+    {
+      "id": "vies",
+      "source": "slp3-cap6",
+      "pt": {
+        "term": "Viés (na conta da unidade)",
+        "match": [
+          "viés b"
+        ],
+        "def": "Um número extra que a unidade soma ao resultado, ajustado no treino como os pesos. Aqui, viés não quer dizer preconceito."
+      },
+      "en": {
+        "term": "Bias (in a unit's sum)",
+        "match": [
+          "bias b"
+        ],
+        "def": "An extra number the unit adds to its result, adjusted in training like the weights. Here, bias does not mean prejudice."
+      }
+    },
+    {
+      "id": "relu",
+      "source": "slp3-cap6",
+      "pt": {
+        "term": "ReLU",
+        "match": [
+          "ReLU"
+        ],
+        "def": "A ativação mais simples: troca os números negativos por zero e deixa os positivos como estão."
+      },
+      "en": {
+        "term": "ReLU",
+        "match": [
+          "ReLU"
+        ],
+        "def": "The simplest activation: it turns negative numbers into zero and leaves positive ones as they are."
+      }
+    },
+    {
+      "id": "parametros",
+      "source": "slp3-cap7",
+      "pt": {
+        "term": "Parâmetros",
+        "match": [
+          "parâmetros"
+        ],
+        "def": "Todos os números do modelo que o treino ajusta: os pesos e os vieses. Depois do treino, ficam fixos durante o uso."
+      },
+      "en": {
+        "term": "Parameters",
+        "match": [
+          "parameters",
+          "parameter"
+        ],
+        "def": "All the numbers in the model that training adjusts: the weights and the biases. After training, they stay fixed during use."
+      }
+    },
+    {
+      "id": "swiglu",
+      "source": "grattafiori-2024",
+      "pt": {
+        "term": "SwiGLU (ativação com portão)",
+        "match": [
+          "SwiGLU"
+        ],
+        "def": "Uma ativação de curva suave em que uma parte do vetor funciona como portão: ela regula quanto da outra parte passa. É comum nos modelos de linguagem atuais."
+      },
+      "en": {
+        "term": "SwiGLU (gated activation)",
+        "match": [
+          "SwiGLU"
+        ],
+        "def": "A smooth activation in which one part of the vector acts as a gate: it controls how much of the other part gets through. It is common in today's language models."
+      }
+    },
+    {
+      "id": "rmsnorm",
+      "source": "zhang-sennrich-2019",
+      "pt": {
+        "term": "RMSNorm",
+        "match": [
+          "RMSNorm"
+        ],
+        "def": "Uma versão mais simples da normalização: divide os números do vetor pelo seu tamanho médio, sem subtrair a média. Antes do ganho aprendido, a proporção entre os números não muda."
+      },
+      "en": {
+        "term": "RMSNorm",
+        "match": [
+          "RMSNorm"
+        ],
+        "def": "A simpler version of normalization: it divides the vector's numbers by their average size, without subtracting the mean. Before the learned gain, the proportions between the numbers stay the same."
+      }
+    },
+    {
+      "id": "mistura-especialistas",
+      "source": "jiang-2024",
+      "pt": {
+        "term": "Mistura de especialistas (MoE)",
+        "match": [
+          "mistura de especialistas"
+        ],
+        "def": "Uma variação em que a MLP de cada andar vira várias MLPs menores, e uma pequena rede escolhe poucas delas para cada token. Os especialistas não são de assuntos: a escolha é aprendida no treino."
+      },
+      "en": {
+        "term": "Mixture of experts (MoE)",
+        "match": [
+          "mixture of experts",
+          "mixture-of-experts"
+        ],
+        "def": "A variation in which each floor's MLP becomes several smaller MLPs, and a small network picks a few of them for each token. The experts are not subject experts: the choice is learned in training."
+      }
+    },
+    {
+      "id": "entropia-cruzada",
+      "source": "goodfellow-2016-cap6",
+      "pt": {
+        "term": "Entropia cruzada",
+        "match": [
+          "entropia cruzada"
+        ],
+        "def": "A medida de erro usada no treino de modelos de linguagem: quanto menos chance o modelo deu ao token que de fato veio, maior ela fica."
+      },
+      "en": {
+        "term": "Cross-entropy",
+        "match": [
+          "cross-entropy"
+        ],
+        "def": "The error measure used to train language models: the less chance the model gave the token that actually came, the larger it gets."
+      }
+    },
+    {
+      "id": "perplexidade",
+      "source": "d2l-2023-modelos-linguagem",
+      "pt": {
+        "term": "Perplexidade",
+        "match": [
+          "perplexidade"
+        ],
+        "def": "Outra forma de mostrar a perda: mais ou menos entre quantas opções o modelo fica em dúvida, em média, a cada token. Quanto menor, melhor."
+      },
+      "en": {
+        "term": "Perplexity",
+        "match": [
+          "perplexity"
+        ],
+        "def": "Another way of showing the loss: roughly how many options the model is torn between, on average, at each token. The lower, the better."
+      }
+    },
+    {
+      "id": "gradiente",
+      "source": "goodfellow-2016-cap6",
+      "pt": {
+        "term": "Gradiente",
+        "match": [
+          "gradiente"
+        ],
+        "def": "Para cada peso, uma seta que mostra para onde a perda sobe se aquele peso mudar um pouco, e com que força. O ajuste vai no sentido contrário."
+      },
+      "en": {
+        "term": "Gradient",
+        "match": [
+          "gradient"
+        ],
+        "def": "For each weight, an arrow showing which way the loss rises if that weight changes slightly, and how steeply. The adjustment goes the other way."
+      }
+    },
+    {
+      "id": "lote",
+      "source": "goodfellow-2016-cap8",
+      "pt": {
+        "term": "Lote",
+        "match": [
+          "lote"
+        ],
+        "def": "Um grupo de exemplos processados juntos, de uma vez. No treino, a perda e as setas do gradiente são calculadas sobre um lote, e no seguinte tudo é calculado de novo; no uso, um lote junta pedidos de várias pessoas."
+      },
+      "en": {
+        "term": "Batch",
+        "match": [
+          "batch"
+        ],
+        "def": "A group of examples processed together, in one go. In training, the loss and the gradient arrows are worked out over a batch, and for the next one everything is worked out again; in use, a batch groups requests from several people."
+      }
+    },
+    {
+      "id": "regra-cadeia",
+      "source": "d2l-pt-retropropagacao",
+      "pt": {
+        "term": "Regra da cadeia",
+        "match": [
+          "regra da cadeia"
+        ],
+        "def": "A regra do cálculo que permite combinar, etapa por etapa, quanto cada parte muda a seguinte. É ela que deixa a retropropagação ir da saída até a entrada."
+      },
+      "en": {
+        "term": "Chain rule",
+        "match": [
+          "chain rule"
+        ],
+        "def": "The calculus rule for combining, step by step, how much each part changes the next. It is what lets backpropagation go from the output back to the input."
+      }
+    },
+    {
+      "id": "otimizador",
+      "source": "goodfellow-2016-cap8",
+      "pt": {
+        "term": "Otimizador",
+        "match": [
+          "otimizador"
+        ],
+        "def": "O algoritmo que usa as setas do gradiente para de fato mudar os pesos, decidindo o tamanho de cada passo."
+      },
+      "en": {
+        "term": "Optimizer",
+        "match": [
+          "optimizer"
+        ],
+        "def": "The algorithm that uses the gradient arrows to actually change the weights, deciding how big each step is."
+      }
+    },
+    {
+      "id": "taxa-aprendizado",
+      "source": "d2l-pt-gradiente-descendente",
+      "pt": {
+        "term": "Taxa de aprendizado",
+        "match": [
+          "taxa de aprendizado"
+        ],
+        "def": "O tamanho do passo de cada ajuste. Grande demais, a perda oscila ou dispara; pequena demais, o treino fica lento."
+      },
+      "en": {
+        "term": "Learning rate",
+        "match": [
+          "learning rate"
+        ],
+        "def": "The size of the step in each adjustment. Too large, and the loss swings or shoots up; too small, and training is slow."
+      }
+    },
+    {
+      "id": "momento",
+      "source": "sutskever-2013",
+      "pt": {
+        "term": "Momento",
+        "match": [
+          "momento"
+        ],
+        "def": "Um jeito de dar passos que guarda um pouco da direção dos passos anteriores, como uma bola que ganha embalo: amortece o vai e vem e acelera onde a direção se repete."
+      },
+      "en": {
+        "term": "Momentum",
+        "match": [
+          "momentum"
+        ],
+        "def": "A way of taking steps that keeps some of the direction of earlier steps, like a ball picking up speed: it damps the back-and-forth and speeds up where the direction repeats."
+      }
+    },
+    {
+      "id": "adam",
+      "source": "kingma-ba-2014",
+      "pt": {
+        "term": "Adam",
+        "match": [
+          "Adam"
+        ],
+        "def": "Um otimizador muito usado que acompanha a média das setas de cada peso e dá a cada um um passo próprio."
+      },
+      "en": {
+        "term": "Adam",
+        "match": [
+          "Adam"
+        ],
+        "def": "A widely used optimizer that keeps track of the average of each weight's arrows and gives each one its own step."
+      }
+    },
+    {
+      "id": "pos-treino",
+      "source": "ouyang-2022",
+      "pt": {
+        "term": "pós-treino",
+        "match": [
+          "pós-treino"
+        ],
+        "def": "As etapas de treino que vêm depois do pré-treino, como o ajuste por instruções e o aprendizado com preferências. São elas que dão ao modelo o jeito de assistente."
+      },
+      "en": {
+        "term": "post-training",
+        "match": [
+          "post-training"
+        ],
+        "def": "The training stages that come after pre-training, such as instruction tuning and learning from preferences. They are what give the model its assistant behaviour."
+      }
+    },
+    {
+      "id": "sft",
+      "source": "ouyang-2022",
+      "pt": {
+        "term": "SFT (ajuste fino supervisionado)",
+        "match": [
+          "SFT"
+        ],
+        "def": "Continuar o treino de um modelo com pares de pedido e resposta exemplar, para que ele passe a responder no formato dos exemplos."
+      },
+      "en": {
+        "term": "SFT (supervised fine-tuning)",
+        "match": [
+          "SFT"
+        ],
+        "def": "Continuing a model's training on pairs of a request and a model answer, so that it starts answering in the format of the examples."
+      }
+    },
+    {
+      "id": "chat-template",
+      "source": "hf-trl-sft",
+      "pt": {
+        "term": "modelo de conversa (chat template)",
+        "match": [
+          "chat template",
+          "modelo de conversa"
+        ],
+        "def": "Formato fixo que marca no texto, com tokens especiais, quem fala em cada trecho: o sistema, quem usa ou o assistente."
+      },
+      "en": {
+        "term": "chat template",
+        "match": [
+          "chat template"
+        ],
+        "def": "A fixed format that marks in the text, with special tokens, who is speaking in each part: the system, the user or the assistant."
+      }
+    },
+    {
+      "id": "zero-shot",
+      "source": "wei-2021",
+      "pt": {
+        "term": "zero-shot",
+        "match": [
+          "zero-shot"
+        ],
+        "def": "Fazer uma tarefa só a partir da instrução, sem nenhum exemplo resolvido no pedido."
+      },
+      "en": {
+        "term": "zero-shot",
+        "match": [
+          "zero-shot"
+        ],
+        "def": "Doing a task from the instruction alone, with no worked example in the request."
+      }
+    },
+    {
+      "id": "rlhf",
+      "source": "lambert-2022",
+      "pt": {
+        "term": "RLHF",
+        "match": [
+          "RLHF"
+        ],
+        "def": "Aprendizado por reforço com feedback humano: pessoas comparam respostas, um modelo de recompensa aprende com essas escolhas, e o modelo principal é ajustado para tirar notas altas dele."
+      },
+      "en": {
+        "term": "RLHF",
+        "match": [
+          "RLHF"
+        ],
+        "def": "Reinforcement learning from human feedback: people compare answers, a reward model learns from those choices, and the main model is tuned to get high scores from it."
+      }
+    },
+    {
+      "id": "modelo-recompensa",
+      "source": "ouyang-2022",
+      "pt": {
+        "term": "modelo de recompensa",
+        "match": [
+          "modelo de recompensa"
+        ],
+        "def": "Um segundo modelo, treinado com comparações entre respostas, que dá uma nota a qualquer resposta. No jogo, é o jurado."
+      },
+      "en": {
+        "term": "reward model",
+        "match": [
+          "reward model"
+        ],
+        "def": "A second model, trained on comparisons between answers, that gives a score to any answer. In the game, it is the judge."
+      }
+    },
+    {
+      "id": "dpo",
+      "source": "rafailov-2023",
+      "pt": {
+        "term": "DPO",
+        "match": [
+          "DPO"
+        ],
+        "def": "Otimização direta de preferências: cada par “A melhor que B” ajusta o modelo diretamente, sem um modelo de recompensa separado."
+      },
+      "en": {
+        "term": "DPO",
+        "match": [
+          "DPO"
+        ],
+        "def": "Direct preference optimization: each “A better than B” pair tunes the model directly, with no separate reward model."
+      }
+    },
+    {
+      "id": "rlaif",
+      "source": "bai-2022",
+      "pt": {
+        "term": "RLAIF",
+        "match": [
+          "RLAIF"
+        ],
+        "def": "Aprendizado por reforço com feedback de IA: quem compara as respostas é outro modelo, guiado por princípios escritos, e não pessoas."
+      },
+      "en": {
+        "term": "RLAIF",
+        "match": [
+          "RLAIF"
+        ],
+        "def": "Reinforcement learning from AI feedback: the answers are compared by another model, guided by written principles, instead of by people."
+      }
+    },
+    {
+      "id": "penalidade-kl",
+      "source": "lambert-2022",
+      "pt": {
+        "term": "penalidade KL",
+        "match": [
+          "penalidade KL"
+        ],
+        "def": "Um custo que cresce quando o modelo ajustado se afasta demais da versão anterior. Ajuda a evitar que ele só aprenda a agradar o jurado."
+      },
+      "en": {
+        "term": "KL penalty",
+        "match": [
+          "KL penalty"
+        ],
+        "def": "A cost that grows when the tuned model drifts too far from its previous version. It helps keep the model from just learning to please the judge."
+      }
+    },
+    {
+      "id": "janela-contexto",
+      "source": "anthropic-context-windows",
+      "pt": {
+        "term": "janela de contexto",
+        "match": [
+          "janela de contexto"
+        ],
+        "def": "O número máximo de tokens que o modelo processa de uma vez, somando instruções, conversa, documentos e a própria resposta."
+      },
+      "en": {
+        "term": "context window",
+        "match": [
+          "context window"
+        ],
+        "def": "The maximum number of tokens the model processes at once, adding up instructions, conversation, documents and the answer itself."
+      }
+    },
+    {
+      "id": "system-prompt",
+      "source": "anthropic-context-windows",
+      "pt": {
+        "term": "system prompt",
+        "match": [
+          "system prompt"
+        ],
+        "def": "Instruções que quem desenvolve o produto põe antes da conversa. Valem para a conversa inteira, mas são texto como o resto."
+      },
+      "en": {
+        "term": "system prompt",
+        "match": [
+          "system prompt"
+        ],
+        "def": "Instructions placed before the conversation by whoever builds the product. They apply to the whole conversation, but they are text like everything else."
+      }
+    },
+    {
+      "id": "context-rot",
+      "source": "anthropic-context-windows",
+      "pt": {
+        "term": "context rot",
+        "match": [
+          "context rot"
+        ],
+        "def": "A piora no uso da informação conforme cresce o total de tokens no contexto, mesmo dentro do limite da janela."
+      },
+      "en": {
+        "term": "context rot",
+        "match": [
+          "context rot"
+        ],
+        "def": "The decline in how well information is used as the total number of tokens in the context grows, even within the window's limit."
+      }
+    },
+    {
+      "id": "curva-u",
+      "source": "liu-2023",
+      "pt": {
+        "term": "curva em U",
+        "match": [
+          "curva em U"
+        ],
+        "def": "O padrão em que a informação do começo e do fim de um contexto longo é mais bem usada do que a do meio."
+      },
+      "en": {
+        "term": "U-shaped curve",
+        "match": [
+          "U-shaped curve"
+        ],
+        "def": "The pattern in which information at the start and end of a long context is used better than information in the middle."
+      }
+    },
+    {
+      "id": "regra-decodificacao",
+      "source": "vonplaten-2020",
+      "pt": {
+        "term": "regra de decodificação",
+        "match": [
+          "regra de decodificação"
+        ],
+        "def": "A regra que escolhe o próximo token a partir das chances: pegar sempre o mais provável ou sortear, com ou sem cortes."
+      },
+      "en": {
+        "term": "decoding rule",
+        "match": [
+          "decoding rule"
+        ],
+        "def": "The rule that picks the next token from the chances: always take the most likely, or draw at random, with or without cuts."
+      }
+    },
+    {
+      "id": "decodificacao-gulosa",
+      "source": "vonplaten-2020",
+      "pt": {
+        "term": "decodificação gulosa",
+        "match": [
+          "decodificação gulosa",
+          "gulosa"
+        ],
+        "def": "Escolher sempre o token mais provável, sem sorteio."
+      },
+      "en": {
+        "term": "greedy decoding",
+        "match": [
+          "greedy decoding",
+          "greedy"
+        ],
+        "def": "Always picking the most likely token, with no draw."
+      }
+    },
+    {
+      "id": "top-k",
+      "source": "fan-2018",
+      "pt": {
+        "term": "top-k",
+        "match": [
+          "top-k"
+        ],
+        "def": "Manter só os k tokens mais prováveis antes do sorteio; o número de opções é sempre o mesmo."
+      },
+      "en": {
+        "term": "top-k",
+        "match": [
+          "top-k"
+        ],
+        "def": "Keeping only the k most likely tokens before the draw; the number of options is always the same."
+      }
+    },
+    {
+      "id": "nucleus-sampling",
+      "source": "holtzman-2019",
+      "pt": {
+        "term": "nucleus sampling (top-p)",
+        "match": [
+          "nucleus sampling"
+        ],
+        "def": "Manter o menor grupo de tokens cujas chances somadas passam de um valor p e sortear só entre eles; o tamanho do grupo muda conforme as chances."
+      },
+      "en": {
+        "term": "nucleus sampling (top-p)",
+        "match": [
+          "nucleus sampling"
+        ],
+        "def": "Keeping the smallest group of tokens whose combined chances pass a value p and drawing only among them; the size of the group changes with the chances."
+      }
+    },
+    {
+      "id": "prefill",
+      "source": "verma-2023",
+      "pt": {
+        "term": "prefill",
+        "match": [
+          "prefill"
+        ],
+        "def": "A primeira fase da geração: todos os tokens da entrada são processados juntos, em paralelo, antes de sair o primeiro token da resposta."
+      },
+      "en": {
+        "term": "prefill",
+        "match": [
+          "prefill"
+        ],
+        "def": "The first phase of generation: all the input tokens are processed together, in parallel, before the first token of the answer comes out."
+      }
+    },
+    {
+      "id": "largura-banda-memoria",
+      "source": "verma-2023",
+      "pt": {
+        "term": "largura de banda de memória",
+        "match": [
+          "largura de banda de memória"
+        ],
+        "def": "A velocidade com que os números saem da memória do chip para as contas. Na geração de um token por vez, é ela que mais limita o ritmo."
+      },
+      "en": {
+        "term": "memory bandwidth",
+        "match": [
+          "memory bandwidth",
+          "memory-bandwidth"
+        ],
+        "def": "How fast numbers move from the chip's memory to where the calculations happen. When generating one token at a time, it is the main limit on speed."
+      }
+    },
+    {
+      "id": "kv-cache",
+      "source": "hf-kv-cache",
+      "pt": {
+        "term": "KV cache",
+        "match": [
+          "KV cache",
+          "memória de chaves e valores"
+        ],
+        "def": "Os cálculos da atenção (chaves e valores) de cada token já processado, guardados para não serem refeitos a cada token novo. Não é uma memória da conversa."
+      },
+      "en": {
+        "term": "KV cache",
+        "match": [
+          "KV cache",
+          "key and value memory"
+        ],
+        "def": "The attention's calculations (keys and values) for every token already processed, kept so they are not redone for each new token. It is not a memory of the conversation."
+      }
+    },
+    {
+      "id": "prefix-caching",
+      "source": "zheng-2023",
+      "pt": {
+        "term": "prefix caching",
+        "match": [
+          "prefix caching",
+          "prompt caching"
+        ],
+        "def": "Reaproveitar o KV cache, por um tempo limitado, quando vários pedidos começam com exatamente o mesmo texto."
+      },
+      "en": {
+        "term": "prefix caching",
+        "match": [
+          "prefix caching",
+          "prompt caching"
+        ],
+        "def": "Reusing the KV cache, for a limited time, when several requests start with exactly the same text."
+      }
+    },
+    {
+      "id": "vazao",
+      "source": "nguyen-2025",
+      "pt": {
+        "term": "vazão",
+        "match": [
+          "vazão"
+        ],
+        "def": "Quantos tokens o servidor gera por segundo, somando todos os pedidos que atende ao mesmo tempo."
+      },
+      "en": {
+        "term": "throughput",
+        "match": [
+          "throughput"
+        ],
+        "def": "How many tokens the server generates per second, adding up all the requests it is handling at once."
+      }
+    },
+    {
+      "id": "alucinacao",
+      "source": "ji-2023",
+      "pt": {
+        "term": "Alucinação (confabulação)",
+        "match": [
+          "Alucinação",
+          "confabulação"
+        ],
+        "def": "Conteúdo gerado por um modelo que soa certo, mas é falso ou não se apoia na fonte. Alguns documentos, como o do NIST, preferem o nome confabulação."
+      },
+      "en": {
+        "term": "Hallucination (confabulation)",
+        "match": [
+          "Hallucination",
+          "confabulation"
+        ],
+        "def": "Content generated by a model that sounds right but is false or not backed by the source. Some documents, such as NIST's, prefer the name confabulation."
+      }
+    },
+    {
+      "id": "benchmark",
+      "source": "sainz-2023",
+      "pt": {
+        "term": "Benchmark",
+        "match": [
+          "benchmarks",
+          "benchmark"
+        ],
+        "def": "Lista fixa de perguntas com gabarito e um jeito fixo de dar nota, usada para comparar modelos. Se as perguntas vazam para os dados de treino (contaminação), a nota fica inflada."
+      },
+      "en": {
+        "term": "Benchmark",
+        "match": [
+          "benchmarks",
+          "benchmark"
+        ],
+        "def": "A fixed list of questions with an answer key and a fixed way of scoring, used to compare models. If the questions leak into the training data (contamination), the score is inflated."
+      }
+    },
+    {
+      "id": "calibracao",
+      "source": "kadavath-2022",
+      "pt": {
+        "term": "Calibração",
+        "match": [
+          "Calibração"
+        ],
+        "def": "Quanto a confiança que um modelo declara acompanha a frequência com que ele acerta. Bem calibrado: das respostas dadas com 70% de confiança, cerca de 70% estão certas."
+      },
+      "en": {
+        "term": "Calibration",
+        "match": [
+          "Calibration"
+        ],
+        "def": "How well the confidence a model states matches how often it is right. Well calibrated: of the answers given with 70% confidence, about 70% are correct."
+      }
+    },
+    {
+      "id": "abstencao",
+      "source": "kalai-2025",
+      "pt": {
+        "term": "Abstenção",
+        "match": [
+          "Abstenção"
+        ],
+        "def": "Deixar de responder (dizer “não sei”) quando a confiança está abaixo de um limite. Troca menos respostas por mais acertos e só compensa se a nota descontar os erros."
+      },
+      "en": {
+        "term": "Abstention",
+        "match": [
+          "Abstention"
+        ],
+        "def": "Declining to answer (saying “I don't know”) when confidence is below a threshold. It trades fewer answers for more correct ones and only pays off if the score takes points off for mistakes."
+      }
+    },
+    {
+      "id": "guardrails",
+      "source": "inan-2023",
+      "pt": {
+        "term": "Guardrails",
+        "match": [
+          "Guardrails"
+        ],
+        "def": "Filtros separados do modelo, muitas vezes outros modelos classificadores, que examinam o que entra e o que sai e podem bloquear ou marcar o conteúdo. Não mudam os pesos do modelo."
+      },
+      "en": {
+        "term": "Guardrails",
+        "match": [
+          "Guardrails"
+        ],
+        "def": "Filters separate from the model, often other classifier models, that check what goes in and what comes out and can block or flag content. They do not change the model's weights."
+      }
+    },
+    {
+      "id": "jailbreak",
+      "source": "wei-2023",
+      "pt": {
+        "term": "Jailbreak",
+        "match": [
+          "Jailbreak"
+        ],
+        "def": "Pedido montado, por exemplo com um disfarce ou uma história de faz de conta, para obter do modelo o que o treino de segurança ensinou a recusar."
+      },
+      "en": {
+        "term": "Jailbreak",
+        "match": [
+          "Jailbreak",
+          "jailbreaking"
+        ],
+        "def": "A request built, for example with a disguise or a make-believe story, to get from the model what safety training taught it to refuse."
+      }
+    },
+    {
+      "id": "prompt-injection",
+      "source": "owasp-llm01-2025",
+      "pt": {
+        "term": "Prompt injection (injeção de instruções)",
+        "match": [
+          "Prompt injection"
+        ],
+        "def": "Instruções não confiáveis que mudam o comportamento de uma aplicação com IA. É direta quando vêm de quem digita e indireta quando chegam escondidas em textos que o modelo lê, como páginas e e-mails."
+      },
+      "en": {
+        "term": "Prompt injection",
+        "match": [
+          "Prompt injection"
+        ],
+        "def": "Untrusted instructions that change how an AI application behaves. It is direct when they come from the person typing and indirect when they arrive hidden in texts the model reads, such as web pages and emails."
+      }
+    },
+    {
+      "id": "menor-privilegio",
+      "source": "owasp-llm01-2025",
+      "pt": {
+        "term": "Menor privilégio",
+        "match": [
+          "menor privilégio"
+        ],
+        "def": "Regra de segurança: dar a cada programa ou ferramenta só o acesso mínimo de que precisa. Se algo der errado, o estrago fica limitado."
+      },
+      "en": {
+        "term": "Least privilege",
+        "match": [
+          "least privilege"
+        ],
+        "def": "A security rule: give each program or tool only the minimum access it needs. If something goes wrong, the damage stays limited."
+      }
+    },
+    {
+      "id": "red-teaming",
+      "source": "ganguli-2022",
+      "pt": {
+        "term": "Red teaming (teste de ataque)",
+        "match": [
+          "Red teaming"
+        ],
+        "def": "Uma equipe ataca um sistema de propósito, de forma controlada, para achar falhas antes de quem tem más intenções."
+      },
+      "en": {
+        "term": "Red teaming",
+        "match": [
+          "Red teaming"
+        ],
+        "def": "A team attacks a system on purpose, in a controlled way, to find flaws before people with bad intentions do."
+      }
+    },
+    {
+      "id": "rag",
+      "source": "lewis-2020",
+      "pt": {
+        "term": "RAG (geração aumentada por recuperação)",
+        "match": [
+          "RAG"
+        ],
+        "def": "Técnica em que um programa busca trechos de documentos ligados à pergunta e os coloca no contexto do modelo antes de ele responder."
+      },
+      "en": {
+        "term": "RAG (retrieval-augmented generation)",
+        "match": [
+          "RAG"
+        ],
+        "def": "A technique in which a program looks up passages of documents related to the question and puts them in the model's context before it answers."
+      }
+    },
+    {
+      "id": "chamada-ferramentas",
+      "source": "anthropic-tool-use",
+      "pt": {
+        "term": "Chamada de ferramentas",
+        "match": [
+          "Chamada de ferramentas"
+        ],
+        "def": "O modelo escreve um pedido num formato fixo (o nome da ferramenta e os dados); a aplicação confere, executa e devolve o resultado ao modelo."
+      },
+      "en": {
+        "term": "Tool calling",
+        "match": [
+          "Tool calling"
+        ],
+        "def": "The model writes a request in a fixed format (the tool's name and the data); the application checks it, runs it and returns the result to the model."
+      }
+    },
+    {
+      "id": "mcp",
+      "source": "mcp-spec-2026",
+      "pt": {
+        "term": "MCP (Model Context Protocol)",
+        "match": [
+          "MCP"
+        ],
+        "def": "Padrão aberto para ligar aplicações de IA a ferramentas e fontes de dados: quem oferece uma ferramenta monta um servidor, e qualquer aplicação compatível pode usá-la."
+      },
+      "en": {
+        "term": "MCP (Model Context Protocol)",
+        "match": [
+          "MCP"
+        ],
+        "def": "An open standard for connecting AI applications to tools and data sources: whoever offers a tool builds a server, and any compatible application can use it."
+      }
+    },
+    {
+      "id": "memoria-externa",
+      "source": "packer-2023",
+      "pt": {
+        "term": "Memória externa",
+        "match": [
+          "Memória externa"
+        ],
+        "def": "Anotações guardadas fora dos pesos e da janela de contexto, gravadas e buscadas pelo programa. Só influenciam a resposta quando são trazidas para o contexto."
+      },
+      "en": {
+        "term": "External memory",
+        "match": [
+          "External memory"
+        ],
+        "def": "Notes kept outside the weights and the context window, written and fetched by the program. They only shape the answer when they are brought into the context."
+      }
+    },
+    {
+      "id": "react",
+      "source": "yao-2022",
+      "pt": {
+        "term": "ReAct",
+        "match": [
+          "ReAct"
+        ],
+        "def": "Método em que o modelo alterna raciocínio e ação: pensa no próximo passo, pede uma ação (como uma busca) e lê o resultado antes de continuar."
+      },
+      "en": {
+        "term": "ReAct",
+        "match": [
+          "ReAct"
+        ],
+        "def": "A method in which the model alternates reasoning and acting: it thinks about the next step, asks for an action (such as a search) and reads the result before going on."
+      }
+    },
+    {
+      "id": "harness",
+      "source": "anthropic-agents-2024",
+      "pt": {
+        "term": "Harness (o programa ao redor do modelo)",
+        "match": [
+          "harness"
+        ],
+        "def": "O código que monta o contexto, oferece as ferramentas, executa as chamadas, aplica as permissões e guarda a memória. Modelo mais harness formam o agente."
+      },
+      "en": {
+        "term": "Harness (the program around the model)",
+        "match": [
+          "harness"
+        ],
+        "def": "The code that builds the context, offers the tools, runs the calls, enforces permissions and keeps the memory. Model plus harness make up the agent."
+      }
+    },
+    {
+      "id": "criterio-parada",
+      "source": "anthropic-agents-2024",
+      "pt": {
+        "term": "Critério de parada",
+        "match": [
+          "Critérios de parada",
+          "critério de parada"
+        ],
+        "def": "Regra que encerra o ciclo do agente: tarefa conferida por um teste de fora, limite de passos, de tokens ou de tempo, ou uma ação que pede a aprovação de uma pessoa."
+      },
+      "en": {
+        "term": "Stopping criterion",
+        "match": [
+          "Stopping criteria",
+          "stopping criterion"
+        ],
+        "def": "A rule that ends the agent's cycle: the task checked by an outside test, a limit on steps, tokens or time, or an action that needs a person's approval."
+      }
+    },
+    {
+      "id": "trace",
+      "source": "otel-genai-agent-spans",
+      "pt": {
+        "term": "Trace (rastro)",
+        "match": [
+          "traces",
+          "trace"
+        ],
+        "def": "Registro de uma execução inteira do agente, formado por spans aninhados, um para cada operação."
+      },
+      "en": {
+        "term": "Trace",
+        "match": [
+          "traces",
+          "trace"
+        ],
+        "def": "A record of a whole agent run, made of nested spans, one for each operation."
+      }
+    },
+    {
+      "id": "span",
+      "source": "otel-genai-agent-spans",
+      "pt": {
+        "term": "Span (trecho do rastro)",
+        "match": [
+          "spans",
+          "span"
+        ],
+        "def": "Parte do rastro que registra uma operação, como uma chamada ao modelo ou a uma ferramenta, com a duração, os tokens gastos e os erros."
+      },
+      "en": {
+        "term": "Span",
+        "match": [
+          "spans",
+          "span"
+        ],
+        "def": "The part of a trace that records one operation, such as a call to the model or to a tool, with its duration, the tokens spent and any errors."
+      }
+    },
+    {
+      "id": "ia-simbolica",
+      "source": "buchanan-shortliffe-1984",
+      "pt": {
+        "term": "IA simbólica",
+        "match": [
+          "IA simbólica"
+        ],
+        "def": "IA feita de símbolos, regras e lógica escritos por pessoas; o programa aplica o que foi escrito, sem aprender com exemplos."
+      },
+      "en": {
+        "term": "Symbolic AI",
+        "match": [
+          "Symbolic AI"
+        ],
+        "def": "AI made of symbols, rules and logic written by people; the program applies what was written, without learning from examples."
+      }
+    },
+    {
+      "id": "sistema-especialista",
+      "source": "buchanan-shortliffe-1984",
+      "pt": {
+        "term": "Sistema especialista",
+        "match": [
+          "sistema especialista"
+        ],
+        "def": "Programa de IA simbólica com uma base de regras \"se… então…\", escritas com a ajuda de especialistas, e um mecanismo separado que as aplica e encadeia."
+      },
+      "en": {
+        "term": "Expert system",
+        "match": [
+          "expert system"
+        ],
+        "def": "A symbolic AI program with a base of \"if… then…\" rules, written with help from experts, and a separate engine that applies and chains them."
+      }
+    },
+    {
+      "id": "aprendizado-maquina",
+      "source": "hastie-tibshirani-friedman-2009",
+      "pt": {
+        "term": "Aprendizado de máquina",
+        "match": [
+          "Aprendizado de máquina"
+        ],
+        "def": "Forma de IA em que o programa ajusta números a partir de exemplos até achar um padrão, em vez de receber regras prontas."
+      },
+      "en": {
+        "term": "Machine learning",
+        "match": [
+          "Machine learning"
+        ],
+        "def": "A form of AI in which the program adjusts numbers from examples until it finds a pattern, instead of receiving ready-made rules."
+      }
+    },
+    {
+      "id": "naive-bayes",
+      "source": "sahami-1998",
+      "pt": {
+        "term": "Naive Bayes",
+        "match": [
+          "Naive Bayes"
+        ],
+        "def": "Modelo que aprende com exemplos marcados contando com que frequência cada palavra aparece em cada grupo, e supõe, de forma simplificada, que as palavras não dependem umas das outras."
+      },
+      "en": {
+        "term": "Naive Bayes",
+        "match": [
+          "Naive Bayes"
+        ],
+        "def": "A model that learns from labelled examples by counting how often each word appears in each group, assuming, as a simplification, that the words do not depend on one another."
+      }
+    },
+    {
+      "id": "aprendizado-supervisionado",
+      "source": "hastie-tibshirani-friedman-2009",
+      "pt": {
+        "term": "Aprendizado supervisionado",
+        "match": [
+          "Aprendizado supervisionado"
+        ],
+        "def": "Aprender com exemplos que já trazem a resposta certa, como mensagens marcadas \"golpe\" ou \"não é golpe\"."
+      },
+      "en": {
+        "term": "Supervised learning",
+        "match": [
+          "Supervised learning"
+        ],
+        "def": "Learning from examples that already come with the right answer, such as messages marked \"scam\" or \"not a scam\"."
+      }
+    },
+    {
+      "id": "aprendizado-reforco",
+      "source": "sutton-barto-2018",
+      "pt": {
+        "term": "Aprendizado por reforço",
+        "match": [
+          "aprendizado por reforço"
+        ],
+        "def": "Aprender tentando ações e recebendo uma nota (a recompensa), às vezes só depois de vários passos; ninguém diz qual era a ação certa."
+      },
+      "en": {
+        "term": "Reinforcement learning",
+        "match": [
+          "reinforcement learning"
+        ],
+        "def": "Learning by trying actions and receiving a score (the reward), sometimes only after several steps; nobody says which action was right."
+      }
+    },
+    {
+      "id": "autossupervisionado",
+      "source": "jurafsky-martin-cap7",
+      "pt": {
+        "term": "Autossupervisionado",
+        "match": [
+          "autossupervisionado"
+        ],
+        "def": "Aprendizado em que a resposta vem dos próprios dados, como a palavra seguinte de um texto; ninguém precisa marcar nada."
+      },
+      "en": {
+        "term": "Self-supervised",
+        "match": [
+          "self-supervised"
+        ],
+        "def": "Learning in which the answer comes from the data itself, such as the next word of a text; nobody has to label anything."
+      }
+    },
+    {
+      "id": "convolucao",
+      "source": "goodfellow-2016-cap9",
+      "pt": {
+        "term": "Convolução",
+        "match": [
+          "convolução"
+        ],
+        "def": "Operação que passa um filtro pequeno, com os mesmos pesos, por todas as posições de uma grade e calcula em cada uma a soma ponderada dos vizinhos."
+      },
+      "en": {
+        "term": "Convolution",
+        "match": [
+          "convolution"
+        ],
+        "def": "An operation that slides a small filter, with the same weights, over every position of a grid and computes at each one a weighted sum of the neighbours."
+      }
+    },
+    {
+      "id": "pooling",
+      "source": "goodfellow-2016-cap9",
+      "pt": {
+        "term": "Agrupamento (pooling)",
+        "match": [
+          "pooling"
+        ],
+        "def": "Operação que resume uma região vizinha, por exemplo pelo maior valor, e torna a resposta tolerante a pequenos deslocamentos."
+      },
+      "en": {
+        "term": "Pooling",
+        "match": [
+          "pooling"
+        ],
+        "def": "An operation that summarizes a neighbouring region, for example by its largest value, and makes the response tolerant to small shifts."
+      }
+    },
+    {
+      "id": "modelo-difusao",
+      "source": "ho-2020",
+      "pt": {
+        "term": "Modelo de difusão",
+        "match": [
+          "Modelo de difusão"
+        ],
+        "def": "Modelo generativo treinado para estimar o ruído posto numa imagem; para gerar, parte de ruído puro e o tira aos poucos, em muitos passos."
+      },
+      "en": {
+        "term": "Diffusion model",
+        "match": [
+          "Diffusion model"
+        ],
+        "def": "A generative model trained to estimate the noise added to an image; to generate, it starts from pure noise and removes it gradually, over many steps."
+      }
+    },
+    {
+      "id": "ruido-gaussiano",
+      "source": "ho-2020",
+      "pt": {
+        "term": "Ruído gaussiano",
+        "match": [
+          "ruído gaussiano"
+        ],
+        "def": "Valores aleatórios em torno de zero, somados à imagem (em geral, a uma versão comprimida dela), como o chuvisco de uma TV sem sinal."
+      },
+      "en": {
+        "term": "Gaussian noise",
+        "match": [
+          "Gaussian noise"
+        ],
+        "def": "Random values centred on zero, added to the image (often to a compressed version of it), like the static on a TV with no signal."
+      }
+    },
+    {
+      "id": "agi",
+      "source": "morris-2023",
+      "pt": {
+        "term": "AGI (inteligência artificial geral)",
+        "match": [
+          "AGI"
+        ],
+        "def": "Nome de uma ideia, não de um produto: um sistema capaz de uma faixa ampla de tarefas, no nível de pessoas ou acima. Não há definição nem teste combinados."
+      },
+      "en": {
+        "term": "AGI (artificial general intelligence)",
+        "match": [
+          "AGI"
+        ],
+        "def": "The name of an idea, not of a product: a system able to handle a broad range of tasks at the level of people or above. There is no agreed definition or test."
+      }
+    },
+    {
+      "id": "teste-turing",
+      "source": "morris-2023",
+      "pt": {
+        "term": "Teste de Turing",
+        "match": [
+          "teste de Turing"
+        ],
+        "def": "Proposta de Alan Turing (1950): uma pessoa conversa por escrito e tenta distinguir a máquina de outra pessoa. É uma das várias réguas propostas para a AGI."
+      },
+      "en": {
+        "term": "Turing test",
+        "match": [
+          "Turing test"
+        ],
+        "def": "Alan Turing's proposal (1950): a person converses in writing and tries to tell the machine from another person. It is one of several rulers proposed for AGI."
+      }
+    },
+    {
+      "id": "arc",
+      "source": "chollet-2019",
+      "pt": {
+        "term": "ARC",
+        "match": [
+          "ARC"
+        ],
+        "def": "Conjunto de quebra-cabeças visuais proposto por Chollet (2019) para medir a capacidade de aprender tarefas novas com poucos exemplos, não o que já se sabe."
+      },
+      "en": {
+        "term": "ARC",
+        "match": [
+          "ARC"
+        ],
+        "def": "A set of visual puzzles proposed by Chollet (2019) to measure the ability to learn new tasks from a few examples, not what is already known."
+      }
+    }
+  ]
+}

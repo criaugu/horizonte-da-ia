@@ -1,0 +1,18 @@
+{
+  "hgArchitecture": "Sua arquitetura",
+  "hgArchCount": "{{n}} de {{m}} peças",
+  "hgEncyclopedia": "Enciclopédia",
+  "hgEncCount": "{{n}} de {{m}} elementos",
+  "hgFichaIdea": "A ideia",
+  "hgFichaInside": "Por dentro",
+  "hgFichaMyths": "Equívocos comuns",
+  "hgFichaSources": "Fontes",
+  "hgFichaTrails": "Nas trilhas que nos serviram de base",
+  "hgArchIntro": "Você começou como um único número. Cada mundo concluído acrescenta uma peça ao que você é. Na vida real, um modelo nasce de uma vez, com bilhões de números aleatórios; aqui você se monta aos poucos para entender cada parte.",
+  "hgEncIntro": "Cada elemento com que você conversa ganha a sua ficha aqui. Clique no nome de um elemento já encontrado para abrir a ficha; os que aparecem como ??? você ainda vai encontrar pelo caminho.",
+  "hgFichaInsideHint": "termo técnico e explicação de especialista",
+  "hgEncSearch": "Buscar entre os elementos já encontrados",
+  "hgSearchFound": "{{n}} resultado(s)",
+  "hgSearchNone": "Nada encontrado com essa busca.",
+  "hgArchShort": "Arquitetura"
+}

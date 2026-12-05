@@ -1,0 +1,64 @@
+  <!-- HOME: the profile, one question at a time (proposta-perfil-inicial.md). Nothing here is stored or sent. -->
+  <main id="hg-home" class="hg-home" tabindex="-1" aria-labelledby="hg-title" hidden>
+    <div class="hg-home-inner">
+      <p id="hg-wizard-count" class="hg-eyebrow"></p>
+      <h1 id="hg-title" class="hz-sr" data-i18n="hgTitle"></h1>
+      <div class="hg-progress" aria-hidden="true"><div id="hg-wizard-bar" class="hg-progress-bar"></div></div>
+
+      <form id="hg-profile" class="hg-profile" novalidate>
+        <section class="hg-step" data-step="name">
+          <label for="hg-name" class="hg-question" data-i18n="hgNameLabel"></label>
+          <input id="hg-name" class="hz-input" type="text" maxlength="30" autocomplete="off" spellcheck="false">
+          <p class="hz-note" data-i18n="hgPrivacy"></p>
+        </section>
+
+        <section class="hg-step" data-step="style" hidden>
+          <fieldset class="hg-plain">
+            <legend class="hg-question" data-i18n="hgStyleLegend"></legend>
+            <label class="hg-option"><input type="radio" name="hg-style" value="simple"> <span><strong data-i18n="hgStyleSimple"></strong><span class="hz-note" data-i18n="hgStyleSimpleDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-style" value="standard"> <span><strong data-i18n="hgStyleStandard"></strong><span class="hz-note" data-i18n="hgStyleStandardDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-style" value="technical"> <span><strong data-i18n="hgStyleTechnical"></strong><span class="hz-note" data-i18n="hgStyleTechnicalDesc"></span></span></label>
+            <p class="hz-note" data-i18n="hgStyleNotice"></p>
+            <p class="hz-note" data-i18n="hgStylePrivacy"></p>
+          </fieldset>
+        </section>
+
+        <section class="hg-step" data-step="level" hidden>
+          <fieldset class="hg-plain">
+            <legend class="hg-question" data-i18n="hgLevelLegend"></legend>
+            <label class="hg-option"><input type="radio" name="hg-level" value="start"> <span><strong data-i18n="hgLevelStart"></strong><span class="hz-note" data-i18n="hgLevelStartDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-level" value="use"> <span><strong data-i18n="hgLevelUse"></strong><span class="hz-note" data-i18n="hgLevelUseDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-level" value="deep"> <span><strong data-i18n="hgLevelDeep"></strong><span class="hz-note" data-i18n="hgLevelDeepDesc"></span></span></label>
+          </fieldset>
+        </section>
+
+        <section class="hg-step" data-step="char" hidden>
+          <fieldset class="hg-plain">
+            <legend class="hg-question" data-i18n="hgCharLegend"></legend>
+            <p class="hz-note" data-i18n="hgCharHint"></p>
+            <div id="hg-chars" class="hg-chars"></div>
+          </fieldset>
+        </section>
+
+        <section class="hg-step" data-step="trail" hidden>
+          <fieldset class="hg-plain">
+            <legend class="hg-question" data-i18n="hgTrailLegend"></legend>
+            <p id="hg-recommend" class="hg-recommend" aria-live="polite"></p>
+            <label class="hg-option"><input type="radio" name="hg-trail" value="start"> <span><strong data-i18n="hgTrailStart"></strong><span class="hz-note" data-i18n="hgTrailStartDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-trail" value="complete"> <span><strong data-i18n="hgTrailComplete"></strong><span class="hz-note" data-i18n="hgTrailCompleteDesc"></span></span></label>
+            <label class="hg-option"><input type="radio" name="hg-trail" value="deep"> <span><strong data-i18n="hgTrailDeep"></strong><span class="hz-note" data-i18n="hgTrailDeepDesc"></span></span></label>
+          </fieldset>
+          <label class="hz-check hz-sound-ctl"><input type="checkbox" data-hz-pref="sound"> <span data-i18n="hzSoundEnable"></span></label>
+          <label class="hz-check hz-voice-ctl"><input type="checkbox" data-hz-pref="voice"> <span data-i18n="hzVoiceEnable"></span></label>
+        </section>
+
+        <div class="hg-actions hg-wizard-nav">
+          <button type="button" id="hg-step-back" class="hz-btn" data-i18n="hgBackBtn"></button>
+          <button type="button" id="hg-step-next" class="hz-btn hz-btn-primary" data-i18n="hgNextBtn"></button>
+          <button type="submit" id="hg-step-start" class="hz-btn hz-btn-primary" data-i18n="hgStart" hidden></button>
+          <button type="button" id="hg-skip" class="hz-btn" data-i18n="hgStartSkip"></button>
+        </div>
+      </form>
+    </div>
+  </main>
+

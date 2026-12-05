@@ -1,0 +1,90 @@
+{
+  "id": "confabulacao",
+  "order": 5080,
+  "layer": "inferencia",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0,
+      "y": 0.935,
+      "z": 0.42
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1136/jnnp.50.11.1482",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1037/0033-295X.84.3.231",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2311.05232",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2207.05221",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41586-024-07421-0",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Confabulação",
+      "aka": null,
+      "desc": "Em certas lesões cerebrais, como na síndrome de Korsakoff (ligada à falta de vitamina B1, comum no alcoolismo crônico), a pessoa conta, com total sinceridade, lembranças que nunca aconteceram — o cérebro preenche um buraco e não percebe. Mas pessoas saudáveis também fazem isso, em menor escala: quando perguntadas por que escolheram algo, inventam motivos plausíveis sem saber que estão inventando. Confabular é um subproduto do funcionamento normal de um cérebro que reconstrói, em vez de reproduzir."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA inventa uma resposta com toda a confiança (Alucinação)",
+        "def": "Às vezes a IA inventa um fato, uma fonte ou uma citação que não existe — e fala com a mesma segurança de quando acerta.",
+        "why": "Nos dois casos, quem gera a resposta produz o que parece mais coerente, e coerente não é o mesmo que verdadeiro; o erro é um subproduto do jeito normal de funcionar, não uma peça quebrada.",
+        "gap": "Por dentro, a IA muitas vezes tem algum sinal de que está insegura — dá para medir isso, por exemplo, vendo se ela responde coisas diferentes a cada vez que é perguntada. O problema é que esse sinal nem sempre chega ao texto final. Na pessoa com lesão, o que falha é justamente o mecanismo que confere se a lembrança é real."
+      },
+      "advanced": {
+        "name": "Alucinação",
+        "def": "O modelo gera conteúdo factualmente incorreto ou sem base na fonte (citação inexistente, fato errado) com a mesma fluência de uma resposta correta. Não há ausência total de sinal: modelos têm calibração parcial sobre o que sabem (Kadavath et al. 2022), sondas lineares nas ativações preveem em parte a veracidade, e a entropia semântica entre amostras detecta confabulações (Farquhar et al. 2024) — mas esse sinal nem sempre se traduz em recusa ou hesitação no texto gerado.",
+        "why": "Nos dois sistemas a geração é reconstrutiva: produz a sequência mais plausível a partir de padrões aprendidos, e a verificação da origem é um processo separado que pode falhar. A confabulação em pessoas saudáveis — justificar escolhas com motivos que não as causaram (Nisbett e Wilson 1977) — mostra que se trata de subproduto do funcionamento normal, como a alucinação no modelo.",
+        "gap": "Na confabulação patológica, o déficit está no monitoramento: a confabulação espontânea se associa a disfunção frontal somada à amnésia (Kopelman 1987). No LLM, a informação de incerteza frequentemente existe internamente, mas o treino — pré-treino que recompensa continuar o texto, avaliações que punem \"não sei\" — não ensina o modelo a agir sobre ela; por isso a mitigação passa por abstenção calibrada, recuperação de fontes e verificação externa, e não por consertar um módulo lesado."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Confabulation",
+      "aka": null,
+      "desc": "In certain brain injuries, such as Korsakoff syndrome (linked to vitamin B1 deficiency, common in chronic alcoholism), a person recounts, with complete sincerity, memories that never happened — the brain fills in a gap without noticing. But healthy people do this too, on a smaller scale: asked why they chose something, they make up plausible reasons without knowing they're making them up. Confabulating is a by-product of the normal workings of a brain that reconstructs rather than replays."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI makes up an answer with full confidence (Hallucination)",
+        "def": "Sometimes the AI makes up a fact, a source or a quote that doesn't exist — and says it with the same confidence as when it's right.",
+        "why": "In both cases, whatever generates the answer produces what seems most coherent, and coherent isn't the same as true; the error is a by-product of normal functioning, not a broken part.",
+        "gap": "Inside, the AI often has some signal that it's unsure — you can measure it, for example, by checking whether it gives different answers each time it's asked. The problem is that this signal doesn't always reach the final text. In the person with a brain injury, what fails is precisely the mechanism that checks whether a memory is real."
+      },
+      "advanced": {
+        "name": "Hallucination",
+        "def": "The model generates factually wrong or unsupported content (a nonexistent citation, a wrong fact) with the same fluency as a correct answer. The signal isn't entirely absent: models are partly calibrated about what they know (Kadavath et al. 2022), linear probes on activations partly predict truthfulness, and semantic entropy across samples detects confabulations (Farquhar et al. 2024) — but that signal doesn't always turn into refusal or hedging in the generated text.",
+        "why": "In both systems generation is reconstructive: it produces the most plausible sequence from learned patterns, and checking the source is a separate process that can fail. Confabulation in healthy people — justifying choices with reasons that didn't cause them (Nisbett and Wilson 1977) — shows it's a by-product of normal functioning, like hallucination in the model.",
+        "gap": "In pathological confabulation, the deficit lies in monitoring: spontaneous confabulation is associated with frontal dysfunction on top of amnesia (Kopelman 1987). In an LLM, uncertainty information often exists internally, but training — pretraining that rewards continuing the text, evaluations that penalize \"I don't know\" — doesn't teach the model to act on it; so mitigation relies on calibrated abstention, source retrieval and external verification, not on repairing a damaged module."
+      }
+    }
+  },
+  "related": [
+    "sensorial",
+    "tato-ativo",
+    "calibracao"
+  ]
+}

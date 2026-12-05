@@ -1,0 +1,306 @@
+{
+  "id": "preferencias-alinhamento",
+  "order": 170,
+  "scene": "alignment-chamber",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "estriado-ventral",
+    "dopamina",
+    "imunologico"
+  ],
+  "mirror": "estriado-ventral",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "christiano-2017",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "title": "Deep reinforcement learning from human preferences",
+      "authors": "Christiano, P.; Leike, J.; Brown, T. B.; Martic, M.; Legg, S.; Amodei, D.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "ouyang-2022",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Ouyang, L.; Wu, J.; Jiang, X. et al.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "rafailov-2023",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": "Rafailov, R.; Sharma, A.; Mitchell, E.; Ermon, S.; Manning, C. D.; Finn, C.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "bai-2022",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "authors": "Bai, Y.; Kadavath, S.; Kundu, S.; Askell, A. et al.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lambert-2024",
+      "url": "https://arxiv.org/abs/2411.15124",
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "authors": "Lambert, N.; Morrison, J.; Pyatkin, V. et al.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "deepseek-2025",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "authors": "DeepSeek-AI (Guo, D. et al.)",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lambert-2022",
+      "url": "https://huggingface.co/blog/rlhf",
+      "title": "Illustrating Reinforcement Learning from Human Feedback (RLHF)",
+      "authors": "Lambert, N.; Castricato, L.; von Werra, L.; Havrilla, A.",
+      "year": 2022,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "odoherty-2004",
+      "drawer": true,
+      "url": "https://doi.org/10.1126/science.1094285",
+      "title": "Dissociable Roles of Ventral and Dorsal Striatum in Instrumental Conditioning",
+      "authors": "O'Doherty, J.; Dayan, P.; Schultz, J.; Deichmann, R.; Friston, K.; Dolan, R. J.",
+      "year": 2004,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "Christiano et al. (2017) treinaram agentes a partir de preferências humanas entre pares de trechos de comportamento, sem acesso a uma função de recompensa, com feedback humano em menos de 1% das interações.",
+      "en": "Christiano et al. (2017) trained agents from human preferences between pairs of behavior segments, with no access to a reward function, using human feedback on less than 1% of the interactions.",
+      "sources": [
+        "christiano-2017"
+      ]
+    },
+    {
+      "pt": "No InstructGPT, avaliadores ranquearam de 4 a 9 respostas por prompt; um modelo de recompensa aprendeu a prever a resposta preferida, e o modelo principal foi ajustado com o algoritmo PPO para maximizar essa nota.",
+      "en": "In InstructGPT, raters ranked 4 to 9 responses per prompt; a reward model learned to predict the preferred response, and the main model was tuned with the PPO algorithm to maximize that score.",
+      "sources": [
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "No RLHF, a recompensa costuma incluir uma penalidade KL que impede o modelo de se afastar demais da versão inicial; sem ela, a otimização pode produzir texto sem sentido que engana o modelo de recompensa.",
+      "en": "In RLHF, the reward usually includes a KL penalty that keeps the model from drifting too far from its initial version; without it, optimization can produce gibberish that fools the reward model.",
+      "sources": [
+        "lambert-2022",
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "O DPO resolve o mesmo problema do RLHF com uma perda de classificação simples sobre os pares de preferência, sem modelo de recompensa explícito e sem gerar amostras durante o ajuste.",
+      "en": "DPO solves the same problem as RLHF with a simple classification loss over the preference pairs, with no explicit reward model and no sampling during tuning.",
+      "sources": [
+        "rafailov-2023"
+      ]
+    },
+    {
+      "pt": "Na Constitutional AI, a única supervisão humana sobre inocuidade é uma lista de princípios; um modelo compara pares de respostas segundo esses princípios e as preferências resultantes treinam o sinal de recompensa (RLAIF).",
+      "en": "In Constitutional AI, the only human oversight on harmlessness is a list of principles; a model compares pairs of answers according to those principles, and the resulting preferences train the reward signal (RLAIF).",
+      "sources": [
+        "bai-2022"
+      ]
+    },
+    {
+      "pt": "Receitas de pós-treino variam: o InstructGPT usou SFT, modelo de recompensa e PPO; o Tülu 3 usou SFT, DPO e aprendizado por reforço com recompensas verificáveis (RLVR); o DeepSeek-R1 estimulou o raciocínio com aprendizado por reforço sem trajetórias de raciocínio anotadas por pessoas.",
+      "en": "Post-training recipes vary: InstructGPT used SFT, a reward model and PPO; Tülu 3 used SFT, DPO and reinforcement learning with verifiable rewards (RLVR); DeepSeek-R1 elicited reasoning with reinforcement learning without human-annotated reasoning trajectories.",
+      "sources": [
+        "ouyang-2022",
+        "lambert-2024",
+        "deepseek-2025"
+      ]
+    },
+    {
+      "pt": "Os autores do InstructGPT afirmam que o procedimento alinha o modelo às preferências de um grupo específico (sobretudo avaliadores e pesquisadores), e não a uma noção ampla de “valores humanos”.",
+      "en": "The InstructGPT authors state that the procedure aligns the model to the preferences of a specific group (mostly raters and researchers), not to any broad notion of “human values”.",
+      "sources": [
+        "ouyang-2022"
+      ]
+    },
+    {
+      "pt": "O'Doherty et al. (2004) mostraram por ressonância funcional uma divisão no estriado: a parte ventral acompanha o erro de previsão de recompensa (papel de “crítico”) e a dorsal entra quando é preciso escolher ações (papel de “ator”).",
+      "en": "O'Doherty et al. (2004) used functional imaging to show a division in the striatum: the ventral part tracks reward prediction error (a “critic” role) and the dorsal part is engaged when actions must be chosen (an “actor” role).",
+      "sources": [
+        "odoherty-2004"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Preferências, recompensa e alinhamento",
+    "question": "Como se ensina a um modelo qual de duas respostas é melhor?",
+    "takeaway": "Comparações entre respostas viram um sinal de treino que empurra o modelo para as respostas preferidas, e cada família de modelos combina métodos diferentes para isso.",
+    "phenomenon": "O modelo gera duas ou mais respostas para o mesmo pedido, lado a lado. Pessoas, ou outro modelo guiado por princípios escritos, marcam a preferida; as marcas alimentam um juiz que dá notas ou vão direto para o ajuste do modelo. As respostas bem avaliadas ganham brilho e passam a aparecer mais; as mal avaliadas esmaecem.",
+    "intuition": "É mais fácil dizer qual de duas respostas é melhor do que escrever a resposta perfeita. Por isso, muitos modelos são treinados com comparações: alguém escolhe a resposta preferida, e o modelo é ajustado para gerar mais respostas parecidas com as escolhidas. Às vezes, um segundo modelo, o modelo de recompensa, aprende a imitar essas escolhas e passa a dar notas automaticamente.",
+    "everydayExample": "Num concurso de culinária, o júri não escreve a receita ideal: só prova dois pratos e aponta o melhor. Depois de muitas rodadas, a cozinheira percebe o que agrada e ajusta o tempero. Se o júri for previsível, um assistente pode aprender o gosto dele e dar notas nos treinos, sem que o júri prove cada prato. O risco é o mesmo da IA: cozinhar para agradar ao júri, e não a quem vai comer.",
+    "workedExample": {
+      "title": "Uma comparação, três caminhos possíveis",
+      "illustrative": true,
+      "steps": [
+        "Pedido: “Minha planta está com folhas amarelas. O que pode ser?” Resposta A: “Pode ser excesso de água, falta de luz ou de nutrientes; veja se o vaso drena bem.” Resposta B: “Plantas às vezes ficam amarelas.” (Exemplo ilustrativo.)",
+        "Uma pessoa avaliadora marca A como preferida. O par “A melhor que B” vira um dado de preferência.",
+        "Caminho RLHF (aprendizado por reforço com feedback humano): um modelo de recompensa aprende, com milhares de pares, a dar nota maior a respostas como A. Depois, o modelo principal gera respostas, recebe notas e é ajustado para tirar notas altas, com uma penalidade que o impede de se afastar demais da versão anterior.",
+        "Caminho DPO (otimização direta de preferências): o mesmo par é usado direto para aumentar a probabilidade de A e diminuir a de B, sem modelo de recompensa separado e sem rodadas de tentativa e nota.",
+        "Caminho RLAIF (aprendizado por reforço com feedback de IA): em vez de uma pessoa, outro modelo compara A e B seguindo uma lista de princípios escritos, como na Constitutional AI.",
+        "Esses caminhos se combinam com o ajuste por instruções e com recompensas verificáveis (por exemplo, conferir se um código passa nos testes), em ordens diferentes conforme a família de modelos."
+      ]
+    },
+    "technical": {
+      "term": "Otimização por preferências: RLHF, DPO e RLAIF",
+      "def": "No RLHF, um modelo de recompensa é treinado em comparações pareadas ou rankings (Christiano et al., 2017; no InstructGPT, de 4 a 9 respostas ranqueadas por prompt) e a política é otimizada com PPO para maximizar essa nota, com uma penalidade KL em relação ao modelo de referência. O DPO (Rafailov et al., 2023) reparametriza o problema para que a recompensa fique implícita na própria política e o resolve com uma perda de classificação sobre os pares, sem amostragem durante o treino. Na Constitutional AI (Bai et al., 2022), as preferências de inocuidade vêm de um modelo guiado por princípios escritos (RLAIF). Receitas reais combinam etapas: o Tülu 3 usa SFT, DPO e RLVR; o DeepSeek-R1 usa aprendizado por reforço em larga escala para raciocínio."
+    },
+    "mirror": "Aqui o espelho é a separação entre quem avalia e quem age. No estriado, uma parte aprende a estimar quanto vale cada situação e outra usa essas estimativas para escolher ações; no RLHF, o modelo de recompensa só dá notas, e o modelo principal é que muda de comportamento a partir delas.",
+    "limit": "A cena faz as respostas boas brilharem, como se existisse uma medida objetiva de qualidade. Não existe: a nota reflete as preferências de um grupo específico de avaliadores ou uma lista de princípios escolhida por quem treina. E o juiz aprendido é uma cópia imperfeita dessas preferências; otimizar demais contra ele pode gerar respostas que agradam ao juiz sem serem melhores para quem pergunta.",
+    "misconceptions": [
+      {
+        "myth": "Todo assistente passa pela mesma sequência: ajuste por instruções e depois RLHF com PPO.",
+        "fact": "Não existe pipeline universal. O InstructGPT usou SFT, modelo de recompensa e PPO; o Tülu 3 usou SFT, DPO e RLVR; o DeepSeek-R1 apoiou-se em aprendizado por reforço para raciocínio. Cada família combina métodos de um jeito."
+      },
+      {
+        "myth": "No RLHF, uma pessoa avalia cada resposta que o modelo gera durante o treino.",
+        "fact": "As pessoas avaliam uma amostra, e um modelo de recompensa generaliza essas avaliações. Em Christiano et al. (2017), o feedback humano cobriu menos de 1% das interações."
+      },
+      {
+        "myth": "O DPO dispensa a ideia de recompensa.",
+        "fact": "O DPO elimina o modelo de recompensa explícito e a etapa de aprendizado por reforço, mas parte da mesma formulação: a recompensa fica implícita no próprio modelo, como diz o título do artigo."
+      }
+    ],
+    "check": {
+      "question": "Se um modelo de recompensa dá notas maiores a respostas longas, mesmo quando elas não são melhores, o que tende a acontecer com o modelo otimizado contra ele?",
+      "answer": "Ele tende a produzir respostas cada vez mais longas, porque está maximizando a nota do juiz, e não a qualidade real. Esse problema se chama reward hacking; penalidade KL, avaliação humana separada e dados de preferência mais variados ajudam a contê-lo."
+    },
+    "glossary": [
+      {
+        "term": "Dado de preferência",
+        "def": "Registro de que, para um mesmo pedido, uma resposta foi considerada melhor que outra."
+      },
+      {
+        "term": "Modelo de recompensa",
+        "def": "Modelo treinado com preferências para dar uma nota a qualquer resposta."
+      },
+      {
+        "term": "RLHF",
+        "def": "Aprendizado por reforço com feedback humano: o modelo é ajustado para tirar notas altas do modelo de recompensa."
+      },
+      {
+        "term": "DPO",
+        "def": "Otimização direta de preferências: ajusta o modelo direto nos pares, sem modelo de recompensa separado."
+      },
+      {
+        "term": "RLAIF / Constitutional AI",
+        "def": "Variante em que as preferências vêm de outro modelo, guiado por uma lista de princípios escritos."
+      },
+      {
+        "term": "Penalidade KL",
+        "def": "Termo que pune o modelo por se afastar demais da versão anterior durante o ajuste."
+      }
+    ]
+  },
+  "en": {
+    "title": "Preferences, reward and alignment",
+    "question": "How do you teach a model which of two answers is better?",
+    "takeaway": "Comparisons between answers become a training signal that pushes the model toward the preferred answers, and each model family combines different methods to do this.",
+    "phenomenon": "The model produces two or more answers to the same request, side by side. People, or another model guided by written principles, mark the preferred one; the marks feed a judge that gives scores, or go straight into tuning the model. Well-rated answers light up and start appearing more often; poorly rated ones fade.",
+    "intuition": "It is easier to say which of two answers is better than to write the perfect answer. That is why many models are trained on comparisons: someone picks the preferred answer, and the model is tuned to produce more answers like the chosen ones. Sometimes a second model, the reward model, learns to imitate those choices and starts scoring answers automatically.",
+    "everydayExample": "In a cooking contest, the judges do not write the ideal recipe: they taste two dishes and point to the better one. After many rounds, the cook figures out what the judges like and adjusts the seasoning. If the judges are predictable, an assistant can learn their taste and score practice dishes, so the judges do not have to taste every plate. The risk is the same as with AI: cooking to please the judges rather than the people who will eat.",
+    "workedExample": {
+      "title": "One comparison, three possible paths",
+      "illustrative": true,
+      "steps": [
+        "Request: “My plant has yellow leaves. What could it be?” Answer A: “It could be overwatering, too little light or a lack of nutrients; check whether the pot drains well.” Answer B: “Plants sometimes turn yellow.” (Illustrative example.)",
+        "A rater marks A as preferred. The pair “A better than B” becomes a preference data point.",
+        "RLHF path (reinforcement learning from human feedback): a reward model learns, from thousands of pairs, to give higher scores to answers like A. Then the main model produces answers, receives scores and is tuned to score high, with a penalty that keeps it from drifting too far from its previous version.",
+        "DPO path (direct preference optimization): the same pair is used directly to raise the probability of A and lower that of B, with no separate reward model and no try-and-score rounds.",
+        "RLAIF path (reinforcement learning from AI feedback): instead of a person, another model compares A and B following a list of written principles, as in Constitutional AI.",
+        "These paths are combined with instruction tuning and with verifiable rewards (for example, checking whether code passes its tests), in different orders depending on the model family."
+      ]
+    },
+    "technical": {
+      "term": "Preference optimization: RLHF, DPO and RLAIF",
+      "def": "In RLHF, a reward model is trained on pairwise comparisons or rankings (Christiano et al., 2017; in InstructGPT, 4 to 9 ranked responses per prompt) and the policy is optimized with PPO to maximize that score, with a KL penalty relative to the reference model. DPO (Rafailov et al., 2023) reparameterizes the problem so that the reward is implicit in the policy itself and solves it with a classification loss over the pairs, with no sampling during training. In Constitutional AI (Bai et al., 2022), harmlessness preferences come from a model guided by written principles (RLAIF). Real recipes combine stages: Tülu 3 uses SFT, DPO and RLVR; DeepSeek-R1 uses large-scale reinforcement learning for reasoning."
+    },
+    "mirror": "Here the mirror is the split between what evaluates and what acts. In the striatum, one part learns to estimate how valuable each situation is and another uses those estimates to choose actions; in RLHF, the reward model only gives scores, and it is the main model that changes its behavior based on them.",
+    "limit": "The scene makes good answers glow, as if there were an objective measure of quality. There is none: the score reflects the preferences of a specific group of raters or a list of principles chosen by whoever trains the model. And the learned judge is an imperfect copy of those preferences; optimizing too hard against it can produce answers that please the judge without being better for the person asking.",
+    "misconceptions": [
+      {
+        "myth": "Every assistant goes through the same sequence: instruction tuning, then RLHF with PPO.",
+        "fact": "There is no universal pipeline. InstructGPT used SFT, a reward model and PPO; Tülu 3 used SFT, DPO and RLVR; DeepSeek-R1 relied on reinforcement learning for reasoning. Each family combines methods in its own way."
+      },
+      {
+        "myth": "In RLHF, a person rates every answer the model produces during training.",
+        "fact": "People rate a sample, and a reward model generalizes those ratings. In Christiano et al. (2017), human feedback covered less than 1% of the interactions."
+      },
+      {
+        "myth": "DPO does away with the idea of reward.",
+        "fact": "DPO removes the explicit reward model and the reinforcement learning stage, but it starts from the same formulation: the reward is implicit in the model itself, as the paper's title says."
+      }
+    ],
+    "check": {
+      "question": "If a reward model gives higher scores to long answers even when they are not better, what tends to happen to the model optimized against it?",
+      "answer": "It tends to produce ever longer answers, because it is maximizing the judge's score, not the real quality. This problem is called reward hacking; a KL penalty, separate human evaluation and more varied preference data help contain it."
+    },
+    "glossary": [
+      {
+        "term": "Preference data",
+        "def": "A record that, for the same request, one answer was judged better than another."
+      },
+      {
+        "term": "Reward model",
+        "def": "A model trained on preferences to give a score to any answer."
+      },
+      {
+        "term": "RLHF",
+        "def": "Reinforcement learning from human feedback: the model is tuned to get high scores from the reward model."
+      },
+      {
+        "term": "DPO",
+        "def": "Direct preference optimization: tunes the model directly on the pairs, with no separate reward model."
+      },
+      {
+        "term": "RLAIF / Constitutional AI",
+        "def": "A variant in which preferences come from another model, guided by a list of written principles."
+      },
+      {
+        "term": "KL penalty",
+        "def": "A term that penalizes the model for drifting too far from its previous version during tuning."
+      }
+    ]
+  }
+}

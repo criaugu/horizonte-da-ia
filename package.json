@@ -1,0 +1,18 @@
+{
+  "name": "corpo-como-arquitetura",
+  "version": "0.1.0",
+  "private": true,
+  "description": "O Horizonte da IA — um jogo de aventura em pixel art sobre como a IA funciona; dados, validação e build",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "validate:all": "node scripts/validate.js --all",
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node scripts/smoke-test.js",
+    "test:a11y": "node scripts/build.js && node scripts/a11y-check.js",
+    "export": "node scripts/export.js",
+    "planilha:exportar": "python scripts/planilha.py exportar",
+    "planilha:importar": "python scripts/planilha.py importar",
+    "lint:simples": "node scripts/lint-simples.js",
+    "planilha:sheets": "node scripts/sheets-sync.js"
+  }
+}

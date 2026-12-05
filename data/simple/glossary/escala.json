@@ -1,0 +1,36 @@
+{
+  "terms": {
+    "leis-escala": {
+      "pt": {
+        "def": "Regras medidas em muitos treinos. A perda cai de um jeito previsível quando crescem o modelo, os dados e as contas. Cada ganho novo custa mais, e a regra não garante habilidades novas."
+      },
+      "en": {
+        "def": "Rules measured across many training runs. The loss falls in a predictable way as the model, the data and the calculations grow. Each new gain costs more, and the rule does not promise new abilities."
+      }
+    },
+    "flops": {
+      "pt": {
+        "def": "São as contas com números decimais que o computador faz. O total delas mede o tamanho de um treino."
+      },
+      "en": {
+        "def": "These are the calculations with decimal numbers that the computer does. Their total measures the size of a training run."
+      }
+    },
+    "lei-potencia": {
+      "pt": {
+        "def": "Uma regra em que multiplicar uma coisa multiplica a outra por um valor fixo. Na perda, a curva desce cada vez mais devagar."
+      },
+      "en": {
+        "def": "A rule in which multiplying one thing multiplies the other by a fixed amount. For the loss, the curve goes down more and more slowly."
+      }
+    },
+    "chinchilla": {
+      "pt": {
+        "def": "Um modelo de 2022, menor que outros da época e treinado com mais textos. Ele mostrou que, com as mesmas contas, modelo e dados devem crescer juntos."
+      },
+      "en": {
+        "def": "A model from 2022, smaller than others of its time and trained on more text. It showed that, with the same calculations, model and data should grow together."
+      }
+    }
+  }
+}

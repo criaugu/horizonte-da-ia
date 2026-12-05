@@ -1,0 +1,85 @@
+{
+  "id": "celulas-de-grade",
+  "order": 2080,
+  "layer": "arquitetura",
+  "scale": "celular",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.24,
+      "y": 0.898,
+      "z": 0.09
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1038/nature03721",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1038/nature08704",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2104.09864",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Células de grade",
+      "aka": null,
+      "desc": "No córtex entorrinal, uma região na face interna do lobo temporal ligada ao hipocampo, há neurônios que disparam quando você passa por pontos que formam uma grade regular de triângulos sobre o espaço por onde anda. Grupos diferentes usam grades de tamanhos diferentes, das mais finas às mais largas, e juntos funcionam como um sistema de coordenadas interno. Foram descobertas em ratos, e há registros de atividade semelhante em humanos."
+    },
+    "ai": {
+      "simple": {
+        "name": "Saber a ordem das palavras (Codificação posicional)",
+        "def": "Sozinho, o mecanismo que liga cada palavra às outras (a atenção) não sabe a ordem delas: para ele, \"o cão mordeu o homem\" e \"o homem mordeu o cão\" teriam as mesmas peças. Por isso a IA acrescenta a cada palavra um sinal de posição feito de ondas de vários tamanhos: algumas mudam rápido de uma palavra para a seguinte, outras mudam devagar ao longo do texto todo.",
+        "why": "Nos dois casos a posição é codificada por padrões que se repetem em várias escalas ao mesmo tempo: combinando grades (ou ondas) finas e largas, dá para saber com precisão onde se está e a que distância de outro ponto.",
+        "gap": "As células de grade acompanham um espaço real, em duas dimensões, enquanto o corpo se move; na IA, a \"posição\" é só o lugar da palavra numa fila, e a codificação é uma fórmula fixa escolhida pelos engenheiros, não algo aprendido com a experiência."
+      },
+      "advanced": {
+        "name": "Codificação posicional (senoidal multiescala e RoPE)",
+        "def": "O Transformer original somava ao embedding senoides de frequências em progressão geométrica (Vaswani et al., 2017). O padrão atual é a RoPE (Su et al., 2021): em vez de somar um sinal, ela rotaciona pares de dimensões de q e k por ângulos proporcionais à posição, com uma frequência diferente para cada par; assim, o produto q · k passa a depender só da distância relativa entre os tokens. Técnicas de extensão de contexto atuam reescalando essas frequências.",
+        "why": "As células de grade (Hafting et al., 2005) codificam posição pela fase de padrões periódicos em módulos de escalas diferentes, uma representação compacta e de alta resolução que, combinada entre módulos, distingue muitas posições e facilita calcular deslocamentos. A codificação senoidal e a RoPE fazem o mesmo em uma dimensão: cada par de dimensões é um \"módulo\" periódico com seu comprimento de onda, e a fase relativa codifica a distância.",
+        "gap": "A grade biológica é bidimensional, ancorada em pistas do ambiente e atualizada pela integração do próprio movimento; a codificação posicional é unidimensional, fixa e analítica, e indexa a ordem dos tokens, não um espaço percorrido. A semelhança é de esquema de codificação, não de origem: nem a codificação senoidal nem a RoPE foram inspiradas nas células de grade."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Grid cells",
+      "aka": null,
+      "desc": "In the entorhinal cortex, a region on the inner face of the temporal lobe connected to the hippocampus, there are neurons that fire when you pass through points forming a regular triangular grid over the space you move through. Different groups use grids of different sizes, from fine to coarse, and together they work as an internal coordinate system. They were discovered in rats, and similar activity has been recorded in humans."
+    },
+    "ai": {
+      "simple": {
+        "name": "Knowing the order of words (Positional encoding)",
+        "def": "On its own, the mechanism that links each word to the others (attention) does not know word order: for it, \"the dog bit the man\" and \"the man bit the dog\" would have the same pieces. That is why the AI adds to each word a position signal made of waves of several sizes: some change quickly from one word to the next, others change slowly across the whole text.",
+        "why": "In both cases position is encoded by patterns that repeat at several scales at once: by combining fine and coarse grids (or waves), it is possible to know precisely where you are and how far you are from another point.",
+        "gap": "Grid cells track a real, two-dimensional space as the body moves; in the AI, \"position\" is just a word's place in a line, and the encoding is a fixed formula chosen by engineers, not something learned from experience."
+      },
+      "advanced": {
+        "name": "Positional encoding (multi-scale sinusoidal and RoPE)",
+        "def": "The original Transformer added to the embedding sinusoids with frequencies in geometric progression (Vaswani et al., 2017). The current standard is RoPE (Su et al., 2021): instead of adding a signal, it rotates pairs of dimensions of q and k by angles proportional to position, with a different frequency for each pair; as a result, the product q · k depends only on the relative distance between tokens. Context-extension techniques work by rescaling these frequencies.",
+        "why": "Grid cells (Hafting et al., 2005) encode position through the phase of periodic patterns in modules of different scales, a compact, high-resolution representation that, combined across modules, distinguishes many positions and makes it easy to compute displacements. Sinusoidal encoding and RoPE do the same in one dimension: each pair of dimensions is a periodic \"module\" with its own wavelength, and relative phase encodes distance.",
+        "gap": "The biological grid is two-dimensional, anchored to environmental cues and updated by integrating one's own movement; positional encoding is one-dimensional, fixed and analytic, and indexes token order, not a traversed space. The similarity lies in the coding scheme, not in origin: neither sinusoidal encoding nor RoPE was inspired by grid cells."
+      }
+    }
+  },
+  "related": [
+    "atencao-seletiva",
+    "mapa-semantico"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "dor",
+  "order": 3020,
+  "layer": "treino",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "arm",
+    "pos": {
+      "x": -1.04,
+      "y": 0.54,
+      "z": 0.2
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+      "side": "ai"
+    },
+    {
+      "url": "https://doi.org/10.1038/35093019",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1126/science.aaf8934",
+      "side": "bio"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Dor / nocicepção",
+      "aka": null,
+      "desc": "Sensores na pele e nos tecidos detectam calor, pressão ou substâncias que indicam lesão e mandam um alerta ao cérebro. Mas a dor que você sente não é um medidor fiel do estrago: o cérebro aumenta ou diminui esse alerta conforme o contexto, a atenção e a expectativa. Um atleta pode nem notar um corte durante o jogo, e uma pessoa ansiosa pode sentir muita dor com pouca lesão."
+    },
+    "ai": {
+      "simple": {
+        "name": "O \"quanto eu errei\" (Perda)",
+        "def": "É um número que mede o quanto a resposta da IA ficou longe do certo. Numa IA de texto, ele mede o quanto a IA se surpreendeu com a palavra (ou pedaço de palavra) que de fato vinha a seguir no texto: se ela dava pouca chance à palavra certa, o número sobe.",
+        "why": "Nos dois casos, há um sinal de alerta que diz \"algo deu errado aqui\", e ele é separado de quem usa essa informação para mudar o comportamento depois.",
+        "gap": "A dor é ajustada pelo cérebro conforme a situação; a perda é uma conta fixa, que sai igual para o mesmo erro. E a correção na IA não depende só de quão alto é esse número: depende de como ele mudaria se cada conexão fosse mexida um pouquinho, o que mostra para que lado e quanto ajustar."
+      },
+      "advanced": {
+        "name": "Função de perda (entropia cruzada)",
+        "def": "Escalar que mede a discrepância entre a previsão do modelo e o alvo. Em LLMs, é a entropia cruzada da previsão do próximo token: o negativo do log da probabilidade que o modelo atribuiu ao token que de fato veio, em média sobre a sequência (Bengio et al., 2003). O treino minimiza esse valor; a atualização dos pesos usa o gradiente da perda, não o seu valor.",
+        "why": "Os dois são sinais de erro separados do mecanismo que os transporta e do mecanismo que corrige: a dor não é o nervo que a leva, e a perda não é o gradiente que se calcula a partir dela.",
+        "gap": "A dor é construída pelo cérebro e modulada por atenção, expectativa e contexto (Wiech, 2016), justamente para servir à proteção do organismo; a perda é uma função fixa, sem modulação contextual. E o passo de aprendizado não é proporcional ao valor da perda: uma perda alta em uma região plana gera gradiente pequeno, e uma perda baixa em uma região íngreme pode gerar gradiente grande, de modo que \"dor maior, correção maior\" não vale."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Pain / nociception",
+      "aka": null,
+      "desc": "Sensors in the skin and tissues detect heat, pressure or substances that signal injury and send an alert to the brain. But the pain you feel is not a faithful gauge of the damage: the brain turns that alert up or down depending on context, attention and expectation. An athlete may not even notice a cut during a game, and an anxious person may feel a lot of pain from a minor injury."
+    },
+    "ai": {
+      "simple": {
+        "name": "The \"how much did I get wrong\" (Loss)",
+        "def": "It's a number that measures how far the AI's answer was from the right one. In a text AI, it measures how surprised the AI was by the word (or piece of a word) that actually came next in the text: if it gave the right word little chance, the number goes up.",
+        "why": "In both cases there is an alarm signal saying \"something went wrong here\", and it is separate from whoever uses that information to change behavior afterward.",
+        "gap": "Pain is adjusted by the brain depending on the situation; the loss is a fixed calculation that comes out the same for the same error. And the AI's correction doesn't depend only on how high that number is: it depends on how the number would change if each connection were nudged slightly, which shows which way and how much to adjust."
+      },
+      "advanced": {
+        "name": "Loss function (cross-entropy)",
+        "def": "A scalar measuring the mismatch between the model's prediction and the target. In LLMs, it is the cross-entropy of next-token prediction: the negative log of the probability the model assigned to the token that actually came, averaged over the sequence (Bengio et al., 2003). Training minimizes this value; the weight update uses the gradient of the loss, not its value.",
+        "why": "Both are error signals separate from the mechanism that carries them and from the mechanism that corrects: pain is not the nerve that carries it, and the loss is not the gradient computed from it.",
+        "gap": "Pain is constructed by the brain and modulated by attention, expectation and context (Wiech, 2016), precisely to serve the organism's protection; the loss is a fixed function with no contextual modulation. And the learning step is not proportional to the loss value: a high loss in a flat region yields a small gradient, and a low loss in a steep region can yield a large one, so \"more pain, bigger correction\" does not hold."
+      }
+    }
+  },
+  "related": [
+    "sangue",
+    "proximo-token",
+    "otimizador-gradiente"
+  ]
+}

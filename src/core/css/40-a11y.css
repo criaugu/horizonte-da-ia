@@ -1,0 +1,61 @@
+/* Accessibility layer (WCAG 2.2 AA). Kept in one file so it can be audited on its own; it comes
+   last in the build and only tightens what the layout files set. See auditoria/horizonte/acessibilidade-wcag.md. */
+
+/* 1.4.11 non-text contrast: the edge of every control reaches 3:1 against the panel */
+.hz-btn, .hz-seg, .hz-tool, .hz-chapter, .hz-stop-btn, .hz-input, .hz-card-close, .hz-region-label { border-color: var(--hz-edge); }
+.hz-seg button + button { border-left-color: var(--hz-edge); }
+.hz-chapter:hover, .hz-stop-btn:hover { border-color: var(--hz-ink-dim); }
+.hz-range { accent-color: var(--hz-inference); }
+.hz-btn:disabled { opacity: 1; color: var(--hz-muted); border-style: dashed; } /* disabled ≠ faded into the background */
+
+/* region labels live outside the stage now (no controls inside role="img"); they still float over it */
+.hz-labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+/* 2.5.8 target size: at least 24 × 24 CSS px for every standalone control */
+.hz-brand, .hz-guide-toggle { min-height: 24px; padding: 2px 4px; }
+.hz-related .hz-linklike, .hz-recap .hz-linklike { min-height: 24px; padding: 2px 0; }
+.hz-check { min-height: 24px; }
+
+/* 2.4.7 / 2.4.11 focus visible and not hidden behind the fixed bars */
+.hz :focus-visible { outline: 3px solid var(--hz-focus); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(6, 9, 18, 0.9); }
+.hz-intro:focus, .hz-guide:focus { outline: none; }
+.hz-intro:focus-visible, .hz-guide:focus-visible { outline: 3px solid var(--hz-focus); outline-offset: -3px; }
+.hz-card-body, .hz-guide, .hz-intro { scroll-padding: 24px 0 96px; }
+
+/* settings panel */
+.hz-a11y { max-height: calc(100vh - 100px); overflow-y: auto; }
+.hz-a11y-h { font-family: var(--hz-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hz-ink-dim); font-weight: 600; }
+.hz-fieldset { border: 1px solid var(--hz-line-bright); border-radius: 8px; margin: 0; padding: 8px 12px 12px; display: grid; gap: 8px; }
+.hz-fieldset legend { font-family: var(--hz-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hz-muted); padding: 0 6px; }
+.hz-fieldset input:disabled + span { color: var(--hz-muted); }
+.hz-a11y .hz-field-label { display: flex; justify-content: space-between; font-size: 14px; color: var(--hz-ink-dim); }
+
+/* 1.4.12 text spacing: rows grow with the text instead of clipping it */
+.hz-map-row { height: auto; }
+.hz-chip, .hz-tag, .hz-stop-btn, .hz-btn, .hz-tool { height: auto; }
+
+/* 1.4.3 / 1.4.6: people who ask the system for more contrast get pure colours and solid edges */
+@media (prefers-contrast: more) {
+  .hz { --hz-ink-dim: #e6e9f0; --hz-muted: #c9d0de; --hz-edge: #aab6d3; --hz-panel: #0b1020; }
+  .hz-topbar { background: #060912; }
+  .hz-tag, .hz-simplified { border-style: solid; }
+}
+
+/* Windows high contrast and other forced palettes: keep shapes, edges and focus readable */
+@media (forced-colors: active) {
+  .hz-btn, .hz-tool, .hz-seg, .hz-chapter, .hz-stop-btn, .hz-input, .hz-card-close, .hz-card, .hz-guide, .hz-a11y, .hz-map, .hz-navbar { border: 1px solid CanvasText; }
+  .hz :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+  .hz-seg button[aria-pressed="true"], .hz-tool[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .hz-chapter[aria-current="step"], .hz-stop-btn[aria-current="step"] { outline: 2px solid Highlight; }
+  /* dimension marks are shapes: let them keep their fill so circle / diamond / square stay visible */
+  .hz-dim-mark { forced-color-adjust: none; background: CanvasText; }
+  .hz-dim-mark[data-dim="overview"] { background: transparent; border-color: CanvasText; }
+  .hz-sec-limit { border: 2px solid CanvasText; }
+  .hz-dist-fill, .hz-progress-bar { forced-color-adjust: none; background: Highlight; }
+}
+
+/* reduced motion: nothing slides; the fade between scenes stays very short */
+@media (prefers-reduced-motion: reduce) {
+  .hz-fade.is-cut { animation-duration: 120ms; }
+}
+body.hz-reduced .hz-fade.is-cut { animation-duration: 120ms; }

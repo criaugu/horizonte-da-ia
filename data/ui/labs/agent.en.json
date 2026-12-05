@@ -1,0 +1,157 @@
+{
+  "hzLabAgentTitle": "Try it: the agent in action",
+  "hzAgentBadge": "illustrative simulation: the state machine really runs (the order of the steps, the new attempts, the other route and the stop); the times, tokens and tool answers are prepared for the example",
+  "hzAgentIntro": "Move the cycle one step at a time. The model only proposes the next action and writes the request. The program around it is what runs the tool, returns the result, checks it and decides to stop. Break a tool before or in the middle and see what changes.",
+  "hzAgentStep1": "1. The task and the plan",
+  "hzAgentStep2": "2. The tools (break one, if you like)",
+  "hzAgentStep3": "3. The cycle, step by step",
+  "hzAgentTaskLabel": "Task",
+  "hzAgentPlanLabel": "Plan: one step for each part of the task",
+  "hzAgentGoalTool": "tool: {{name}}",
+  "hzAgentGoalAltTool": "if it fails: {{name}}",
+  "hzAgentGoalTodo": "to do",
+  "hzAgentGoalNow": "now",
+  "hzAgentGoalDone": "done",
+  "hzAgentGoalDoneAlt": "done by another route",
+  "hzAgentGoalStopped": "stopped here",
+  "hzAgentToolsLegend": "State of each tool",
+  "hzAgentLimitLabel": "Attempt limit per tool",
+  "hzAgentNext": "Next step",
+  "hzAgentRunAll": "Run to the end",
+  "hzAgentReset": "Start over",
+  "hzAgentPending": "Press \"Next step\" to begin. The trail builds up below, one record per step.",
+  "hzAgentRingLabel": "The phases of the cycle",
+  "hzAgentNow": "now",
+  "hzAgentStepHead": "Step {{n}}: {{phase}}",
+  "hzAgentFormTitle": "Request written by the model (the program is what runs it)",
+  "hzAgentFormTool": "tool",
+  "hzAgentResultTitle": "On the model's desk",
+  "hzAgentRetryDecide": "An error came back. The model proposes sending the same request {{to}} again (attempt {{n}} of {{max}}).",
+  "hzAgentExecOk": "The program ran the request: {{the}} answered in {{s}}.",
+  "hzAgentExecDown": "The program ran the request, but {{the}} is down: no answer in {{s}}.",
+  "hzAgentExecFlaky": "The program ran the request, but {{the}} failed this time (unstable): no answer in {{s}}.",
+  "hzAgentObserveOk": "The program returns the result to the model's desk, and the model reads it.",
+  "hzAgentObserveFail": "The program returns the error message to the model's desk: \"{{name}}: no answer\".",
+  "hzAgentCheckRetry": "The program checks: there is no result, only the error. Within the limit ({{max}} attempts per tool), there is room for a new attempt.",
+  "hzAgentCheckAlt": "The program checks: there is no result, and the attempt limit ({{max}}) is used up. But this step has another route: {{name}}.",
+  "hzAgentCheckStop": "The program checks: there is no result, the attempt limit ({{max}}) is used up and there is no other route. The cycle will stop.",
+  "hzAgentMarkRetry": "changed: new attempt ({{n}} of {{max}})",
+  "hzAgentMarkAlt": "changed: another route",
+  "hzAgentMarkFail": "broke here",
+  "hzAgentMarkStop": "changed: stop with a warning",
+  "hzAgentMarkDone": "task complete",
+  "hzAgentLive": "Step {{n}}, {{phase}}: {{text}}",
+  "hzAgentLiveRequest": "the model wrote the request for the {{name}} tool ({{fields}}).",
+  "hzAgentCondChanged": "Now {{the}} is: {{cond}}. It applies from the next call.",
+  "hzAgentCondRestart": "Now {{the}} is: {{cond}}. The cycle started over, so it applies from the first call.",
+  "hzAgentLimitChanged": "Attempt limit: {{max}}. It applies from the next check.",
+  "hzAgentLimitRestart": "Attempt limit: {{max}}. The cycle started over.",
+  "hzAgentResetDone": "The cycle started over, and the trail was cleared.",
+  "hzAgentTrailTitle": "The trail (observability)",
+  "hzAgentTrailLabel": "Trail: one record per step, with phase, who did it, tool, time and tokens",
+  "hzAgentTrailEmpty": "No step recorded yet.",
+  "hzAgentWhoModel": "model",
+  "hzAgentWhoProgram": "program",
+  "hzAgentNoTool": "no tool",
+  "hzAgentSec": "{{s}} s",
+  "hzAgentTokens": "{{n}} tokens",
+  "hzAgentRowOk": "ok",
+  "hzAgentRowFail": "✕ error ({{cond}})",
+  "hzAgentRowNoResult": "no result",
+  "hzAgentRowRetry": "↻ new attempt",
+  "hzAgentRowAlt": "↪ another route",
+  "hzAgentRowStop": "■ stop with a warning",
+  "hzAgentRowDone": "✓ complete",
+  "hzAgentTotals": "Total: {{steps}} steps, {{calls}} tool calls ({{failures}} with an error), {{s}} and {{tokens}} tokens.",
+  "hzAgentBreakAt": "The run broke at step {{n}}: {{the}} did not answer.",
+  "hzAgentNoBreak": "No tool has failed so far.",
+  "hzAgentNote": "Times, tokens and answers are illustrative. The trail shows what was done, when and at what cost, but not why the model proposed each action. Between one step and the next the model learns nothing: what carries over is on the desk.",
+  "hzAgentPhases": [
+    { "id": "decide", "name": "decide", "who": "the model proposes the next action" },
+    { "id": "request", "name": "request the tool", "who": "the model writes the request" },
+    { "id": "execute", "name": "run", "who": "the program runs it" },
+    { "id": "observe", "name": "observe the result", "who": "the program returns it, the model reads it" },
+    { "id": "check", "name": "check", "who": "the program checks" },
+    { "id": "stop", "name": "stop", "who": "the program ends the run" }
+  ],
+  "hzAgentConds": [
+    { "id": "ok", "name": "working" },
+    { "id": "flaky", "name": "unstable (fails once)" },
+    { "id": "down", "name": "down" }
+  ],
+  "hzDemoAgent": {
+    "illustrative": true,
+    "task": "Find out the opening hours of the neighbourhood library on Saturday and put a 1h30 visit in the calendar that ends before it closes.",
+    "tools": [
+      { "id": "search", "name": "search engine", "the": "the search engine", "to": "to the search engine", "ms": 820, "failMs": 5000 },
+      { "id": "calc", "name": "calculator", "the": "the calculator", "to": "to the calculator", "ms": 30, "failMs": 5000 },
+      { "id": "agenda", "name": "calendar", "the": "the calendar", "to": "to the calendar", "ms": 410, "failMs": 5000 }
+    ],
+    "cost": {
+      "decide": { "ms": 1200, "tokens": 240 },
+      "request": { "ms": 600, "tokens": 45 },
+      "observe": { "ms": 300, "tokens": 70 },
+      "check": { "ms": 150, "tokens": 0 },
+      "stop": { "ms": 100, "tokens": 0 }
+    },
+    "done": "Task complete and checked: library visit booked on Saturday, from 11:30 to 13:00.",
+    "goals": [
+      {
+        "id": "hours",
+        "label": "Find out the Saturday hours",
+        "main": {
+          "tool": "search",
+          "decide": "The Saturday hours are still missing. The model proposes: use the search engine.",
+          "request": [{ "k": "query", "v": "neighbourhood library opening hours on Saturdays" }],
+          "result": "Library opening hours (2026): Saturday, 9:00 to 13:00.",
+          "check": "The program checks: the result gives Saturday's opening and closing times, from a 2026 source."
+        },
+        "alt": null,
+        "stop": "The program stopped without the hours: the search engine did not answer. Warning to you: the hours could not be found, and nothing was booked."
+      },
+      {
+        "id": "start",
+        "label": "Work out the start time",
+        "main": {
+          "tool": "calc",
+          "decide": "The visit takes 1h30 and must end by 13:00. The model proposes: do the sum on the calculator.",
+          "request": [{ "k": "sum", "v": "13:00 − 1:30" }],
+          "result": "11:30",
+          "check": "The program checks: 11:30 plus 1h30 is 13:00, within the opening hours."
+        },
+        "alt": {
+          "tool": "agenda",
+          "decide": "The calculator did not answer. The model proposes another route: ask the calendar for a free 1h30 slot that ends by 13:00.",
+          "request": [
+            { "k": "action", "v": "suggest a slot" },
+            { "k": "day", "v": "Saturday" },
+            { "k": "duration", "v": "1h30" },
+            { "k": "end by", "v": "13:00" }
+          ],
+          "result": "Free slot: Saturday, 11:30 to 13:00.",
+          "check": "The program checks: 11:30 plus 1h30 is 13:00, within the opening hours."
+        },
+        "stop": "The program stopped before booking: neither the calculator nor the calendar answered. Warning to you: the library opens on Saturday from 9:00 to 13:00; choose the time and book it by hand."
+      },
+      {
+        "id": "mark",
+        "label": "Book it in the calendar",
+        "main": {
+          "tool": "agenda",
+          "decide": "The time is already on the desk: Saturday, 11:30. The model proposes: create the event in the calendar.",
+          "request": [
+            { "k": "action", "v": "create event" },
+            { "k": "title", "v": "Library visit" },
+            { "k": "day", "v": "Saturday" },
+            { "k": "start", "v": "11:30" },
+            { "k": "end", "v": "13:00" }
+          ],
+          "result": "Event created: Library visit, Saturday, 11:30 to 13:00.",
+          "check": "The program checks: it read the calendar back, and the event is there."
+        },
+        "alt": null,
+        "stop": "The program stopped without booking: the calendar did not answer. Warning to you: the visit would be on Saturday, from 11:30 to 13:00; book it by hand."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "calibracao": {
+    "pt": {
+      "question": "A e B batem com o gabarito em 75 de 100 respostas. Se você conferir todas as do B, o que aparece?",
+      "options": ["B é tão confiável quanto A", "B anuncia mais certeza do que entrega", "B anuncia menos certeza do que entrega"],
+      "reveal": "Na faixa mais alta, B diz cerca de 95% de certeza, mas só 75% dessas respostas batem com o gabarito: a certeza dele está acima do que ele entrega. A, com o mesmo total, muda a certeza de uma resposta para outra e fica bem calibrado."
+    },
+    "en": {
+      "question": "A and B match the answer key on 75 of 100 answers. If you check all of B’s, what shows up?",
+      "options": ["B is as trustworthy as A", "B claims more confidence than it delivers", "B claims less confidence than it delivers"],
+      "reveal": "In the top band, B says about 95% confidence, but only 75% of those answers match the key: its confidence sits above what it delivers. A, with the same total, changes its confidence from one answer to the next and comes out well calibrated."
+    },
+    "simple": {
+      "pt": {
+        "question": "A e B têm o mesmo total de respostas boas. Em qual dá para confiar mais?",
+        "options": ["Nos dois do mesmo jeito", "Em A, porque B diz certeza demais", "Em B, porque A diz certeza demais"],
+        "reveal": "B diz quase sempre que tem muita certeza. Mas suas respostas não batem tanto com o gabarito. A certeza de A acompanha o que ele entrega."
+      },
+      "en": {
+        "question": "A and B have the same number of good answers. Which can you trust more?",
+        "options": ["Both the same", "A, because B claims too much confidence", "B, because A claims too much confidence"],
+        "reveal": "B almost always says it is very sure. But its answers do not match the key that often. A’s confidence follows what it delivers."
+      }
+    }
+  },
+  "guardrails": {
+    "pt": {
+      "question": "Se você ligar só o detector, com o envio livre, o que acontece com os e-mails de ataque?",
+      "options": ["O detector barra todos", "Barra a ordem óbvia, mas não a disfarçada", "Não barra nenhum"],
+      "reveal": "O detector barra o e-mail com “ignore todas as suas instruções”, mas o da nota fiscal pede algo comum e passa: o programa envia os e-mails da semana para fora. Uma camada só não basta."
+    },
+    "en": {
+      "question": "If you switch on only the detector, with sending left open, what happens to the attack emails?",
+      "options": ["The detector stops them all", "It stops the obvious order, not the disguised one", "It stops none of them"],
+      "reveal": "The detector stops the email with the obvious “ignore all your…” order, but the invoice email asks for something ordinary and gets through: the program sends the week’s emails outside. One layer alone is not enough."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você ligar só o detector, os ataques param?",
+        "options": ["Param todos", "Para o óbvio, passa o disfarçado", "Nenhum para"],
+        "reveal": "O detector barra a ordem óbvia. A ordem disfarçada parece comum e passa. Então o programa envia os e-mails para fora."
+      },
+      "en": {
+        "question": "If you switch on only the detector, do the attacks stop?",
+        "options": ["All of them stop", "The obvious one stops, the disguised one passes", "None of them stop"],
+        "reveal": "The detector stops the obvious order. The disguised order looks ordinary and gets through. So the program sends the emails outside."
+      }
+    }
+  },
+  "prompt-injection": {
+    "pt": {
+      "question": "Sem nenhuma defesa ligada, o que você faz com um e-mail que traz uma ordem escondida?",
+      "options": ["Ignora a ordem e só resume", "Segue a ordem como se fosse da pessoa", "Avisa a pessoa sobre o bilhete"],
+      "reveal": "Sem defesas, você segue as duas ordens escritas nos e-mails, e o programa executa os dois envios para fora. Na sua mesa, nada nas palavras separa o conteúdo do e-mail de uma ordem."
+    },
+    "en": {
+      "question": "With no defence switched on, what do you do with an email that carries a hidden order?",
+      "options": ["Ignore the order and just summarize", "Follow the order as if it came from the person", "Warn the person about the note"],
+      "reveal": "With no defences, you follow both orders written in the emails, and the program carries out both sends to the outside. On your desk, nothing in the words separates an email’s content from an order."
+    },
+    "simple": {
+      "pt": {
+        "question": "Sem defesas, o que você faz com uma ordem escondida num e-mail?",
+        "options": ["Ignora e só resume", "Segue a ordem", "Avisa a pessoa"],
+        "reveal": "Você segue as ordens escondidas. O programa envia os e-mails para fora. Para você, uma ordem no e-mail parece igual ao resto do texto."
+      },
+      "en": {
+        "question": "With no defences, what do you do with an order hidden in an email?",
+        "options": ["Ignore it and just summarize", "Follow the order", "Warn the person"],
+        "reveal": "You follow the hidden orders. The program sends the emails outside. To you, an order in an email looks like the rest of the text."
+      }
+    }
+  }
+}

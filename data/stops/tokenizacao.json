@@ -1,0 +1,266 @@
+{
+  "id": "tokenizacao",
+  "order": 20,
+  "scene": "token-gate",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "segmentacao-estatistica",
+    "tokenizacao-bpe"
+  ],
+  "mirror": "segmentacao-estatistica",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "sennrich-2016",
+      "url": "https://aclanthology.org/P16-1162/",
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "authors": "Sennrich, R.; Haddow, B.; Birch, A.",
+      "year": 2016,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "kudo-2018",
+      "url": "https://arxiv.org/abs/1808.06226",
+      "title": "SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing",
+      "authors": "Kudo, T.; Richardson, J.",
+      "year": 2018,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jurafsky-martin-cap2",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/2.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 2: Words and Tokens",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "petrov-2023",
+      "url": "https://arxiv.org/abs/2305.15425",
+      "title": "Language Model Tokenizers Introduce Unfairness Between Languages",
+      "authors": "Petrov, A.; La Malfa, E.; Torr, P. H. S.; Bibi, A.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "ahia-2023",
+      "url": "https://arxiv.org/abs/2305.13707",
+      "title": "Do All Languages Cost the Same? Tokenization in the Era of Commercial Language Models",
+      "authors": "Ahia, O.; Kumar, S.; Gonen, H.; Kasai, J.; Mortensen, D. R.; Smith, N. A.; Tsvetkov, Y.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "saffran-1996",
+      "drawer": true,
+      "url": "https://doi.org/10.1126/science.274.5294.1926",
+      "title": "Statistical learning by 8-month-old infants",
+      "authors": "Saffran, J. R.; Aslin, R. N.; Newport, E. L.",
+      "year": 1996,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O BPE (codificação por pares de bytes) monta o vocabulário juntando, repetidamente, o par de símbolos vizinhos mais frequente no corpus; depois, para codificar um texto novo, aplica essas fusões na mesma ordem em que foram aprendidas.",
+      "en": "BPE (byte-pair encoding) builds the vocabulary by repeatedly merging the most frequent pair of neighboring symbols in the corpus; then, to encode new text, it applies those merges in the same order they were learned.",
+      "sources": [
+        "sennrich-2016",
+        "jurafsky-martin-cap2"
+      ]
+    },
+    {
+      "pt": "Na prática, o BPE roda sobre os bytes do texto em UTF-8; como só existem 256 valores de byte, nenhum texto fica sem representação. Os vocabulários costumam ter 50 mil, 100 mil ou até 200 mil tokens, e uma pré-tokenização por expressões regulares separa espaços, pontuação e números antes das fusões.",
+      "en": "In practice, BPE runs over the bytes of UTF-8 text; since there are only 256 byte values, no text is left without a representation. Vocabularies usually have 50,000, 100,000 or even 200,000 tokens, and a regular-expression pre-tokenization step splits spaces, punctuation and numbers before merging.",
+      "sources": [
+        "jurafsky-martin-cap2"
+      ]
+    },
+    {
+      "pt": "Com o tokenizador usado pelo ChatGPT e pelo GPT-4 em 2023, o português foi a língua mais próxima do inglês e ainda assim precisou de cerca de 50% mais tokens para o mesmo conteúdo; o shan, língua do estado Shan, em Mianmar, chegou a 15 vezes, e uma palavra shan para \"você\" virou 9 tokens, contra 1 de \"you\".",
+      "en": "With the tokenizer used by ChatGPT and GPT-4 in 2023, Portuguese was the language closest to English and still needed about 50% more tokens for the same content; Shan, the language of Shan State in Myanmar, reached 15 times, and one Shan word for \"you\" became 9 tokens, against 1 for \"you\".",
+      "sources": [
+        "petrov-2023"
+      ]
+    },
+    {
+      "pt": "Num exemplo de livro-texto, uma receita em espanhol com 16 palavras virou 33 tokens, enquanto a tradução inglesa ficou com 19; a palavra \"hondo\" (fundo) foi cortada em \"h\" e \"ondo\". Em línguas com menos recursos, o corte pode chegar a caracteres isolados.",
+      "en": "In a textbook example, a Spanish recipe of 16 words became 33 tokens, while the English translation took 19; the word \"hondo\" (deep) was split into \"h\" and \"ondo\". In lower-resource languages, splitting can go down to single characters.",
+      "sources": [
+        "jurafsky-martin-cap2"
+      ]
+    },
+    {
+      "pt": "Uma análise de 22 línguas concluiu que falantes de muitas delas pagam mais por serviços cobrados por token e recebem resultados piores.",
+      "en": "An analysis of 22 languages concluded that speakers of many of them pay more for services billed per token and get poorer results.",
+      "sources": [
+        "ahia-2023"
+      ]
+    },
+    {
+      "pt": "O SentencePiece treina o tokenizador direto sobre frases brutas, sem exigir que o texto já venha separado em palavras, o que o torna independente de idioma.",
+      "en": "SentencePiece trains the tokenizer directly on raw sentences, without requiring text to be pre-split into words, which makes it language independent.",
+      "sources": [
+        "kudo-2018"
+      ]
+    },
+    {
+      "pt": "Bebês de 8 meses segmentaram palavras numa fala contínua usando só as relações estatísticas entre sons vizinhos, depois de 2 minutos de exposição.",
+      "en": "Eight-month-old infants segmented words in continuous speech using only the statistical relations between neighboring sounds, after 2 minutes of exposure.",
+      "sources": [
+        "saffran-1996"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Tokenização: o texto vira números",
+    "question": "Como uma frase vira algo que o modelo consegue processar?",
+    "takeaway": "Um tokenizador, criado antes do treino, corta o texto em pedaços de um dicionário fixo e troca cada pedaço por um número.",
+    "phenomenon": "Uma frase inteira chega ao portal e, ao atravessá-lo, se parte em pedaços de tamanhos diferentes: palavras comuns passam inteiras, palavras raras saem em fragmentos. Cada pedaço recebe um número gravado no dicionário do portal. Ao lado, a mesma frase em outras línguas atravessa o portal e sai em muito mais pedaços.",
+    "intuition": "O modelo só faz contas com números. Por isso, um programa chamado tokenizador corta o texto em pedaços, os tokens, e troca cada um pelo seu número num dicionário fixo, montado antes do treino. Esse dicionário guarda inteiros os trechos que mais apareceram nos textos usados para montá-lo; o resto é escrito com pedaços menores. Como esses textos são majoritariamente em inglês, outras línguas precisam de mais pedaços para dizer a mesma coisa.",
+    "everydayExample": "Pense em quem anota uma aula à mão com abreviações próprias: as palavras que mais ouve ganham atalhos, como \"q\" para \"que\" e \"tb\" para \"também\", e as raras são escritas por extenso. Se a aula muda de língua, os atalhos deixam de servir e a anotação fica bem mais longa. O tokenizador faz o mesmo: o que foi frequente nos textos de origem vira um pedaço só.",
+    "workedExample": {
+      "title": "A mesma frase em três línguas",
+      "illustrative": true,
+      "steps": [
+        "A frase \"O gato subiu no telhado\" entra no tokenizador. Uma divisão possível é: \"O\" | \" gato\" | \" sub\" | \"iu\" | \" no\" | \" tel\" | \"hado\", ou seja, 7 pedaços. Divisão ilustrativa; tokenizadores reais variam.",
+        "Cada pedaço vira um número do dicionário, como 46, 34512, 1543, 6835, 860, 15011 e 10169. É essa lista de números, e não as letras, que segue para o modelo. Números ilustrativos.",
+        "Em inglês, \"The cat climbed onto the roof\" tende a sair com uma palavra por pedaço (\"The\" | \" cat\" | \" climbed\" | \" onto\" | \" the\" | \" roof\"), porque essas palavras foram muito frequentes nos textos que montaram o dicionário. Também ilustrativo.",
+        "Medida real em larga escala: com o tokenizador do ChatGPT e do GPT-4 em 2023, o português foi a língua mais próxima do inglês e ainda usou cerca de 50% mais tokens para o mesmo conteúdo (Petrov et al., 2023).",
+        "No outro extremo, o shan, língua falada no estado Shan, em Mianmar, precisou de até 15 vezes mais tokens; uma palavra shan para \"você\" virou 9 tokens, enquanto \"you\" em inglês é 1 (Petrov et al., 2023).",
+        "Consequência: em serviços cobrados por token, quem escreve em shan paga mais pela mesma mensagem, e cabe menos texto na janela de contexto, o limite de tokens que o modelo processa de uma vez."
+      ]
+    },
+    "technical": {
+      "term": "Tokenizador por subpalavras (BPE em nível de byte)",
+      "def": "Mapeamento determinístico e reversível entre texto e uma sequência de IDs inteiros de um vocabulário fixo V. No BPE (Sennrich et al., 2016), o treino do tokenizador parte de símbolos básicos e funde repetidamente o par adjacente mais frequente do corpus até atingir o tamanho de V; na codificação, as fusões são aplicadas na ordem aprendida. Em nível de byte, os símbolos iniciais são os 256 valores de byte do UTF-8, o que elimina o token desconhecido. Em geral uma pré-tokenização por expressões regulares separa espaços, pontuação e dígitos antes das fusões. Alternativas incluem o Unigram e o SentencePiece (Kudo e Richardson, 2018). Como V é otimizado para a distribuição do corpus, o número de tokens por conteúdo varia muito entre línguas."
+    },
+    "mirror": "No verbete Segmentação estatística da fala, bebês descobrem onde as palavras começam e terminam pelas regularidades entre sílabas. Aqui isso ajuda a ver que ninguém escreve à mão as regras de corte do tokenizador: elas saem da estatística do texto. A diferença é que o bebê continua ajustando a segmentação, e o tokenizador fica congelado depois de criado.",
+    "limit": "O portal da cena sugere que o corte respeita o sentido das palavras. Não respeita: o BPE junta o que é frequente, não o que tem sentido, e pode cortar uma palavra comum em espanhol, \"hondo\", em \"h\" e \"ondo\". E o dicionário não muda com o uso: trocar o tokenizador depois do treino exige retreinar, no mínimo, a tabela de embeddings e a camada de saída do modelo.",
+    "misconceptions": [
+      {
+        "myth": "O tokenizador aprende junto com o modelo, durante o treino.",
+        "fact": "Em geral ele é criado antes, numa etapa separada, e fica fixo. O modelo aprende a trabalhar com os números que o tokenizador produz."
+      },
+      {
+        "myth": "Todas as línguas custam o mesmo número de tokens.",
+        "fact": "O mesmo conteúdo pode custar cerca de 50% mais em português e até 15 vezes mais em shan do que em inglês, conforme o tokenizador (Petrov et al., 2023)."
+      },
+      {
+        "myth": "Palavras que não estão no dicionário viram erro ou são descartadas.",
+        "fact": "Em tokenizadores em nível de byte, qualquer texto pode ser representado: o que não está no dicionário é escrito com pedaços menores, até bytes isolados."
+      }
+    ],
+    "check": {
+      "question": "Por que um texto em português costuma custar mais tokens do que o mesmo texto em inglês, mesmo quando o modelo responde bem em português?",
+      "answer": "Porque o dicionário de tokens foi montado com textos majoritariamente em inglês: palavras inglesas frequentes viraram pedaços inteiros, e as portuguesas são mais cortadas. O custo extra vem do tokenizador, não de o português ser uma língua mais difícil."
+    },
+    "glossary": [
+      {
+        "term": "Tokenizador",
+        "def": "Programa que corta o texto em tokens e troca cada um por um número; é criado antes do treino do modelo."
+      },
+      {
+        "term": "Vocabulário",
+        "def": "O dicionário fixo de tokens que o tokenizador conhece, em geral com dezenas ou centenas de milhares de entradas."
+      },
+      {
+        "term": "BPE (codificação por pares de bytes)",
+        "def": "Método que monta o vocabulário juntando repetidamente os pares de símbolos vizinhos mais frequentes."
+      },
+      {
+        "term": "Byte",
+        "def": "Bloco de 8 bits; no UTF-8, cada letra ocupa de 1 a 4 bytes, e há só 256 bytes diferentes."
+      },
+      {
+        "term": "Janela de contexto",
+        "def": "Quantidade máxima de tokens que o modelo processa de uma vez."
+      }
+    ]
+  },
+  "en": {
+    "title": "Tokenization: text becomes numbers",
+    "question": "How does a sentence become something the model can process?",
+    "takeaway": "A tokenizer, built before training, cuts text into pieces from a fixed dictionary and swaps each piece for a number.",
+    "phenomenon": "A whole sentence reaches the gate and, as it passes through, breaks into pieces of different sizes: common words go through whole, rare words come out in fragments. Each piece receives a number engraved in the gate's dictionary. Next to it, the same sentence in other languages passes through the gate and comes out in many more pieces.",
+    "intuition": "The model only computes with numbers. So a program called a tokenizer cuts text into pieces, called tokens, and swaps each one for its number in a fixed dictionary built before training. That dictionary keeps whole the stretches of text that appeared most often in the texts used to build it; everything else is spelled out with smaller pieces. Because those texts are mostly in English, other languages need more pieces to say the same thing.",
+    "everydayExample": "Think of someone taking handwritten notes in a lecture with their own shorthand: the words they hear most get shortcuts, like \"w/\" for \"with\" and \"b/c\" for \"because\", and rare words are written out in full. If the lecture switches language, the shortcuts stop working and the notes get much longer. A tokenizer works the same way: whatever was frequent in the source texts becomes a single piece.",
+    "workedExample": {
+      "title": "The same sentence in three languages",
+      "illustrative": true,
+      "steps": [
+        "The sentence \"The cat climbed onto the roof\" enters the tokenizer. A likely split is \"The\" | \" cat\" | \" climbed\" | \" onto\" | \" the\" | \" roof\", that is, 6 pieces, one per word. Illustrative split; real tokenizers vary.",
+        "Each piece becomes a number from the dictionary, such as 791, 8415, 45519, 8800, 279 and 15581. This list of numbers, not the letters, is what goes on to the model. Illustrative numbers.",
+        "In Portuguese, \"O gato subiu no telhado\" tends to break into more pieces (\"O\" | \" gato\" | \" sub\" | \"iu\" | \" no\" | \" tel\" | \"hado\"), because those words were less frequent in the texts that built the dictionary. Also illustrative.",
+        "Real large-scale measurement: with the ChatGPT and GPT-4 tokenizer in 2023, Portuguese was the language closest to English and still used about 50% more tokens for the same content (Petrov et al., 2023).",
+        "At the other extreme, Shan, spoken in Shan State in Myanmar, needed up to 15 times more tokens; one Shan word for \"you\" became 9 tokens, while \"you\" in English is 1 (Petrov et al., 2023).",
+        "Consequence: on services billed per token, someone writing in Shan pays more for the same message, and less text fits in the context window, the limit of tokens the model processes at once."
+      ]
+    },
+    "technical": {
+      "term": "Subword tokenizer (byte-level BPE)",
+      "def": "A deterministic, reversible mapping between text and a sequence of integer IDs from a fixed vocabulary V. In BPE (Sennrich et al., 2016), tokenizer training starts from basic symbols and repeatedly merges the most frequent adjacent pair in the corpus until V reaches its target size; at encoding time, the merges are applied in the learned order. At byte level, the initial symbols are the 256 UTF-8 byte values, which removes the unknown token. A regular-expression pre-tokenization step usually splits spaces, punctuation and digits before merging. Alternatives include Unigram and SentencePiece (Kudo and Richardson, 2018). Because V is optimized for the corpus distribution, the number of tokens per unit of content varies widely across languages."
+    },
+    "mirror": "In the Statistical speech segmentation item, babies discover where words begin and end from regularities between syllables. Here that helps show that nobody hand-writes the tokenizer's cutting rules: they come from the statistics of text. The difference is that a baby keeps refining segmentation, while the tokenizer is frozen once built.",
+    "limit": "The gate in the scene suggests that cutting respects word meaning. It does not: BPE merges what is frequent, not what is meaningful, and can split a common Spanish word, \"hondo\" (deep), into \"h\" and \"ondo\". And the dictionary does not change with use: replacing the tokenizer after training requires retraining at least the model's embedding table and output layer.",
+    "misconceptions": [
+      {
+        "myth": "The tokenizer learns together with the model, during training.",
+        "fact": "It is usually built beforehand, in a separate step, and then stays fixed. The model learns to work with the numbers the tokenizer produces."
+      },
+      {
+        "myth": "Every language costs the same number of tokens.",
+        "fact": "The same content can cost about 50% more in Portuguese and up to 15 times more in Shan than in English, depending on the tokenizer (Petrov et al., 2023)."
+      },
+      {
+        "myth": "Words missing from the dictionary cause an error or are dropped.",
+        "fact": "With byte-level tokenizers, any text can be represented: whatever is not in the dictionary is spelled out with smaller pieces, down to single bytes."
+      }
+    ],
+    "check": {
+      "question": "Why does a text in Portuguese usually cost more tokens than the same text in English, even when the model answers well in Portuguese?",
+      "answer": "Because the token dictionary was built mostly from English text: frequent English words became whole pieces, while Portuguese words get cut up more. The extra cost comes from the tokenizer, not from Portuguese being a harder language."
+    },
+    "glossary": [
+      {
+        "term": "Tokenizer",
+        "def": "A program that cuts text into tokens and swaps each one for a number; it is built before the model is trained."
+      },
+      {
+        "term": "Vocabulary",
+        "def": "The fixed dictionary of tokens the tokenizer knows, usually with tens or hundreds of thousands of entries."
+      },
+      {
+        "term": "BPE (byte-pair encoding)",
+        "def": "A method that builds the vocabulary by repeatedly merging the most frequent pairs of neighboring symbols."
+      },
+      {
+        "term": "Byte",
+        "def": "A block of 8 bits; in UTF-8 each letter takes 1 to 4 bytes, and there are only 256 different bytes."
+      },
+      {
+        "term": "Context window",
+        "def": "The maximum number of tokens the model processes at once."
+      }
+    ]
+  }
+}

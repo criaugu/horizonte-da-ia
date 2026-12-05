@@ -1,0 +1,52 @@
+<!-- ============================================================
+     O Horizonte da IA — the game (src/game/markup/*.html, in parts).
+     Interface text comes from data/ui/<lang>.json through data-i18n / data-i18n-aria (attribute:key);
+     worlds, elements and their explanations come from data/worlds/*.json and data/stops/*.json.
+     ============================================================ -->
+<div id="hg-app" class="hz hg" data-screen="welcome">
+  <a class="hz-skip" href="#hg-welcome" data-i18n="hzSkipToContent"></a>
+
+  <!-- HEADER of the opening and the profile: the game's name, the language and the options -->
+  <header id="hg-header" class="hg-header">
+    <button type="button" id="hg-brand" class="hg-brand" aria-haspopup="dialog"><canvas id="hg-brand-mark" class="hg-brand-mark" width="32" height="32" aria-hidden="true"></canvas><span data-i18n="hgTitle"></span><span class="hz-sr" data-i18n="hgAboutOpen"></span></button>
+    <div class="hg-header-tools">
+      <button type="button" id="hg-quick-btn" class="hz-tool hg-quick-btn" aria-haspopup="dialog" data-i18n="hgQuickBtn" data-i18n-aria="aria-label:hgQuickBtnAria"></button>
+      <div class="hz-seg" role="group" data-i18n-aria="aria-label:hgLang">
+        <button type="button" data-hz-lang="pt" lang="pt-BR">PT</button>
+        <button type="button" data-hz-lang="en" lang="en">EN</button>
+      </div>
+      <button type="button" id="hg-options-btn" class="hz-tool" aria-expanded="false" aria-controls="hg-options" data-i18n="hgOptions"></button>
+    </div>
+    <section id="hg-options" class="hg-options" aria-labelledby="hg-options-title" hidden>
+      <h2 id="hg-options-title" class="hg-panel-title" data-i18n="hgOptions"></h2>
+      <fieldset class="hg-opt-group hg-style-options">
+        <legend class="hz-label" data-i18n="hgStyleOptionsLegend"></legend>
+        <label class="hz-check"><input type="radio" name="hg-style-opt" value="simple"> <span data-i18n="hgStyleSimple"></span></label>
+        <label class="hz-check"><input type="radio" name="hg-style-opt" value="standard"> <span data-i18n="hgStyleStandard"></span></label>
+        <label class="hz-check"><input type="radio" name="hg-style-opt" value="technical"> <span data-i18n="hgStyleTechnical"></span></label>
+      </fieldset>
+      <fieldset class="hg-opt-group">
+        <legend class="hz-label" data-i18n="hgOptGroupScreen"></legend>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="reduceMotion"> <span data-i18n="hzReduceMotion"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="largeText"> <span data-i18n="hzLargeText"></span></label>
+        <label class="hz-check"><input type="checkbox" data-hz-pref="flatArt"> <span data-i18n="hgFlatArt"></span></label>
+      </fieldset>
+      <fieldset class="hg-opt-group">
+        <legend class="hz-label" data-i18n="hgOptGroupSound"></legend>
+        <label class="hz-check hz-sound-ctl"><input type="checkbox" data-hz-pref="sound"> <span data-i18n="hzSoundEnable"></span></label>
+        <label class="hz-check hz-sound-ctl"><input type="checkbox" data-hz-pref="soundAmbient"> <span data-i18n="hzSoundAmbient"></span></label>
+        <label class="hz-check hz-voice-ctl"><input type="checkbox" data-hz-pref="voice"> <span data-i18n="hzVoiceEnable"></span></label>
+        <div class="hz-voice-panel hz-voice-ctl" data-voice-panel="h"></div>
+        <div class="hz-voice-ctl hg-voice-row"><button type="button" id="hg-voice-test" class="hz-btn hz-btn-small" data-i18n="hzVoiceTest"></button></div>
+        <p class="hz-note hz-voice-ctl" data-i18n="hzVoiceNote"></p>
+        <p class="hz-note" id="hg-voice-none" data-i18n="hzVoiceNone" hidden></p>
+        <p class="hz-note hz-voice-ctl" data-i18n="hzVoiceMore"></p>
+      </fieldset>
+      <fieldset class="hg-opt-group" data-measure-ctl hidden>
+        <legend class="hz-label" data-i18n="hgOptGroupPrivacy"></legend>
+        <label class="hz-check"><input type="checkbox" id="hg-measure-opt"> <span data-i18n="hgMeasureOpt"></span></label>
+      </fieldset>
+      <p class="hz-note hg-options-controls" data-i18n="hgControls"></p>
+    </section>
+  </header>
+

@@ -1,0 +1,75 @@
+{
+  "id": "interpretabilidade",
+  "order": 6030,
+  "layer": "avaliacao-seguranca",
+  "scale": null,
+  "domain": "outro",
+  "anchor": {
+    "type": "auxiliary"
+  },
+  "bodySystem": null,
+  "validity": null,
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://transformer-circuits.pub/2023/monosemantic-features/index.html",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2209.10652",
+      "side": "ai"
+    },
+    {
+      "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "(sem correspondência anatômica)",
+      "aka": null,
+      "desc": "Este item fica fora do corpo de propósito: é um instrumento de quem estuda a IA, não uma parte dela. O equivalente na biologia seriam as ferramentas da neurociência — exames de imagem, registros de neurônios e técnicas que ligam ou desligam circuitos para ver o efeito —, e não um órgão."
+    },
+    "ai": {
+      "simple": {
+        "name": "Abrir a IA para ver o que acontece por dentro (Interpretabilidade)",
+        "def": "São técnicas para entender o que acontece dentro de uma IA enquanto ela responde — quais partes se ativam e o que cada uma representa — e também para testar essas ideias: desligar ou reforçar uma parte e ver se a resposta muda como o esperado.",
+        "why": "Fica fora do corpo porque é uma ferramenta de pesquisa aplicada à IA, não uma peça que participa do funcionamento dela.",
+        "gap": "Um mesmo \"neurônio\" da IA (uma unidade de cálculo) costuma participar de vários conceitos ao mesmo tempo, então olhar uma peça isolada engana. E uma explicação convincente pode estar errada: só mexendo na IA dá para checar se ela de fato prevê o comportamento — e, mesmo assim, as técnicas atuais explicam só uma parte do que acontece."
+      },
+      "advanced": {
+        "name": "Interpretabilidade mecanística",
+        "def": "Campo que busca explicar a computação interna de redes treinadas em termos de features e circuitos. Observa — probing, autoencoders esparsos e dictionary learning, que decompõem ativações em features mais monossemânticas — e intervém: activation patching (trocar ativações entre entradas para localizar causalmente onde uma informação é usada), steering (somar direções ao fluxo residual para alterar o comportamento) e circuit tracing com grafos de atribuição sobre transcoders entre camadas (Ameisen et al. 2025).",
+        "why": "Auxiliar: é instrumentação de pesquisa aplicada a um modelo treinado — mais próxima do conjunto de métodos da neurociência (registro, lesão, estimulação) do que de qualquer órgão.",
+        "gap": "Superposição (Elhage et al. 2022): as redes representam mais features do que têm dimensões, em direções sobrepostas, então neurônios individuais são polissemânticos e qualquer dicionário de features é uma aproximação com erro de reconstrução. Interpretações plausíveis podem não ser causais (ilusões de interpretabilidade), e os modelos substitutos usados no circuit tracing explicam só parte da computação, deixando um resíduo não explicado; a cobertura de comportamentos complexos ainda é limitada."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "(no anatomical correspondence)",
+      "aka": null,
+      "desc": "This item sits outside the body on purpose: it's an instrument for those who study AI, not a part of it. The biological equivalent would be the tools of neuroscience — imaging, neuron recordings and techniques that switch circuits on or off to see the effect — not an organ."
+    },
+    "ai": {
+      "simple": {
+        "name": "Opening up the AI to see what happens inside (Interpretability)",
+        "def": "These are techniques to understand what happens inside an AI while it answers — which parts activate and what each one represents — and also to test those ideas: switch off or boost a part and see whether the answer changes as expected.",
+        "why": "It sits outside the body because it's a research tool applied to the AI, not a piece that takes part in how it works.",
+        "gap": "A single AI \"neuron\" (a calculation unit) usually takes part in several concepts at once, so looking at one piece in isolation is misleading. And a convincing explanation can be wrong: only by tinkering with the AI can you check whether it really predicts behavior — and even then, current techniques explain only part of what happens."
+      },
+      "advanced": {
+        "name": "Mechanistic interpretability",
+        "def": "A field that seeks to explain the internal computation of trained networks in terms of features and circuits. It observes — probing, sparse autoencoders and dictionary learning, which decompose activations into more monosemantic features — and intervenes: activation patching (swapping activations between inputs to causally locate where information is used), steering (adding directions to the residual stream to change behavior) and circuit tracing with attribution graphs over cross-layer transcoders (Ameisen et al. 2025).",
+        "why": "Auxiliary: it's research instrumentation applied to a trained model — closer to neuroscience's toolkit (recording, lesion, stimulation) than to any organ.",
+        "gap": "Superposition (Elhage et al. 2022): networks represent more features than they have dimensions, in overlapping directions, so individual neurons are polysemantic and any feature dictionary is an approximation with reconstruction error. Plausible interpretations may not be causal (interpretability illusions), and the replacement models used in circuit tracing explain only part of the computation, leaving an unexplained residual; coverage of complex behaviors is still limited."
+      }
+    }
+  },
+  "related": [
+    "evals-benchmarks",
+    "memoria-semantica"
+  ]
+}

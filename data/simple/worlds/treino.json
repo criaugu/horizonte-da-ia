@@ -1,0 +1,114 @@
+{
+  "pt": {
+    "mission": "Preveja o próximo pedaço de texto, meça seu erro e veja seus pesos se ajustarem.",
+    "complete": "Seus pesos foram forjados: agora carregam o que você aprendeu com o corpus.",
+    "intro": [
+      "Você já tem quase tudo montado: tokenizador, embeddings, a torre da atenção e as oficinas. Mas os seus bilhões de pesos ainda são números ao acaso.",
+      "Se você tentar completar uma frase agora, sai qualquer coisa. Para melhorar, precisa treinar com os textos do seu corpus. Treinar é prever, errar, se ajustar e repetir isso muitas e muitas vezes.",
+      "Sua missão: prever o próximo pedaço de texto, medir seu erro e ver seus pesos se ajustarem."
+    ],
+    "outro": [
+      "Pronto: depois de muitas e muitas contas, seus pesos saíram da forja. Na média, você dá muito mais chance ao token que de fato vem. Antes do treino, dava muito menos.",
+      "Só que prever texto não é o mesmo que ajudar alguém. No próximo mundo, você aprende o jeito de assistente."
+    ]
+  },
+  "en": {
+    "mission": "Predict the next piece of text, measure the size of your error and watch your weights adjust.",
+    "complete": "Your weights have been forged: they now carry what you learned from the corpus.",
+    "intro": [
+      "You are almost fully assembled: tokenizer, embeddings, the attention tower and the workshops. But your billions of weights are still random numbers.",
+      "If you tried to complete a sentence now, anything could come out. To get better, you need to train on the texts in your corpus. Training means predicting, getting it wrong, adjusting, and repeating that many, many times.",
+      "Your mission: predict the next piece of text, measure your error and watch your weights adjust."
+    ],
+    "outro": [
+      "Done: after a huge number of calculations, your weights have left the forge. On average, you now give much more chance to the token that actually comes next. Before training, you gave far less.",
+      "But predicting text is not the same as helping someone. In the next world, you learn how to be an assistant."
+    ]
+  },
+  "elements": {
+    "proximo-token": {
+      "pt": {
+        "comoSeFosse": "É como ouvir alguém que fala devagar e completar a frase na cabeça. Quando a palavra vem, você confere se acertou.",
+        "comoE": "Na primeira e mais longa fase do treino, o pré-treino, você lê textos reais. A cada ponto, você dá uma chance a cada próximo token possível. Ninguém escreve a resposta: o próprio texto traz a continuação e serve de gabarito.",
+        "ponte": "Diferente de quem completa a frase na cabeça, você não fica com uma palavra só. Você dá chances a dezenas de milhares de opções. O treino confere a chance que você deu à certa."
+      },
+      "en": {
+        "comoSeFosse": "It is like listening to someone who speaks slowly and finishing their sentence in your head. When the word comes, you check whether you got it right.",
+        "comoE": "In the first and longest phase of training, pre-training, you read real texts. At each point, you give a chance to every possible next token. Nobody writes the answer: the text itself brings the continuation and works as the answer key.",
+        "ponte": "Unlike someone finishing a sentence in their head, you do not settle on a single word. You give chances to tens of thousands of options. Training checks the chance you gave to the right one."
+      }
+    },
+    "camada-saida": {
+      "pt": {
+        "comoSeFosse": "É como um app de filmes que dá a cada título uma nota para o seu gosto. A lista de notas ainda não é a escolha do que assistir.",
+        "comoE": "No alto da torre, você compara o vetor final de cada posição com um vetor de referência de cada token. Cada comparação vira uma nota, o logit: quanto mais alta, mais o token combina com o contexto. Depois, uma conta chamada softmax, a mesma da torre, transforma as notas em chances que somam 100%.",
+        "ponte": "Diferente do app, você dá nota a todos os tokens do vocabulário de uma vez. Essas notas ainda não são chances: podem ser negativas, e esta camada não escolhe nenhum token."
+      },
+      "en": {
+        "comoSeFosse": "It is like a movie app that scores every title for your taste. The list of scores is not yet the choice of what to watch.",
+        "comoE": "At the top of the tower, you compare each position's final vector with a reference vector for each token. Each comparison becomes a score, the logit: the higher it is, the better the token fits the context. Then softmax, as in the tower, turns the scores into chances that add up to 100%.",
+        "ponte": "Unlike the app, you score every token in the vocabulary at once. These scores are not chances yet: they can be negative, and this layer does not choose any token."
+      }
+    },
+    "perda": {
+      "pt": {
+        "comoSeFosse": "É como fazer a mala sem olhar a previsão do tempo. O espaço é fixo, e você divide entre roupa de frio e de calor. Quanto menos espaço você deu ao tempo que fez, pior a viagem.",
+        "comoE": "A perda é um número que mede quanta chance você deu ao token que de fato veio. Chance alta dá perda pequena, e chance quase zero dá perda enorme. Treinar é ajustar seus pesos, aos poucos, para baixar esse número na média.",
+        "ponte": "Diferente da viagem, o tempo que fez aqui é só o texto que veio. A perda não mede se ele é verdadeiro. Uma informação falsa repetida em muitos textos, se for previsível, também dá perda baixa."
+      },
+      "en": {
+        "comoSeFosse": "It is like packing a suitcase without checking the weather forecast. The space is fixed, and you split it between cold-weather and warm-weather clothes. The less room you gave to the weather that came, the worse the trip.",
+        "comoE": "The loss is a number that measures how much chance you gave to the token that actually came. High chance gives a small loss, and a chance near zero gives a huge loss. Training means adjusting your weights, little by little, to lower this number on average.",
+        "ponte": "Unlike the trip, the weather here is just the text that came. The loss does not measure whether it is true. A false claim repeated in many texts, if predictable, also gives a low loss."
+      }
+    },
+    "retropropagacao": {
+      "pt": {
+        "comoSeFosse": "É como um bolo que saiu doce demais. Você refaz o caminho da cobertura até a massa. Anota quanto o açúcar de cada etapa pesou no excesso. Só depois você muda a receita.",
+        "comoE": "Na ida, o texto atravessa seus andares e vira uma previsão. Na volta, de trás para a frente, você calcula uma seta para cada peso, o gradiente. A seta diz quanto a perda mudaria se aquele peso mudasse um pouco, e para onde ela sobe. Nenhum peso muda ainda.",
+        "ponte": "No bolo, a conclusão vale para as próximas fornadas. Aqui, as setas valem só para aquele lote, o grupo de exemplos da rodada. No lote seguinte, todas são calculadas de novo."
+      },
+      "en": {
+        "comoSeFosse": "It is like a cake that came out too sweet. You retrace the steps from the frosting back to the batter. You note how much sugar each step added. Only then do you change the recipe.",
+        "comoE": "On the way forward, the text crosses your floors and becomes a prediction. On the way back, from back to front, you calculate an arrow for each weight, the gradient. The arrow says how much the loss would change if that weight changed a little, and where it goes up. No weight changes yet.",
+        "ponte": "With a cake, the conclusion holds for the next batches. Here, the arrows hold only for that batch, the group of examples of the round. In the next batch, all of them are calculated again."
+      }
+    },
+    "otimizador": {
+      "pt": {
+        "comoSeFosse": "É como acertar a temperatura do chuveiro. Se você gira demais, passa do ponto. Se gira pouco de cada vez, acerta, mas demora.",
+        "comoE": "O gradiente diz para que lado mexer cada peso, e o otimizador decide quanto. Só então os pesos mudam. A taxa de aprendizado controla o tamanho do passo. Grande demais, a perda oscila ou dispara; pequena demais, o treino fica lento.",
+        "ponte": "Diferente do chuveiro, que tem um registro só, aqui são bilhões de registros. Em otimizadores comuns, como o Adam, cada peso tem um passo próprio. Todos mudam ao mesmo tempo."
+      },
+      "en": {
+        "comoSeFosse": "It is like setting the shower temperature. If you turn too far, you overshoot. If you turn a little at a time, you get there, but it takes long.",
+        "comoE": "The gradient says which way to move each weight, and the optimizer decides how much. Only then do the weights change. The learning rate controls the size of the step. Too big, and the loss swings or shoots up; too small, and training gets slow.",
+        "ponte": "Unlike the shower, which has a single tap, here there are billions of taps. In common optimizers, such as Adam, each weight has its own step. All of them change at the same time."
+      }
+    },
+    "sobreajuste": {
+      "pt": {
+        "comoSeFosse": "É como decorar as respostas da lista de exercícios. Na lista, você vai bem. Na prova, com questões novas, não.",
+        "comoE": "Se você se ajusta demais aos textos do treino, você decora trechos em vez de captar regularidades gerais. Isso se chama sobreajuste, e a perda nesses textos fica baixa mesmo assim. Por isso se mede também a perda em textos separados, que não entraram no treino.",
+        "ponte": "Diferente da lista de exercícios, não dá para separar tudo em decorado ou aprendido. Você pode memorizar trechos muito repetidos e, ao mesmo tempo, generalizar no resto."
+      },
+      "en": {
+        "comoSeFosse": "It is like memorizing the answers to the practice sheet. On the sheet, you do well. On the exam, with new questions, you do not.",
+        "comoE": "If you fit the training texts too closely, you memorize passages instead of picking up general patterns. This is called overfitting, and the loss on those texts stays low anyway. That is why the loss is also measured on separate texts that were not in training.",
+        "ponte": "Unlike the practice sheet, you cannot split everything into memorized or learned. You can memorize very repeated passages and, at the same time, generalize on the rest."
+      }
+    },
+    "escala": {
+      "pt": {
+        "comoSeFosse": "É como completar um álbum de figurinhas. Os primeiros pacotes enchem páginas inteiras. Com o álbum quase cheio, você compra muitos pacotes para cada figurinha nova.",
+        "comoE": "Cada token do treino passa por todos os seus pesos, na ida e na volta. São cerca de seis contas por peso, para cada token. Com trilhões de tokens, milhares de chips trabalham juntos por meses. Mais pesos, tokens e contas baixam a sua perda de um jeito previsível, mas cada queda custa mais. Essa regra medida se chama lei de escala.",
+        "ponte": "Diferente do álbum, a sua perda nunca chega a zero. E a curva foi medida, não prometida. Ela mostra quanto a perda cai, não que habilidades novas vão aparecer."
+      },
+      "en": {
+        "comoSeFosse": "It is like filling a sticker album. The first packs fill whole pages. When the album is almost full, you buy many packs for each new sticker.",
+        "comoE": "Each training token goes through all your weights, forward and back. That is about six calculations per weight, for each token. With trillions of tokens, thousands of chips work together for months. More weights, tokens and calculations lower your loss in a predictable way, but each drop costs more. This measured rule is called a scaling law.",
+        "ponte": "Unlike the album, your loss never reaches zero. And the curve was measured, not promised. It shows how much the loss falls, not that new abilities will appear."
+      }
+    }
+  }
+}

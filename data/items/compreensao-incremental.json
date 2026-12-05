@@ -1,0 +1,81 @@
+{
+  "id": "compreensao-incremental",
+  "order": 2110,
+  "layer": "arquitetura",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.33,
+      "y": 0.91,
+      "z": 0.04
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1126/science.7350657",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1146/annurev.psych.093008.131123",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1706.03762",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Compreensão incremental da fala",
+      "aka": null,
+      "desc": "Quando você ouve alguém falar, não espera a frase acabar para começar a entender: vai interpretando palavra por palavra, só com o que já ouviu, e antecipa o que vem a seguir. Se a frase termina com uma palavra inesperada (\"ele passou manteiga no pão com meias\"), o cérebro reage em cerca de 400 milésimos de segundo com um sinal elétrico que pode ser medido no couro cabeludo, chamado N400. Áreas de linguagem do lado esquerdo do cérebro têm papel central nesse processo."
+    },
+    "ai": {
+      "simple": {
+        "name": "Só olhar para trás (Máscara causal)",
+        "def": "Uma IA que escreve texto aprende prevendo a próxima palavra a partir das anteriores. No treino, ela recebe o texto inteiro de uma vez, mas uma regra (a máscara) impede cada posição de olhar para as palavras que vêm depois dela. Assim, ela treina a previsão em todas as posições ao mesmo tempo, sem \"colar\" a resposta.",
+        "why": "Nos dois casos o entendimento é construído só com o que já passou, e a próxima palavra é antecipada a partir disso.",
+        "gap": "O ouvinte é limitado pelo tempo: o futuro ainda não aconteceu. A IA tem o texto todo disponível e precisa de uma regra artificial para não olhar adiante; outros tipos de IA, como os que só classificam textos, dispensam a regra e leem nos dois sentidos. Além disso, o ouvinte pode reinterpretar o começo da frase depois de ouvir o fim, e esse tipo de IA não refaz o que já processou."
+      },
+      "advanced": {
+        "name": "Máscara causal (atenção autorregressiva)",
+        "def": "Na atenção de modelos autorregressivos, os escores q_i · k_j com j maior que i recebem menos infinito antes do softmax, de modo que cada posição só agrega informação de si mesma e das anteriores. Isso permite o treino paralelo com teacher forcing: num único forward pass, o modelo calcula a perda de previsão do próximo token em todas as posições da sequência, sem vazamento do futuro. Na geração, a mesma restrição permite guardar chaves e valores das posições passadas (KV cache).",
+        "why": "A compreensão humana é incremental e preditiva: a amplitude do N400 (Kutas e Hillyard, 1980) diminui quanto mais previsível é a palavra no contexto, o que indica que o cérebro gera expectativas sobre a próxima palavra usando só o que já ouviu (Kutas e Federmeier, 2011). O modelo causal é treinado exatamente para isso, estimar a distribuição da próxima palavra condicionada ao prefixo, e a surpresa calculada por modelos de linguagem prediz parte da variação do N400.",
+        "gap": "Para o ouvinte, a causalidade é imposta pelo tempo físico; para o modelo, é uma restrição de treino sobre um texto que já está todo disponível, e encoders bidirecionais (como o BERT) a dispensam. O ouvinte também reanalisa o início da frase quando o fim contradiz a expectativa (frases \"labirinto\"), enquanto num modelo causal as representações das posições anteriores não são atualizadas pelos tokens posteriores."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Incremental speech comprehension",
+      "aka": null,
+      "desc": "When you listen to someone, you do not wait for the sentence to end before starting to understand: you interpret word by word, using only what you have already heard, and anticipate what comes next. If the sentence ends with an unexpected word (\"he spread the warm bread with socks\"), the brain reacts within about 400 milliseconds with an electrical signal that can be measured on the scalp, called the N400. Language areas on the left side of the brain play a central role in this process."
+    },
+    "ai": {
+      "simple": {
+        "name": "Only looking back (Causal mask)",
+        "def": "An AI that writes text learns by predicting the next word from the previous ones. During training it receives the whole text at once, but a rule (the mask) stops each position from looking at the words that come after it. That way, it practices prediction at every position at the same time, without \"peeking\" at the answer.",
+        "why": "In both cases understanding is built only from what has already gone by, and the next word is anticipated from that.",
+        "gap": "The listener is limited by time: the future has not happened yet. The AI has the whole text available and needs an artificial rule to avoid looking ahead; other kinds of AI, such as those that only classify texts, skip the rule and read in both directions. Also, the listener can reinterpret the beginning of a sentence after hearing the end, and this kind of AI does not redo what it has already processed."
+      },
+      "advanced": {
+        "name": "Causal mask (autoregressive attention)",
+        "def": "In the attention of autoregressive models, the scores q_i · k_j with j greater than i are set to minus infinity before the softmax, so each position only aggregates information from itself and earlier positions. This enables parallel training with teacher forcing: in a single forward pass, the model computes the next-token prediction loss at every position in the sequence, with no leakage from the future. During generation, the same restriction allows the keys and values of past positions to be stored (KV cache).",
+        "why": "Human comprehension is incremental and predictive: N400 amplitude (Kutas and Hillyard, 1980) shrinks the more predictable a word is in context, which indicates that the brain forms expectations about the next word using only what it has heard (Kutas and Federmeier, 2011). The causal model is trained to do exactly that, estimate the distribution of the next word conditioned on the prefix, and the surprisal computed by language models predicts part of the variation in the N400.",
+        "gap": "For the listener, causality is imposed by physical time; for the model, it is a training constraint over a text that is already fully available, and bidirectional encoders (such as BERT) do without it. The listener also reanalyzes the beginning of a sentence when the end contradicts expectations (garden-path sentences), whereas in a causal model the representations of earlier positions are not updated by later tokens."
+      }
+    }
+  },
+  "related": [
+    "atencao-seletiva",
+    "proximo-token"
+  ]
+}

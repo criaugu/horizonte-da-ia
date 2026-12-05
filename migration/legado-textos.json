@@ -1,0 +1,1788 @@
+[
+  {
+    "legacyId": "01-dna",
+    "lang": "pt",
+    "text": {
+      "anatomy": "DNA / genoma",
+      "func": "Instruções hereditárias para desenvolvimento e funcionamento de um organismo, presentes em cópia idêntica na maioria das células.",
+      "ai": "Especificação da arquitetura",
+      "aiDef": "Decisões de design definidas antes do treino — camadas, dimensões, cabeças de atenção — que determinam a forma do modelo, não seus valores aprendidos.",
+      "why": "Os dois definem a forma antes de qualquer processo de aprendizado começar — mudar essa \"instrução inicial\" muda tudo que vem depois, sem exceção.",
+      "gap": "O DNA também carrega informação condicional (epigenética) e sofre mutação somática ao longo da vida; a especificação de arquitetura é fixa durante toda uma rodada de treino e inferência, embora arquiteturas possam evoluir entre versões de um modelo (poda, adaptadores, crescimento progressivo).",
+      "simple": {
+        "anatomy": "DNA",
+        "func": "É a receita de como montar você, escrita e guardada inteira dentro do óvulo fecundado, antes mesmo dele se dividir na primeira vez.",
+        "ai": "O \"manual de instruções\" do robô (Especificação da arquitetura)",
+        "aiDef": "São as decisões que os criadores tomam ANTES de treinar a IA — quantas \"camadas\" ela vai ter, por exemplo. Escolher a planta antes de construir a casa.",
+        "why": "Nos dois casos, a instrução vem primeiro. Ninguém constrói a casa e só depois desenha a planta."
+      }
+    }
+  },
+  {
+    "legacyId": "01-dna",
+    "lang": "en",
+    "text": {
+      "anatomy": "DNA / genome",
+      "func": "Hereditary instructions for an organism's development and function, present in an identical copy in most cells.",
+      "ai": "Architecture specification",
+      "aiDef": "Design decisions fixed before training — layers, dimensions, attention heads — that determine the model's shape, not its learned values.",
+      "why": "Both define the shape before any learning process begins — changing this \"initial instruction\" changes everything that follows, without exception.",
+      "gap": "DNA also carries conditional information (epigenetics) and undergoes somatic mutation over a lifetime; the architecture specification is fixed for the entire duration of a training run and inference, though architectures can evolve between model versions (pruning, adapters, progressive growth).",
+      "simple": {
+        "anatomy": "DNA",
+        "func": "It's the recipe for how to build you, written and stored whole inside the fertilized egg, even before it divides for the first time.",
+        "ai": "The robot's \"instruction manual\" (Architecture specification)",
+        "aiDef": "These are the decisions the creators make BEFORE training the AI — how many \"layers\" it will have, for example. Choosing the blueprint before building the house.",
+        "why": "In both cases, the instruction comes first. Nobody builds the house and only draws the blueprint afterward."
+      }
+    }
+  },
+  {
+    "legacyId": "02-nutricao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Nutrição no desenvolvimento",
+      "func": "O organismo em formação é literalmente construído a partir do que absorve — os nutrientes disponíveis determinam quais tecidos se formam bem e quais ficam comprometidos, de forma praticamente irreversível depois de certas janelas do desenvolvimento.",
+      "ai": "Corpus de pré-treino",
+      "aiDef": "O conjunto de texto (ou multimodal) sobre o qual um modelo é treinado antes de qualquer ajuste fino — a fonte de onde vêm os pesos aprendidos; a composição e qualidade desse corpus limita o que o modelo pode aprender depois.",
+      "why": "Nos dois casos, a estrutura definida pela especificação (DNA / arquitetura) só se torna capacidade real quando alimentada — e a qualidade dessa \"dieta\" determina diretamente a qualidade do resultado final, de um jeito que nenhum ajuste posterior compensa totalmente.",
+      "gap": "Nutrição continua influenciando ao longo de toda a vida; o corpus de pré-treino tem um corte temporal específico, sem atualização contínua natural.",
+      "simple": {
+        "anatomy": "Alimentação de um bebê em formação",
+        "func": "Um bebê malnutrido enquanto o corpo está se formando carrega essa marca praticamente pra sempre — a estrutura genética define o molde, mas é a comida disponível que constrói o corpo de verdade.",
+        "ai": "O \"material de leitura\" usado pra treinar a IA (Corpus de pré-treino)",
+        "aiDef": "Antes de aprender qualquer coisa específica, a IA \"lê\" uma quantidade gigantesca de texto — livros, sites, artigos. É dali que vem quase tudo que ela vai saber.",
+        "why": "Nos dois casos, ter a receita certa (DNA / arquitetura) não basta — é o material absorvido que vira, de fato, a coisa real."
+      }
+    }
+  },
+  {
+    "legacyId": "02-nutricao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Nutrition during development",
+      "func": "The developing organism is literally built from what it absorbs — the nutrients available determine which tissues form well and which end up compromised, in a nearly irreversible way after certain developmental windows.",
+      "ai": "Pre-training corpus",
+      "aiDef": "The text (or multimodal) dataset a model is trained on before any fine-tuning — the source of the learned weights; the composition and quality of this corpus limits what the model can learn afterward.",
+      "why": "In both cases, the structure defined by the specification (DNA / architecture) only becomes real capability once it is fed — and the quality of that \"diet\" directly determines the quality of the final result, in a way no later adjustment fully compensates for.",
+      "gap": "Nutrition keeps influencing the body throughout life; the pre-training corpus has a specific time cutoff, with no natural continuous update.",
+      "simple": {
+        "anatomy": "Feeding a developing baby",
+        "func": "A malnourished baby, while the body is still forming, carries that mark almost forever — the genetic structure sets the mold, but it's the available food that actually builds the body.",
+        "ai": "The \"reading material\" used to train the AI (Pre-training corpus)",
+        "aiDef": "Before learning anything specific, the AI \"reads\" a gigantic amount of text — books, websites, articles. That's where almost everything it will know comes from.",
+        "why": "In both cases, having the right recipe (DNA / architecture) isn't enough — it's the absorbed material that actually becomes the real thing."
+      }
+    }
+  },
+  {
+    "legacyId": "03-celula",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Célula",
+      "func": "A unidade estrutural do organismo — recebe estímulo, processa internamente e decide se propaga o sinal adiante. Sozinha não gera comportamento; agrupada em tecido, sim.",
+      "ai": "Unidade / neurônio artificial",
+      "aiDef": "O nó computacional dentro de uma camada, que aplica uma função de ativação não linear (ex: ReLU, GELU) sobre a soma ponderada de suas entradas.",
+      "why": "Os dois são a unidade mínima que processa (não apenas armazena) informação: recebem múltiplos sinais de entrada, combinam-nos internamente, e decidem se e como propagam o resultado adiante — a computação real acontece nessa etapa, não antes dela.",
+      "gap": "O neurônio biológico é um sistema dinâmico de tempo contínuo, com estado interno que persiste entre estímulos (potencial de repouso, refratariedade); o neurônio artificial é uma operação algébrica síncrona, recalculada do zero a cada passagem, sem memória própria entre inferências.",
+      "simple": {
+        "anatomy": "Célula (neurônio)",
+        "func": "É o \"tijolo pensante\" do corpo — recebe um estímulo, decide internamente o que fazer com ele, e só então passa a mensagem adiante, se for o caso.",
+        "ai": "Neurônio artificial",
+        "aiDef": "É o pontinho de cálculo dentro da IA que pega vários números de entrada, soma tudo de um jeito específico, e decide se \"acende\" ou não — como um interruptor um pouco mais esperto.",
+        "why": "Os dois recebem várias informações ao mesmo tempo, misturam tudo por dentro, e só depois decidem o que mandar para frente."
+      }
+    }
+  },
+  {
+    "legacyId": "03-celula",
+    "lang": "en",
+    "text": {
+      "anatomy": "Cell",
+      "func": "The organism's structural unit — it receives a stimulus, processes it internally, and decides whether to propagate the signal onward. Alone it produces no behavior; grouped into tissue, it does.",
+      "ai": "Artificial unit / neuron",
+      "aiDef": "The computational node inside a layer that applies a nonlinear activation function (e.g. ReLU, GELU) to the weighted sum of its inputs.",
+      "why": "Both are the minimal unit that processes (not merely stores) information: they receive multiple input signals, combine them internally, and decide whether and how to propagate the result forward — the actual computation happens at this step, not before it.",
+      "gap": "The biological neuron is a continuous-time dynamical system with internal state that persists between stimuli (resting potential, refractory period); the artificial neuron is a synchronous algebraic operation, recomputed from scratch on every pass, with no memory of its own between inferences.",
+      "simple": {
+        "anatomy": "Cell (neuron)",
+        "func": "It's the body's \"thinking brick\" — it receives a stimulus, decides internally what to do with it, and only then passes the message on, if at all.",
+        "ai": "Artificial neuron",
+        "aiDef": "It's the little calculation point inside the AI that takes several input numbers, adds them up in a specific way, and decides whether to \"switch on\" — like a slightly smarter light switch.",
+        "why": "Both receive several pieces of information at once, mix it all internally, and only then decide what to pass forward."
+      }
+    }
+  },
+  {
+    "legacyId": "04-expressao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Perfil de expressão gênica",
+      "func": "Medida de quais genes, e em que intensidade, estão ativos numa célula — hoje quantificada por sequenciamento de RNA.",
+      "ai": "Vetor de embedding",
+      "aiDef": "Representação numérica densa, de dimensão fixa, na qual proximidade geométrica tende a corresponder a semelhança de significado.",
+      "why": "Não é só analogia: o mesmo algoritmo de redução de dimensionalidade (UMAP/t-SNE) é usado para visualizar agrupamento por tipo tanto em dados de expressão gênica quanto em embeddings de modelo.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "DNA ativo de cada célula",
+        "func": "Toda célula sua tem o MESMO DNA completo, mas uma célula do coração só usa a parte da receita que faz \"bater\" e uma célula de pele só usa a parte que faz \"proteger\" — mesma receita completa, páginas diferentes abertas.",
+        "ai": "Endereço da palavra no \"mapa de significados\" (Vetor de embedding)",
+        "aiDef": "A IA guarda cada palavra como um pontinho num mapa gigante, onde palavras parecidas moram perto (\"rei\" e \"rainha\" são vizinhos; \"banana\" mora em outro bairro).",
+        "why": "Nos dois casos, existe uma espécie de \"endereço\" que já entrega de graça o que a peça é e do que ela é parecida."
+      }
+    }
+  },
+  {
+    "legacyId": "04-expressao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Gene expression profile",
+      "func": "A measure of which genes, and at what intensity, are active in a cell — today quantified by RNA sequencing.",
+      "ai": "Embedding vector",
+      "aiDef": "A dense, fixed-dimension numerical representation in which geometric proximity tends to correspond to similarity of meaning.",
+      "why": "It's not just an analogy: the same dimensionality-reduction algorithm (UMAP/t-SNE) is used to visualize clustering by type both in gene expression data and in model embeddings.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Each cell's active DNA",
+        "func": "Every one of your cells has the SAME complete DNA, but a heart cell only uses the part of the recipe that makes it \"beat,\" and a skin cell only uses the part that makes it \"protect\" — same full recipe, different pages left open.",
+        "ai": "A word's address on the \"map of meanings\" (Embedding vector)",
+        "aiDef": "The AI stores each word as a point on a giant map, where similar words live close together (\"king\" and \"queen\" are neighbors; \"banana\" lives in a different neighborhood).",
+        "why": "In both cases, there's a kind of \"address\" that already tells you, for free, what the piece is and what it resembles."
+      }
+    }
+  },
+  {
+    "legacyId": "05-epigenetica",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Epigenética",
+      "func": "Mecanismos que regulam quais genes são expressos, sem alterar a sequência do DNA, geralmente em resposta a sinais do ambiente.",
+      "ai": "Ativação contextual do embedding",
+      "aiDef": "O vetor que representa um token varia conforme o contexto da frase, permitindo representações diferentes para a mesma palavra conforme o sentido.",
+      "why": "Nos dois casos, a unidade de base não muda — o que muda é qual parte dela fica \"ativa\" dado o contexto ao redor.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Interruptor de DNA",
+        "func": "É por isso que gêmeos idênticos podem ficar bem diferentes com o tempo: o ambiente \"aperta interruptores\" do mesmo DNA, sem mudar o DNA em si.",
+        "ai": "Significado que muda com o contexto (Ativação contextual do embedding)",
+        "aiDef": "\"Manga\" pode ser fruta ou parte da camisa — a IA decide o significado de acordo com o resto da frase, sem trocar a palavra.",
+        "why": "A peça de base não muda — o que muda é o contexto ao redor decidindo como usá-la naquele momento."
+      }
+    }
+  },
+  {
+    "legacyId": "05-epigenetica",
+    "lang": "en",
+    "text": {
+      "anatomy": "Epigenetics",
+      "func": "Mechanisms that regulate which genes are expressed, without altering the DNA sequence, usually in response to environmental signals.",
+      "ai": "Contextual activation of the embedding",
+      "aiDef": "The vector representing a token varies according to the sentence's context, allowing different representations of the same word depending on meaning.",
+      "why": "In both cases, the base unit doesn't change — what changes is which part of it becomes \"active\" given the surrounding context.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "DNA switch",
+        "func": "This is why identical twins can end up quite different over time: the environment \"flips switches\" on the same DNA, without changing the DNA itself.",
+        "ai": "Meaning that changes with context (Contextual activation of the embedding)",
+        "aiDef": "\"Bank\" can mean a riverbank or a place with money — the AI decides the meaning based on the rest of the sentence, without swapping the word.",
+        "why": "The base piece doesn't change — what changes is the surrounding context deciding how to use it in that moment."
+      }
+    }
+  },
+  {
+    "legacyId": "03a-sinapse-peso",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Força sináptica",
+      "func": "A eficácia com que um neurônio influencia o próximo, num ponto de conexão específico — quanto mais forte, mais fácil o sinal atravessa. É aqui que a experiência fica fisicamente registrada.",
+      "ai": "Parâmetro (peso)",
+      "aiDef": "O valor numérico (ponto flutuante) atribuído a cada conexão dentro das matrizes da rede, que multiplica o sinal de entrada e determina sua influência na ativação seguinte.",
+      "why": "Os dois são o local exato onde o aprendizado fica guardado: não é o neurônio nem o token que aprendem, é a força da conexão entre eles — ajustada repetidamente até que o padrão certo fique impresso na própria estrutura.",
+      "gap": "A sinapse biológica tem plasticidade contínua e ativa mesmo fora de qualquer treino formal (potenciação e depressão de longo prazo, LTP/LTD, moduladas por neurotransmissores em tempo real); o peso do modelo é ajustado apenas durante o treino e permanece rigidamente congelado durante toda a inferência.",
+      "simple": {
+        "anatomy": "Força da ligação entre neurônios (sinapse)",
+        "func": "É a \"espessura do fio\" que liga duas células nervosas — quanto mais grossa (mais usada), mais fácil o sinal passa por ali. É essa espessura que muda quando você aprende algo.",
+        "ai": "Peso (parâmetro)",
+        "aiDef": "É o número que diz o quanto uma conexão dentro da IA \"vale\" — números maiores empurram mais forte o sinal adiante, números menores quase não deixam passar.",
+        "why": "Nos dois casos, o que é aprendido não fica guardado na peça em si, fica guardado na força da ligação entre as peças — e essa força vai mudando aos poucos, até virar conhecimento consolidado."
+      }
+    }
+  },
+  {
+    "legacyId": "03a-sinapse-peso",
+    "lang": "en",
+    "text": {
+      "anatomy": "Synaptic strength",
+      "func": "How effectively one neuron influences the next, at a specific point of connection — the stronger it is, the more easily the signal crosses. This is where experience gets physically recorded.",
+      "ai": "Parameter (weight)",
+      "aiDef": "The numerical (floating-point) value assigned to each connection inside the network's matrices, which multiplies the input signal and determines its influence on the next activation.",
+      "why": "Both are the exact place where learning gets stored: it isn't the neuron or the token that learns, it's the strength of the connection between them — adjusted repeatedly until the right pattern becomes imprinted in the structure itself.",
+      "gap": "Biological synapses have continuous plasticity that's active even outside any formal training (long-term potentiation and depression, LTP/LTD, modulated by neurotransmitters in real time); the model's weight is only adjusted during training and stays rigidly frozen throughout inference.",
+      "simple": {
+        "anatomy": "The strength of the link between neurons (synapse)",
+        "func": "It's the \"thickness of the wire\" connecting two nerve cells — the thicker it is (the more it's used), the easier the signal passes through. That thickness is what changes when you learn something.",
+        "ai": "Weight (parameter)",
+        "aiDef": "It's the number that says how much a connection inside the AI is \"worth\" — bigger numbers push the signal forward harder, smaller numbers barely let it through.",
+        "why": "In both cases, what's learned isn't stored in the piece itself, it's stored in the strength of the link between the pieces — and that strength changes little by little, until it becomes consolidated knowledge."
+      }
+    }
+  },
+  {
+    "legacyId": "06-tecido",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Tecido",
+      "func": "Conjunto organizado de células semelhantes trabalhando juntas numa função específica.",
+      "ai": "Camada da rede",
+      "aiDef": "Unidade sequencial empilhada de uma rede profunda, aplicando uma transformação sobre sua entrada.",
+      "why": "Nenhuma célula ou neurônio isolado faz a função sozinho — só o agrupamento coordenado produz o efeito coletivo esperado.",
+      "gap": "Poucos tipos de tecido existem vs. dezenas de camadas possíveis num modelo.",
+      "simple": {
+        "anatomy": "Tecido",
+        "func": "É um bando de células fazendo a mesma coisa juntas — nenhum músculo se contrai com uma célula muscular sozinha, precisa do grupo inteiro puxando ao mesmo tempo.",
+        "ai": "Camada da rede",
+        "aiDef": "É uma \"etapa\" de processamento da IA. O texto passa por várias etapas em fila, cada uma refinando o que a de trás já fez.",
+        "why": "Em nenhum dos dois casos uma peça sozinha resolve — é o time trabalhando em etapas que entrega o resultado."
+      }
+    }
+  },
+  {
+    "legacyId": "06-tecido",
+    "lang": "en",
+    "text": {
+      "anatomy": "Tissue",
+      "func": "An organized group of similar cells working together on a specific function.",
+      "ai": "Network layer",
+      "aiDef": "A sequential stacked unit of a deep network, applying a transformation to its input.",
+      "why": "No single isolated cell or neuron performs the function alone — only the coordinated grouping produces the expected collective effect.",
+      "gap": "There are few tissue types compared to the dozens of possible layers in a model.",
+      "simple": {
+        "anatomy": "Tissue",
+        "func": "It's a bunch of cells doing the same thing together — no muscle contracts with a single muscle cell alone, it needs the whole group pulling at once.",
+        "ai": "Network layer",
+        "aiDef": "It's a \"step\" of AI processing. The text goes through several steps in a row, each one refining what the previous one already did.",
+        "why": "In neither case does a single piece solve it alone — it's the team working in stages that delivers the result."
+      }
+    }
+  },
+  {
+    "legacyId": "07-esqueleto",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Esqueleto / ossos",
+      "func": "Estrutura rígida de tecido ósseo que sustenta o corpo e serve de ponto de fixação para músculos.",
+      "ai": "Topologia instanciada",
+      "aiDef": "Estrutura real e fixa do modelo já compilado — camadas, formatos de tensor — constante durante treino e inferência.",
+      "why": "Formar a estrutura e usá-la são etapas separadas: uma vez montada, ela permanece constante enquanto é usada repetidamente — o osso não é remodelado a cada movimento, o modelo não muda a cada inferência.",
+      "gap": "Ossos remodelam lentamente ao longo da vida; a topologia treinada não muda.",
+      "simple": {
+        "anatomy": "Esqueleto",
+        "func": "Depois que os ossos param de crescer, na vida adulta, a estrutura básica fica praticamente fixa — é ela que sustenta o corpo inteiro em pé.",
+        "ai": "O \"molde\" já pronto da IA (Topologia instanciada)",
+        "aiDef": "Depois que a IA é construída, essa estrutura fica travada — só o \"conhecimento\" dentro dela continua sendo ajustado.",
+        "why": "Nos dois casos existe uma estrutura firme que segura tudo o resto por cima, sem ela mesma mudar de forma."
+      }
+    }
+  },
+  {
+    "legacyId": "07-esqueleto",
+    "lang": "en",
+    "text": {
+      "anatomy": "Skeleton / bones",
+      "func": "A rigid bone-tissue structure that supports the body and serves as an attachment point for muscles.",
+      "ai": "Instantiated topology",
+      "aiDef": "The model's real, fixed structure once compiled — layers, tensor shapes — constant during training and inference.",
+      "why": "Forming the structure and using it are separate steps: once assembled, it stays constant while used repeatedly — bone isn't remodeled with every movement, the model doesn't change with every inference.",
+      "gap": "Bones slowly remodel throughout life; the trained topology does not change.",
+      "simple": {
+        "anatomy": "Skeleton",
+        "func": "After bones stop growing, in adulthood, the basic structure becomes practically fixed — it's what holds the whole body upright.",
+        "ai": "The AI's ready-made \"mold\" (Instantiated topology)",
+        "aiDef": "Once the AI is built, that structure is locked in place — only the \"knowledge\" inside it keeps being adjusted.",
+        "why": "In both cases there's a firm structure holding up everything else, without changing shape itself."
+      }
+    }
+  },
+  {
+    "legacyId": "08-coluna",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Coluna vertebral",
+      "func": "Estrutura óssea formada por uma sequência de vértebras empilhadas, com a medula espinhal passando continuamente pelo canal vertebral no centro de cada uma, e pares de nervos saindo em cada nível.",
+      "ai": "Transformer (pilha de blocos)",
+      "aiDef": "Arquitetura de rede neural (2017) baseada inteiramente em atenção, organizada como pilha de blocos quase idênticos (atenção + feed-forward + residual + normalização) — base de praticamente todo LLM atual.",
+      "why": "A repetição do mesmo módulo básico N vezes, com um canal comum atravessando todos, é o mesmo princípio estrutural nos dois casos — só muda quantas vezes ele se repete.",
+      "gap": "O número de vértebras humanas é fixo (33); o número de blocos de um Transformer varia muito entre modelos.",
+      "simple": {
+        "anatomy": "Coluna vertebral",
+        "func": "É uma pilha de vértebras praticamente idênticas, uma em cima da outra, com a medula espinhal passando bem no meio de todas.",
+        "ai": "A \"espinha\" da IA (Transformer)",
+        "aiDef": "É a arquitetura mais usada hoje em IAs de texto: um mesmo bloco repetido dezenas de vezes, empilhado, todo mundo ligado por um fio central.",
+        "why": "A ideia é igual: pegar uma peça simples e empilhar várias vezes até virar algo muito mais forte que uma peça sozinha."
+      }
+    }
+  },
+  {
+    "legacyId": "08-coluna",
+    "lang": "en",
+    "text": {
+      "anatomy": "Spine",
+      "func": "A bone structure formed by a sequence of stacked vertebrae, with the spinal cord running continuously through the vertebral canal at the center of each one, and pairs of nerves branching off at each level.",
+      "ai": "Transformer (stack of blocks)",
+      "aiDef": "A neural network architecture (2017) based entirely on attention, organized as a stack of nearly identical blocks (attention + feed-forward + residual + normalization) — the basis of practically every current LLM.",
+      "why": "Repeating the same basic module N times, with a shared channel running through all of them, is the same structural principle in both cases — only the number of repetitions varies.",
+      "gap": "The number of human vertebrae is fixed (33); the number of blocks in a Transformer varies widely between models.",
+      "simple": {
+        "anatomy": "Spine",
+        "func": "It's a stack of nearly identical vertebrae, one on top of the other, with the spinal cord running right through the middle of all of them.",
+        "ai": "The AI's \"backbone\" (Transformer)",
+        "aiDef": "It's the most widely used architecture in text AIs today: the same block repeated dozens of times, stacked up, all connected by a central thread.",
+        "why": "The idea is the same: take a simple piece and stack it many times until it becomes something far stronger than a single piece alone."
+      }
+    }
+  },
+  {
+    "legacyId": "09-articulacao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Articulação",
+      "func": "Ponto de contato entre dois ou mais ossos que permite movimento entre eles, com grau de liberdade definido pelo tipo de articulação.",
+      "ai": "Conexão residual / skip connection",
+      "aiDef": "Conexão que soma a saída de uma camada à saída de uma camada posterior, \"pulando\" camadas intermediárias.",
+      "why": "Os dois permitem que informação/força \"pule\" um caminho fixo e siga um atalho alternativo, sem depender só da sequência principal.",
+      "gap": "Articulações têm grau de liberdade limitado por tipo; residual streams não.",
+      "simple": {
+        "anatomy": "Articulação",
+        "func": "É a dobradiça do cotovelo — o ponto onde dois ossos rígidos se encontram e ainda conseguem se mexer.",
+        "ai": "Atalho entre etapas (Conexão residual)",
+        "aiDef": "É um \"atalho\" que deixa a informação pular direto pra uma etapa mais à frente, sem passar por tudo no meio — tipo furar fila com hora marcada.",
+        "why": "Nos dois casos existe um ponto de flexibilidade que evita depender só do caminho mais longo e engessado."
+      }
+    }
+  },
+  {
+    "legacyId": "09-articulacao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Joint",
+      "func": "A point of contact between two or more bones that allows movement between them, with a degree of freedom defined by the joint type.",
+      "ai": "Residual connection / skip connection",
+      "aiDef": "A connection that adds a layer's output to the output of a later layer, \"skipping\" the layers in between.",
+      "why": "Both let information/force \"skip\" a fixed path and follow an alternative shortcut, instead of depending only on the main sequence.",
+      "gap": "Joints have a degree of freedom limited by type; residual streams do not.",
+      "simple": {
+        "anatomy": "Joint",
+        "func": "It's the elbow hinge — the point where two rigid bones meet and still manage to move.",
+        "ai": "A shortcut between steps (Residual connection)",
+        "aiDef": "It's a \"shortcut\" that lets information skip straight to a later step, without going through everything in between — like cutting the line with an appointment.",
+        "why": "In both cases there's a point of flexibility that avoids depending only on the longer, rigid path."
+      }
+    }
+  },
+  {
+    "legacyId": "10-cartilagem",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Cartilagem",
+      "func": "Tecido conjuntivo flexível e avascular que amortece o atrito entre ossos nas articulações e dá suporte estrutural.",
+      "ai": "Regularização / dropout",
+      "aiDef": "Desativa aleatoriamente uma fração de neurônios/conexões a cada passo, reduzindo dependência excessiva de conexões específicas.",
+      "why": "Os dois introduzem folga deliberada num sistema rígido, para que ele não dependa demais de um único ponto de contato exato.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Cartilagem",
+        "func": "É a almofadinha macia que fica entre os ossos do joelho, evitando que eles se choquem direto um no outro a cada passo.",
+        "ai": "Um \"amortecedor\" contra vícios de treino (Dropout)",
+        "aiDef": "É uma técnica que \"desliga\" partes da IA de propósito, de vez em quando, durante o treino — pra ela não virar dependente de um único jeito de pensar.",
+        "why": "As duas coisas evitam que o sistema fique travado ou grudado demais num único ponto de apoio."
+      }
+    }
+  },
+  {
+    "legacyId": "10-cartilagem",
+    "lang": "en",
+    "text": {
+      "anatomy": "Cartilage",
+      "func": "Flexible, avascular connective tissue that cushions friction between bones at joints and provides structural support.",
+      "ai": "Regularization / dropout",
+      "aiDef": "Randomly deactivates a fraction of neurons/connections at each step, reducing excessive reliance on specific connections.",
+      "why": "Both introduce deliberate slack into a rigid system, so it doesn't depend too much on a single exact point of contact.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Cartilage",
+        "func": "It's the soft little cushion between the bones in your knee, keeping them from banging straight into each other with every step.",
+        "ai": "A \"shock absorber\" against training habits (Dropout)",
+        "aiDef": "It's a technique that \"turns off\" parts of the AI on purpose, now and then, during training — so it doesn't become dependent on a single way of thinking.",
+        "why": "Both things keep the system from getting stuck or too glued to a single point of support."
+      }
+    }
+  },
+  {
+    "legacyId": "27-homeostase",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Homeostase",
+      "func": "Capacidade de manter variáveis internas dentro de uma faixa estável por regulação ativa.",
+      "ai": "Normalização (batch/layer norm)",
+      "aiDef": "Técnicas que reescalam valores de ativação entre camadas, mantendo-os numa faixa estável.",
+      "why": "Nos dois casos, o sistema monitora e reajusta continuamente valores internos para que nada saia de uma faixa segura de operação — sem isso, pequenos desvios se acumulam e desestabilizam tudo.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Equilíbrio do corpo",
+        "func": "É o corpo se ajustando sozinho o tempo todo pra manter temperatura e açúcar no sangue numa faixa segura, sem você precisar pensar nisso.",
+        "ai": "Manter os números \"normalizados\" (Batch/Layer normalization)",
+        "aiDef": "A IA reajusta seus números internos pra eles não ficarem grandes ou pequenos demais, o que bagunçaria tudo.",
+        "why": "Nos dois casos, existe um ajuste automático constante pra nada sair da faixa segura de funcionamento."
+      }
+    }
+  },
+  {
+    "legacyId": "27-homeostase",
+    "lang": "en",
+    "text": {
+      "anatomy": "Homeostasis",
+      "func": "The ability to keep internal variables within a stable range through active regulation.",
+      "ai": "Normalization (batch/layer norm)",
+      "aiDef": "Techniques that rescale activation values between layers, keeping them within a stable range.",
+      "why": "In both cases, the system continuously monitors and readjusts internal values so nothing drifts outside a safe operating range — without this, small deviations accumulate and destabilize everything.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The body's balance",
+        "func": "It's the body constantly adjusting itself to keep temperature and blood sugar within a safe range, without you having to think about it.",
+        "ai": "Keeping the numbers \"normalized\" (Batch/Layer normalization)",
+        "aiDef": "The AI readjusts its internal numbers so they don't get too big or too small, which would mess everything up.",
+        "why": "In both cases, there's a constant automatic adjustment so nothing drifts outside the safe operating range."
+      }
+    }
+  },
+  {
+    "legacyId": "24-orgao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Órgão",
+      "func": "Estrutura composta por diferentes tecidos organizados para uma função fisiológica específica.",
+      "ai": "Módulo especializado (expert em MoE)",
+      "aiDef": "Sub-redes (\"experts\") que se especializam, com um roteador decidindo quais ativar para cada entrada.",
+      "why": "Nos dois casos, componentes menores e mais simples se agrupam numa unidade maior especializada em uma única função — o órgão não faz tudo, faz uma coisa bem.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Órgão",
+        "func": "O coração só bombeia sangue — ele não tenta também digerir comida. Cada órgão é especialista numa coisa só.",
+        "ai": "Um \"especialista\" dentro da IA (Mixture-of-experts)",
+        "aiDef": "Algumas IAs têm \"especialistas\" internos, cada um bom numa coisa diferente, e um sistema que decide qual chamar pra cada pergunta.",
+        "why": "Nos dois casos, peças menores se juntam numa unidade especializada em UMA coisa, em vez de tentar fazer tudo ao mesmo tempo."
+      }
+    }
+  },
+  {
+    "legacyId": "24-orgao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Organ",
+      "func": "A structure made up of different tissues organized for a specific physiological function.",
+      "ai": "Specialized module (expert in MoE)",
+      "aiDef": "Sub-networks (\"experts\") that specialize, with a router deciding which ones to activate for each input.",
+      "why": "In both cases, smaller and simpler components group together into a larger unit specialized in a single function — the organ doesn't do everything, it does one thing well.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Organ",
+        "func": "The heart only pumps blood — it doesn't also try to digest food. Every organ specializes in just one thing.",
+        "ai": "A \"specialist\" inside the AI (Mixture-of-experts)",
+        "aiDef": "Some AIs have internal \"specialists,\" each good at a different thing, and a system that decides which one to call for each question.",
+        "why": "In both cases, smaller pieces come together into a unit specialized in ONE thing, instead of trying to do everything at once."
+      }
+    }
+  },
+  {
+    "legacyId": "36-moe",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Órgãos vs. colônia",
+      "func": "Um corpo com órgãos especializados que dependem uns dos outros é estruturalmente diferente de uma colônia de organismos separados que apenas coexistem.",
+      "ai": "Mixture-of-experts vs. multiagente",
+      "aiDef": "MoE: sub-redes especializadas dentro de um único modelo, roteadas internamente. Sistema multiagente: vários modelos independentes coordenados de fora, por uma camada de orquestração.",
+      "why": "A diferença central é a mesma nos dois domínios: dependência interna e coordenação central (um corpo, um MoE) versus autonomia e coordenação externa (uma colônia, um sistema multiagente).",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Órgãos do seu corpo vs. um órgão transplantado",
+        "func": "Seu fígado e seu rim são comandados pelo mesmo cérebro e dependem do mesmo sangue. Já um órgão transplantado pra outra pessoa passa a viver num corpo diferente, com o cérebro de outra pessoa no comando — os dois corpos não compartilham controle nenhum, só trocaram uma peça.",
+        "ai": "Uma IA com \"vários especialistas\" vs. várias IAs conversando (MoE vs. Multiagente)",
+        "aiDef": "Uma IA pode ter \"especialistas\" internos ligados ao mesmo cérebro central, ou pode ser várias IAs independentes conversando entre si de fora.",
+        "why": "A diferença é a mesma: dependência e comando central (órgãos do mesmo corpo) contra independência total, cada um com seu próprio comando (órgão em outro corpo)."
+      }
+    }
+  },
+  {
+    "legacyId": "36-moe",
+    "lang": "en",
+    "text": {
+      "anatomy": "Organs vs. colony",
+      "func": "A body with specialized organs that depend on each other is structurally different from a colony of separate organisms that merely coexist.",
+      "ai": "Mixture-of-experts vs. multi-agent",
+      "aiDef": "MoE: specialized sub-networks inside a single model, routed internally. Multi-agent system: several independent models coordinated from outside, by an orchestration layer.",
+      "why": "The core difference is the same in both domains: internal dependency and central coordination (one body, one MoE) versus autonomy and external coordination (a colony, a multi-agent system).",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Your body's organs vs. a transplanted organ",
+        "func": "Your liver and your kidney are controlled by the same brain and depend on the same blood. An organ transplanted into another person, though, ends up living in a different body, with someone else's brain in charge — the two bodies share no control at all, they just swapped one part.",
+        "ai": "An AI with \"several specialists\" vs. several AIs talking to each other (MoE vs. Multi-agent)",
+        "aiDef": "An AI can have internal \"specialists\" connected to the same central brain, or it can be several independent AIs talking to each other from outside.",
+        "why": "The difference is the same: dependency and central command (organs of the same body) versus total independence, each with its own command (an organ in another body)."
+      }
+    }
+  },
+  {
+    "legacyId": "43-talamo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Tálamo",
+      "func": "Estrutura que funciona como estação retransmissora central do cérebro — recebe sinais de quase todas as vias sensoriais e os direciona para a região cortical certa antes de qualquer processamento mais complexo.",
+      "ai": "Routing",
+      "aiDef": "Componente que decide, a cada etapa, qual modelo, ferramenta ou sub-agente deve tratar aquela parte específica da tarefa — direcionando o fluxo em vez de processá-lo ele mesmo.",
+      "why": "Os dois não processam o conteúdo em si — a função inteira é decidir para onde mandar cada sinal, com base no tipo dele.",
+      "gap": "O tálamo roteia por via sensorial fixa; o routing de um agente pode aprender ou ser reconfigurado dinamicamente.",
+      "simple": {
+        "anatomy": "Central de distribuição de sinais (Tálamo)",
+        "func": "É a estrutura que recebe quase todo sinal dos seus sentidos e manda pra parte certa do cérebro processar — ela mesma não interpreta nada, só direciona pro especialista certo.",
+        "ai": "A IA \"decide\" qual ferramenta ou modelo usar (Routing)",
+        "aiDef": "Um componente decide, a cada momento, qual modelo ou ferramenta deve resolver aquela parte específica da tarefa.",
+        "why": "Nos dois casos, a função inteira é decidir PRA ONDE mandar cada coisa — não processar o conteúdo em si."
+      }
+    }
+  },
+  {
+    "legacyId": "43-talamo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Thalamus",
+      "func": "A structure that acts as the brain's central relay station — it receives signals from almost every sensory pathway and routes them to the right cortical region before any more complex processing.",
+      "ai": "Routing",
+      "aiDef": "A component that decides, at each step, which model, tool, or sub-agent should handle that specific part of the task — directing the flow instead of processing it itself.",
+      "why": "Neither one processes the content itself — the entire function is deciding where to send each signal, based on its type.",
+      "gap": "The thalamus routes by a fixed sensory pathway; an agent's routing can learn or be dynamically reconfigured.",
+      "simple": {
+        "anatomy": "The signal distribution hub (Thalamus)",
+        "func": "It's the structure that receives almost every signal from your senses and sends it to the right part of the brain to process — it doesn't interpret anything itself, it just routes it to the right specialist.",
+        "ai": "The AI \"decides\" which tool or model to use (Routing)",
+        "aiDef": "A component decides, at each moment, which model or tool should handle that specific part of the task.",
+        "why": "In both cases, the whole function is deciding WHERE to send each thing — not processing the content itself."
+      }
+    }
+  },
+  {
+    "legacyId": "11-fascia",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Fáscia",
+      "func": "Tecido conjuntivo que envolve e conecta músculos, ossos e órgãos; descrita em modelos de biotensegridade como rede contínua que distribui tensão entre regiões distantes.",
+      "ai": "Residual stream",
+      "aiDef": "Canal de informação que atravessa toda a profundidade do modelo, lido e escrito por cada camada.",
+      "why": "Nenhuma camada/músculo opera isolado do resto — todos leem e escrevem no mesmo canal compartilhado que atravessa a estrutura inteira.",
+      "gap": "A fáscia tem propriedades mecânicas sem equivalente matemático direto.",
+      "simple": {
+        "anatomy": "A película que envolve o músculo (Fáscia)",
+        "func": "É a película fininha que envolve cada músculo e órgão, conectando tudo por dentro do corpo sem deixar nada solto.",
+        "ai": "O \"fio condutor\" que atravessa tudo (Residual stream)",
+        "aiDef": "É o canal que atravessa a IA de ponta a ponta — cada etapa escreve e lê recado nesse mesmo \"grupo de WhatsApp\" compartilhado.",
+        "why": "Nos dois casos, nada funciona isolado. Existe um \"fio\" comum passando por tudo, conectando as partes."
+      }
+    }
+  },
+  {
+    "legacyId": "11-fascia",
+    "lang": "en",
+    "text": {
+      "anatomy": "Fascia",
+      "func": "Connective tissue that surrounds and connects muscles, bones, and organs; described in biotensegrity models as a continuous network that distributes tension across distant regions.",
+      "ai": "Residual stream",
+      "aiDef": "An information channel that runs through the entire depth of the model, read and written by every layer.",
+      "why": "No layer/muscle operates in isolation from the rest — all of them read and write to the same shared channel running through the entire structure.",
+      "gap": "Fascia has mechanical properties with no direct mathematical equivalent.",
+      "simple": {
+        "anatomy": "The film that wraps around muscle (Fascia)",
+        "func": "It's the thin film that wraps around every muscle and organ, connecting everything inside the body without leaving anything loose.",
+        "ai": "The \"connecting thread\" that runs through everything (Residual stream)",
+        "aiDef": "It's the channel that runs through the AI from end to end — every step writes and reads messages on this same shared \"group chat.\"",
+        "why": "In both cases, nothing works in isolation. There's a common \"thread\" running through everything, connecting the parts."
+      }
+    }
+  },
+  {
+    "legacyId": "12-sistema-nervoso",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Sistema nervoso (rede completa)",
+      "func": "Rede de nervos e tecido nervoso que transmite sinais entre partes do corpo e o sistema nervoso central — o conjunto inteiro de conexões, não uma conexão isolada.",
+      "ai": "Grafo de atenção completo",
+      "aiDef": "A estrutura inteira formada por todos os pesos de atenção calculados entre todos os pares de tokens de uma sequência — cada token \"consultando\" todos os outros de uma vez.",
+      "why": "Os dois são a soma de todas as conexões individuais operando ao mesmo tempo — entender uma aresta/nervo isolado não explica o comportamento coletivo da rede inteira.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Sistema nervoso inteiro",
+        "func": "Não é um nervo isolado — é todos os nervos do corpo, da ponta do dedo ao couro cabeludo, disparando sinal ao mesmo tempo.",
+        "ai": "A rede de atenção completa (Grafo de atenção)",
+        "aiDef": "É todas as \"conexões de atenção\" da IA funcionando juntas — cada palavra de olho em todas as outras da frase, tudo ao mesmo tempo.",
+        "why": "Entender um nervo sozinho não explica o corpo inteiro reagindo — é a rede completa, junta, que faz a mágica."
+      }
+    }
+  },
+  {
+    "legacyId": "12-sistema-nervoso",
+    "lang": "en",
+    "text": {
+      "anatomy": "Nervous system (full network)",
+      "func": "The network of nerves and nerve tissue that transmits signals between parts of the body and the central nervous system — the entire set of connections, not a single one.",
+      "ai": "Full attention graph",
+      "aiDef": "The entire structure formed by all the attention weights computed between every pair of tokens in a sequence — each token \"consulting\" all the others at once.",
+      "why": "Both are the sum of all individual connections operating at the same time — understanding a single edge/nerve doesn't explain the collective behavior of the whole network.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The whole nervous system",
+        "func": "It's not a single nerve — it's every nerve in the body, from the fingertip to the scalp, firing signals at the same time.",
+        "ai": "The full attention network (Attention graph)",
+        "aiDef": "It's all of the AI's \"attention connections\" working together — every word keeping an eye on every other word in the sentence, all at once.",
+        "why": "Understanding a single nerve doesn't explain the whole body reacting — it's the complete network, together, that makes the magic happen."
+      }
+    }
+  },
+  {
+    "legacyId": "13-nervo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Nervo",
+      "func": "Feixe de fibras que conduz impulsos elétricos entre o sistema nervoso central e o restante do corpo.",
+      "ai": "Aresta de atenção",
+      "aiDef": "Calcula, para cada par de tokens, um peso indicando o quanto um \"considera\" o outro — recalculado a cada sequência.",
+      "why": "Os dois são a unidade mínima de conexão dirigida entre dois pontos — o grafo inteiro (sistema nervoso / grafo de atenção) é feito da soma dessas conexões individuais.",
+      "gap": "Nervos têm velocidade de propagação finita mensurável.",
+      "simple": {
+        "anatomy": "Nervo",
+        "func": "É o fio que leva um sinal de um ponto exato do corpo até outro — da ponta do dedo até a medula, sem desviar de rota.",
+        "ai": "Uma \"linha de atenção\" (Aresta de atenção)",
+        "aiDef": "É a ligação entre duas palavras da frase, com um \"quanto uma presta atenção na outra\" grudado nela.",
+        "why": "Nos dois casos, é a ligação individual que, somada com muitas outras, forma a rede inteira."
+      }
+    }
+  },
+  {
+    "legacyId": "13-nervo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Nerve",
+      "func": "A bundle of fibers that carries electrical impulses between the central nervous system and the rest of the body.",
+      "ai": "Attention edge",
+      "aiDef": "Computes, for each pair of tokens, a weight indicating how much one \"considers\" the other — recalculated for every sequence.",
+      "why": "Both are the minimal unit of directed connection between two points — the whole graph (nervous system / attention graph) is made from the sum of these individual connections.",
+      "gap": "Nerves have a measurable, finite propagation speed.",
+      "simple": {
+        "anatomy": "Nerve",
+        "func": "It's the wire that carries a signal from one exact point of the body to another — from the fingertip to the spinal cord, without deviating from the route.",
+        "ai": "An \"attention line\" (Attention edge)",
+        "aiDef": "It's the link between two words in the sentence, with a \"how much one pays attention to the other\" attached to it.",
+        "why": "In both cases, it's the individual link that, added up with many others, forms the whole network."
+      }
+    }
+  },
+  {
+    "legacyId": "14-feixe",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Feixe de fibras nervosas",
+      "func": "Conjunto de axônios individuais agrupados dentro da bainha de um nervo periférico, cada um conduzindo impulso elétrico de forma relativamente independente.",
+      "ai": "Atenção multi-cabeça",
+      "aiDef": "Variante do mecanismo de atenção em que o cálculo é feito em paralelo por várias \"cabeças\" independentes, cada uma podendo focar num tipo diferente de relação, combinadas ao final.",
+      "why": "Não é preciso inventar peça nova: a estrutura de \"muitos canais paralelos dentro de uma única conexão maior\" já existe pronta no nervo — é literalmente o mesmo desenho.",
+      "gap": "Fibras de um nervo tendem a ser do mesmo território; cabeças de atenção podem aprender padrões não relacionados.",
+      "simple": {
+        "anatomy": "Feixe de nervos",
+        "func": "Um nervo, de perto, é na verdade um feixe de milhares de fibrinhas finas dentro da mesma bainha — cada uma carregando seu próprio sinal ao mesmo tempo, sem se misturar.",
+        "ai": "Várias atenções ao mesmo tempo (Multi-cabeça)",
+        "aiDef": "A IA olha a mesma frase de vários \"ângulos\" ao mesmo tempo (um repara quem fez a ação, outro repara do que se fala), e depois junta tudo numa resposta só.",
+        "why": "As duas coisas já vêm de fábrica com vários canais dentro de uma única conexão — não é preciso inventar nada novo."
+      }
+    }
+  },
+  {
+    "legacyId": "14-feixe",
+    "lang": "en",
+    "text": {
+      "anatomy": "Nerve fiber bundle",
+      "func": "A group of individual axons bundled together inside the sheath of a peripheral nerve, each carrying an electrical impulse relatively independently.",
+      "ai": "Multi-head attention",
+      "aiDef": "A variant of the attention mechanism where the computation is done in parallel by several independent \"heads,\" each able to focus on a different type of relationship, combined at the end.",
+      "why": "No new piece needs to be invented: the structure of \"many parallel channels inside a single larger connection\" already exists ready-made in the nerve — it's literally the same design.",
+      "gap": "Fibers in a nerve tend to belong to the same territory; attention heads can learn unrelated patterns.",
+      "simple": {
+        "anatomy": "Nerve bundle",
+        "func": "A nerve, up close, is actually a bundle of thousands of tiny fibers inside the same sheath — each carrying its own signal at the same time, without mixing.",
+        "ai": "Several attentions at once (Multi-head)",
+        "aiDef": "The AI looks at the same sentence from several \"angles\" at once (one notices who did the action, another notices what's being talked about), and then combines it all into a single answer.",
+        "why": "Both things come built, out of the box, with several channels inside a single connection — no need to invent anything new."
+      }
+    }
+  },
+  {
+    "legacyId": "15-sinapse",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Sinapse",
+      "func": "Ponto de comunicação entre neurônios onde, no caso químico, o sinal é transmitido numa única direção, por liberação de neurotransmissor do lado pré-sináptico.",
+      "ai": "Mascaramento causal",
+      "aiDef": "Restrição no cálculo de atenção de modelos autoregressivos que impede um token de \"ver\" tokens futuros — torna a geração da esquerda para a direita coerente.",
+      "why": "Os dois impõem a mesma regra de fluxo: informação vai de A para B, nunca o contrário, dentro daquele mesmo evento de transmissão.",
+      "gap": "Sinapses são unidirecionais por física; o mascaramento causal é escolha de design (dá para fazer atenção bidirecional, como o BERT).",
+      "simple": {
+        "anatomy": "A \"mão única\" entre neurônios (Sinapse)",
+        "func": "É a mão única entre um neurônio e o outro — o sinal só anda numa direção, nunca contramão.",
+        "ai": "Regra de não espiar o futuro (Mascaramento causal)",
+        "aiDef": "Enquanto escreve, a IA só pode \"olhar\" pras palavras que já escreveu, nunca pras que ainda vai escrever — nada de spoiler do próprio texto.",
+        "why": "Nos dois casos, a informação anda numa direção só: o passado influencia o presente, o futuro não pode vazar pra trás."
+      }
+    }
+  },
+  {
+    "legacyId": "15-sinapse",
+    "lang": "en",
+    "text": {
+      "anatomy": "Synapse",
+      "func": "The point of communication between neurons where, in the chemical case, the signal is transmitted in a single direction, via neurotransmitter release from the presynaptic side.",
+      "ai": "Causal masking",
+      "aiDef": "A restriction in the attention computation of autoregressive models that prevents a token from \"seeing\" future tokens — it makes left-to-right generation coherent.",
+      "why": "Both impose the same flow rule: information goes from A to B, never the other way, within that same transmission event.",
+      "gap": "Synapses are unidirectional by physics; causal masking is a design choice (bidirectional attention is possible, as in BERT).",
+      "simple": {
+        "anatomy": "The \"one-way street\" between neurons (Synapse)",
+        "func": "It's the one-way street between one neuron and the next — the signal only travels in one direction, never the wrong way.",
+        "ai": "The rule against peeking at the future (Causal masking)",
+        "aiDef": "While writing, the AI can only \"look\" at the words it has already written, never at the ones it's about to write — no spoiling its own text.",
+        "why": "In both cases, information travels in only one direction: the past influences the present, the future can't leak backward."
+      }
+    }
+  },
+  {
+    "legacyId": "16-propriocepcao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Propriocepção",
+      "func": "Sentido que informa a posição e o movimento das partes do corpo no espaço, mediado por receptores em músculos, tendões e articulações — distinto do tato.",
+      "ai": "Codificação posicional",
+      "aiDef": "Sinal adicionado à representação de cada token para informar sua posição na sequência — necessário porque atenção, por si só, não tem noção de ordem.",
+      "why": "Nos dois casos existe um canal de informação dedicado só à posição, rodando em paralelo ao canal que carrega o conteúdo — sem ele, o sistema não sabe \"onde\" está o que está processando.",
+      "gap": "Propriocepção é contínua e atualizada em tempo real; a codificação posicional é, quase sempre, fixa por posição.",
+      "simple": {
+        "anatomy": "O sentido de saber onde seu corpo está (Propriocepção)",
+        "func": "É o sentido que te avisa onde seu braço está mesmo de olhos fechados — tipo conseguir tocar o próprio nariz no escuro.",
+        "ai": "Saber a ordem das palavras (Codificação posicional)",
+        "aiDef": "Sozinha, a IA não sabe a ORDEM das palavras — só sabe quais existem. Por isso cada palavra ganha uma etiquetinha de \"eu sou a 3ª da fila\".",
+        "why": "As duas coisas resolvem o mesmo problema: saber ONDE algo está, separado de saber O QUE aquilo é."
+      }
+    }
+  },
+  {
+    "legacyId": "16-propriocepcao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Proprioception",
+      "func": "The sense that reports the position and movement of body parts in space, mediated by receptors in muscles, tendons, and joints — distinct from touch.",
+      "ai": "Positional encoding",
+      "aiDef": "A signal added to each token's representation to convey its position in the sequence — necessary because attention, by itself, has no notion of order.",
+      "why": "In both cases there's a dedicated information channel just for position, running in parallel to the channel carrying content — without it, the system doesn't know \"where\" what it's processing actually is.",
+      "gap": "Proprioception is continuous and updated in real time; positional encoding is, almost always, fixed per position.",
+      "simple": {
+        "anatomy": "The sense of knowing where your body is (Proprioception)",
+        "func": "It's the sense that tells you where your arm is even with your eyes closed — like being able to touch your own nose in the dark.",
+        "ai": "Knowing the order of words (Positional encoding)",
+        "aiDef": "On its own, the AI doesn't know the ORDER of the words — it only knows which ones exist. That's why each word gets a little tag saying \"I'm 3rd in line.\"",
+        "why": "Both things solve the same problem: knowing WHERE something is, separate from knowing WHAT it is."
+      }
+    }
+  },
+  {
+    "legacyId": "13a-impulso",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Impulso nervoso (potencial de ação)",
+      "func": "O sinal elétrico transitório que percorre um neurônio — não é parte do corpo, é o que viaja através dele. Existe só durante a transmissão; não fica armazenado em lugar nenhum depois.",
+      "ai": "Token",
+      "aiDef": "A unidade discreta da tokenização de um texto, representada por um índice num vocabulário fixo — pode ser uma palavra inteira, parte de uma palavra, ou um único caractere.",
+      "why": "Os dois são transitórios, não estruturais: o impulso nervoso não é feito de neurônio, e o token não é feito de parâmetro — ambos são o estímulo que atravessa a estrutura permanente, existem durante a passagem e depois desaparecem, sem virarem parte física do sistema.",
+      "gap": "O potencial de ação é binário (dispara ou não dispara — all-or-none) e a informação está codificada na frequência e no padrão temporal dos disparos, não no pulso isolado; o token, ao contrário, já chega carregando identidade própria (qual palavra é) antes mesmo de ser processado.",
+      "simple": {
+        "anatomy": "Impulso nervoso (a faísca elétrica)",
+        "func": "É a faísca que viaja pelo nervo quando você é tocado — ela não é parte do seu corpo, é a mensagem passando por ele. Depois que passa, não sobra nada guardado ali.",
+        "ai": "Pedaço de palavra (Token)",
+        "aiDef": "É o pedacinho de texto que entra na IA e viaja por ela para ativar as partes certas — pode ser uma palavra inteira ou só um pedaço dela.",
+        "why": "Os dois são passageiros, não moradores: a faísca passa pelo nervo e o token passa pela IA, sem virarem parte física de nenhum dos dois depois que a mensagem chega ao fim."
+      }
+    }
+  },
+  {
+    "legacyId": "13a-impulso",
+    "lang": "en",
+    "text": {
+      "anatomy": "Nerve impulse (action potential)",
+      "func": "The transient electrical signal that travels along a neuron — it isn't part of the body, it's what moves through it. It exists only during transmission and isn't stored anywhere afterward.",
+      "ai": "Token",
+      "aiDef": "A discrete unit from tokenizing a text, represented by an index in a fixed vocabulary — it can be a whole word, part of a word, or a single character.",
+      "why": "Both are transient, not structural: the nerve impulse isn't made of neuron, and the token isn't made of parameter — both are the stimulus passing through the permanent structure, existing during transit and then vanishing, without ever becoming a physical part of the system.",
+      "gap": "The action potential is binary (it fires or it doesn't — all-or-none), and the information is encoded in the frequency and timing pattern of firing, not in a single isolated pulse; the token, by contrast, already arrives carrying its own identity (which word it is) before any processing happens.",
+      "simple": {
+        "anatomy": "Nerve impulse (the electrical spark)",
+        "func": "It's the spark that travels down the nerve when you're touched — it isn't part of your body, it's the message passing through it. Once it passes, nothing is left stored there.",
+        "ai": "A piece of a word (Token)",
+        "aiDef": "It's the little chunk of text that enters the AI and travels through it to activate the right parts — it can be a whole word or just part of one.",
+        "why": "Both are visitors, not residents: the spark passes through the nerve and the token passes through the AI, without either becoming a physical part of the other once the message reaches its end."
+      }
+    }
+  },
+  {
+    "legacyId": "17-sangue",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Sangue / circulação",
+      "func": "Sistema que transporta oxigênio, nutrientes e células de defesa por todo o corpo, em circuito fechado.",
+      "ai": "Fluxo de ativação e gradiente",
+      "aiDef": "Forward pass: passar uma entrada pela rede, camada por camada, até produzir uma saída. Backpropagation: o algoritmo que calcula o gradiente da perda e o propaga das camadas finais às iniciais para atualizar pesos.",
+      "why": "O mesmo canal serve dois sentidos de fluxo — um levando a informação adiante, outro trazendo o ajuste de volta — e nenhum dos dois funciona sem o outro.",
+      "gap": "Ativação e gradiente são objetos matemáticos diferentes, e sangue é o mesmo fluido nas duas direções — mas a diferença mais séria é biológica: o cérebro não realiza backpropagation exata. Não há evidência de um canal físico que propague o erro de volta pela mesma sinapse, na direção contrária e com peso simétrico (o chamado \"weight transport problem\"); o cérebro aprende por regras locais (como o próprio ajuste hebbiano), não por uma regra da cadeia global como o backprop.",
+      "simple": {
+        "anatomy": "Sangue circulando",
+        "func": "O sangue sai do coração levando oxigênio e volta trazendo o lixo pra ser filtrado — um circuito de ida e volta, sempre.",
+        "ai": "Ida e volta do aprendizado (Backpropagation)",
+        "aiDef": "A resposta da IA sai numa direção, e um \"boletim de erro\" volta na direção contrária, corrigindo cada peça no caminho de volta.",
+        "why": "Os dois têm mão dupla: uma via de ida que entrega algo, outra de volta trazendo o ajuste necessário."
+      }
+    }
+  },
+  {
+    "legacyId": "17-sangue",
+    "lang": "en",
+    "text": {
+      "anatomy": "Blood / circulation",
+      "func": "The system that transports oxygen, nutrients, and defense cells throughout the body, in a closed circuit.",
+      "ai": "Activation and gradient flow",
+      "aiDef": "Forward pass: passing an input through the network, layer by layer, until it produces an output. Backpropagation: the algorithm that computes the loss gradient and propagates it from the final layers back to the initial ones to update the weights.",
+      "why": "The same channel serves two directions of flow — one carrying information forward, the other bringing the adjustment back — and neither works without the other.",
+      "gap": "Activation and gradient are different mathematical objects, and blood is the same fluid in both directions — but the more serious difference is biological: the brain does not perform exact backpropagation. There's no evidence of a physical channel that propagates error backward through the same synapse, in the reverse direction and with symmetric weight (the so-called \"weight transport problem\"); the brain learns through local rules (such as Hebbian-style adjustment), not a global chain rule like backprop.",
+      "simple": {
+        "anatomy": "Blood circulating",
+        "func": "Blood leaves the heart carrying oxygen and comes back bringing waste to be filtered out — a round-trip circuit, always.",
+        "ai": "Learning's round trip (Backpropagation)",
+        "aiDef": "The AI's answer goes out in one direction, and an \"error report\" comes back the other way, correcting each piece along the way back.",
+        "why": "Both have a two-way street: an outbound path that delivers something, and a return path bringing back the needed adjustment."
+      }
+    }
+  },
+  {
+    "legacyId": "18-dor",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Dor / nocicepção",
+      "func": "Percepção gerada por receptores especializados (nociceptores) em resposta a dano real ou potencial, com intensidade proporcional à gravidade do dano.",
+      "ai": "Sinal de perda (loss)",
+      "aiDef": "Número que mede o quão longe a previsão do modelo ficou do alvo — quanto maior, maior o ajuste que o gradiente vai propor.",
+      "why": "Nos dois casos, o sinal de erro é separado do mecanismo que o propaga — a dor não é o nervo que a carrega, e a perda não é o gradiente que ela dispara.",
+      "gap": "Dor é sinal biológico com função protetora; loss é puramente matemática.",
+      "simple": {
+        "anatomy": "Dor",
+        "func": "É seu corpo gritando com um volume proporcional ao tamanho do estrago — um beliscão dói pouco, uma queimadura dói muito mais.",
+        "ai": "O \"quanto eu errei\" (Perda)",
+        "aiDef": "É um número que mede o quanto a resposta da IA ficou longe do certo. Erro grande, número grande, correção grande.",
+        "why": "Nos dois casos, o \"medidor de dor\" é separado de quem usa essa informação pra corrigir o comportamento depois."
+      }
+    }
+  },
+  {
+    "legacyId": "18-dor",
+    "lang": "en",
+    "text": {
+      "anatomy": "Pain / nociception",
+      "func": "A perception generated by specialized receptors (nociceptors) in response to actual or potential damage, with intensity proportional to the severity of the damage.",
+      "ai": "Loss signal",
+      "aiDef": "A number that measures how far the model's prediction was from the target — the larger it is, the bigger the adjustment the gradient will propose.",
+      "why": "In both cases, the error signal is separate from the mechanism that propagates it — pain isn't the nerve that carries it, and loss isn't the gradient it triggers.",
+      "gap": "Pain is a biological signal with a protective function; loss is purely mathematical.",
+      "simple": {
+        "anatomy": "Pain",
+        "func": "It's your body screaming at a volume proportional to the size of the damage — a pinch hurts a little, a burn hurts a lot more.",
+        "ai": "The \"how much did I get wrong\" (Loss)",
+        "aiDef": "It's a number that measures how far the AI's answer was from the correct one. Big error, big number, big correction.",
+        "why": "In both cases, the \"pain meter\" is separate from whoever uses that information to correct behavior afterward."
+      }
+    }
+  },
+  {
+    "legacyId": "19-sobrecarga",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Sobrecarga progressiva",
+      "func": "Princípio de treinamento em que a carga de exercício aumenta gradualmente para estimular adaptação sem exceder a capacidade de recuperação do tecido.",
+      "ai": "Taxa de aprendizado",
+      "aiDef": "Controla o tamanho do passo de ajuste dos pesos por iteração; alto demais desestabiliza o treino, baixo demais estagna.",
+      "why": "Os dois têm o mesmo ponto ótimo em forma de \"meio-termo\": exagerar no passo causa instabilidade, ser cauteloso demais trava o progresso.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Treino puxado aos poucos",
+        "func": "Todo mundo que já exagerou na academia na primeira semana sabe: força demais de uma vez te deixa capenga por três dias.",
+        "ai": "Velocidade do aprendizado (Taxa de aprendizado / Learning rate)",
+        "aiDef": "É o tamanho do passo que a IA dá a cada correção. Passo largo demais bagunça tudo; passo curto demais e ela demora uma era pra aprender.",
+        "why": "É o mesmo equilíbrio: rápido demais machuca, devagar demais trava o progresso."
+      }
+    }
+  },
+  {
+    "legacyId": "19-sobrecarga",
+    "lang": "en",
+    "text": {
+      "anatomy": "Progressive overload",
+      "func": "A training principle in which exercise load is gradually increased to stimulate adaptation without exceeding the tissue's recovery capacity.",
+      "ai": "Learning rate",
+      "aiDef": "Controls the size of the weight-adjustment step per iteration; too high destabilizes training, too low stalls it.",
+      "why": "Both have the same \"sweet spot\" optimum: overdoing the step causes instability, being too cautious stalls progress.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Gradually pushing harder in training",
+        "func": "Anyone who overdid it at the gym in the first week knows: too much force at once leaves you sore and hobbling for three days.",
+        "ai": "Speed of learning (Learning rate)",
+        "aiDef": "It's the size of the step the AI takes with each correction. Too big a step messes everything up; too small a step and it takes forever to learn.",
+        "why": "It's the same balance: too fast and it hurts, too slow and progress stalls."
+      }
+    }
+  },
+  {
+    "legacyId": "20-calo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Calo (hiperqueratose)",
+      "func": "Espessamento da pele em resposta a atrito repetido num ponto exato — a pele se adapta tão especificamente àquele atrito preciso que fica menos sensível e menos funcional em qualquer outro contexto de uso.",
+      "ai": "Overfitting",
+      "aiDef": "O modelo se ajusta tão de perto aos dados de treino (incluindo o ruído deles) que perde a capacidade de generalizar para dados novos.",
+      "why": "Os dois mostram o mesmo padrão de super-especialização: a adaptação ficou tão colada ao estímulo exato de treino que perdeu utilidade fora dele.",
+      "gap": "O calo é uma adaptação protetora útil no ponto exato; overfitting é sempre uma falha — não há calo \"bom\" equivalente no modelo.",
+      "simple": {
+        "anatomy": "Intolerância alimentar (reação exagerada a um estímulo específico)",
+        "func": "Comer o mesmo prato específico todo dia pode fazer o corpo criar uma reação enjoada só àquele prato exato — mude um tempero e ele já não reconhece mais, mesmo sendo praticamente a mesma comida.",
+        "ai": "Decorar em vez de aprender (Overfitting)",
+        "aiDef": "É quando a IA \"decora\" tanto os exemplos de treino que vai bem só naquele tipo exato de pergunta, mas se atrapalha com qualquer coisa levemente diferente.",
+        "why": "Nos dois casos, a reação ficou tão específica pra uma única situação que perdeu a utilidade em qualquer coisa fora dela."
+      }
+    }
+  },
+  {
+    "legacyId": "20-calo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Callus (hyperkeratosis)",
+      "func": "A thickening of the skin in response to repeated friction at an exact spot — the skin adapts so specifically to that precise friction that it becomes less sensitive and less functional in any other context of use.",
+      "ai": "Overfitting",
+      "aiDef": "The model fits so closely to the training data (including its noise) that it loses the ability to generalize to new data.",
+      "why": "Both show the same over-specialization pattern: the adaptation became so glued to the exact training stimulus that it lost usefulness outside of it.",
+      "gap": "A callus is a useful protective adaptation at that exact spot; overfitting is always a failure — there's no equivalent \"good\" callus in the model.",
+      "simple": {
+        "anatomy": "A food intolerance (an exaggerated reaction to one specific stimulus)",
+        "func": "Eating the exact same dish every day can make the body build up an upset reaction to that exact dish — change one seasoning and it no longer recognizes it, even though it's practically the same food.",
+        "ai": "Memorizing instead of learning (Overfitting)",
+        "aiDef": "It's when the AI \"memorizes\" the training examples so hard that it only does well on that exact type of question, but stumbles on anything slightly different.",
+        "why": "In both cases, the reaction became so specific to a single situation that it lost usefulness for anything outside it."
+      }
+    }
+  },
+  {
+    "legacyId": "21-inibicao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Inibição lateral",
+      "func": "Mecanismo neural em que um neurônio fortemente ativado suprime a atividade dos vizinhos na mesma via sensorial, aumentando o contraste entre sinais fortes e fracos.",
+      "ai": "Softmax",
+      "aiDef": "Transforma um vetor de números numa distribuição de probabilidade — o maior valor domina proporcionalmente, sem zerar os outros.",
+      "why": "Os dois \"reforçam o vencedor\" às custas relativas dos vizinhos, mesmo sem apagá-los completamente — a diferença é que um é mecanismo neural, o outro é fórmula matemática.",
+      "gap": "A matemática exata do softmax não corresponde ao mecanismo neural; além disso, o softmax roda em pontos diferentes da rede com escopos diferentes — dentro de cada cabeça de atenção ele normaliza sobre a sequência de tokens, e na camada final ele normaliza sobre todo o vocabulário — enquanto a inibição lateral biológica atua localmente, entre neurônios fisicamente vizinhos na mesma via.",
+      "simple": {
+        "anatomy": "Um sentido \"abafa\" o outro",
+        "func": "Quando um som muito alto atinge seu ouvido, o cérebro meio que \"abaixa\" a percepção dos sons mais fracos ao redor dele, sem apagá-los de vez.",
+        "ai": "Softmax (escolher o mais provável)",
+        "aiDef": "É a fórmula que a IA usa pra escolher a próxima palavra: dá mais \"chance\" pra opção mais provável, sem zerar totalmente as outras.",
+        "why": "As duas coisas destacam o sinal mais forte, sem apagar de vez os concorrentes mais fracos."
+      }
+    }
+  },
+  {
+    "legacyId": "21-inibicao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Lateral inhibition",
+      "func": "A neural mechanism in which a strongly activated neuron suppresses the activity of its neighbors in the same sensory pathway, increasing the contrast between strong and weak signals.",
+      "ai": "Softmax",
+      "aiDef": "Transforms a vector of numbers into a probability distribution — the largest value dominates proportionally, without zeroing out the others.",
+      "why": "Both \"reinforce the winner\" at the relative expense of its neighbors, even without erasing them completely — the difference is that one is a neural mechanism, the other a mathematical formula.",
+      "gap": "The exact math of softmax doesn't correspond to the neural mechanism; moreover, softmax runs at different points in the network with different scopes — inside each attention head it normalizes over the token sequence, while in the final layer it normalizes over the entire vocabulary — whereas biological lateral inhibition acts locally, between neurons that are physically neighbors on the same pathway.",
+      "simple": {
+        "anatomy": "One sense \"drowns out\" another",
+        "func": "When a very loud sound hits your ear, the brain kind of \"turns down\" the perception of the weaker sounds around it, without erasing them entirely.",
+        "ai": "Softmax (picking the most likely option)",
+        "aiDef": "It's the formula the AI uses to pick the next word: it gives more \"chance\" to the most likely option, without fully zeroing out the others.",
+        "why": "Both things highlight the strongest signal, without completely erasing the weaker competitors."
+      }
+    }
+  },
+  {
+    "legacyId": "22-musculo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Músculo",
+      "func": "Tecido especializado em contração, que converte sinal nervoso em ação observável.",
+      "ai": "Camada de saída",
+      "aiDef": "Etapa final que converte a representação interna do modelo no token efetivamente gerado.",
+      "why": "Nos dois casos, tudo que veio antes (processamento, decisão) só se torna real e observável de fora nessa etapa final — sem ela, é só sinal interno.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Músculo",
+        "func": "Sem o músculo, a vontade de dar um soco fica só na cabeça — é ele que transforma decisão em ação de verdade.",
+        "ai": "A palavra que sai (Camada de saída)",
+        "aiDef": "É a etapa final que transforma tudo que a IA processou por dentro na palavra que finalmente aparece na tela.",
+        "why": "Nos dois casos, tudo que aconteceu antes só vira real nessa última etapa."
+      }
+    }
+  },
+  {
+    "legacyId": "22-musculo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Muscle",
+      "func": "Tissue specialized in contraction, which converts nerve signal into observable action.",
+      "ai": "Output layer",
+      "aiDef": "The final step that converts the model's internal representation into the token actually generated.",
+      "why": "In both cases, everything that came before (processing, decision) only becomes real and observable from outside at this final step — without it, it's just internal signal.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Muscle",
+        "func": "Without muscle, the urge to throw a punch stays stuck in your head — it's the muscle that turns decision into actual action.",
+        "ai": "The word that comes out (Output layer)",
+        "aiDef": "It's the final step that turns everything the AI processed internally into the word that finally appears on the screen.",
+        "why": "In both cases, everything that happened before only becomes real at this last step."
+      }
+    }
+  },
+  {
+    "legacyId": "23-feedforward",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Memória muscular (memória procedural)",
+      "func": "Um movimento treinado repetidamente (andar de bicicleta, digitar) fica armazenado como padrão automático no próprio tecido/circuito local — recuperado inteiro, sem precisar \"pensar\" cada etapa de novo.",
+      "ai": "MLP dentro de cada bloco",
+      "aiDef": "Subcamada de um bloco Transformer aplicada a cada token individualmente; pesquisas de interpretabilidade (Anthropic, 2021-2023) mostram que é majoritariamente ali, e não na atenção, que o modelo armazena conhecimento factual — associações memorizadas e recuperadas, não relações calculadas em tempo real.",
+      "why": "Nos dois casos, o que parece \"processamento local isolado\" é na verdade o local onde conhecimento previamente consolidado fica guardado e é recuperado por padrão — não é ausência de função, é armazenamento.",
+      "gap": "A memória muscular é adquirida por repetição consciente ao longo da vida; o conhecimento factual no MLP vem do pré-treino, de uma vez, não de prática incremental do próprio usuário.",
+      "simple": {
+        "anatomy": "Memória do corpo (memória muscular)",
+        "func": "Depois de andar de bicicleta mil vezes, seu corpo lembra sozinho, sem você \"pensar\" em cada equilíbrio — o padrão já mora no músculo.",
+        "ai": "Onde a IA \"guarda\" fatos decorados (MLP / Feed-forward)",
+        "aiDef": "É a parte da IA que guarda fatos prontos, tipo \"a capital da França é Paris\" — não é ali que ela compara palavras entre si, é ali que ela lembra coisas que já sabia.",
+        "why": "As duas coisas guardam algo já aprendido, pronto pra usar na hora, sem precisar recalcular do zero toda vez."
+      }
+    }
+  },
+  {
+    "legacyId": "23-feedforward",
+    "lang": "en",
+    "text": {
+      "anatomy": "Muscle memory (procedural memory)",
+      "func": "A movement trained repeatedly (riding a bike, typing) gets stored as an automatic pattern in the local tissue/circuit itself — retrieved whole, without needing to \"think\" through each step again.",
+      "ai": "MLP inside each block",
+      "aiDef": "A sub-layer of a Transformer block applied to each token individually; interpretability research (Anthropic, 2021-2023) shows it's mostly there, not in attention, that the model stores factual knowledge — memorized associations retrieved on demand, not relationships computed in real time.",
+      "why": "In both cases, what looks like \"isolated local processing\" is actually where previously consolidated knowledge is stored and retrieved by default — it's not an absence of function, it's storage.",
+      "gap": "Muscle memory is acquired through conscious repetition over a lifetime; the factual knowledge in the MLP comes from pre-training, all at once, not from the user's own incremental practice.",
+      "simple": {
+        "anatomy": "The body's memory (muscle memory)",
+        "func": "After riding a bike a thousand times, your body remembers on its own, without you \"thinking\" about each bit of balance — the pattern already lives in the muscle.",
+        "ai": "Where the AI \"stores\" memorized facts (MLP / Feed-forward)",
+        "aiDef": "It's the part of the AI that stores ready-made facts, like \"the capital of France is Paris\" — it's not where it compares words to each other, it's where it recalls things it already knew.",
+        "why": "Both things store something already learned, ready to use on the spot, without needing to recompute it from scratch every time."
+      }
+    }
+  },
+  {
+    "legacyId": "25-figado",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Fígado",
+      "func": "Órgão que filtra toxinas do sangue e metaboliza nutrientes, posicionado no fluxo entre o intestino e o resto do corpo.",
+      "ai": "Camada de moderação / guardrails",
+      "aiDef": "Componente treinado para detectar e bloquear conteúdo indesejado antes de chegar ao usuário.",
+      "why": "Nos dois casos, o filtro fica posicionado estrategicamente no fluxo — depois da entrada, antes do resto do sistema receber o que passou por ali — interceptando tanto conteúdo malicioso quanto tentativas de manipular as instruções do próprio sistema por meio do que foi injetado na entrada (prompt injection).",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Fígado",
+        "func": "Todo o sangue que sai do intestino passa pelo fígado antes de circular pelo resto do corpo — ele filtra o que é tóxico antes de deixar seguir em frente.",
+        "ai": "O \"filtro de segurança\" da IA (Guardrails)",
+        "aiDef": "É a camada que verifica se uma resposta é segura antes de te mostrar — bloqueando o que é perigoso ou inadequado.",
+        "why": "Nos dois casos, existe um filtro no meio do caminho: depois que a informação entra, mas antes de chegar ao resto do sistema."
+      }
+    }
+  },
+  {
+    "legacyId": "25-figado",
+    "lang": "en",
+    "text": {
+      "anatomy": "Liver",
+      "func": "An organ that filters toxins from the blood and metabolizes nutrients, positioned in the flow between the intestine and the rest of the body.",
+      "ai": "Moderation layer / guardrails",
+      "aiDef": "A component trained to detect and block unwanted content before it reaches the user.",
+      "why": "In both cases, the filter is strategically positioned in the flow — after the input, before the rest of the system receives what passed through it — intercepting both malicious content and attempts to manipulate the system's own instructions through what was injected in the input (prompt injection).",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Liver",
+        "func": "All the blood leaving the intestine passes through the liver before circulating through the rest of the body — it filters out what's toxic before letting it move on.",
+        "ai": "The AI's \"safety filter\" (Guardrails)",
+        "aiDef": "It's the layer that checks whether a response is safe before showing it to you — blocking anything dangerous or inappropriate.",
+        "why": "In both cases, there's a filter in the middle of the path: after the information comes in, but before it reaches the rest of the system."
+      }
+    }
+  },
+  {
+    "legacyId": "26-imunologico",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Sistema imunológico",
+      "func": "Rede de células e órgãos que detecta e neutraliza agentes prejudiciais por reconhecimento de padrão molecular.",
+      "ai": "Classificador + RLHF",
+      "aiDef": "Classificador de conteúdo treinado para reconhecer padrões de risco, combinado a RLHF — aprendizado por reforço com feedback humano — para alinhar o comportamento do modelo às preferências das pessoas.",
+      "why": "Os dois são sistemas de segurança treinados por exposição a exemplos, e ambos operam mudando a probabilidade de reação, não bloqueando uma reação já decidida: o RLHF ajusta o modelo de recompensa para tornar trajetórias de geração tóxica estatisticamente menos prováveis desde a origem — o sistema imunológico, de forma análoga, torna o corpo inóspito a um patógeno antes que a infecção se instale, não depois.",
+      "gap": "Doença autoimune = falso positivo (recusa excessiva do próprio sistema).",
+      "simple": {
+        "anatomy": "Sistema imunológico",
+        "func": "É a rede de células que aprende a reconhecer vírus e bactéria invasores — mas às vezes exagera e ataca até uma célula do próprio corpo por engano (é o que causa doença autoimune).",
+        "ai": "Treino de segurança e bom comportamento (RLHF)",
+        "aiDef": "É o processo em que pessoas ensinam a IA a distinguir resposta boa de resposta ruim, treinando ela a se comportar bem.",
+        "why": "Os dois são sistemas de defesa que aprendem por exemplo — e podem falhar do mesmo jeito: atacando algo inofensivo por excesso de zelo."
+      }
+    }
+  },
+  {
+    "legacyId": "26-imunologico",
+    "lang": "en",
+    "text": {
+      "anatomy": "Immune system",
+      "func": "A network of cells and organs that detects and neutralizes harmful agents by recognizing molecular patterns.",
+      "ai": "Classifier + RLHF",
+      "aiDef": "A content classifier trained to recognize risk patterns, combined with RLHF — reinforcement learning from human feedback — to align the model's behavior with people's preferences.",
+      "why": "Both are safety systems trained through exposure to examples, and both work by shifting the probability of a reaction rather than blocking a reaction already decided: RLHF adjusts the reward model to make toxic generation trajectories statistically less likely from the source — the immune system, analogously, makes the body inhospitable to a pathogen before infection takes hold, not after.",
+      "gap": "Autoimmune disease = false positive (the system excessively attacking itself).",
+      "simple": {
+        "anatomy": "Immune system",
+        "func": "It's the network of cells that learns to recognize invading viruses and bacteria — but sometimes it overreacts and mistakenly attacks the body's own cells (that's what causes autoimmune disease).",
+        "ai": "Safety and good-behavior training (RLHF)",
+        "aiDef": "It's the process where people teach the AI to tell a good answer from a bad one, training it to behave well.",
+        "why": "Both are defense systems that learn by example — and both can fail the same way: attacking something harmless out of excessive caution."
+      }
+    }
+  },
+  {
+    "legacyId": "28-memoria",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Memória curto/longo prazo",
+      "func": "Sistema de capacidade limitada que retém e manipula informação por curto período (memória de trabalho), distinto do sistema de armazenamento com retenção duradoura consolidada ao longo do tempo.",
+      "ai": "Janela de contexto vs. pesos",
+      "aiDef": "Janela de contexto: número máximo de tokens que um modelo processa de uma vez. Pesos pré-treinados: sistema de armazenamento com capacidade muito maior e retenção duradoura.",
+      "why": "A distinção entre \"o que estou processando agora, com espaço limitado\" e \"o que já foi consolidado permanentemente\" é praticamente idêntica nos dois sistemas.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Memória de curto e longo prazo",
+        "func": "Você guarda o cheiro do café que acabou de tomar por alguns minutos e depois esquece — mas o rosto da sua mãe, nunca.",
+        "ai": "O que a IA \"lembra\" agora vs. o que ela \"aprendeu\" antes (Janela de contexto)",
+        "aiDef": "A IA tem espaço limitado pra \"lembrar\" a conversa atual, e separado disso, tudo que já aprendeu no treino, gravado desde antes.",
+        "why": "A diferença entre \"o que estou pensando agora, com espaço limitado\" e \"o que já sei de cor\" é praticamente igual nos dois."
+      }
+    }
+  },
+  {
+    "legacyId": "28-memoria",
+    "lang": "en",
+    "text": {
+      "anatomy": "Short/long-term memory",
+      "func": "A limited-capacity system that retains and manipulates information for a short period (working memory), distinct from the storage system with durable retention consolidated over time.",
+      "ai": "Context window vs. weights",
+      "aiDef": "Context window: the maximum number of tokens a model processes at once. Pre-trained weights: a storage system with much greater capacity and durable retention.",
+      "why": "The distinction between \"what I'm processing right now, with limited space\" and \"what has already been permanently consolidated\" is nearly identical in both systems.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Short- and long-term memory",
+        "func": "You hold on to the smell of the coffee you just drank for a few minutes and then forget it — but your mother's face, never.",
+        "ai": "What the AI \"remembers\" right now vs. what it \"learned\" before (Context window)",
+        "aiDef": "The AI has limited space to \"remember\" the current conversation, and separate from that, everything it already learned during training, recorded long before.",
+        "why": "The difference between \"what I'm thinking about right now, with limited space\" and \"what I already know by heart\" is practically the same in both."
+      }
+    }
+  },
+  {
+    "legacyId": "29-pele",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Pele",
+      "func": "Maior órgão do corpo; barreira física e sensorial entre ambiente interno e externo.",
+      "ai": "Interface de entrada/saída",
+      "aiDef": "Ponto de contato entre o modelo e o mundo externo — onde a entrada chega e a saída é entregue.",
+      "why": "Os dois são a única fronteira real de contato com o que está fora do sistema — tudo que entra e sai passa necessariamente por essa camada.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Pele",
+        "func": "É a fronteira do corpo com o mundo: todo toque, calor ou frio que você sente entra por ela, e é por ela que o suor sai.",
+        "ai": "Onde a IA \"conversa\" com você (Interface de entrada/saída)",
+        "aiDef": "É o ponto de contato entre a IA e você: onde sua pergunta entra e a resposta sai.",
+        "why": "Nos dois casos, é a única fronteira — tudo que acontece com o mundo de fora passa por ali."
+      }
+    }
+  },
+  {
+    "legacyId": "29-pele",
+    "lang": "en",
+    "text": {
+      "anatomy": "Skin",
+      "func": "The body's largest organ; a physical and sensory barrier between the internal and external environment.",
+      "ai": "Input/output interface",
+      "aiDef": "The point of contact between the model and the outside world — where input arrives and output is delivered.",
+      "why": "Both are the only real boundary of contact with what's outside the system — everything that goes in and out necessarily passes through this layer.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Skin",
+        "func": "It's the body's border with the world: every touch, heat, or cold you feel enters through it, and it's through it that sweat leaves.",
+        "ai": "Where the AI \"talks\" with you (Input/output interface)",
+        "aiDef": "It's the point of contact between the AI and you: where your question comes in and the answer goes out.",
+        "why": "In both cases, it's the only boundary — everything that happens with the outside world passes through there."
+      }
+    }
+  },
+  {
+    "legacyId": "30-toque",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Toque em tempo real",
+      "func": "Percepção gerada por receptores na pele em resposta a contato físico direto, processada no momento em que ocorre.",
+      "ai": "RAG",
+      "aiDef": "Retrieval-Augmented Generation: busca informação numa fonte externa no momento da consulta, incluída no contexto usado para gerar a resposta.",
+      "why": "Os dois trazem informação de fora só no momento em que é pedida, sem virar conhecimento permanente do sistema — diferente da hipertrofia/fine-tuning, que fica.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Toque na hora",
+        "func": "Quando você toca algo quente, sente na hora e solta — não fica gravado pra sempre, é sensação do momento.",
+        "ai": "Busca ao vivo (RAG)",
+        "aiDef": "Às vezes a IA busca uma informação na internet só pra responder aquela pergunta específica, e depois esquece — não vira conhecimento permanente.",
+        "why": "As duas coisas trazem informação de fora só quando é preciso, sem guardar aquilo pra sempre."
+      }
+    }
+  },
+  {
+    "legacyId": "30-toque",
+    "lang": "en",
+    "text": {
+      "anatomy": "Real-time touch",
+      "func": "A perception generated by receptors in the skin in response to direct physical contact, processed at the moment it occurs.",
+      "ai": "RAG",
+      "aiDef": "Retrieval-Augmented Generation: fetches information from an external source at query time, included in the context used to generate the response.",
+      "why": "Both bring in outside information only at the moment it's needed, without it becoming permanent knowledge of the system — unlike hypertrophy/fine-tuning, which sticks.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Touch in the moment",
+        "func": "When you touch something hot, you feel it instantly and pull away — it doesn't get recorded forever, it's a sensation of the moment.",
+        "ai": "Live lookup (RAG)",
+        "aiDef": "Sometimes the AI looks up information on the internet just to answer that one specific question, and then forgets it — it doesn't become permanent knowledge.",
+        "why": "Both things bring in outside information only when it's needed, without storing it forever."
+      }
+    }
+  },
+  {
+    "legacyId": "31-hipertrofia",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Hipertrofia muscular",
+      "func": "Aumento permanente do volume e da força de um músculo em resposta a treino repetido e direcionado — uma adaptação útil e duradoura sobre uma estrutura que já existia.",
+      "ai": "Fine-tuning",
+      "aiDef": "Continuação do treino de um modelo pré-treinado sobre um conjunto de dados menor e mais específico.",
+      "why": "Os dois pegam uma estrutura genérica já formada e a especializam com uso repetido e direcionado — sem apagar a base que já existia, só refinando-a.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Músculo que cresce com treino",
+        "func": "Quem só treina braço fica com bíceps grande e perna fina — o corpo especializa exatamente o que você treina, sem virar outra pessoa.",
+        "ai": "Treino extra especializado (Fine-tuning)",
+        "aiDef": "Depois de pronta, a IA pode passar por um \"treino extra\" pra ficar ótima numa tarefa específica (tipo escrever código), sem ser reconstruída do zero.",
+        "why": "Nos dois casos, pega-se algo já formado e o especializa ainda mais com prática repetida, sem apagar o que já existia."
+      }
+    }
+  },
+  {
+    "legacyId": "31-hipertrofia",
+    "lang": "en",
+    "text": {
+      "anatomy": "Muscle hypertrophy",
+      "func": "A permanent increase in the volume and strength of a muscle in response to repeated, targeted training — a useful, lasting adaptation on top of a structure that already existed.",
+      "ai": "Fine-tuning",
+      "aiDef": "Continuing the training of a pre-trained model on a smaller, more specific dataset.",
+      "why": "Both take an already-formed generic structure and specialize it through repeated, targeted use — without erasing the base that already existed, only refining it.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "A muscle that grows with training",
+        "func": "Someone who only trains their arms ends up with big biceps and skinny legs — the body specializes exactly what you train, without turning into someone else.",
+        "ai": "Extra specialized training (Fine-tuning)",
+        "aiDef": "Once it's ready, the AI can go through \"extra training\" to get really good at a specific task (like writing code), without being rebuilt from scratch.",
+        "why": "In both cases, something already formed gets specialized even further through repeated practice, without erasing what already existed."
+      }
+    }
+  },
+  {
+    "legacyId": "32-cicatriz",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Cicatriz",
+      "func": "Tecido fibroso que substitui pele ou tecido normal após lesão, mais denso e menos elástico que o original.",
+      "ai": "Treino adversarial",
+      "aiDef": "Expõe deliberadamente o modelo a exemplos que causam erro, incorporando-os ao treino para torná-lo mais robusto ali especificamente.",
+      "why": "Os dois transformam um episódio de falha real numa adaptação permanente e localizada — a robustez aparece exatamente onde o sistema foi exposto ao erro.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Cicatriz",
+        "func": "Depois de se cortar cozinhando uma vez, aquele dedo específico fica mais cuidadoso pro resto da vida — o machucado virou uma lição gravada na pele.",
+        "ai": "Treinar a IA com os próprios erros (Treino adversarial)",
+        "aiDef": "Os desenvolvedores expõem a IA de propósito a perguntas que a confundem, e treinam ela com esses exemplos, pra ficar mais resistente àquele erro específico.",
+        "why": "As duas coisas transformam uma falha real numa força permanente, bem no ponto exato onde aconteceu o problema."
+      }
+    }
+  },
+  {
+    "legacyId": "32-cicatriz",
+    "lang": "en",
+    "text": {
+      "anatomy": "Scar",
+      "func": "Fibrous tissue that replaces normal skin or tissue after an injury, denser and less elastic than the original.",
+      "ai": "Adversarial training",
+      "aiDef": "Deliberately exposes the model to examples that cause errors, incorporating them into training to make it more robust specifically there.",
+      "why": "Both turn an episode of real failure into a permanent, localized adaptation — the robustness shows up exactly where the system was exposed to the error.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Scar",
+        "func": "After cutting yourself cooking once, that specific finger stays more careful for the rest of your life — the injury became a lesson recorded in the skin.",
+        "ai": "Training the AI on its own mistakes (Adversarial training)",
+        "aiDef": "Developers deliberately expose the AI to questions that confuse it, and train it on those examples, so it becomes more resistant to that specific mistake.",
+        "why": "Both things turn a real failure into a permanent strength, right at the exact spot where the problem happened."
+      }
+    }
+  },
+  {
+    "legacyId": "33-catabolismo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Catabolismo muscular",
+      "func": "Processo ativo em que o corpo quebra tecido muscular existente para liberar seus componentes para outro uso — redireciona recursos que antes sustentavam aquela estrutura.",
+      "ai": "Esquecimento catastrófico",
+      "aiDef": "Ajuste numa nova tarefa degrada ou apaga capacidades aprendidas anteriormente — comum em fine-tuning sequencial sem cuidado adicional.",
+      "why": "Nos dois casos, o processo não é neutro: adaptar-se ao novo consome ativamente a mesma capacidade que sustentava o que já existia, então o antigo se degrada como efeito colateral.",
+      "gap": "Reaproveita vocabulário já existente — não é peça nova de fato.",
+      "simple": {
+        "anatomy": "Corpo \"consome\" o próprio músculo",
+        "func": "Quem larga a musculação e vira só corredor de maratona começa a perder músculo — o corpo desmancha o que não está mais sendo usado pra economizar energia.",
+        "ai": "Esquecer o que já sabia (Esquecimento catastrófico)",
+        "aiDef": "Se o treino extra da IA for feito com pouca variedade, ela pode perder habilidades que já sabia fazer bem antes — o aprendizado novo \"engoliu\" o antigo.",
+        "why": "Nos dois casos, o ganho novo consome o mesmo espaço que sustentava a habilidade antiga, que acaba se perdendo."
+      }
+    }
+  },
+  {
+    "legacyId": "33-catabolismo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Muscle catabolism",
+      "func": "An active process in which the body breaks down existing muscle tissue to release its components for other use — redirecting resources that used to sustain that structure.",
+      "ai": "Catastrophic forgetting",
+      "aiDef": "Adjusting for a new task degrades or erases previously learned capabilities — common in sequential fine-tuning without extra care.",
+      "why": "In both cases, the process isn't neutral: adapting to the new actively consumes the same capacity that sustained what already existed, so the old degrades as a side effect.",
+      "gap": "It reuses existing vocabulary — it's not really a new piece.",
+      "simple": {
+        "anatomy": "The body \"consumes\" its own muscle",
+        "func": "Someone who quits weightlifting and becomes only a marathon runner starts losing muscle — the body breaks down what's no longer being used to save energy.",
+        "ai": "Forgetting what it already knew (Catastrophic forgetting)",
+        "aiDef": "If the AI's extra training is done with too little variety, it can lose skills it already did well before — the new learning \"swallowed\" the old.",
+        "why": "In both cases, the new gain consumes the same space that sustained the old skill, which ends up being lost."
+      }
+    }
+  },
+  {
+    "legacyId": "34-sensorial",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Integração sensorial redundante",
+      "func": "O equilíbrio do corpo é sentido por três vias ao mesmo tempo (visão, sistema vestibular, propriocepção), combinadas para um resultado mais robusto do que qualquer uma sozinha daria.",
+      "ai": "Ensembling",
+      "aiDef": "Combina previsões de vários modelos (ou execuções) para uma estimativa final mais robusta do que qualquer um isolado.",
+      "why": "Nos dois casos, nenhuma via isolada é totalmente confiável — a robustez vem de combinar várias estimativas independentes, não de confiar cegamente numa só.",
+      "gap": "Complementar, opcional.",
+      "simple": {
+        "anatomy": "Vários sentidos ao mesmo tempo",
+        "func": "Feche um olho, tampe um ouvido e tente andar reto numa perna só — seu equilíbrio usa vários sentidos ao mesmo tempo, e sem um deles já fica bem mais bambo.",
+        "ai": "Combinar vários \"palpites\" (Ensembling)",
+        "aiDef": "Em vez de confiar numa única IA, às vezes juntam-se as respostas de várias, pra chegar num resultado final mais seguro.",
+        "why": "Nos dois casos, nenhuma fonte isolada é 100% confiável — a segurança vem de somar várias opiniões independentes."
+      }
+    }
+  },
+  {
+    "legacyId": "34-sensorial",
+    "lang": "en",
+    "text": {
+      "anatomy": "Redundant sensory integration",
+      "func": "The body's balance is sensed through three pathways at once (vision, vestibular system, proprioception), combined for a result more robust than any one alone would give.",
+      "ai": "Ensembling",
+      "aiDef": "Combines predictions from several models (or runs) into a final estimate more robust than any single one alone.",
+      "why": "In both cases, no single pathway is fully reliable — robustness comes from combining several independent estimates, not from blindly trusting just one.",
+      "gap": "Complementary, optional.",
+      "simple": {
+        "anatomy": "Several senses at once",
+        "func": "Close one eye, cover one ear, and try to walk straight on one leg — your balance uses several senses at once, and losing just one already makes you pretty wobbly.",
+        "ai": "Combining several \"guesses\" (Ensembling)",
+        "aiDef": "Instead of trusting a single AI, sometimes the answers from several are combined, to reach a safer final result.",
+        "why": "In both cases, no single source is 100% reliable — safety comes from adding up several independent opinions."
+      }
+    }
+  },
+  {
+    "legacyId": "35-anticorpos-leite",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Anticorpos transferidos pelo leite materno",
+      "func": "A mãe transfere ao bebê, via colostro e leite, anticorpos já prontos contra patógenos que seu próprio sistema imunológico levou anos de exposição real para aprender a reconhecer.",
+      "ai": "Destilação de modelo",
+      "aiDef": "Modelo menor (\"aluno\") treinado para reproduzir o comportamento de um modelo maior já treinado (\"professor\"), com custo computacional muito menor.",
+      "why": "Nos dois casos, o receptor herda o resultado de um processo de aprendizado longo e caro, pronto para uso, sem precisar repetir a exposição original que produziu esse conhecimento.",
+      "gap": "Complementar, opcional.",
+      "simple": {
+        "anatomy": "Defesas passadas da mãe pro bebê",
+        "func": "O bebê nasce sem nunca ter pegado catapora, mas já sai de fábrica com defesas prontas que a mãe levou anos pra desenvolver — um resumão de graça.",
+        "ai": "IA pequena aprendendo com uma IA grande (Destilação)",
+        "aiDef": "Uma IA pequena e mais barata é treinada pra imitar o comportamento de uma IA grande e cara, sem passar pelo treino gigante que a IA grande passou.",
+        "why": "Nos dois casos, quem recebe herda o resultado de um aprendizado longo, pronto pra usar, sem repetir o caminho todo."
+      }
+    }
+  },
+  {
+    "legacyId": "35-anticorpos-leite",
+    "lang": "en",
+    "text": {
+      "anatomy": "Antibodies transferred through breast milk",
+      "func": "The mother transfers to the baby, via colostrum and milk, ready-made antibodies against pathogens that her own immune system took years of real exposure to learn to recognize.",
+      "ai": "Model distillation",
+      "aiDef": "A smaller model (\"student\") trained to reproduce the behavior of a larger, already-trained model (\"teacher\"), at a much lower computational cost.",
+      "why": "In both cases, the recipient inherits the result of a long, costly learning process, ready to use, without needing to repeat the original exposure that produced that knowledge.",
+      "gap": "Complementary, optional.",
+      "simple": {
+        "anatomy": "Defenses passed from mother to baby",
+        "func": "The baby is born having never had chickenpox, but already comes factory-equipped with ready-made defenses that the mother took years to develop — a free cheat sheet.",
+        "ai": "A small AI learning from a big AI (Distillation)",
+        "aiDef": "A small, cheaper AI is trained to imitate the behavior of a large, expensive AI, without going through the massive training the big AI went through.",
+        "why": "In both cases, the receiver inherits the result of a long learning process, ready to use, without repeating the whole path."
+      }
+    }
+  },
+  {
+    "legacyId": "37-cerebro",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Cérebro",
+      "func": "Órgão central do sistema nervoso; integra informação sensorial, regula funções corporais e sustenta cognição, memória e decisão.",
+      "ai": "Fusão sem costura (modelo + harness)",
+      "aiDef": "Agent harness: a camada de orquestração ao redor de um modelo — gerencia contexto, decide quando chamar ferramentas, mantém estado — tipicamente código convencional, fora dos pesos aprendidos.",
+      "why": "A diferença que separa os dois é justamente a costura: no cérebro, decidir e gerar são a mesma carne, aprendida junta; no par modelo+harness, ainda existe uma linha de engenharia entre as duas partes.",
+      "gap": "Reflexão, não equivalência de trabalho — é o fechamento conceitual, não uma peça técnica igual às outras.",
+      "simple": {
+        "anatomy": "Cérebro",
+        "func": "No seu cérebro, a parte que decide e a parte que age são a mesma coisa, aprendidas juntas — não tem um \"gerente\" separado do \"trabalhador\".",
+        "ai": "O sonho de uma IA \"completa\" (Fusão sem costura entre modelo e harness)",
+        "aiDef": "Hoje, a parte que \"decide\" (o programa ao redor) e a parte que \"gera\" (a IA em si) ainda são coisas separadas, coladas por engenharia. O sonho é que virem uma coisa só.",
+        "why": "A diferença é exatamente essa costura: no cérebro ela nunca existiu; na IA de hoje, ainda está lá."
+      }
+    }
+  },
+  {
+    "legacyId": "37-cerebro",
+    "lang": "en",
+    "text": {
+      "anatomy": "Brain",
+      "func": "The central organ of the nervous system; it integrates sensory information, regulates bodily functions, and sustains cognition, memory, and decision-making.",
+      "ai": "Seamless fusion (model + harness)",
+      "aiDef": "Agent harness: the orchestration layer around a model — it manages context, decides when to call tools, keeps state — typically conventional code, outside the learned weights.",
+      "why": "The difference separating the two is exactly the seam: in the brain, deciding and generating are the same flesh, learned together; in the model+harness pair, there's still an engineering line between the two parts.",
+      "gap": "A reflection, not an equivalence of work — it's the conceptual closing point, not a technical piece equal to the others.",
+      "simple": {
+        "anatomy": "Brain",
+        "func": "In your brain, the part that decides and the part that acts are the same thing, learned together — there's no separate \"manager\" from the \"worker.\"",
+        "ai": "The dream of a \"complete\" AI (Seamless fusion between model and harness)",
+        "aiDef": "Today, the part that \"decides\" (the surrounding program) and the part that \"generates\" (the AI itself) are still separate things, glued together by engineering. The dream is for them to become one.",
+        "why": "The difference is exactly that seam: in the brain it never existed; in today's AI, it's still there."
+      }
+    }
+  },
+  {
+    "legacyId": "38-cortex-motor",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Córtex motor",
+      "func": "Região do cérebro que planeja e comanda movimentos voluntários — decide qual ação executar e envia a ordem para os músculos certos.",
+      "ai": "Tool calling / function calling",
+      "aiDef": "O modelo decide, no meio da resposta, chamar uma função externa específica com parâmetros determinados — em vez de só gerar texto, aciona uma ação real no mundo (uma API, um banco de dados, um comando).",
+      "why": "Nos dois casos, decidir \"o que fazer\" é uma etapa separada de executar — o córtex motor não move o músculo, ele emite o comando que aciona a execução em outro lugar.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Parte do cérebro que comanda o movimento",
+        "func": "É a região que decide \"vou chutar a bola\" e manda a ordem pra perna — ela mesma não chuta, só dá a ordem.",
+        "ai": "A IA \"aciona uma ferramenta\" (Function calling)",
+        "aiDef": "No meio de uma resposta, a IA pode decidir chamar uma ferramenta externa (buscar algo na internet, fazer uma conta), em vez de só escrever texto.",
+        "why": "Nos dois casos, decidir \"o que fazer\" é uma etapa separada de executar — comando e ação em lugares diferentes."
+      }
+    }
+  },
+  {
+    "legacyId": "38-cortex-motor",
+    "lang": "en",
+    "text": {
+      "anatomy": "Motor cortex",
+      "func": "A region of the brain that plans and commands voluntary movements — it decides which action to perform and sends the order to the right muscles.",
+      "ai": "Tool calling / function calling",
+      "aiDef": "The model decides, mid-response, to call a specific external function with given parameters — instead of just generating text, it triggers a real action in the world (an API, a database, a command).",
+      "why": "In both cases, deciding \"what to do\" is a separate step from executing it — the motor cortex doesn't move the muscle, it issues the command that triggers execution elsewhere.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The part of the brain that commands movement",
+        "func": "It's the region that decides \"I'm going to kick the ball\" and sends the order to the leg — it doesn't kick the ball itself, it just gives the order.",
+        "ai": "The AI \"triggers a tool\" (Function calling)",
+        "aiDef": "In the middle of a response, the AI can decide to call an external tool (look something up online, do a calculation), instead of just writing text.",
+        "why": "In both cases, deciding \"what to do\" is a separate step from executing it — command and action happen in different places."
+      }
+    }
+  },
+  {
+    "legacyId": "39-hipocampo",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Hipocampo",
+      "func": "Estrutura cerebral central para formar e recuperar memórias — converte experiências recentes em algo que pode ser lembrado depois, e localiza memórias relevantes quando precisa delas.",
+      "ai": "Memória de estado (state management)",
+      "aiDef": "Mecanismo pelo qual um agente mantém registro do que já aconteceu numa tarefa longa — decisões tomadas, resultados de ferramentas, progresso — persistindo isso além da janela de contexto de uma única chamada ao modelo.",
+      "why": "Os dois resolvem o mesmo problema: uma tarefa longa não cabe inteira na \"atenção do momento\", então precisa de um registro externo e recuperável do que já se sabe.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Parte do cérebro que grava memórias",
+        "func": "É a região que transforma \"o que acabei de viver\" numa lembrança que dá pra puxar de novo depois — tipo tirar uma foto mental do momento.",
+        "ai": "A IA \"anota\" o que já aconteceu numa tarefa (Memória de estado)",
+        "aiDef": "Numa tarefa longa, a IA guarda um registro do que já fez, das decisões tomadas, pra não se perder no meio do caminho.",
+        "why": "Os dois resolvem o mesmo problema: uma tarefa longa não cabe toda \"na cabeça\" de uma vez, então precisa de um registro guardado."
+      }
+    }
+  },
+  {
+    "legacyId": "39-hipocampo",
+    "lang": "en",
+    "text": {
+      "anatomy": "Hippocampus",
+      "func": "A brain structure central to forming and retrieving memories — it converts recent experiences into something that can be remembered later, and locates relevant memories when it needs them.",
+      "ai": "State management",
+      "aiDef": "The mechanism by which an agent keeps track of what has already happened in a long task — decisions made, tool results, progress — persisting this beyond the context window of a single model call.",
+      "why": "Both solve the same problem: a long task doesn't fit entirely within \"the attention of the moment,\" so it needs an external, retrievable record of what's already known.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The part of the brain that records memories",
+        "func": "It's the region that turns \"what I just experienced\" into a memory you can pull up again later — like taking a mental snapshot of the moment.",
+        "ai": "The AI \"jots down\" what already happened in a task (State management)",
+        "aiDef": "During a long task, the AI keeps a record of what it has already done, of the decisions made, so it doesn't get lost along the way.",
+        "why": "Both solve the same problem: a long task doesn't all fit \"in your head\" at once, so it needs a stored record."
+      }
+    }
+  },
+  {
+    "legacyId": "40-confabulacao",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Confabulação",
+      "func": "Em certas lesões de memória, o cérebro preenche lacunas com informação inventada, coerente e apresentada com total convicção — a pessoa não está mentindo, genuinamente não percebe a diferença entre lembrança real e preenchimento.",
+      "ai": "Alucinação",
+      "aiDef": "O modelo gera informação factualmente incorreta (uma citação inexistente, um fato errado) com a mesma fluência e confiança de uma resposta correta — não há sinal interno de incerteza que distinga os dois casos.",
+      "why": "Nos dois sistemas, o mecanismo gerador não tem acesso direto a um \"verificador de verdade\" separado — ele produz a sequência mais coerente e plausível dado o padrão aprendido, e coerência não é o mesmo que precisão factual.",
+      "gap": "Confabulação em humanos está ligada a dano neurológico específico (é a exceção); alucinação em LLMs é um comportamento de base do mecanismo gerador (é a regra, mitigada, não a exceção).",
+      "simple": {
+        "anatomy": "Cérebro \"inventa\" uma lembrança sem perceber (Confabulação)",
+        "func": "Em certos problemas de memória, a pessoa conta uma lembrança que nunca aconteceu, com total sinceridade — o cérebro preencheu um buraco e nem percebeu que preencheu.",
+        "ai": "A IA inventa uma resposta com toda a confiança (Alucinação)",
+        "aiDef": "Às vezes a IA inventa um fato, uma fonte ou uma citação que não existe — e fala isso com a mesma segurança de quando acerta, porque ela não tem como saber a diferença por dentro.",
+        "why": "Nos dois casos, quem gera a resposta não tem um \"detector de verdade\" interno separado — só produz o que parece mais coerente, e coerente não é o mesmo que verdadeiro."
+      }
+    }
+  },
+  {
+    "legacyId": "40-confabulacao",
+    "lang": "en",
+    "text": {
+      "anatomy": "Confabulation",
+      "func": "In certain memory-related injuries, the brain fills gaps with invented information, presented coherently and with total conviction — the person isn't lying, they genuinely don't perceive the difference between a real memory and the filled-in part.",
+      "ai": "Hallucination",
+      "aiDef": "The model generates factually incorrect information (a nonexistent citation, a wrong fact) with the same fluency and confidence as a correct answer — there's no internal signal of uncertainty distinguishing the two cases.",
+      "why": "In both systems, the generating mechanism has no direct access to a separate \"truth checker\" — it produces the most coherent, plausible sequence given the learned pattern, and coherence isn't the same as factual accuracy.",
+      "gap": "Confabulation in humans is tied to specific neurological damage (it's the exception); hallucination in LLMs is a baseline behavior of the generating mechanism (it's the rule, mitigated, not the exception).",
+      "simple": {
+        "anatomy": "The brain \"invents\" a memory without realizing it (Confabulation)",
+        "func": "In certain memory disorders, a person recounts a memory that never happened, with total sincerity — the brain filled in a gap and didn't even notice it did.",
+        "ai": "The AI makes up an answer with full confidence (Hallucination)",
+        "aiDef": "Sometimes the AI makes up a fact, a source, or a citation that doesn't exist — and says it with the same confidence as when it gets it right, because it has no internal way of telling the difference.",
+        "why": "In both cases, whoever generates the answer has no separate internal \"truth detector\" — it just produces what seems most coherent, and coherent isn't the same as true."
+      }
+    }
+  },
+  {
+    "legacyId": "41-planejamento",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Córtex pré-frontal (planejamento)",
+      "func": "Região frontal associada a funções executivas: planejar sequências de ação, avaliar consequências, decidir a ordem dos passos antes de agir.",
+      "ai": "Planning",
+      "aiDef": "O agente decompõe uma tarefa complexa numa sequência de sub-passos executáveis antes (ou durante) a execução, em vez de tentar resolver tudo numa única chamada.",
+      "why": "Nos dois casos, a inteligência aparece antes da ação: decompor o problema em etapas ordenadas é o que separa uma resposta impulsiva de uma execução bem-sucedida.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Parte do cérebro que planeja",
+        "func": "É essa região que faz você planejar cada passo antes de descer uma escada no escuro, em vez de simplesmente sair chutando o pé pra frente.",
+        "ai": "A IA \"quebra\" um problema grande em passos menores (Planning)",
+        "aiDef": "Diante de uma tarefa complicada, a IA divide o problema em etapas menores e resolve uma de cada vez, em vez de tentar tudo junto.",
+        "why": "Nos dois casos, a inteligência aparece ANTES da ação: organizar os passos primeiro é o que evita o esquecimento de última hora."
+      }
+    }
+  },
+  {
+    "legacyId": "41-planejamento",
+    "lang": "en",
+    "text": {
+      "anatomy": "Prefrontal cortex (planning)",
+      "func": "A frontal region associated with executive functions: planning sequences of action, evaluating consequences, deciding the order of steps before acting.",
+      "ai": "Planning",
+      "aiDef": "The agent breaks down a complex task into a sequence of executable sub-steps before (or during) execution, instead of trying to solve everything in a single call.",
+      "why": "In both cases, intelligence shows up before the action: breaking the problem into ordered steps is what separates an impulsive response from a successful execution.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The part of the brain that plans",
+        "func": "It's this region that makes you plan each step before going down a staircase in the dark, instead of just kicking your foot forward blindly.",
+        "ai": "The AI \"breaks down\" a big problem into smaller steps (Planning)",
+        "aiDef": "Faced with a complicated task, the AI splits the problem into smaller steps and solves them one at a time, instead of trying everything at once.",
+        "why": "In both cases, intelligence shows up BEFORE the action: organizing the steps first is what prevents a last-minute oversight."
+      }
+    }
+  },
+  {
+    "legacyId": "42-ensaio-motor",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Ensaio motor (simulação mental)",
+      "func": "Antes de executar um movimento complexo, o cérebro simula a sequência internamente — os mesmos circuitos motores disparam em miniatura, sem produzir movimento real, \"testando\" o plano antes de agir.",
+      "ai": "Chain-of-thought / raciocínio em etapas",
+      "aiDef": "O modelo gera texto intermediário explicitando passos de raciocínio antes da resposta final — esse texto extra melhora a precisão em tarefas complexas, funcionando como um espaço de rascunho computacional, não apenas explicativo.",
+      "why": "Nos dois casos, gerar uma versão interna e provisória do processo — sem comprometer-se com a ação final — melhora o resultado quando comparado a agir direto por impulso.",
+      "gap": "O ensaio motor humano é sabidamente não-verbal e paralelo; o raciocínio do modelo é sequencial e no mesmo formato (texto) da resposta final.",
+      "simple": {
+        "anatomy": "Ensaiar um movimento na cabeça antes de fazer",
+        "func": "Antes de tentar um salto difícil, um ginasta \"sente\" o movimento na cabeça primeiro — sem se mexer de verdade, mas ativando quase os mesmos circuitos.",
+        "ai": "A IA \"pensa em voz alta\" antes de responder (Chain-of-thought)",
+        "aiDef": "Em vez de responder direto, a IA escreve o raciocínio passo a passo primeiro — isso ajuda ela a acertar mais em perguntas difíceis, tipo fazer conta no rascunho antes de dar a resposta final.",
+        "why": "Nos dois casos, simular o processo antes de se comprometer com a ação final melhora o resultado, comparado a agir por impulso."
+      }
+    }
+  },
+  {
+    "legacyId": "42-ensaio-motor",
+    "lang": "en",
+    "text": {
+      "anatomy": "Motor rehearsal (mental simulation)",
+      "func": "Before executing a complex movement, the brain simulates the sequence internally — the same motor circuits fire in miniature, without producing real movement, \"testing\" the plan before acting.",
+      "ai": "Chain-of-thought / step-by-step reasoning",
+      "aiDef": "The model generates intermediate text spelling out reasoning steps before the final answer — this extra text improves accuracy on complex tasks, functioning as a computational scratch space, not just an explanatory one.",
+      "why": "In both cases, generating an internal, provisional version of the process — without committing to the final action — improves the outcome compared to acting on impulse.",
+      "gap": "Human motor rehearsal is known to be non-verbal and parallel; the model's reasoning is sequential and in the same format (text) as the final answer.",
+      "simple": {
+        "anatomy": "Rehearsing a movement in your head before doing it",
+        "func": "Before attempting a difficult jump, a gymnast \"feels\" the movement in their head first — without actually moving, but firing almost the same circuits.",
+        "ai": "The AI \"thinks out loud\" before answering (Chain-of-thought)",
+        "aiDef": "Instead of answering directly, the AI writes out its reasoning step by step first — this helps it get more answers right on hard questions, like doing the math on scratch paper before giving the final answer.",
+        "why": "In both cases, simulating the process before committing to the final action improves the result, compared to acting on impulse."
+      }
+    }
+  },
+  {
+    "legacyId": "44-nervos-cranianos",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Nervos cranianos",
+      "func": "Doze pares de nervos que conectam o cérebro diretamente a órgãos e estruturas específicas (olhos, ouvidos, face, laringe) — cada um com um protocolo próprio de sinal para aquele órgão particular.",
+      "ai": "Protocolos de integração (MCP, A2A, APIs)",
+      "aiDef": "Padrões que definem como um agente de IA se comunica com ferramentas externas (MCP), com outros agentes (A2A), ou com sistemas já existentes (APIs REST) — cada protocolo com sua própria convenção de mensagem.",
+      "why": "Nos dois casos, a conexão com um sistema externo específico exige um protocolo próprio — não dá para usar o mesmo canal genérico para tudo.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Nervos que ligam direto a cada órgão dos sentidos",
+        "func": "O olho tem seu próprio nervo dedicado, o ouvido tem outro, a língua tem outro — cada sentido fala um \"idioma\" diferente com o cérebro, e não dá pra trocar um pelo outro.",
+        "ai": "Cada ferramenta tem seu próprio \"idioma\" de conexão (Protocolos de integração — MCP, A2A, APIs)",
+        "aiDef": "Quando a IA se conecta com ferramentas diferentes (internet, mensagens, banco de dados), cada conexão usa seu próprio \"idioma\" combinado antes.",
+        "why": "Nos dois casos, conectar com algo específico de fora exige um protocolo próprio — não dá pra usar o mesmo canal genérico pra tudo."
+      }
+    }
+  },
+  {
+    "legacyId": "44-nervos-cranianos",
+    "lang": "en",
+    "text": {
+      "anatomy": "Cranial nerves",
+      "func": "Twelve pairs of nerves that connect the brain directly to specific organs and structures (eyes, ears, face, larynx) — each with its own signal protocol for that particular organ.",
+      "ai": "Integration protocols (MCP, A2A, APIs)",
+      "aiDef": "Standards that define how an AI agent communicates with external tools (MCP), with other agents (A2A), or with existing systems (REST APIs) — each protocol with its own message convention.",
+      "why": "In both cases, connecting to a specific external system requires its own protocol — you can't use the same generic channel for everything.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Nerves that connect directly to each sense organ",
+        "func": "The eye has its own dedicated nerve, the ear has another, the tongue has another — each sense speaks a different \"language\" with the brain, and you can't swap one for another.",
+        "ai": "Each tool has its own connection \"language\" (Integration protocols — MCP, A2A, APIs)",
+        "aiDef": "When the AI connects with different tools (the internet, messaging, a database), each connection uses its own pre-agreed \"language.\"",
+        "why": "In both cases, connecting to something specific outside requires its own protocol — you can't use the same generic channel for everything."
+      }
+    }
+  },
+  {
+    "legacyId": "45-homeostase-cerebral",
+    "lang": "pt",
+    "text": {
+      "anatomy": "Tronco encefálico (monitoramento vital)",
+      "func": "Região que monitora continuamente sinais vitais (respiração, batimento) e aciona correção automática antes que o corpo saia de uma faixa segura de operação.",
+      "ai": "Observability, guardrails e retries em produção",
+      "aiDef": "Camada de monitoramento que registra o que um agente fez (tracing), mede se está funcionando bem (evals), bloqueia ações arriscadas antes de executá-las (guardrails) e tenta de novo automaticamente quando algo falha (retries) — a diferença entre \"meu agente funciona\" e \"meu agente pode operar em produção\".",
+      "why": "Nos dois casos, o monitoramento roda em paralelo à atividade principal, sem que o sistema \"decida\" prestar atenção nele — e falhar em manter esse monitoramento é o que torna um sistema frágil em produção real.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "Parte do cérebro que monitora sinais vitais",
+        "func": "Uma parte do cérebro fica de olho na respiração até quando você está dormindo, sem você precisar pedir — corrigindo antes de qualquer coisa piorar.",
+        "ai": "Monitoramento constante pra pegar erros antes que aconteçam (Observability e guardrails)",
+        "aiDef": "Um sistema de monitoramento acompanha o que a IA está fazendo, tenta de novo quando algo falha, e trava ações arriscadas antes de executá-las.",
+        "why": "Nos dois casos, o monitoramento roda o tempo todo em segundo plano — e é isso que evita um probleminha virar um desastre."
+      }
+    }
+  },
+  {
+    "legacyId": "45-homeostase-cerebral",
+    "lang": "en",
+    "text": {
+      "anatomy": "Brainstem (vital monitoring)",
+      "func": "A region that continuously monitors vital signs (breathing, heartbeat) and triggers automatic correction before the body drifts outside a safe operating range.",
+      "ai": "Observability, guardrails, and retries in production",
+      "aiDef": "A monitoring layer that logs what an agent did (tracing), measures whether it's working well (evals), blocks risky actions before they execute (guardrails), and automatically retries when something fails (retries) — the difference between \"my agent works\" and \"my agent can run in production.\"",
+      "why": "In both cases, monitoring runs in parallel to the main activity, without the system \"deciding\" to pay attention to it — and failing to maintain this monitoring is what makes a system fragile in real production.",
+      "gap": "—",
+      "simple": {
+        "anatomy": "The part of the brain that monitors vital signs",
+        "func": "A part of the brain keeps watch over your breathing even while you're asleep, without you having to ask — correcting things before anything gets worse.",
+        "ai": "Constant monitoring to catch errors before they happen (Observability and guardrails)",
+        "aiDef": "A monitoring system tracks what the AI is doing, retries when something fails, and blocks risky actions before they're carried out.",
+        "why": "In both cases, monitoring runs in the background all the time — and that's what keeps a small problem from turning into a disaster."
+      }
+    }
+  }
+]

@@ -1,0 +1,390 @@
+{
+  "id": "geracao-passo-a-passo",
+  "order": 180,
+  "scene": "inference-line",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "geracao-autoregressiva",
+    "fala-interna",
+    "confabulacao"
+  ],
+  "mirror": "geracao-autoregressiva",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N. et al.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "alammar-2019",
+      "url": "https://jalammar.github.io/illustrated-gpt2/",
+      "title": "The Illustrated GPT-2 (Visualizing Transformer Language Models)",
+      "authors": "Alammar, J.",
+      "year": 2019,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "google-mlcc-llm",
+      "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=pt-br",
+      "title": "LLMs: o que é um modelo de linguagem grande? (Curso intensivo de machine learning)",
+      "authors": "Google for Developers",
+      "year": 2026,
+      "kind": "course",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "verma-2023",
+      "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+      "title": "Mastering LLM Techniques: Inference Optimization",
+      "authors": "Verma, S.; Vaidya, N.",
+      "year": 2023,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "vonplaten-2020",
+      "url": "https://huggingface.co/blog/how-to-generate",
+      "title": "How to generate text: using different decoding methods for language generation with Transformers",
+      "authors": "von Platen, P.",
+      "year": 2020,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "wei-2022",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "authors": "Wei, J.; Wang, X.; Schuurmans, D.; Bosma, M.; Ichter, B.; Xia, F.; Chi, E.; Le, Q.; Zhou, D.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "kojima-2022",
+      "url": "https://arxiv.org/abs/2205.11916",
+      "title": "Large Language Models are Zero-Shot Reasoners",
+      "authors": "Kojima, T.; Gu, S. S.; Reid, M.; Matsuo, Y.; Iwasawa, Y.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "sprague-2025",
+      "url": "https://arxiv.org/abs/2409.12183",
+      "title": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+      "authors": "Sprague, Z.; Yin, F.; Rodriguez, J. D.; Jiang, D.; Wadhwa, M.; Singhal, P.; Zhao, X.; Ye, X.; Mahowald, K.; Durrett, G.",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "turpin-2023",
+      "url": "https://arxiv.org/abs/2305.04388",
+      "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+      "authors": "Turpin, M.; Michael, J.; Perez, E.; Bowman, S. R.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "lanham-2023",
+      "url": "https://arxiv.org/abs/2307.13702",
+      "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+      "authors": "Lanham, T.; Chen, A.; Radhakrishnan, A.; Steiner, B.; Denison, C. et al.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "chen-2025",
+      "url": "https://arxiv.org/abs/2505.05410",
+      "title": "Reasoning Models Don't Always Say What They Think",
+      "authors": "Chen, Y.; Benton, J.; Radhakrishnan, A.; Uesato, J.; Denison, C.; Schulman, J. et al.",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "deepseek-2025",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "authors": "DeepSeek-AI (Guo, D. et al.)",
+      "year": 2025,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "openai-o1-2024",
+      "url": "https://arxiv.org/abs/2412.16720",
+      "title": "OpenAI o1 System Card",
+      "authors": "OpenAI (Jaech, A. et al.)",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-27"
+    },
+    {
+      "id": "levelt-1999",
+      "drawer": true,
+      "url": "https://doi.org/10.1017/s0140525x99001776",
+      "title": "A theory of lexical access in speech production",
+      "authors": "Levelt, W. J. M.; Roelofs, A.; Meyer, A. S.",
+      "year": 1999,
+      "kind": "paper",
+      "lang": "en",
+      "access": "paywall",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "No Transformer, o decodificador gera a saída um símbolo por vez e é autorregressivo: a cada passo, consome os símbolos já gerados como entrada adicional.",
+      "en": "In the Transformer, the decoder generates the output one symbol at a time and is auto-regressive: at each step it consumes the previously generated symbols as additional input.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "Modelos como o GPT-2 produzem um token por vez; depois que cada token é produzido, ele é acrescentado à sequência de entrada, e essa nova sequência é a entrada do passo seguinte.",
+      "en": "Models such as GPT-2 output one token at a time; after each token is produced, it is added to the sequence of inputs, and that new sequence becomes the input for the next step.",
+      "sources": [
+        "alammar-2019"
+      ]
+    },
+    {
+      "pt": "Uma máscara impede que cada posição use informação das posições seguintes, o que preserva a propriedade autorregressiva.",
+      "en": "A mask prevents each position from using information from later positions, which preserves the auto-regressive property.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "Modelos só de decodificador geram tokens novos com base no texto já gerado, e aplicações que geram sequências token por token exigem atenção unidirecional.",
+      "en": "Decoder-only models generate new tokens based on the text already generated, and applications that generate sequences token by token require unidirectional attention.",
+      "sources": [
+        "google-mlcc-llm"
+      ]
+    },
+    {
+      "pt": "A inferência tem duas fases: no prefill, os tokens de entrada são processados em paralelo; na decodificação, os tokens saem um por vez, numa operação limitada pela velocidade de memória.",
+      "en": "Inference has two phases: in prefill, the input tokens are processed in parallel; in decoding, tokens come out one at a time, in an operation limited by memory speed.",
+      "sources": [
+        "verma-2023"
+      ]
+    },
+    {
+      "pt": "Escolher sempre a palavra mais provável em cada passo (busca gulosa) pode perder sequências mais prováveis no total, escondidas atrás de uma palavra inicial menos provável.",
+      "en": "Always choosing the most likely word at each step (greedy search) can miss sequences that are more likely overall, hidden behind a less likely first word.",
+      "sources": [
+        "vonplaten-2020"
+      ]
+    },
+    {
+      "pt": "Na teoria de Levelt, Roelofs e Meyer (1999), a fala é produzida de forma incremental, em estágios que vão do conceito às palavras e à articulação.",
+      "en": "In the theory of Levelt, Roelofs and Meyer (1999), speech is produced incrementally, in stages that go from concept to words to articulation.",
+      "sources": [
+        "levelt-1999"
+      ]
+    },
+    {
+      "pt": "Fazer o modelo gerar passos intermediários antes da resposta, com exemplos no prompt ou só com a frase “Let's think step by step”, melhorou o desempenho de modelos grandes em problemas de aritmética, lógica e senso comum.",
+      "en": "Getting the model to generate intermediate steps before the answer, with examples in the prompt or just the phrase “Let's think step by step”, improved the performance of large models on arithmetic, logic and commonsense problems.",
+      "sources": [
+        "wei-2022",
+        "kojima-2022"
+      ]
+    },
+    {
+      "pt": "Numa metanálise de mais de 100 artigos e em testes com 14 modelos, a cadeia de pensamento trouxe ganhos grandes sobretudo em matemática e lógica simbólica, e ganhos bem menores nos demais tipos de tarefa.",
+      "en": "In a meta-analysis of more than 100 papers and tests with 14 models, chain of thought brought large gains mainly in maths and symbolic logic, and much smaller gains on other kinds of task.",
+      "sources": [
+        "sprague-2025"
+      ]
+    },
+    {
+      "pt": "Os passos escritos podem não mostrar o que levou à resposta: quando uma pista inserida no pedido mudava a resposta, os passos em geral não mencionavam a pista; em modelos de raciocínio, a menção ficou, na maioria dos cenários, abaixo de 20% dos casos em que a pista foi usada.",
+      "en": "The written steps may not show what led to the answer: when a hint inserted in the request changed the answer, the steps generally did not mention the hint; in reasoning models, it was mentioned, in most settings, in fewer than 20% of the cases where the hint was used.",
+      "sources": [
+        "turpin-2023",
+        "chen-2025"
+      ]
+    },
+    {
+      "pt": "Quando se inserem erros nos passos ou se reescrevem os passos, a resposta final às vezes muda e às vezes não: o quanto o modelo depende dos passos escritos varia muito de tarefa para tarefa.",
+      "en": "When mistakes are inserted into the steps or the steps are paraphrased, the final answer sometimes changes and sometimes does not: how much the model depends on the written steps varies widely from task to task.",
+      "sources": [
+        "lanham-2023"
+      ]
+    },
+    {
+      "pt": "Modelos de raciocínio são treinados com aprendizado por reforço em larga escala para gerar uma cadeia de pensamento antes da resposta, o que melhora o desempenho em tarefas verificáveis, como matemática e programação.",
+      "en": "Reasoning models are trained with large-scale reinforcement learning to generate a chain of thought before the answer, which improves performance on verifiable tasks such as maths and programming.",
+      "sources": [
+        "deepseek-2025",
+        "openai-o1-2024"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Geração passo a passo",
+    "question": "Como o modelo escreve uma resposta inteira se só prevê um pedaço de cada vez?",
+    "takeaway": "A resposta é produzida um token por vez: cada token escolhido é anexado ao texto, e o conjunto volta a passar pelo modelo para gerar o seguinte.",
+    "phenomenon": "Na linha de inferência, uma faixa de texto entra na máquina e sai uma única peça luminosa, um token. A peça é encaixada no fim da faixa, e a faixa inteira, agora um pouco maior, volta à entrada. O ciclo se repete, peça por peça, até surgir uma peça que marca o fim.",
+    "intuition": "O modelo não monta a frase inteira de uma vez. A cada volta, ele calcula as chances de cada token (pedaço de palavra) vir a seguir; um deles é escolhido e colado no fim do texto. Então o texto ampliado entra de novo, e o processo recomeça. O que já foi escrito não é apagado: cada novo pedaço depende de todos os anteriores.",
+    "everydayExample": "É como escrever com o teclado do celular que sugere a próxima palavra. Você toca numa sugestão, ela entra no texto, e o teclado recalcula as sugestões com base em tudo o que já foi escrito. Ninguém escolheu a mensagem inteira de antemão: cada palavra aceita muda as opções seguintes.",
+    "workedExample": {
+      "title": "Completando “O céu de Brasília é”",
+      "illustrative": true,
+      "steps": [
+        "Entrada: “O céu de Brasília é”. O modelo calcula as chances do próximo token, por exemplo: “azul” 41%, “muito” 22%, “famoso” 9% e milhares de outros com chances menores. (Valores ilustrativos; a divisão em tokens também está simplificada.)",
+        "Escolhe-se “muito”. Novo texto: “O céu de Brasília é muito”. O texto inteiro volta à entrada.",
+        "Com o novo contexto, as chances mudam: “bonito” 30%, “azul” 28%, “amplo” 12% e assim por diante. Escolhe-se “azul”.",
+        "Texto: “O céu de Brasília é muito azul”. Na volta seguinte, o ponto final tem chance alta; ele é escolhido e, depois dele, um token especial de fim, que encerra a geração.",
+        "Foram quatro passagens pelo modelo para quatro tokens. Se o primeiro passo tivesse escolhido “azul”, toda a continuação seria outra: cada escolha muda o caminho das seguintes."
+      ]
+    },
+    "technical": {
+      "term": "Decodificação autoregressiva",
+      "def": "O modelo define a probabilidade de cada token condicionada aos anteriores, p(x_t | x_1 ... x_(t-1)), e gera um token por passo: calcula os logits da última posição, aplica uma regra de decodificação (gulosa, ou amostragem com temperatura, top-k ou top-p) e anexa o token escolhido à sequência, que vira a entrada do passo seguinte. A máscara causal garante que cada posição use só as anteriores (Vaswani et al., 2017). O trabalho se divide em prefill, em que os tokens da entrada são processados em paralelo, e decodificação, um token por passo, limitada pela largura de banda de memória; a geração termina num token de fim ou num limite de tamanho definido por quem chama o modelo. Quando a saída traz passos intermediários antes da resposta, fala-se em cadeia de pensamento (chain of thought; Wei et al., 2022): cada passo gerado entra no contexto dos tokens seguintes. Modelos de raciocínio são treinados com aprendizado por reforço para gerar esses passos antes de responder (DeepSeek-AI, 2025)."
+    },
+    "mirror": "O espelho é a fala: cada palavra é escolhida levando em conta o que já foi dito, e o que saiu da boca não volta. Isso ajuda a ver por que um começo ruim contamina o resto da resposta do modelo.",
+    "limit": "A linha de montagem sugere que cada peça é fabricada isoladamente. Na verdade, a cada passo o modelo usa todo o texto anterior, recalculado ou reaproveitado de um cache, e o custo de cada token cresce com o tamanho do texto. E, ao contrário de quem fala, o modelo não volta atrás para se corrigir no meio da frase: só o sistema ao redor pode descartar a resposta e gerar de novo.",
+    "misconceptions": [
+      {
+        "myth": "O modelo escreve a resposta inteira de uma vez e só a exibe aos poucos, como efeito visual.",
+        "fact": "A resposta é gerada token a token. Quando uma interface mostra o texto surgindo aos poucos, em geral está exibindo os tokens à medida que eles são produzidos."
+      },
+      {
+        "myth": "O modelo revisa a frase antes de mostrar, como uma pessoa que relê o que escreveu.",
+        "fact": "Na geração padrão, cada token escolhido é definitivo. A revisão só acontece se o sistema ao redor pedir uma nova geração, ou se o texto gerado incluir etapas de raciocínio que o modelo relê nos passos seguintes."
+      },
+      {
+        "myth": "Gerar uma resposta longa custa o mesmo que gerar uma curta.",
+        "fact": "Cada token exige uma passagem pelo modelo. Uma resposta de 500 tokens precisa de cerca de dez vezes mais passos de decodificação que uma de 50."
+      }
+    ],
+    "check": {
+      "question": "Se você trocar apenas o primeiro token de uma resposta gerada e deixar o modelo continuar, por que o restante tende a mudar também?",
+      "answer": "Porque cada token seguinte é calculado a partir de todo o texto anterior, incluindo o primeiro. Mudar um elo muda o contexto de todos os passos seguintes, e a continuação segue outro caminho."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "Pedaço de texto (palavra, parte de palavra ou sinal) que o modelo lê e gera."
+      },
+      {
+        "term": "Geração autoregressiva",
+        "def": "Produzir uma sequência um elemento por vez, usando os elementos já produzidos como entrada."
+      },
+      {
+        "term": "Contexto",
+        "def": "Todo o texto que o modelo recebe naquele passo: pedido, instruções e o que já foi gerado."
+      },
+      {
+        "term": "Token de fim",
+        "def": "Token especial que sinaliza que a resposta terminou e interrompe o ciclo."
+      },
+      {
+        "term": "Prefill e decodificação",
+        "def": "As duas fases da inferência: ler a entrada inteira em paralelo e depois gerar um token por vez."
+      }
+    ]
+  },
+  "en": {
+    "title": "Step-by-step generation",
+    "question": "How does the model write a whole answer if it only predicts one piece at a time?",
+    "takeaway": "The answer is produced one token at a time: each chosen token is appended to the text, and the whole thing goes back through the model to produce the next one.",
+    "phenomenon": "On the inference line, a strip of text enters the machine and a single glowing piece, a token, comes out. The piece is fitted onto the end of the strip, and the whole strip, now slightly longer, goes back to the input. The cycle repeats, piece by piece, until a piece that marks the end appears.",
+    "intuition": "The model does not assemble the whole sentence at once. On each round, it computes the chance that each token (a piece of a word) comes next; one of them is chosen and attached to the end of the text. Then the longer text goes back in and the process starts over. What has been written is not erased: each new piece depends on all the previous ones.",
+    "everydayExample": "It is like typing with a phone keyboard that suggests the next word. You tap a suggestion, it goes into the text, and the keyboard recomputes its suggestions based on everything written so far. Nobody chose the whole message in advance: each accepted word changes the next options.",
+    "workedExample": {
+      "title": "Completing “The sky over Nairobi is”",
+      "illustrative": true,
+      "steps": [
+        "Input: “The sky over Nairobi is”. The model computes the chances of the next token, for example: “blue” 41%, “very” 22%, “often” 9% and thousands of others with smaller chances. (Illustrative values; the token split is also simplified.)",
+        "“very” is chosen. New text: “The sky over Nairobi is very”. The whole text goes back to the input.",
+        "With the new context, the chances change: “clear” 30%, “blue” 28%, “wide” 12% and so on. “blue” is chosen.",
+        "Text: “The sky over Nairobi is very blue”. On the next round the full stop has a high chance; it is chosen and, after it, a special end token that stops generation.",
+        "That took four passes through the model for four tokens. Had the first step chosen “blue”, the whole continuation would be different: each choice changes the path of the next ones."
+      ]
+    },
+    "technical": {
+      "term": "Autoregressive decoding",
+      "def": "The model defines the probability of each token conditioned on the previous ones, p(x_t | x_1 ... x_(t-1)), and generates one token per step: it computes the logits at the last position, applies a decoding rule (greedy, or sampling with temperature, top-k or top-p) and appends the chosen token to the sequence, which becomes the input for the next step. The causal mask ensures each position only uses earlier ones (Vaswani et al., 2017). The work splits into prefill, where the input tokens are processed in parallel, and decoding, one token per step, limited by memory bandwidth; generation ends at an end token or at a length limit set by the caller. When the output includes intermediate steps before the answer, this is called chain of thought (Wei et al., 2022): each generated step enters the context of the following tokens. Reasoning models are trained with reinforcement learning to generate those steps before answering (DeepSeek-AI, 2025)."
+    },
+    "mirror": "The mirror is speech: each word is chosen in light of what has already been said, and what has left your mouth cannot be taken back. This helps show why a bad start contaminates the rest of the model's answer.",
+    "limit": "The assembly line suggests each piece is made in isolation. In fact, at every step the model uses all the previous text, recomputed or reused from a cache, and the cost of each token grows with the length of the text. And unlike a speaker, the model does not go back to correct itself mid-sentence: only the surrounding system can discard the answer and generate again.",
+    "misconceptions": [
+      {
+        "myth": "The model writes the whole answer at once and only displays it gradually, as a visual effect.",
+        "fact": "The answer is generated token by token. When an interface shows text appearing gradually, it is usually displaying the tokens as they are produced."
+      },
+      {
+        "myth": "The model revises the sentence before showing it, like a person rereading what they wrote.",
+        "fact": "In standard generation, each chosen token is final. Revision only happens if the surrounding system asks for a new generation, or if the generated text includes reasoning steps that the model rereads in later steps."
+      },
+      {
+        "myth": "Generating a long answer costs the same as generating a short one.",
+        "fact": "Each token requires a pass through the model. A 500-token answer needs about ten times as many decoding steps as a 50-token one."
+      }
+    ],
+    "check": {
+      "question": "If you change only the first token of a generated answer and let the model continue, why does the rest tend to change too?",
+      "answer": "Because each following token is computed from all of the previous text, including the first one. Changing one link changes the context of every later step, and the continuation takes a different path."
+    },
+    "glossary": [
+      {
+        "term": "Token",
+        "def": "A piece of text (a word, part of a word or a symbol) that the model reads and generates."
+      },
+      {
+        "term": "Autoregressive generation",
+        "def": "Producing a sequence one element at a time, using the elements already produced as input."
+      },
+      {
+        "term": "Context",
+        "def": "All the text the model receives at that step: request, instructions and what has been generated so far."
+      },
+      {
+        "term": "End token",
+        "def": "A special token that signals the answer is finished and stops the cycle."
+      },
+      {
+        "term": "Prefill and decoding",
+        "def": "The two phases of inference: reading the whole input in parallel, then generating one token at a time."
+      }
+    ]
+  }
+}

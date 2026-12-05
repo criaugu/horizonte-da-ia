@@ -1,0 +1,76 @@
+{
+  "id": "periodo-critico",
+  "order": 1060,
+  "layer": "dados",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0.06,
+      "y": 0.93,
+      "z": -0.36
+    }
+  },
+  "bodySystem": "nervoso",
+  "validity": "good",
+  "role": "peripheral",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1152/jn.1963.26.6.1003",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/1711.08856",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Período crítico do desenvolvimento visual",
+      "aka": null,
+      "desc": "Se um dos olhos de uma criança fica sem enxergar direito durante uma janela da primeira infância (por catarata ou estrabismo, por exemplo), o cérebro passa a favorecer o outro olho, e a visão do olho afetado pode continuar reduzida mesmo depois que a causa é corrigida: é a ambliopia, o \"olho preguiçoso\". O mesmo bloqueio num adulto quase não deixa sequela. Essa janela foi descoberta em experimentos com filhotes de gato e depois confirmada em crianças."
+    },
+    "ai": {
+      "simple": {
+        "name": "As primeiras etapas do treino marcam a IA (Períodos críticos de aprendizado)",
+        "def": "Pesquisadores descobriram que, se uma rede neural (o tipo de programa que aprende a partir de exemplos) recebe imagens borradas só no começo do treino, ela fica pior para sempre, mesmo depois de treinar muito com imagens nítidas. O mesmo defeito aplicado mais tarde quase não faz diferença.",
+        "why": "Nos dois casos existe uma fase inicial em que a estrutura ainda está se organizando e é muito sensível ao que recebe; um problema nessa fase deixa uma marca que o treino posterior não apaga.",
+        "gap": "No cérebro, a janela é controlada por um relógio biológico de amadurecimento; na rede, ela parece surgir do próprio jeito de aprender (as conexões se acomodam cedo e depois mudam pouco). E a rede pode ser treinada de novo do zero, coisa que nenhum cérebro pode."
+      },
+      "advanced": {
+        "name": "Períodos críticos de aprendizado em redes profundas",
+        "def": "Achille, Rovere e Soatto (2019) mostraram que déficits sensoriais temporários no início do treino, como imagens borradas, causam perda permanente de desempenho em redes profundas, mesmo após longo treino com dados limpos, enquanto o mesmo déficit introduzido mais tarde é praticamente inócuo. Eles associaram o fenômeno à quantidade de informação armazenada nos pesos (medida pela informação de Fisher), que sobe rapidamente no começo e depois diminui.",
+        "why": "O paralelo é de fenômeno, com dinâmica semelhante: Wiesel e Hubel (1963) mostraram que fechar um olho de filhotes de gato nos primeiros meses quase elimina as respostas corticais a esse olho, enquanto em gatos adultos a mesma privação tem pouco efeito. Nos dois sistemas a plasticidade é máxima no início, e as conexões que se estabilizam nessa fase restringem o que vem depois.",
+        "gap": "O período crítico biológico é regulado por mecanismos de maturação (balanço da inibição GABAérgica, moléculas que fecham a janela) e pode ser parcialmente reaberto; o da rede emerge da dinâmica de otimização e depende da taxa de aprendizado e da regularização. Isso não quer dizer que dados vistos no fim do treino fiquem frágeis: com a taxa de aprendizado reduzida no fim (annealing), esses dados costumam ter efeito forte. E não houve inspiração histórica; o paralelo foi notado depois."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Critical period of visual development",
+      "aka": null,
+      "desc": "If one of a child's eyes cannot see properly during a window in early childhood (because of a cataract or a squint, for example), the brain starts favoring the other eye, and vision in the affected eye can stay reduced even after the cause is corrected: this is amblyopia, or \"lazy eye\". The same blockage in an adult leaves almost no lasting effect. This window was discovered in experiments with kittens and later confirmed in children."
+    },
+    "ai": {
+      "simple": {
+        "name": "The first stages of training leave a mark on the AI (Critical learning periods)",
+        "def": "Researchers found that if a neural network (the kind of program that learns from examples) is shown blurry images only at the start of training, it ends up permanently worse, even after training for a long time on sharp images. The same defect applied later makes almost no difference.",
+        "why": "In both cases there is an early phase in which the structure is still organizing itself and is very sensitive to what it receives; a problem in this phase leaves a mark that later training does not erase.",
+        "gap": "In the brain, the window is controlled by a biological maturation clock; in the network, it seems to arise from the way learning itself works (connections settle early and change little afterward). And the network can be retrained from scratch, which no brain can."
+      },
+      "advanced": {
+        "name": "Critical learning periods in deep networks",
+        "def": "Achille, Rovere and Soatto (2019) showed that temporary sensory deficits early in training, such as blurred images, cause a permanent loss of performance in deep networks, even after long training on clean data, while the same deficit introduced later is practically harmless. They linked the phenomenon to the amount of information stored in the weights (measured by Fisher information), which rises quickly at first and then decreases.",
+        "why": "The parallel is one of phenomenon, with similar dynamics: Wiesel and Hubel (1963) showed that closing one eye of kittens during the first months nearly abolishes cortical responses to that eye, while in adult cats the same deprivation has little effect. In both systems plasticity peaks early, and the connections that stabilize in that phase constrain what comes after.",
+        "gap": "The biological critical period is regulated by maturation mechanisms (the balance of GABAergic inhibition, molecules that close the window) and can be partially reopened; the network's emerges from optimization dynamics and depends on learning rate and regularization. This does not mean data seen late in training is fragile: with the learning rate lowered at the end (annealing), that data usually has a strong effect. And there was no historical inspiration; the parallel was noticed afterward."
+      }
+    }
+  },
+  "related": [
+    "nutricao"
+  ]
+}

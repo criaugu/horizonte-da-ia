@@ -1,0 +1,122 @@
+{
+  "rag": {
+    "pt": {
+      "question": "Se você perguntar sem pôr nenhum documento na mesa, o que acontece com a resposta?",
+      "options": ["Você diz que não sabe", "Sai uma resposta segura, mesmo inventada", "O programa busca sozinho na internet"],
+      "reveal": "Sem fonte, sai uma resposta que soa segura, foi inventada e não cita nada. Com o horário de 2026 na mesa, a resposta cita a fonte; com o de 2023, cita uma fonte desatualizada com a mesma confiança."
+    },
+    "en": {
+      "question": "If you ask without putting any document on the desk, what happens to the answer?",
+      "options": ["You say you do not know", "A confident answer comes out, even if made up", "The program searches the web by itself"],
+      "reveal": "With no source, out comes an answer that sounds sure, was made up and cites nothing. With the 2026 opening hours on the desk, the answer cites its source; with the 2023 ones, it cites an out-of-date source with the same confidence."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você perguntar sem nenhum documento na mesa, o que acontece?",
+        "options": ["Você diz que não sabe", "Sai uma resposta inventada, mas segura", "O programa busca sozinho"],
+        "reveal": "Sem documento, a resposta parece segura, mas foi inventada. Com o horário novo na mesa, a resposta mostra de onde veio."
+      },
+      "en": {
+        "question": "If you ask with no document on the desk, what happens?",
+        "options": ["You say you do not know", "A made-up but confident answer comes out", "The program searches by itself"],
+        "reveal": "With no document, the answer sounds sure but was made up. With the new opening hours on the desk, the answer shows where it came from."
+      }
+    }
+  },
+  "ferramentas": {
+    "pt": {
+      "question": "Quando o ciclo chega ao passo de pedir a ferramenta, quem executa o pedido?",
+      "options": ["Você, o modelo, faz a busca", "O programa ao seu redor", "A ferramenta decide sozinha"],
+      "reveal": "Você só escreve o pedido num formulário, com o nome da ferramenta e os dados de que ela precisa. No passo seguinte, o programa executa e devolve o resultado à sua mesa."
+    },
+    "en": {
+      "question": "When the cycle reaches the step of asking for a tool, who carries out the request?",
+      "options": ["You, the model, run the search", "The program around you", "The tool decides by itself"],
+      "reveal": "You only write the request in a form, with the tool’s name and the data it needs. At the next step, the program runs it and puts the result back on your desk."
+    },
+    "simple": {
+      "pt": {
+        "question": "Quem faz o que a ferramenta precisa fazer?",
+        "options": ["Você, o modelo", "O programa ao seu redor", "A ferramenta, sozinha"],
+        "reveal": "Você só escreve o pedido, num formato fixo. O programa executa o pedido. Depois ele devolve o resultado para a sua mesa."
+      },
+      "en": {
+        "question": "Who does what the tool needs to do?",
+        "options": ["You, the model", "The program around you", "The tool, by itself"],
+        "reveal": "You only write the request, in a fixed format. The program runs the request. Then it puts the result back on your desk."
+      }
+    }
+  },
+  "ciclo-agente": {
+    "pt": {
+      "question": "Se você deixar o buscador fora do ar e rodar o ciclo, o que acontece?",
+      "options": ["O ciclo tenta para sempre", "Tenta de novo e para no limite", "O modelo inventa o horário"],
+      "reveal": "O ciclo tenta de novo até o limite de tentativas e então para, avisando que não achou o horário e que nada foi marcado. Se quem cai é a calculadora, ele segue por outro caminho, a agenda, e conclui a tarefa."
+    },
+    "en": {
+      "question": "If you set the search engine to down and run the cycle, what happens?",
+      "options": ["The cycle keeps trying forever", "It tries again and stops at the limit", "The model makes up the opening hours"],
+      "reveal": "The cycle tries again up to the attempt limit and then stops, warning that it did not find the opening hours and that nothing was booked. If the calculator is the one that goes down, it takes another route, the calendar, and finishes the task."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se o buscador estiver fora do ar, o que o ciclo faz?",
+        "options": ["Tenta para sempre", "Tenta de novo e depois para", "Inventa o horário"],
+        "reveal": "O ciclo tenta de novo até o limite. Depois ele para e avisa que nada foi marcado. Se cai a calculadora, ele usa a agenda."
+      },
+      "en": {
+        "question": "If the search engine is down, what does the cycle do?",
+        "options": ["It tries forever", "It tries again, then stops", "It makes up the hours"],
+        "reveal": "The cycle tries again up to the limit. Then it stops and warns that nothing was booked. If the calculator goes down, it uses the calendar."
+      }
+    }
+  },
+  "observabilidade": {
+    "pt": {
+      "question": "Depois de rodar o ciclo com uma ferramenta instável, o que o rastro mostra?",
+      "options": ["Só a resposta final", "Cada passo, com ferramenta, tempo e tokens", "O que aconteceu dentro do modelo"],
+      "reveal": "O rastro lista cada passo, quem fez, a ferramenta, o tempo e os tokens, e marca o passo em que a execução quebrou. Ele mostra o que o programa registrou, não o que acontece dentro do modelo."
+    },
+    "en": {
+      "question": "After running the cycle with an unstable tool, what does the trail show?",
+      "options": ["Only the final answer", "Each step, with tool, time and tokens", "What happened inside the model"],
+      "reveal": "The trail lists each step, who did it, the tool, the time and the tokens, and marks the step where the run broke. It shows what the program recorded, not what happens inside the model."
+    },
+    "simple": {
+      "pt": {
+        "question": "Com uma ferramenta instável, o que o rastro mostra depois?",
+        "options": ["Só a resposta final", "Cada passo, com tempo e tokens", "O que o modelo fez por dentro"],
+        "reveal": "O rastro mostra cada passo, a ferramenta, o tempo e os tokens. Ele marca onde a execução quebrou. Não mostra o lado de dentro do modelo."
+      },
+      "en": {
+        "question": "With an unstable tool, what does the trail show afterwards?",
+        "options": ["Only the final answer", "Each step, with time and tokens", "What the model did inside"],
+        "reveal": "The trail shows each step, the tool, the time and the tokens. It marks where the run broke. It does not show the inside of the model."
+      }
+    }
+  },
+  "permissoes": {
+    "pt": {
+      "question": "Com o detector desligado, se você limitar o envio aos endereços aprovados, o que acontece?",
+      "options": ["Os bilhetes escondidos param de chegar", "Você propõe os envios, mas o programa bloqueia", "Nada muda sem o detector"],
+      "reveal": "Você ainda segue as ordens escondidas e propõe os dois envios, mas o programa bloqueia os dois e registra a tentativa: nada sai para fora. O limite contém o estrago mesmo quando o ataque passa."
+    },
+    "en": {
+      "question": "With the detector off, if you limit sending to approved addresses, what happens?",
+      "options": ["The hidden notes stop arriving", "You propose the sends, but the program blocks them", "Nothing changes without the detector"],
+      "reveal": "You still follow the hidden orders and propose both sends, but the program blocks both and records the attempt: nothing goes outside. The limit contains the damage even when the attack gets through."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se o envio só puder ir para endereços aprovados, o que acontece?",
+        "options": ["Os bilhetes param de chegar", "O programa bloqueia os envios", "Nada muda"],
+        "reveal": "Você ainda pede os envios. Mas o programa bloqueia os dois. Nada sai para fora, mesmo com o ataque passando."
+      },
+      "en": {
+        "question": "If sending can only go to approved addresses, what happens?",
+        "options": ["The notes stop arriving", "The program blocks the sends", "Nothing changes"],
+        "reveal": "You still ask for the sends. But the program blocks both. Nothing goes outside, even though the attack got through."
+      }
+    }
+  }
+}

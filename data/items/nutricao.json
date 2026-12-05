@@ -1,0 +1,80 @@
+{
+  "id": "nutricao",
+  "order": 1010,
+  "layer": "dados",
+  "scale": "organismo",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "core",
+    "pos": {
+      "x": 0,
+      "y": 0.6,
+      "z": 0.42
+    }
+  },
+  "bodySystem": "digestivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1016/S0140-6736(07)61692-4",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.17557",
+      "side": "ai"
+    }
+  ],
+  "status": "revisado",
+  "pt": {
+    "anatomy": {
+      "name": "Nutrição no desenvolvimento",
+      "aka": "Os primeiros mil dias",
+      "desc": "Uma criança desnutrida durante a gestação e os dois primeiros anos de vida pode carregar marcas duradouras: menor estatura, menos anos de escola e mais risco de algumas doenças crônicas na vida adulta. Os genes dão o molde, mas é o alimento disponível nessa fase que constrói o corpo de fato. Parte do prejuízo pode ser recuperada depois, mas raramente por inteiro."
+    },
+    "ai": {
+      "simple": {
+        "name": "O \"material de leitura\" usado para treinar a IA (Corpus de pré-treino)",
+        "def": "Antes de aprender qualquer tarefa específica, a IA \"lê\" uma quantidade gigantesca de texto: livros, sites, artigos, código. É desse material que vem quase tudo o que ela vai saber.",
+        "why": "Nos dois casos, ter o projeto certo (os genes; o desenho da IA) não basta: é o material absorvido na fase de formação que vira capacidade real, e a qualidade dessa \"dieta\" pesa tanto quanto a quantidade.",
+        "gap": "Depois de pronta, a IA ainda pode receber um treino extra mais curto para corrigir lacunas, e o mesmo desenho pode ser treinado de novo do zero com dados melhores; uma criança não pode recomeçar a infância."
+      },
+      "advanced": {
+        "name": "Corpus de pré-treino (composição e qualidade dos dados)",
+        "def": "O conjunto de texto, código e, cada vez mais, imagens e áudio sobre o qual o modelo é pré-treinado para prever o próximo token. Filtragem de qualidade, deduplicação e mistura de domínios mudam o resultado tanto quanto o volume: com o mesmo orçamento de computação, um corpus bem filtrado (como o FineWeb-Edu; Penedo et al., 2024) produz modelos melhores do que um corpus maior e bruto.",
+        "why": "Nos dois casos a especificação (genoma; arquitetura) só vira capacidade quando alimentada na fase de formação, e deficiências dessa fase limitam o que ajustes posteriores conseguem compensar: o ajuste fino refina o que o pré-treino tornou possível, mas dificilmente cria conhecimento amplo que o corpus não continha (Victora et al., 2008, sobre as consequências duradouras da desnutrição precoce).",
+        "gap": "A desnutrição age sobre um único organismo, numa janela que não se repete; o corpus pode ser refeito e o modelo retreinado do zero. E o pré-treino tem data de corte: o modelo não continua \"se alimentando\" ao longo da vida, a menos que seja treinado de novo ou consulte fontes externas durante o uso."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Nutrition during development",
+      "aka": "The first thousand days",
+      "desc": "A child who is undernourished during pregnancy and the first two years of life can carry lasting marks: shorter height, fewer years of schooling and a higher risk of some chronic diseases in adulthood. Genes provide the mold, but it is the food available in this phase that actually builds the body. Part of the damage can be recovered later, but rarely all of it."
+    },
+    "ai": {
+      "simple": {
+        "name": "The \"reading material\" used to train the AI (Pre-training corpus)",
+        "def": "Before learning any specific task, the AI \"reads\" a gigantic amount of text: books, websites, articles, code. Almost everything it will know comes from this material.",
+        "why": "In both cases, having the right design (the genes; the AI's blueprint) is not enough: it is the material absorbed during the formative phase that becomes real capability, and the quality of that \"diet\" matters as much as the quantity.",
+        "gap": "Once finished, the AI can still get a shorter extra round of training to fill gaps, and the same blueprint can be trained again from scratch with better data; a child cannot restart childhood."
+      },
+      "advanced": {
+        "name": "Pre-training corpus (data composition and quality)",
+        "def": "The body of text, code and, increasingly, images and audio on which the model is pre-trained to predict the next token. Quality filtering, deduplication and domain mixing change the outcome as much as volume does: with the same compute budget, a well-filtered corpus (such as FineWeb-Edu; Penedo et al., 2024) yields better models than a larger raw one.",
+        "why": "In both cases the specification (genome; architecture) only becomes capability when it is fed during the formative phase, and deficiencies in that phase limit what later adjustments can make up for: fine-tuning refines what pre-training made possible, but rarely creates broad knowledge the corpus did not contain (Victora et al., 2008, on the lasting consequences of early undernutrition).",
+        "gap": "Undernutrition acts on a single organism, in a window that never repeats; the corpus can be rebuilt and the model retrained from scratch. And pre-training has a cutoff date: the model does not keep \"feeding\" throughout its life unless it is trained again or consults external sources while in use."
+      }
+    }
+  },
+  "related": [
+    "dados-sinteticos",
+    "proximo-token",
+    "alometria",
+    "periodo-critico",
+    "curadoria-dados"
+  ]
+}

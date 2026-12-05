@@ -1,0 +1,253 @@
+{
+  "id": "embeddings",
+  "order": 40,
+  "scene": "semantic-field",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "mapa-semantico"
+  ],
+  "mirror": "mapa-semantico",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "mikolov-2013",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "authors": "Mikolov, T.; Chen, K.; Corrado, G.; Dean, J.",
+      "year": 2013,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jurafsky-martin-cap5",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/5.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 5: Embeddings",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jurafsky-martin-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "huth-2016",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852309/",
+      "title": "Natural speech reveals the semantic maps that tile human cerebral cortex",
+      "authors": "Huth, A. G.; de Heer, W. A.; Griffiths, T. L.; Theunissen, F. E.; Gallant, J. L.",
+      "year": 2016,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "A hipótese distribucional, formulada nos anos 1950 por linguistas como Joos, Harris e Firth, diz que palavras que aparecem em contextos parecidos tendem a ter significados parecidos; os embeddings são aprendidos a partir dessa distribuição.",
+      "en": "The distributional hypothesis, formulated in the 1950s by linguists such as Joos, Harris and Firth, holds that words occurring in similar contexts tend to have similar meanings; embeddings are learned from that distribution.",
+      "sources": [
+        "jurafsky-martin-cap5"
+      ]
+    },
+    {
+      "pt": "O cosseno do ângulo entre dois vetores é a medida mais comum de semelhança entre embeddings.",
+      "en": "The cosine of the angle between two vectors is the most common measure of similarity between embeddings.",
+      "sources": [
+        "jurafsky-martin-cap5"
+      ]
+    },
+    {
+      "pt": "Os algoritmos de embedding começam com vetores aleatórios e os ajustam aos poucos durante o treino; os vetores resultantes refletem e podem ampliar vieses do texto de origem, como associações de gênero.",
+      "en": "Embedding algorithms start from random vectors and adjust them gradually during training; the resulting vectors reflect and can amplify biases in the source text, such as gender associations.",
+      "sources": [
+        "jurafsky-martin-cap5"
+      ]
+    },
+    {
+      "pt": "No Transformer, a matriz de embeddings E tem uma linha por token do vocabulário e d colunas; o ID do token seleciona a sua linha, e essa representação vai mudando, camada a camada, até se tornar contextual.",
+      "en": "In a Transformer, the embedding matrix E has one row per vocabulary token and d columns; the token ID selects its row, and that representation changes layer by layer until it becomes contextual.",
+      "sources": [
+        "jurafsky-martin-cap7"
+      ]
+    },
+    {
+      "pt": "O word2vec aprendeu vetores de alta qualidade a partir de 1,6 bilhão de palavras em menos de um dia, com bom desempenho em testes de semelhança sintática e semântica entre palavras.",
+      "en": "word2vec learned high-quality vectors from 1.6 billion words in less than a day, performing well on tests of syntactic and semantic word similarity.",
+      "sources": [
+        "mikolov-2013"
+      ]
+    },
+    {
+      "pt": "No Transformer original, os embeddings tinham 512 dimensões, e a mesma matriz de pesos era compartilhada entre as camadas de embedding e a transformação linear antes da saída.",
+      "en": "In the original Transformer, embeddings had 512 dimensions, and the same weight matrix was shared between the embedding layers and the linear transformation before the output.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "Com fMRI de sete pessoas ouvindo mais de duas horas de histórias, Huth et al. (2016) mapearam a seletividade semântica do córtex e encontraram padrões relativamente consistentes entre indivíduos.",
+      "en": "Using fMRI from seven people listening to more than two hours of stories, Huth et al. (2016) mapped the cortex's semantic selectivity and found patterns relatively consistent across individuals.",
+      "sources": [
+        "huth-2016"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Embeddings: números que guardam relações",
+    "question": "Como o número de um token passa a carregar algo parecido com significado?",
+    "takeaway": "Cada token vira um vetor, uma lista de números aprendida no treino, e tokens usados de modo parecido acabam com vetores próximos.",
+    "phenomenon": "Os pedaços numerados saem do portal e se espalham por um campo escuro. Cada um ocupa um ponto, e pontos de sentido parecido formam constelações: nomes de bebidas num canto, meios de transporte em outro. Ao tocar um ponto, linhas finas o ligam aos vizinhos mais próximos.",
+    "intuition": "O modelo guarda uma tabela com uma linha para cada token do vocabulário. Cada linha é um vetor, uma lista com centenas ou milhares de números, que funciona como as coordenadas do token num espaço. No início do treino esses números são aleatórios. Ao longo do treino eles são ajustados, e tokens que aparecem em contextos parecidos, como \"café\" e \"chá\", terminam perto um do outro.",
+    "everydayExample": "Pense em como você entende uma palavra nova só pelo uso, como \"jabuticaba\": \"colhi jabuticaba no pé\", \"fiz geleia de jabuticaba\". Ela aparece nos mesmos lugares que \"pitanga\" e \"goiaba\", e você a coloca no grupo das frutas sem consultar dicionário. Os embeddings são aprendidos de forma parecida: pela vizinhança de uso, não por definição.",
+    "workedExample": {
+      "title": "Vizinhos num espaço de três números",
+      "illustrative": true,
+      "steps": [
+        "Imagine vetores com só 3 números (modelos reais usam centenas ou milhares): café = (0,9; 0,1; 0,3), chá = (0,8; 0,2; 0,3) e bicicleta = (0,1; 0,9; 0,7). Valores ilustrativos.",
+        "Para medir semelhança, usa-se o cosseno do ângulo entre dois vetores: perto de 1 quer dizer mesma direção; perto de 0, direções sem relação.",
+        "Café e chá: produto 0,9×0,8 + 0,1×0,2 + 0,3×0,3 = 0,83; dividido pelos comprimentos (0,954 × 0,877) dá cosseno de cerca de 0,99.",
+        "Café e bicicleta: produto 0,09 + 0,09 + 0,21 = 0,39; dividido pelos comprimentos (0,954 × 1,145) dá cosseno de cerca de 0,36.",
+        "Resultado: café fica muito mais perto de chá (0,99) do que de bicicleta (0,36). Num modelo real, com 100 mil tokens e vetores de 4 mil números, essa tabela teria 400 milhões de números ajustados no treino.",
+        "A linha de \"manga\" é a mesma para a fruta e para a parte da camisa: separar os sentidos é trabalho das camadas seguintes, que olham o contexto."
+      ]
+    },
+    "technical": {
+      "term": "Embedding de token (matriz de embeddings)",
+      "def": "Matriz aprendida E, de tamanho |V| × d, em que o ID do token seleciona a linha correspondente, um vetor denso de d dimensões que é a entrada da primeira camada (Jurafsky e Martin, 2026). Os valores são parâmetros ajustados por retropropagação junto com o resto da rede, e a geometria resultante reflete a hipótese distribucional; a semelhança costuma ser medida pelo cosseno. O vetor de entrada é estático (o mesmo para o mesmo token em qualquer frase); as representações contextuais surgem nas camadas seguintes. No Transformer original, d = 512 e a mesma matriz era compartilhada com a transformação de saída (Vaswani et al., 2017)."
+    },
+    "mirror": "No verbete Mapas semânticos do córtex, palavras de sentido parecido ativam regiões vizinhas do cérebro. Aqui o paralelo ajuda a imaginar o espaço de embeddings como um mapa em que a distância conta. Um cuidado: Huth et al. (2016) usaram justamente um espaço de embeddings para montar o mapa cortical, então parte da semelhança vem do próprio método de medida.",
+    "limit": "O campo da cena tem três dimensões e constelações nítidas; o espaço real tem centenas ou milhares de dimensões, e qualquer imagem em 3D é uma projeção que distorce as distâncias. Proximidade indica uso parecido, não significado igual, e herda os vieses do texto de origem. E o vetor de entrada é o mesmo em qualquer frase: ele não distingue \"manga\" fruta de \"manga\" da camisa.",
+    "misconceptions": [
+      {
+        "myth": "Os números de cada vetor foram definidos à mão por especialistas.",
+        "fact": "Eles começam aleatórios e são ajustados no treino a partir de como os tokens aparecem nos textos."
+      },
+      {
+        "myth": "O embedding de uma palavra já resolve o sentido dela na frase.",
+        "fact": "O vetor de entrada é estático. O sentido em contexto é construído pelas camadas seguintes, que combinam cada token com os vizinhos."
+      },
+      {
+        "myth": "Como são só números, os embeddings são neutros.",
+        "fact": "Eles refletem e podem ampliar vieses do texto de origem, como associações de gênero com profissões (Jurafsky e Martin, 2026)."
+      }
+    ],
+    "check": {
+      "question": "\"Café\" e \"chá\" ficam perto no espaço de embeddings, mas ninguém escreveu essa regra. De onde vem a proximidade?",
+      "answer": "Do treino. Os vetores começam aleatórios e são ajustados para ajudar a prever texto. Como \"café\" e \"chá\" aparecem em contextos parecidos (\"xícara de…\", \"tomar um…\"), recebem ajustes parecidos e acabam em posições próximas."
+    },
+    "glossary": [
+      {
+        "term": "Vetor",
+        "def": "Lista ordenada de números; pode ser vista como um ponto ou uma direção num espaço."
+      },
+      {
+        "term": "Embedding",
+        "def": "Vetor aprendido que representa um token; é a linha do token na matriz de embeddings."
+      },
+      {
+        "term": "Dimensão",
+        "def": "Cada posição do vetor; modelos de linguagem usam centenas ou milhares."
+      },
+      {
+        "term": "Similaridade por cosseno",
+        "def": "Medida de quão alinhados estão dois vetores: 1 é mesma direção, 0 é sem relação."
+      },
+      {
+        "term": "Hipótese distribucional",
+        "def": "Ideia de que palavras usadas em contextos parecidos tendem a ter significados parecidos."
+      }
+    ]
+  },
+  "en": {
+    "title": "Embeddings: numbers that hold relations",
+    "question": "How does a token's number come to carry something like meaning?",
+    "takeaway": "Each token becomes a vector, a list of numbers learned during training, and tokens used in similar ways end up with nearby vectors.",
+    "phenomenon": "The numbered pieces leave the gate and spread across a dark field. Each one takes a point, and points with similar meanings form constellations: names of drinks in one corner, means of transport in another. When you touch a point, thin lines connect it to its nearest neighbors.",
+    "intuition": "The model keeps a table with one row for each token in the vocabulary. Each row is a vector, a list of hundreds or thousands of numbers, that works as the token's coordinates in a space. At the start of training these numbers are random. During training they are adjusted, and tokens that appear in similar contexts, such as \"coffee\" and \"tea\", end up close to each other.",
+    "everydayExample": "Think about how you work out a new word just from use, like \"kumquat\": \"I picked a kumquat off the tree\", \"she made kumquat jam\". It shows up in the same places as \"apricot\" and \"plum\", so you file it with fruits without opening a dictionary. Embeddings are learned in a similar way: from the neighborhood of use, not from a definition.",
+    "workedExample": {
+      "title": "Neighbors in a three-number space",
+      "illustrative": true,
+      "steps": [
+        "Imagine vectors with only 3 numbers (real models use hundreds or thousands): coffee = (0.9, 0.1, 0.3), tea = (0.8, 0.2, 0.3) and bicycle = (0.1, 0.9, 0.7). Illustrative values.",
+        "To measure similarity, we use the cosine of the angle between two vectors: close to 1 means the same direction; close to 0, unrelated directions.",
+        "Coffee and tea: product 0.9×0.8 + 0.1×0.2 + 0.3×0.3 = 0.83; divided by the lengths (0.954 × 0.877) gives a cosine of about 0.99.",
+        "Coffee and bicycle: product 0.09 + 0.09 + 0.21 = 0.39; divided by the lengths (0.954 × 1.145) gives a cosine of about 0.36.",
+        "Result: coffee sits much closer to tea (0.99) than to bicycle (0.36). In a real model, with 100 thousand tokens and vectors of 4 thousand numbers, this table would hold 400 million numbers adjusted during training.",
+        "The row for \"bank\" is the same for a river bank and a savings bank: telling the senses apart is the job of the following layers, which look at the context."
+      ]
+    },
+    "technical": {
+      "term": "Token embedding (embedding matrix)",
+      "def": "A learned matrix E, of size |V| × d, in which the token ID selects the corresponding row, a dense d-dimensional vector that is the input to the first layer (Jurafsky and Martin, 2026). Its values are parameters adjusted by backpropagation together with the rest of the network, and the resulting geometry reflects the distributional hypothesis; similarity is usually measured with the cosine. The input vector is static (the same for the same token in any sentence); contextual representations emerge in later layers. In the original Transformer, d = 512 and the same matrix was shared with the output transformation (Vaswani et al., 2017)."
+    },
+    "mirror": "In the Semantic maps of the cortex item, words with similar meanings activate neighboring brain regions. Here the parallel helps picture the embedding space as a map in which distance matters. One caution: Huth et al. (2016) used an embedding space to build the cortical map in the first place, so part of the resemblance comes from the measurement method itself.",
+    "limit": "The field in the scene has three dimensions and crisp constellations; the real space has hundreds or thousands of dimensions, and any 3D picture is a projection that distorts distances. Closeness means similar use, not identical meaning, and it inherits the biases of the source text. And the input vector is the same in every sentence: it does not tell a river bank from a savings bank.",
+    "misconceptions": [
+      {
+        "myth": "The numbers in each vector were set by hand by experts.",
+        "fact": "They start out random and are adjusted during training based on how tokens appear in text."
+      },
+      {
+        "myth": "A word's embedding already settles its meaning in the sentence.",
+        "fact": "The input vector is static. Meaning in context is built by the following layers, which combine each token with its neighbors."
+      },
+      {
+        "myth": "Since they are just numbers, embeddings are neutral.",
+        "fact": "They reflect and can amplify biases in the source text, such as gender associations with occupations (Jurafsky and Martin, 2026)."
+      }
+    ],
+    "check": {
+      "question": "\"Coffee\" and \"tea\" sit close together in embedding space, but nobody wrote that rule. Where does the closeness come from?",
+      "answer": "From training. The vectors start out random and are adjusted to help predict text. Because \"coffee\" and \"tea\" appear in similar contexts (\"a cup of…\", \"I'll have some…\"), they get similar adjustments and end up in nearby positions."
+    },
+    "glossary": [
+      {
+        "term": "Vector",
+        "def": "An ordered list of numbers; it can be seen as a point or a direction in a space."
+      },
+      {
+        "term": "Embedding",
+        "def": "A learned vector that represents a token; it is the token's row in the embedding matrix."
+      },
+      {
+        "term": "Dimension",
+        "def": "Each position in the vector; language models use hundreds or thousands."
+      },
+      {
+        "term": "Cosine similarity",
+        "def": "A measure of how aligned two vectors are: 1 is the same direction, 0 is unrelated."
+      },
+      {
+        "term": "Distributional hypothesis",
+        "def": "The idea that words used in similar contexts tend to have similar meanings."
+      }
+    ]
+  }
+}

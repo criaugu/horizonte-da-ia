@@ -1,0 +1,50 @@
+{
+  "atencao": {
+    "pt": {
+      "question": "Se você trocar a frase da praça pela frase do dinheiro, o que acontece com “banco” no mapa?",
+      "options": ["Fica no mesmo lugar nas duas frases", "Vai para perto do grupo do dinheiro", "Some do mapa"],
+      "reveal": "Na frase do dinheiro, “dinheiro” e “sacar” pesam mais, e “banco” se aproxima do grupo do dinheiro; na frase da praça, “praça” e “sentei” o puxam para o outro lado. Os pesos são ilustrativos, mas a mistura é calculada de verdade."
+    },
+    "en": {
+      "question": "If you switch from the river sentence to the money sentence, what happens to “bank” on the map?",
+      "options": ["It stays put in both sentences", "It moves near the money group", "It disappears from the map"],
+      "reveal": "In the money sentence, “money” and “withdraw” weigh most, and “bank” moves towards the money group; in the river sentence, “river” and “sat” pull it the other way. The weights are illustrative, but the mix is really calculated."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você trocar para a frase do dinheiro, para onde vai “banco”?",
+        "options": ["Fica no mesmo lugar", "Vai para perto do dinheiro", "Some do mapa"],
+        "reveal": "Na frase do dinheiro, “dinheiro” e “sacar” pesam mais. Então “banco” vai para perto do grupo do dinheiro. Na frase da praça, ele vai para o outro lado."
+      },
+      "en": {
+        "question": "If you switch to the money sentence, where does “bank” go?",
+        "options": ["It stays put", "It moves near money", "It disappears"],
+        "reveal": "In the money sentence, “money” and “withdraw” weigh most. So “bank” moves near the money group. In the river sentence, it goes the other way."
+      }
+    }
+  },
+  "mascara": {
+    "pt": {
+      "question": "Com a máscara ligada, se você avançar a palavra em foco, quanto pesam as palavras que vêm depois dela?",
+      "options": ["Pesam pouco, mas ainda contam", "Pesam zero e ficam cobertas", "Pesam o mesmo que as anteriores"],
+      "reveal": "As palavras seguintes ficam cobertas e recebem peso zero: a mistura usa só a palavra em foco e as anteriores. Se você desligar a máscara, elas ganham peso, mesmo ainda não existindo na hora de gerar."
+    },
+    "en": {
+      "question": "With the mask on, as you move the focus word forward, how much do the later words weigh?",
+      "options": ["A little, but they still count", "Zero, and they are covered", "The same as the earlier words"],
+      "reveal": "The later words are covered and get a weight of zero: the mix only uses the focus word and the ones before it. If you switch the mask off, they get some weight, even though they would not exist yet when generating."
+    },
+    "simple": {
+      "pt": {
+        "question": "Com a máscara ligada, quanto pesam as palavras que vêm depois?",
+        "options": ["Pesam um pouco", "Pesam zero", "Pesam igual às de antes"],
+        "reveal": "As palavras de depois ficam cobertas e pesam zero. A conta usa só a palavra e as de antes. Sem a máscara, elas passam a pesar."
+      },
+      "en": {
+        "question": "With the mask on, how much do the later words weigh?",
+        "options": ["A little", "Zero", "The same as earlier ones"],
+        "reveal": "The later words are covered and weigh zero. The sum only uses the word and the earlier ones. Without the mask, they start to weigh."
+      }
+    }
+  }
+}

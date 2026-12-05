@@ -1,0 +1,128 @@
+{
+  "pt": {
+    "takeaway": "O modelo só aprende o que está nos dados. Por isso escolher, limpar e documentar os dados já faz parte do treino.",
+    "phenomenon": "Textos, imagens e sons chegam de muitas fontes. Alguns repetem a mesma frase milhares de vezes, outros trazem propaganda ou telefones de pessoas. Uma barreira deixa passar só parte, apaga cópias, cobre dados pessoais e etiqueta a origem de cada lote.",
+    "intuition": "Um modelo de linguagem (programa que gera texto) aprende quase tudo com exemplos: o corpus. Se o corpus tem erros, repetições ou dados pessoais, o modelo absorve tudo isso. Antes do treino, as equipes fazem a curadoria: escolhem, limpam e documentam os dados, com origem e licença.",
+    "everydayExample": "Imagine uma professora que monta uma apostila com materiais da internet. Se ela copia o mesmo exercício vinte vezes, a turma decora aquele exercício. Se inclui as respostas da prova, a nota sobe sem ninguém aprender mais. Se cola a lista de chamada com telefones, expõe estudantes; a curadoria tenta evitar isso nos dados.",
+    "workedExample": {
+      "title": "Um lote de cinco páginas passa pela curadoria",
+      "illustrative": true,
+      "steps": [
+        "Um programa coleta cinco páginas da web. Há uma aula de biologia e a mesma aula copiada em outro site. Há uma propaganda repetitiva e um fórum com o e-mail e o telefone de uma pessoa. A quinta página traz perguntas e respostas de um teste conhecido.",
+        "Filtro de qualidade: um classificador, programa que dá nota a cada texto, dá nota baixa à propaganda. Ela sai. Restam quatro páginas.",
+        "Deduplicação, que é a remoção de cópias: a cópia da aula é quase igual à original e sai. Restam três páginas.",
+        "Privacidade: o e-mail e o telefone do fórum são trocados por marcadores. Um padrão de busca simples acha e-mails, mas não reconhece todo nome ou documento. Esses casos pedem outras técnicas.",
+        "Contaminação: a página com o teste sai do treino. Assim, esse teste continua medindo capacidade, e não memória.",
+        "Proveniência: as duas páginas que seguem recebem o registro de origem, a data de coleta e a licença. Este exemplo é ilustrativo. Em corpora reais, as etapas, a ordem e os critérios variam."
+      ]
+    },
+    "limit": "A barreira da cena parece uma peneira neutra, mas cada filtro carrega escolhas de alguém. Isso inclui o que conta como qualidade e quais idiomas ficam de fora. Eles erram nos dois sentidos: descartam bom texto de grupos pouco representados e deixam passar dados pessoais. Tirar um dado do corpus não o tira de um modelo já treinado; seria preciso treinar de novo.",
+    "misconceptions": [
+      {
+        "myth": "Quanto mais dados, melhor o modelo.",
+        "fact": "Com o mesmo gasto de computação, dados filtrados podem render mais. Um recorte educativo, o FineWeb-Edu, deu modelos melhores em testes de conhecimento e raciocínio. Fonte: Penedo et al., 2024."
+      },
+      {
+        "myth": "Se está público na internet, pode ser usado livremente para treinar IA.",
+        "fact": "No Brasil, dados pessoais publicados continuam protegidos pela LGPD. A raspagem, que é a coleta automática da web, precisa de base legal (ANPD, 2024). Licenças também limitam usos, e em muitos sites elas faltam ou estão erradas (Longpre et al., 2023)."
+      },
+      {
+        "myth": "Uma nota alta num teste público prova que o modelo aprendeu a tarefa.",
+        "fact": "Se as perguntas do teste estavam no corpus, a nota pode medir memória. Isso se chama contaminação. Por isso as equipes procuram e removem o que se repete entre treino e teste."
+      }
+    ],
+    "check": {
+      "question": "Duas equipes treinam o mesmo modelo com o mesmo orçamento. A equipe A usa dados brutos. A equipe B usa menos dados, sem cópias e sem as perguntas de um teste público. A equipe A tira nota maior nesse teste. Por que isso não prova que os dados de A são melhores?",
+      "answer": "Os dados brutos de A podem conter cópias das perguntas do teste, a contaminação. Isso infla a nota por memória. Para comparar com justiça, cheque se os dados repetem o teste. Depois avalie as duas equipes em perguntas que nenhuma viu."
+    },
+    "glossary": [
+      {
+        "term": "Corpus",
+        "def": "Conjunto de textos e outros dados usado para treinar um modelo."
+      },
+      {
+        "term": "Curadoria",
+        "def": "Escolher, limpar, organizar e documentar os dados antes do treino."
+      },
+      {
+        "term": "Deduplicação",
+        "def": "Tirar cópias exatas ou quase exatas. Elas fazem o modelo decorar em vez de aprender o padrão."
+      },
+      {
+        "term": "Proveniência",
+        "def": "Registro de onde cada dado veio, quando foi coletado e sob qual licença pode ser usado."
+      },
+      {
+        "term": "Contaminação",
+        "def": "Perguntas de um teste de avaliação que aparecem nos dados de treino. Isso infla a nota."
+      },
+      {
+        "term": "Dado pessoal sensível",
+        "def": "Na LGPD, é dado sobre saúde, origem racial ou étnica, religião ou vida sexual de uma pessoa. Dados genéticos e biométricos também entram, entre outros."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "A model can only learn what is in its data. So choosing, cleaning and documenting that data is already part of training.",
+    "phenomenon": "Text, images and sound arrive from many sources. Some repeat the same sentence thousands of times, others carry ads or people's phone numbers. A barrier lets only part through, erases copies, covers personal data and labels the origin of each batch.",
+    "intuition": "A language model (a program that generates text) learns almost everything from examples: the corpus. If the corpus has errors, repeats or personal data, the model absorbs those too. Before training, teams curate: they choose, clean and document the data, with origin and license.",
+    "everydayExample": "Picture a teacher who builds a study guide from online materials. If she pastes the same exercise twenty times, the class memorizes it. If she includes the exam answers, grades rise with no one learning more. If she pastes a class roster with phone numbers, she exposes students; curation tries to prevent that.",
+    "workedExample": {
+      "title": "A batch of five pages goes through curation",
+      "illustrative": true,
+      "steps": [
+        "A program collects five pages from the web. There is a biology lesson and the same lesson copied onto another site. There is a repetitive ad and a forum post with a person's email and phone number. The fifth page has the questions and answers of a well-known test.",
+        "Quality filter: a classifier, a program that scores each text, gives the ad a low score. It goes out. Four pages remain.",
+        "Deduplication, which means removing copies: the copied lesson is nearly identical to the original and goes out. Three pages remain.",
+        "Privacy: the email and phone number in the forum post are replaced by placeholders. A simple search pattern finds emails, but does not recognize every name or ID number. Those need other techniques.",
+        "Contamination: the test page is removed from training. That way, the test keeps measuring capability, not memory.",
+        "Provenance: the two remaining pages get a record of origin, collection date and license. This example is illustrative. In real corpora, the steps, their order and the criteria vary."
+      ]
+    },
+    "limit": "The barrier in the scene looks like a neutral sieve, but every filter carries someone's choices. Those include what counts as quality and which languages are left out. Filters also err both ways: they discard good text from under-represented groups and let personal data through. Removing data from the corpus does not remove it from a trained model; that needs retraining.",
+    "misconceptions": [
+      {
+        "myth": "The more data, the better the model.",
+        "fact": "With the same compute budget, filtered data can go further. An educational subset, FineWeb-Edu, gave better models on knowledge and reasoning tests. Source: Penedo et al., 2024."
+      },
+      {
+        "myth": "If it is public on the internet, it can be freely used to train AI.",
+        "fact": "In Brazil, the LGPD still covers personal data that has been published. Scraping, the automated collection of web content, needs a legal basis (ANPD, 2024). Licenses also restrict uses, and on many sites they are missing or wrong (Longpre et al., 2023)."
+      },
+      {
+        "myth": "A high score on a public test proves the model learned the task.",
+        "fact": "If the test questions were in the corpus, the score may measure memory. This is called contamination. That is why teams search for and remove overlaps between training and test data."
+      }
+    ],
+    "check": {
+      "question": "Two teams train the same model on the same budget. Team A uses raw data. Team B uses less data, without copies and without the questions of a public test. Team A scores higher on that test. Why does this not prove that A's data is better?",
+      "answer": "A's raw data may contain copies of the test questions, which is contamination. That inflates the score through memory. For a fair comparison, check whether the data repeats the test. Then evaluate both teams on questions neither has seen."
+    },
+    "glossary": [
+      {
+        "term": "Corpus",
+        "def": "The collection of text and other data used to train a model."
+      },
+      {
+        "term": "Curation",
+        "def": "Choosing, cleaning, organizing and documenting data before training."
+      },
+      {
+        "term": "Deduplication",
+        "def": "Removing exact or near-exact copies. They push a model to memorize instead of learning the pattern."
+      },
+      {
+        "term": "Provenance",
+        "def": "A record of where each piece of data came from. It also notes when it was collected and under which license it may be used."
+      },
+      {
+        "term": "Contamination",
+        "def": "Questions from an evaluation test that appear in the training data. This inflates the score."
+      },
+      {
+        "term": "Sensitive personal data",
+        "def": "Under Brazil's LGPD, data about a person's health, racial or ethnic origin, religion or sex life. Genetic and biometric data also count, among others."
+      }
+    ]
+  }
+}

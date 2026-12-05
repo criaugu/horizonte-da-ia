@@ -1,0 +1,18 @@
+{
+  "inibicao": "normalizacao-divisiva",
+  "ensaio-motor": "fala-interna",
+  "cicatriz": "vacinacao",
+  "homeostase-cerebral": "tronco-encefalico",
+  "moe": "ativacao-esparsa",
+  "toque": "tato-ativo",
+  "_novos": [
+    "infeccao-viral",
+    "colonia-multiagente"
+  ],
+  "_mudancas_de_camada": {
+    "pele": "inferencia -> sistemas-agentes (7080)",
+    "tronco-encefalico": "avaliacao-seguranca -> sistemas-agentes (7075)",
+    "ativacao-esparsa": "sistemas-agentes -> arquitetura (2500)",
+    "cerebro": "order 7030 -> 7950 (fechamento)"
+  }
+}

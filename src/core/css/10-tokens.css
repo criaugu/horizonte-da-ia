@@ -1,0 +1,35 @@
+/* O Horizonte da IA — design tokens. Same font families as the atlas (Newsreader / IBM Plex),
+   with system fallbacks so the page reads well offline. The journey is always dark (a night
+   horizon); text colours meet WCAG AA on the panel background (#0b1020):
+   ink 15.5:1, ink-dim 9.6:1, muted 6.4:1. The functional palette mirrors HZ.gfx.PALETTE (§6.3). */
+:root {
+  --hz-bg: #060912;
+  --hz-panel: rgba(11, 16, 32, 0.9);
+  --hz-panel-solid: #0b1020;
+  --hz-ink: #ece8de;
+  --hz-ink-dim: #c0c7d6;
+  --hz-muted: #97a2b8;
+  --hz-line: #263049;
+  --hz-line-bright: #3d4a6b;
+  /* boundary of anything interactive: 5.1:1 on the panel (WCAG 1.4.11 asks 3:1); --hz-line and
+     --hz-line-bright (1.4:1, 2.2:1) stay for decorative rules only */
+  --hz-edge: #7584a8;
+  --hz-focus: #ffd76a;
+  --hz-primary: #f5e1a4;
+  --hz-primary-ink: #14110a;
+  --hz-data: #4cc9f0;
+  --hz-representation: #b9a4ff;
+  --hz-learning: #f4b740;
+  --hz-alignment: #e46fc0;
+  --hz-inference: #3ddc97;
+  --hz-evaluation: #ff8a7a;
+  --hz-agents: #f5e1a4;
+  --hz-dim-model: #b9a4ff;
+  --hz-dim-lifecycle: #7fd3ff;
+  --hz-dim-system: #f5e1a4;
+  --hz-serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --hz-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hz-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --hz-radius: 10px;
+  --hz-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
+}

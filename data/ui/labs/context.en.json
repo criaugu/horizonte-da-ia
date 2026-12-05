@@ -1,0 +1,165 @@
+{
+  "hzCtxTitle": "Try it: the full table",
+  "hzCtxBadge": "really works, in miniature: the count, the sum, the limit and the three rules are real calculations (toy tokenizer, 300-token table); the texts and the summary's size (30% of the original) are made up",
+  "hzCtxIntro": "Your work table is the context window: you only consult what is on it, including the answer you are about to generate. This table holds 300 tokens; real ones range from a few thousand to a million tokens or more.",
+  "hzCtxStep1": "1. The papers that arrive",
+  "hzCtxPapersHelp": "Press a paper to put it on the table or take it off. Each one shows how many tokens it takes up.",
+  "hzCtxPapersLabel": "Papers that can go on the table",
+  "hzCtxPaperBtn": "{{name}} · {{n}} tokens",
+  "hzCtxStep2": "2. Your table (context window)",
+  "hzCtxMeter": "Table: {{used}} of {{limit}} tokens · {{free}} left",
+  "hzCtxDeskLabel": "Papers on the table, in the order you read them",
+  "hzCtxTokens": "{{n}} tokens",
+  "hzCtxReserveName": "Room for your answer",
+  "hzCtxReserveTag": "output (kept free)",
+  "hzCtxReserveText": "The answer you are about to generate also takes up the table: this room is kept for it, and if it runs out, the answer is cut off at the limit.",
+  "hzCtxFlagNew": "just came in",
+  "hzCtxFlagRefused": "did not fit",
+  "hzCtxReady": "On the table: {{list}}. {{used}} of {{limit}} tokens in use; {{free}} left.",
+  "hzCtxAdded": "In: {{name}} ({{n}} tokens). Table: {{used}} of {{limit}} tokens; {{free}} left.",
+  "hzCtxRemoved": "Out: {{name}}. Table: {{used}} of {{limit}} tokens; {{free}} left.",
+  "hzCtxRefused": "Did not fit: {{name}} takes {{n}} tokens and only {{free}} are left ({{short}} short). With the “refuse” rule, the request comes back with an error: nothing goes past the limit. Take another paper off or pick another rule.",
+  "hzCtxStep3": "3. The answer's paper in the pile",
+  "hzCtxPileIntro": "Fitting on the table does not mean being used well. Now picture a bigger table with a pile of documents, and only one of them holds the answer. Move that paper and change the size of the pile.",
+  "hzCtxSizePick": "Size of the pile",
+  "hzCtxSizeBtn": "{{n}} papers",
+  "hzCtxPosLabel": "Place of the answer's paper (1 = the first one you read)",
+  "hzCtxPosOut": "place {{p}} of {{n}}",
+  "hzCtxPileLabel": "Pile of {{n}} papers; the answer's paper is in place {{p}}. Each bar's height is the chance of a right answer if the answer were in that place.",
+  "hzCtxAnswerMark": "the answer's paper",
+  "hzCtxZone": {
+    "start": "at the start",
+    "middle": "in the middle",
+    "end": "at the end"
+  },
+  "hzCtxChance": "Answer's paper {{zone}} (place {{p}} of {{n}}): chance of a right answer {{pct}}%.",
+  "hzCtxChanceWas": "Answer's paper {{zone}} (place {{p}} of {{n}}): chance of a right answer {{pct}}%. Changed: before, {{was}}%.",
+  "hzCtxEdges": "In this pile: {{first}}% with the answer in the first paper, {{mid}}% in the middle and {{last}}% in the last.",
+  "hzCtxChanged": "changed",
+  "hzCtxNote": "The curve has the U shape that Liu et al. (2023) observed in 2023 models, and that shape varies from model to model; the numbers here were made up. In the study, with 20 documents, one model scored lower with the answer in the middle than with no documents at all (56.1%). The middle text is still whole in the input: what gets worse is how the model uses it.",
+  "hzCtxRuleLegend": "When a paper does not fit, the system around the model decides, not the model. Pick the rule:",
+  "hzCtxRules": {
+    "refuse": {
+      "name": "Refuse the request",
+      "desc": "The new paper does not get in; in a real call, the request comes back with an error."
+    },
+    "drop": {
+      "name": "Drop the oldest",
+      "desc": "The oldest papers leave, whole, until the new one fits. The note from management stays. This is where “it forgot the start of the conversation” comes from."
+    },
+    "summarize": {
+      "name": "Summarize the oldest",
+      "desc": "The oldest papers become a shorter summary. The note from management stays. The summary takes less room but may lose details."
+    }
+  },
+  "hzCtxRuleSet": "Rule chosen: {{rule}}. Put a paper that does not fit on the table to see the effect.",
+  "hzCtxRefusedAll": "Did not fit: {{name}} takes {{n}} tokens, more than the table would have free even without the other papers. The request comes back with an error.",
+  "hzCtxDropped": "It did not fit: to put {{name}} ({{n}} tokens) on the table, the system around dropped the oldest papers: {{list}}. They left whole and you no longer consult them. Table: {{used}} of {{limit}} tokens; {{free}} left.",
+  "hzCtxSummarized": "It did not fit: to put {{name}} ({{n}} tokens) on the table, the system around replaced the oldest papers ({{list}}) with a {{s}}-token summary. The summary may lose details. Table: {{used}} of {{limit}} tokens; {{free}} left.",
+  "hzCtxSummaryName": "Summary of the old papers",
+  "hzCtxSummaryTag": "summary",
+  "hzCtxSummaryText": "Summary of: {{list}}.",
+  "hzCtxFlagDropped": "fell off the table",
+  "hzCtxFlagSummarized": "became a summary",
+  "hzCtxGoneLabel": "What changed this time",
+  "hzCtxClear": "New conversation (clear the table)",
+  "hzCtxCleared": "New conversation: the table was cleared and is back to the start. Nothing that was on it stayed in your weights.",
+  "hzCtxDeskNote": "Within the conversation, an example or a correction on the table changes the answer without changing your weights. When the conversation ends, the table is cleared.",
+  "hzCtxPileBadge": "illustrative simulation (curve from a 2023 study): the numbers were made up for the example",
+  "hzCtxStepPile": "The answer's paper in the pile",
+  "hzCtxShowDesk": "Also see the table: how much fits in the context window",
+  "hzDemoContext": {
+    "illustrative": true,
+    "limit": 300,
+    "reserve": 30,
+    "papers": [
+      {
+        "id": "system",
+        "kind": "system",
+        "name": "Note from management",
+        "tag": "system prompt",
+        "start": true,
+        "text": "You serve the city library. Answer only from the documents.",
+        "keep": true
+      },
+      {
+        "id": "earlier",
+        "kind": "message",
+        "name": "Earlier message",
+        "tag": "conversation",
+        "start": false,
+        "text": "Hi! Yesterday I asked about the museum.",
+        "keep": false
+      },
+      {
+        "id": "bridge",
+        "kind": "doc",
+        "name": "Bridge guide",
+        "tag": "document",
+        "start": false,
+        "text": "The old bridge was opened in 1974 and links both banks of the river.",
+        "keep": false
+      },
+      {
+        "id": "museum",
+        "kind": "doc",
+        "name": "Museum hours",
+        "tag": "document",
+        "start": false,
+        "text": "The museum opens Tuesday to Sunday, from 9 am to 5 pm.",
+        "keep": false
+      },
+      {
+        "id": "weather",
+        "kind": "tool",
+        "name": "Weather forecast",
+        "tag": "tool result",
+        "start": false,
+        "text": "Forecast: sun in the morning, rain in the afternoon, 24 degrees.",
+        "keep": false
+      },
+      {
+        "id": "rules",
+        "kind": "doc",
+        "name": "Library rules",
+        "tag": "document",
+        "start": false,
+        "text": "Each person may borrow up to three books at a time, for 15 days. Rare books stay in the reading room and never leave. Late returns mean one week with no new loans.",
+        "keep": false
+      },
+      {
+        "id": "question",
+        "kind": "message",
+        "name": "The person's question",
+        "tag": "conversation",
+        "start": true,
+        "text": "In what year was the old bridge opened?",
+        "keep": false
+      }
+    ],
+    "pile": {
+      "size": 10,
+      "anchors": [
+        {
+          "n": 5,
+          "start": 84,
+          "middle": 76,
+          "end": 81
+        },
+        {
+          "n": 10,
+          "start": 80,
+          "middle": 64,
+          "end": 74
+        },
+        {
+          "n": 20,
+          "start": 76,
+          "middle": 52,
+          "end": 67
+        }
+      ]
+    },
+    "summaryRatio": 0.3
+  }
+}

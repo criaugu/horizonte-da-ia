@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "A atenção deixa cada posição consultar as outras. Ela traz para si uma mistura das informações delas, com mais peso para as mais relevantes. “Atenção” é nome técnico: é uma conta de relevância, não foco consciente.",
+    "phenomenon": "Num andar da torre, cada pedaço de texto lança feixes de luz para os pedaços anteriores. Uns ficam fortes, outros quase somem, e a luz misturada volta à trilha do pedaço. Em “A médica pegou o estetoscópio porque ela”, o feixe mais forte de “ela” chega a “médica”.",
+    "intuition": "Para saber a quem “ela” se refere, cada posição faz uma pergunta (o que procuro?) às anteriores. Cada anterior responde com uma etiqueta (o que tenho?) e um conteúdo (o que entrego?). A pergunta é comparada com as etiquetas, e as notas viram proporções de 100% que misturam os conteúdos.",
+    "everydayExample": "Na biblioteca da escola, você faz uma pergunta; cada livro tem etiqueta na lombada e conteúdo por dentro. Você compara a pergunta com as etiquetas e junta trechos, usando mais dos livros pertinentes. A atenção faz isso para cada palavra, comparando números em vez de títulos.",
+    "workedExample": {
+      "title": "A quem “ela” se refere?",
+      "illustrative": true,
+      "steps": [
+        "Frase: “A médica pegou o estetoscópio porque ela”. O modelo calcula a nova representação de “ela”. A divisão em palavras é ilustrativa; tokenizadores reais dividem de outro jeito.",
+        "A posição de “ela” gera uma consulta; cada palavra anterior gera uma chave e um valor. O produto entre a consulta e cada chave dá uma nota de compatibilidade.",
+        "O softmax transforma as notas em pesos que somam 1. Valores ilustrativos: médica 0,62; pegou 0,12; estetoscópio 0,08; porque 0,07; ela 0,05; A 0,03; o 0,03.",
+        "A saída para “ela” soma os valores com esses pesos: 62% vem de “médica”. Essa mistura é somada à trilha de “ela” no caminho residual. A trilha passa a carregar quem é o referente.",
+        "Troque por “porque ele”: a mesma conta, com a nova consulta, dá o maior peso a “estetoscópio”. Nenhum peso do modelo mudou; só a entrada. A atenção é recalculada para cada frase."
+      ]
+    },
+    "limit": "Os feixes sugerem que o modelo olha para uma palavra só. Na verdade, toda posição permitida recebe algum peso, e a saída é sempre uma mistura. Uma cabeça sozinha não descobre a quem “ela” se refere: isso vem de várias cabeças e camadas. Os pesos de atenção, vistos isolados, não explicam a resposta.",
+    "misconceptions": [
+      {
+        "myth": "Atenção quer dizer que o modelo se concentra numa palavra e ignora o resto.",
+        "fact": "Ela distribui pesos por todas as posições permitidas. A saída é uma mistura de todas, com mais de umas e menos de outras."
+      },
+      {
+        "myth": "Os pesos de atenção mostram por que o modelo deu uma resposta.",
+        "fact": "Eles mostram de onde cada posição puxou informação, naquela cabeça e camada. Ajudam a investigar, mas atenções bem diferentes podem dar a mesma saída; não são uma explicação completa."
+      },
+      {
+        "myth": "Atenção, embedding e MLP são nomes diferentes para a mesma coisa.",
+        "fact": "O embedding converte cada token num vetor. A MLP transforma cada posição sozinha. A atenção é o único componente que move informação entre posições."
+      }
+    ],
+    "check": {
+      "question": "Em “A médica pegou o estetoscópio porque ele”, para onde vai o maior peso de “ele”? O que precisou mudar no modelo?",
+      "answer": "Para “estetoscópio”. Nada mudou nos pesos do modelo: a mesma conta, com outra entrada, gera outra consulta e outras notas. A atenção é recalculada a cada frase; os pesos aprendidos ficam fixos."
+    },
+    "glossary": [
+      {
+        "term": "Atenção (autoatenção)",
+        "def": "Conta em que cada posição do texto mede a relevância das outras. Ela recebe uma mistura das informações delas, pesada por essa relevância."
+      },
+      {
+        "term": "Consulta, chave e valor (Q, K, V)",
+        "def": "Três vetores de cada posição. Consulta: o que procura. Chave: como se anuncia. Valor: o que entrega."
+      },
+      {
+        "term": "Softmax",
+        "def": "Função que transforma uma lista de notas em proporções positivas que somam 1."
+      },
+      {
+        "term": "Correferência",
+        "def": "Quando duas expressões do texto apontam para a mesma pessoa ou coisa, como “ela” e “a médica”."
+      },
+      {
+        "term": "Peso de atenção",
+        "def": "Proporção com que uma posição contribui para a nova representação de outra. É recalculado a cada entrada e não é um parâmetro do modelo."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Attention lets each position consult the others. It pulls in a mix of their information, with more weight on the most relevant. “Attention” is a technical name: it is a relevance calculation, not conscious focus.",
+    "phenomenon": "On one floor of the tower, each piece of text sends beams of light to the earlier pieces. Some beams grow strong, others almost vanish, and the mixed light returns to the piece's track. In “The doctor picked up the stethoscope because she”, the strongest beam from “she” reaches “doctor”.",
+    "intuition": "To find who “she” refers to, each position asks the earlier ones: what do I look for? Each earlier one answers with a label (what I have) and a content (what I hand over). The question is compared with the labels, and the scores become proportions of 100% that mix the contents.",
+    "everydayExample": "In the school library, you ask a question; each book has a spine label and content inside. You compare the question with the labels and gather passages, using more from the fitting books. Attention does this for each word, comparing numbers instead of titles.",
+    "workedExample": {
+      "title": "Who does “she” refer to?",
+      "illustrative": true,
+      "steps": [
+        "Sentence: “The doctor picked up the stethoscope because she”. The model calculates the new representation of “she”. The split into words is illustrative; real tokenizers split differently.",
+        "The position of “she” makes a query; each earlier word makes a key and a value. The product of the query and each key gives a compatibility score.",
+        "Softmax turns the scores into weights that add up to 1. Illustrative values: doctor 0.62; picked 0.12; stethoscope 0.08; because 0.07; she 0.05; The 0.03; the 0.03.",
+        "The output for “she” adds up the values with those weights: 62% comes from “doctor”. That mix is added to the track of “she” in the residual stream. The track now carries who the referent is.",
+        "Swap in “because he”: the same calculation, with the new query, gives the biggest weight to “stethoscope”. No weight in the model changed; only the input. Attention is recalculated for each sentence."
+      ]
+    },
+    "limit": "The beams suggest the model looks at a single word. In fact, every allowed position gets some weight, and the output is always a mix. One head alone does not find who “she” refers to: that comes from many heads and layers. Attention weights, viewed alone, do not explain the answer.",
+    "misconceptions": [
+      {
+        "myth": "Attention means the model concentrates on one word and ignores the rest.",
+        "fact": "It spreads weights across all allowed positions. The output is a mix of all of them, with more from some and less from others."
+      },
+      {
+        "myth": "Attention weights show why the model gave an answer.",
+        "fact": "They show where each position pulled information from, in that head and layer. They help investigate, but very different attentions can give the same output; they are not a full explanation."
+      },
+      {
+        "myth": "Attention, embedding and MLP are different names for the same thing.",
+        "fact": "The embedding turns each token into a vector. The MLP transforms each position on its own. Attention is the only component that moves information between positions."
+      }
+    ],
+    "check": {
+      "question": "In “The doctor picked up the stethoscope because he”, where does the biggest weight of “he” go? What had to change in the model?",
+      "answer": "To “stethoscope”. Nothing changed in the model's weights: the same calculation, with another input, makes another query and other scores. Attention is recalculated for each sentence; the learned weights stay fixed."
+    },
+    "glossary": [
+      {
+        "term": "Attention (self-attention)",
+        "def": "A calculation in which each position in the text measures the relevance of the others. It receives a mix of their information, weighted by that relevance."
+      },
+      {
+        "term": "Query, key and value (Q, K, V)",
+        "def": "Three vectors from each position. Query: what it looks for. Key: how it announces itself. Value: what it hands over."
+      },
+      {
+        "term": "Softmax",
+        "def": "A function that turns a list of scores into positive proportions that add up to 1."
+      },
+      {
+        "term": "Coreference",
+        "def": "When two expressions in the text point to the same person or thing, like “she” and “the doctor”."
+      },
+      {
+        "term": "Attention weight",
+        "def": "The share with which one position contributes to another's new representation. It is recalculated for each input and is not a model parameter."
+      }
+    ]
+  }
+}

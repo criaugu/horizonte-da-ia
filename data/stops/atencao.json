@@ -1,0 +1,271 @@
+{
+  "id": "atencao",
+  "order": 80,
+  "scene": "transformer-tower",
+  "dimension": "model",
+  "essential": true,
+  "itemIds": [
+    "atencao-seletiva"
+  ],
+  "mirror": "atencao-seletiva",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "vaswani-2017",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; Polosukhin, I.",
+      "year": 2017,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "slp3-cap7",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+      "title": "Speech and Language Processing (3rd ed. draft), Chapter 7: Transformers and Pretraining",
+      "authors": "Jurafsky, D.; Martin, J. H.",
+      "year": 2026,
+      "kind": "book",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "alammar-2018",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "title": "The Illustrated Transformer",
+      "authors": "Alammar, J.",
+      "year": 2018,
+      "kind": "article",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "clark-2019",
+      "url": "https://aclanthology.org/W19-4828/",
+      "title": "What Does BERT Look at? An Analysis of BERT's Attention",
+      "authors": "Clark, K.; Khandelwal, U.; Levy, O.; Manning, C. D.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "jain-wallace-2019",
+      "url": "https://aclanthology.org/N19-1357/",
+      "title": "Attention is not Explanation",
+      "authors": "Jain, S.; Wallace, B. C.",
+      "year": 2019,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "bronkhorst-2015",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4469089/",
+      "title": "The cocktail-party problem revisited: early processing and selection of multi-talker speech",
+      "authors": "Bronkhorst, A. W.",
+      "year": 2015,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O Transformer foi proposto como uma arquitetura baseada apenas em mecanismos de atenção, sem recorrência nem convoluções.",
+      "en": "The Transformer was proposed as an architecture based solely on attention mechanisms, without recurrence or convolutions.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "Na atenção por produto escalar escalonado, cada palavra gera vetores de consulta, chave e valor; os escores entre consultas e chaves são divididos por √d_k e passam por um softmax, que dá os pesos usados para somar os valores. A divisão evita que produtos grandes empurrem o softmax para regiões de gradiente muito pequeno.",
+      "en": "In scaled dot-product attention, each word produces query, key and value vectors; query-key scores are divided by √d_k and passed through a softmax, which gives the weights used to sum the values. The division keeps large products from pushing the softmax into regions with very small gradients.",
+      "sources": [
+        "vaswani-2017",
+        "alammar-2018"
+      ]
+    },
+    {
+      "pt": "A atenção pode ser vista como um modo de mover informação do residual stream de um token para o de outro; é o único componente do bloco que recebe informação de outras posições.",
+      "en": "Attention can be seen as a way of moving information from one token's residual stream to another's; it is the only component of the block that takes in information from other positions.",
+      "sources": [
+        "slp3-cap7"
+      ]
+    },
+    {
+      "pt": "Em “The chicken didn't cross the road because it was too tired”, o pronome “it” se refere à galinha; trocando “tired” por “wide”, passa a se referir à estrada, e a representação de “it” precisa depender do contexto. Num exemplo parecido (“The animal didn't cross the street because it was too tired”), a autoatenção permite associar “it” a “animal”.",
+      "en": "In “The chicken didn't cross the road because it was too tired”, the pronoun “it” refers to the chicken; replacing “tired” with “wide” makes it refer to the road, so the representation of “it” must depend on context. In a similar example (“The animal didn't cross the street because it was too tired”), self-attention lets the model associate “it” with “animal”.",
+      "sources": [
+        "slp3-cap7",
+        "alammar-2018"
+      ]
+    },
+    {
+      "pt": "No Transformer original, duas cabeças de atenção de uma mesma camada aparentam participar da resolução de anáfora, com atenção muito concentrada a partir da palavra “its”.",
+      "en": "In the original Transformer, two attention heads in the same layer appear to be involved in anaphora resolution, with very sharp attention from the word “its”.",
+      "sources": [
+        "vaswani-2017"
+      ]
+    },
+    {
+      "pt": "No BERT, algumas cabeças de atenção correspondem bem a noções linguísticas de sintaxe e correferência e encontram menções correferentes com acurácia notavelmente alta.",
+      "en": "In BERT, some attention heads correspond well to linguistic notions of syntax and coreference and find coreferent mentions with remarkably high accuracy.",
+      "sources": [
+        "clark-2019"
+      ]
+    },
+    {
+      "pt": "Pesos de atenção frequentemente não se correlacionam com medidas de importância baseadas em gradiente, e distribuições de atenção bem diferentes podem levar à mesma previsão; por isso, não devem ser lidos sozinhos como explicação.",
+      "en": "Attention weights often do not correlate with gradient-based importance measures, and very different attention distributions can lead to the same prediction; so they should not be read on their own as an explanation.",
+      "sources": [
+        "jain-wallace-2019"
+      ]
+    },
+    {
+      "pt": "No problema do coquetel, várias vozes competem; a seleção atencional amplia o sinal da fala relevante, e a profundidade do processamento depende da relevância para a tarefa.",
+      "en": "In the cocktail-party problem, several voices compete; attentional selection amplifies the signal of the relevant speech, and the depth of processing depends on relevance to the task.",
+      "sources": [
+        "bronkhorst-2015"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Atenção: cada palavra consulta as outras",
+    "question": "Como o modelo decide quais outras palavras importam para cada palavra?",
+    "takeaway": "A atenção deixa cada posição do texto consultar as outras e trazer para si uma mistura das informações delas, pesada pela relevância de cada uma.",
+    "phenomenon": "Num andar da torre, cada pedaço de texto lança feixes de luz para os pedaços anteriores. Alguns feixes ficam fortes e outros quase somem; a luz que volta, misturada na proporção da força de cada feixe, se soma à trilha daquele pedaço. Na frase “A médica pegou o estetoscópio porque ela”, o feixe mais forte que sai de “ela” chega a “médica”.",
+    "intuition": "Uma palavra sozinha muitas vezes não basta: “ela” só ganha sentido quando se descobre a quem se refere. A atenção resolve isso em três movimentos. Cada posição formula uma pergunta (o que procuro?), e cada posição anterior oferece uma etiqueta (o que tenho?) e um conteúdo (o que entrego?). As perguntas são comparadas com as etiquetas, as notas viram proporções que somam 100%, e cada posição recebe a mistura dos conteúdos nessas proporções. “Atenção” é um nome técnico: trata-se de uma conta de relevância, não de foco consciente. É o único componente do bloco que leva informação de uma posição para outra.",
+    "everydayExample": "Numa biblioteca, você leva uma pergunta ao balcão. Cada livro tem uma etiqueta na lombada e um conteúdo por dentro. Você compara a pergunta com as etiquetas e monta sua resposta juntando trechos, usando mais dos livros mais pertinentes e menos dos outros. A atenção faz isso para cada palavra, em cada frase nova, comparando números em vez de títulos.",
+    "workedExample": {
+      "title": "A quem “ela” se refere?",
+      "illustrative": true,
+      "steps": [
+        "Frase: “A médica pegou o estetoscópio porque ela”. O modelo está calculando a nova representação de “ela” (divisão em palavras ilustrativa; tokenizadores reais dividem de outro jeito).",
+        "A posição de “ela” gera uma consulta; cada palavra anterior gera uma chave e um valor. O produto entre a consulta e cada chave dá uma nota de compatibilidade.",
+        "O softmax transforma as notas em pesos que somam 1 (valores ilustrativos): médica 0,62; pegou 0,12; estetoscópio 0,08; porque 0,07; ela 0,05; A 0,03; o 0,03.",
+        "A saída para “ela” é a soma dos valores com esses pesos: 62% vem de “médica”. Essa mistura é somada à trilha de “ela” no caminho residual, que agora carrega a informação de quem é o referente.",
+        "Troque por “porque ele”: a mesma conta, com a nova consulta, dá o peso maior a “estetoscópio”. Nenhum peso do modelo mudou; só a entrada. A atenção é recalculada para cada frase."
+      ]
+    },
+    "technical": {
+      "term": "Autoatenção por produto escalar escalonado (Q, K, V)",
+      "def": "Para cada posição i, projeções aprendidas geram uma consulta q_i = x_i W_Q, uma chave k_i = x_i W_K e um valor v_i = x_i W_V. O escore entre i e j é q_i · k_j / √d_k; o softmax sobre os j permitidos transforma os escores em pesos α_ij que somam 1, e a saída é Σ_j α_ij v_j. Em forma matricial, Attention(Q, K, V) = softmax(QKᵀ / √d_k) V. A divisão por √d_k evita escores grandes que saturariam o softmax. Os pesos α são recalculados para cada entrada; as matrizes W_Q, W_K e W_V ficam fixas depois do treino. A saída é projetada de volta para a dimensão d e somada ao residual stream da posição i. Em modelos de linguagem que geram texto, só as posições anteriores são permitidas (máscara causal, próxima parada)."
+    },
+    "mirror": "A atenção seletiva ajuda a ver a competição: numa festa barulhenta, as vozes disputam espaço, e a que importa para o seu objetivo ganha força enquanto as outras se atenuam. No softmax também há competição, porque os pesos somam sempre 100%: aumentar o peso de uma posição diminui o das outras.",
+    "limit": "Os feixes sugerem que o modelo olha para uma palavra e a escolhe. Na verdade, toda posição permitida recebe algum peso, ainda que pequeno, e a saída é sempre uma mistura, nunca uma escolha. Uma única cabeça de atenção também não resolve sozinha a correferência: em modelos reais, isso surge da combinação de várias cabeças e camadas, e os pesos de atenção, olhados isoladamente, não explicam por que o modelo gerou uma resposta.",
+    "misconceptions": [
+      {
+        "myth": "Atenção significa que o modelo se concentra numa palavra e ignora o resto.",
+        "fact": "Ela distribui pesos por todas as posições permitidas. A saída é uma mistura de todas, com mais de umas e menos de outras."
+      },
+      {
+        "myth": "Os pesos de atenção mostram por que o modelo deu uma resposta.",
+        "fact": "Eles mostram de onde cada posição puxou informação naquela cabeça e camada. Ajudam a investigar, mas atenções bem diferentes podem levar à mesma saída, então não são uma explicação completa."
+      },
+      {
+        "myth": "Atenção, embedding e MLP são nomes diferentes para a mesma coisa: a rede processando palavras.",
+        "fact": "O embedding converte cada token num vetor; a MLP transforma cada posição sozinha; a atenção é o único componente que move informação entre posições."
+      }
+    ],
+    "check": {
+      "question": "Na frase “A médica pegou o estetoscópio porque ele”, para onde vai o maior peso de atenção de “ele”, e o que precisou mudar no modelo para isso acontecer?",
+      "answer": "Para “estetoscópio”. Nada mudou nos pesos do modelo: a mesma conta, com outra entrada, gera outra consulta e outras notas. A atenção é recalculada a cada frase; os pesos aprendidos ficam fixos."
+    },
+    "glossary": [
+      {
+        "term": "Atenção (autoatenção)",
+        "def": "Operação em que cada posição do texto calcula a relevância das outras e recebe uma mistura das informações delas, pesada por essa relevância."
+      },
+      {
+        "term": "Consulta, chave e valor (Q, K, V)",
+        "def": "Três vetores que cada posição gera: a consulta é o que ela procura, a chave é como ela se anuncia e o valor é o que ela entrega."
+      },
+      {
+        "term": "Softmax",
+        "def": "Função que transforma uma lista de notas em proporções positivas que somam 1."
+      },
+      {
+        "term": "Correferência",
+        "def": "Quando duas expressões do texto apontam para a mesma entidade, como “ela” e “a médica”."
+      },
+      {
+        "term": "Peso de atenção",
+        "def": "A proporção com que uma posição contribui para a nova representação de outra. É recalculado para cada entrada e não é um parâmetro do modelo."
+      }
+    ]
+  },
+  "en": {
+    "title": "Attention: each word consults the others",
+    "question": "How does the model work out which other words matter for each word?",
+    "takeaway": "Attention lets each position in the text consult the others and pull in a mix of their information, weighted by how relevant each one is.",
+    "phenomenon": "On one floor of the tower, each piece of text casts beams of light toward the pieces before it. Some beams grow strong and others nearly vanish; the light that returns, mixed in proportion to each beam's strength, joins that piece's track. In the sentence “The doctor picked up the stethoscope because she”, the strongest beam from “she” lands on “doctor”.",
+    "intuition": "A word on its own is often not enough: “she” only makes sense once you find out who it refers to. Attention solves this in three moves. Each position forms a question: what am I looking for? Each earlier position offers a label (what do I have?) and a content (what do I hand over?). Questions are compared with labels, the scores become proportions that add up to 100%, and each position receives the mix of contents in those proportions. “Attention” is a technical name: it is a relevance calculation, not conscious focus. It is the only component of the block that carries information from one position to another.",
+    "everydayExample": "At a library, you bring a question to the desk. Each book has a label on its spine and content inside. You compare your question with the labels and build your answer by combining passages, using more from the most relevant books and less from the rest. Attention does this for every word, in every new sentence, comparing numbers instead of titles.",
+    "workedExample": {
+      "title": "Who does “she” refer to?",
+      "illustrative": true,
+      "steps": [
+        "Sentence: “The doctor picked up the stethoscope because she”. The model is computing the new representation of “she” (word split is illustrative; real tokenizers split text differently).",
+        "The position of “she” produces a query; each earlier word produces a key and a value. The product of the query with each key gives a compatibility score.",
+        "The softmax turns the scores into weights that add up to 1 (illustrative values): doctor 0.62; picked 0.12; stethoscope 0.08; because 0.07; she 0.05; The 0.03; the 0.03.",
+        "The output for “she” is the sum of the values with these weights: 62% comes from “doctor”. This mix is added to the track of “she” in the residual stream, which now carries information about the referent.",
+        "Switch to “because it”: the same computation, with the new query, gives the largest weight to “stethoscope”. No model weight changed; only the input did. Attention is recomputed for every sentence."
+      ]
+    },
+    "technical": {
+      "term": "Scaled dot-product self-attention (Q, K, V)",
+      "def": "For each position i, learned projections produce a query q_i = x_i W_Q, a key k_i = x_i W_K and a value v_i = x_i W_V. The score between i and j is q_i · k_j / √d_k; the softmax over allowed j turns scores into weights α_ij that add up to 1, and the output is Σ_j α_ij v_j. In matrix form, Attention(Q, K, V) = softmax(QKᵀ / √d_k) V. Dividing by √d_k avoids large scores that would saturate the softmax. The weights α are recomputed for every input; the matrices W_Q, W_K and W_V stay fixed after training. The output is projected back to dimension d and added to position i's residual stream. In language models that generate text, only earlier positions are allowed (causal mask, next stop)."
+    },
+    "mirror": "Selective attention helps show the competition: at a noisy party, voices compete for room, and the one that matters for your goal grows stronger while the others fade. The softmax has competition too, because the weights always add up to 100%: raising one position's weight lowers the others.",
+    "limit": "The beams suggest that the model looks at one word and picks it. In fact, every allowed position gets some weight, however small, and the output is always a mix, never a choice. A single attention head also does not resolve coreference on its own: in real models it emerges from many heads and layers working together, and attention weights, viewed in isolation, do not explain why the model produced an answer.",
+    "misconceptions": [
+      {
+        "myth": "Attention means the model focuses on one word and ignores the rest.",
+        "fact": "It spreads weights across all allowed positions. The output is a mix of all of them, with more of some and less of others."
+      },
+      {
+        "myth": "Attention weights show why the model gave an answer.",
+        "fact": "They show where each position drew information from in that head and layer. They help with investigation, but very different attention patterns can lead to the same output, so they are not a full explanation."
+      },
+      {
+        "myth": "Attention, embeddings and the MLP are different names for the same thing: the network processing words.",
+        "fact": "The embedding turns each token into a vector; the MLP transforms each position on its own; attention is the only component that moves information between positions."
+      }
+    ],
+    "check": {
+      "question": "In the sentence “The doctor picked up the stethoscope because it”, where does the largest attention weight from “it” go, and what had to change in the model for that to happen?",
+      "answer": "To “stethoscope”. Nothing changed in the model's weights: the same computation, with a different input, produces a different query and different scores. Attention is recomputed for each sentence; the learned weights stay fixed."
+    },
+    "glossary": [
+      {
+        "term": "Attention (self-attention)",
+        "def": "An operation in which each position in the text scores the relevance of the others and receives a mix of their information, weighted by that relevance."
+      },
+      {
+        "term": "Query, key and value (Q, K, V)",
+        "def": "Three vectors each position produces: the query is what it looks for, the key is how it advertises itself and the value is what it hands over."
+      },
+      {
+        "term": "Softmax",
+        "def": "A function that turns a list of scores into positive proportions that add up to 1."
+      },
+      {
+        "term": "Coreference",
+        "def": "When two expressions in a text point to the same entity, such as “she” and “the doctor”."
+      },
+      {
+        "term": "Attention weight",
+        "def": "The proportion with which one position contributes to another's new representation. It is recomputed for every input and is not a model parameter."
+      }
+    ]
+  }
+}

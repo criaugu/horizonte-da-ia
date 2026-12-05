@@ -1,0 +1,50 @@
+{
+  "preferencias": {
+    "pt": {
+      "question": "Se você preferir a resposta que de fato responde ao pedido, o que muda no pedido novo?",
+      "options": ["Nada: uma escolha não muda o jurado", "A resposta que responde fica mais provável", "As respostas são reescritas na hora"],
+      "reveal": "O peso que o jurado dá a “responde ao pedido” sobe, e, no pedido novo, a resposta que dá as dicas de verdade fica mais provável. Nenhuma resposta é reescrita: só as chances mudam."
+    },
+    "en": {
+      "question": "If you prefer the answer that actually does what was asked, what changes on the new request?",
+      "options": ["Nothing: one choice does not change the judge", "The answer that does it becomes more likely", "The answers are rewritten on the spot"],
+      "reveal": "The weight the judge gives to “answers the request” goes up, and, on the new request, the answer that really gives the tips becomes more likely. No answer is rewritten: only the chances change."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você preferir a resposta que responde ao pedido, o que muda?",
+        "options": ["Nada muda", "Respostas assim ficam mais prováveis", "As respostas são reescritas"],
+        "reveal": "O jurado passa a dar mais valor a responder ao pedido. No pedido novo, a resposta útil fica mais provável. Nenhuma resposta é reescrita."
+      },
+      "en": {
+        "question": "If you prefer the answer that does what was asked, what changes?",
+        "options": ["Nothing changes", "Answers like it become more likely", "The answers are rewritten"],
+        "reveal": "The judge starts to value doing what was asked. On the new request, the useful answer becomes more likely. No answer is rewritten."
+      }
+    }
+  },
+  "agradar-jurado": {
+    "pt": {
+      "question": "Se o jurado dá nota extra a respostas longas e você continua o ajuste, o que acontece?",
+      "options": ["As respostas ficam longas e melhores", "As respostas ficam longas, sem melhorar", "Nada muda nas respostas"],
+      "reveal": "A cada rodada, as versões compridas ganham chance: o tamanho médio e a nota do jurado sobem, e a avaliação à parte cai. Se você tirar o defeito do jurado, o ajuste para de mudar as chances."
+    },
+    "en": {
+      "question": "If the judge gives extra points to long answers and you keep tuning, what happens?",
+      "options": ["Answers get longer and better", "Answers get longer, not better", "Nothing changes in the answers"],
+      "reveal": "Each round, the long versions gain chance: the average length and the judge’s score go up, and the separate evaluation goes down. If you remove the judge’s flaw, the tuning stops changing the chances."
+    },
+    "simple": {
+      "pt": {
+        "question": "O jurado gosta de respostas longas. Se o ajuste continua, o que acontece?",
+        "options": ["Elas ficam longas e melhores", "Elas ficam longas, sem melhorar", "Nada muda"],
+        "reveal": "As respostas compridas ficam mais prováveis. A nota do jurado sobe. A avaliação feita à parte cai."
+      },
+      "en": {
+        "question": "The judge likes long answers. If the tuning goes on, what happens?",
+        "options": ["They get longer and better", "They get longer, not better", "Nothing changes"],
+        "reveal": "Long answers become more likely. The judge’s score goes up. The separate evaluation goes down."
+      }
+    }
+  }
+}

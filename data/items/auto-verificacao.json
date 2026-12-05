@@ -1,0 +1,92 @@
+{
+  "id": "auto-verificacao",
+  "order": 7070,
+  "layer": "sistemas-agentes",
+  "scale": "sistema",
+  "domain": "fisiologia",
+  "anchor": {
+    "type": "body",
+    "part": "head",
+    "pos": {
+      "x": 0,
+      "y": 0.94,
+      "z": 0.28
+    }
+  },
+  "bodySystem": "cognitivo",
+  "validity": "good",
+  "role": "core",
+  "historical": false,
+  "sources": [
+    {
+      "url": "https://doi.org/10.1037/0033-295x.108.3.624",
+      "side": "bio"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.tics.2014.02.009",
+      "side": "bio"
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.17651",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.08073",
+      "side": "ai"
+    },
+    {
+      "url": "https://arxiv.org/abs/2310.01798",
+      "side": "ai"
+    }
+  ],
+  "status": "rascunho",
+  "pt": {
+    "anatomy": {
+      "name": "Percepção do erro (monitoramento no córtex cingulado anterior)",
+      "aka": null,
+      "desc": "Você aperta a tecla errada e, uma fração de segundo depois, já sabe que errou, antes de qualquer pessoa avisar. Uma região no meio da parte da frente do cérebro, o córtex cingulado anterior, dá um sinal quando há erro ou quando duas respostas competem. Esse sinal faz você desacelerar e prestar mais atenção na tentativa seguinte, e é um dos exemplos mais claros de como o cérebro monitora a si mesmo."
+    },
+    "ai": {
+      "simple": {
+        "name": "A IA confere o próprio trabalho e refaz (Auto-verificação)",
+        "def": "Em vez de entregar a primeira resposta, o agente (uma IA que executa tarefas usando ferramentas) confere o resultado: relê o que escreveu e aponta falhas, ou roda testes e vê se passaram. Se algo está errado, ele refaz. Quem confere pode ser a própria IA ou um verificador externo, como um programa de testes.",
+        "why": "Nos dois casos, o sistema não confia cegamente na primeira tentativa: há uma etapa que detecta o erro e dispara um ajuste na tentativa seguinte.",
+        "gap": "O cérebro percebe o erro porque algo concreto entra em conflito (o resultado não bate com a intenção) e isso muda o comportamento a seguir. Uma IA que só relê o próprio raciocínio, sem teste ou checagem externa, costuma não achar o erro e, às vezes, piora uma resposta certa. O que funciona de verdade são verificadores objetivos, como testes e execução de código."
+      },
+      "advanced": {
+        "name": "Autocrítica, verificação e refinamento iterativo",
+        "def": "Padrão gerar, criticar, revisar. Self-Refine (Madaan et al., 2023) usa o mesmo modelo para gerar, dar feedback e refinar; a IA Constitucional (Bai et al., 2022) usa crítica e revisão guiadas por princípios para produzir dados de treino. Em agentes, o verificador pode ser externo: testes unitários, execução de código, compilador, checagem de fatos por ferramenta, ou um modelo-juiz. O sinal do verificador alimenta nova tentativa dentro do laço do agente ou serve de recompensa no treino por reforço.",
+        "why": "Botvinick et al. (2001) propõem que o córtex cingulado anterior detecta conflito entre respostas concorrentes e sinaliza ao córtex pré-frontal a necessidade de mais controle cognitivo; Ullsperger et al. (2014) revisam os sinais de monitoramento de desempenho (como a negatividade relacionada ao erro) e o ajuste pós-erro, em geral com desaceleração. O paralelo é o laço de feedback: detectar discrepância entre resultado e meta e disparar um ajuste da próxima tentativa.",
+        "gap": "O cingulado sinaliza um erro real, por conflito entre resposta e meta, e dispara ajuste de controle. Huang et al. (2023) mostraram que, sem feedback externo, LLMs não corrigem o próprio raciocínio de forma confiável e podem piorar respostas certas; os ganhos aparecem quando há sinal objetivo (testes, execução, resposta de referência). Um modelo que gerou o erro tende a compartilhar os mesmos pontos cegos ao se revisar, e não há sinal interno de conflito equivalente ao do ACC."
+      }
+    }
+  },
+  "en": {
+    "anatomy": {
+      "name": "Sensing an error (monitoring in the anterior cingulate cortex)",
+      "aka": null,
+      "desc": "You hit the wrong key and, a fraction of a second later, you already know you made a mistake, before anyone tells you. A region in the middle of the front part of the brain, the anterior cingulate cortex, gives a signal when there is an error or when two responses compete. That signal makes you slow down and pay more attention on the next attempt, and it is one of the clearest examples of the brain monitoring itself."
+    },
+    "ai": {
+      "simple": {
+        "name": "The AI checks its own work and redoes it (Self-verification)",
+        "def": "Instead of handing over the first answer, the agent (an AI that carries out tasks using tools) checks the result: it rereads what it wrote and points out flaws, or runs tests and sees whether they passed. If something is wrong, it redoes it. The checker can be the AI itself or an external verifier, such as a test program.",
+        "why": "In both cases, the system does not blindly trust the first attempt: there is a step that detects the error and triggers an adjustment in the next attempt.",
+        "gap": "The brain notices the error because something concrete conflicts (the result does not match the intention) and this changes the behavior that follows. An AI that only rereads its own reasoning, without a test or external check, often fails to find the error and sometimes makes a correct answer worse. What really works are objective verifiers, such as tests and code execution."
+      },
+      "advanced": {
+        "name": "Self-critique, verification and iterative refinement",
+        "def": "A generate, critique, revise pattern. Self-Refine (Madaan et al., 2023) uses the same model to generate, give feedback and refine; Constitutional AI (Bai et al., 2022) uses principle-guided critique and revision to produce training data. In agents, the verifier can be external: unit tests, code execution, a compiler, tool-based fact checking, or a judge model. The verifier's signal feeds a new attempt inside the agent loop or serves as a reward in reinforcement learning training.",
+        "why": "Botvinick et al. (2001) propose that the anterior cingulate cortex detects conflict between competing responses and signals prefrontal cortex that more cognitive control is needed; Ullsperger et al. (2014) review the performance-monitoring signals (such as the error-related negativity) and post-error adjustment, usually slowing. The parallel is the feedback loop: detect a discrepancy between outcome and goal and trigger an adjustment of the next attempt.",
+        "gap": "The cingulate signals a real error, through conflict between response and goal, and triggers a control adjustment. Huang et al. (2023) showed that, without external feedback, LLMs do not reliably correct their own reasoning and can worsen correct answers; gains appear when there is an objective signal (tests, execution, a reference answer). A model that produced the error tends to share the same blind spots when reviewing itself, and there is no internal conflict signal equivalent to the ACC's."
+      }
+    }
+  },
+  "related": [
+    "compactacao-de-contexto",
+    "fala-interna",
+    "calibracao",
+    "planejamento",
+    "observabilidade-agentes"
+  ]
+}

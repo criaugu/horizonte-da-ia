@@ -1,0 +1,118 @@
+{
+  "pt": {
+    "takeaway": "A retropropagação percorre a rede de trás para a frente. Ela calcula para que lado e com que força cada peso deveria mudar. Ela não muda nenhum peso.",
+    "phenomenon": "A previsão sobe pela torre, camada por camada. Cada camada guarda uma marca luminosa do valor que produziu. Quando o medidor de perda acende, um pulso de outra cor desce pelo mesmo caminho, no sentido contrário. Em cada conexão, o pulso deixa uma pequena seta de direção e intensidade. As conexões ainda não se movem.",
+    "intuition": "Primeiro vem a ida, chamada forward pass: a entrada atravessa as camadas e vira uma previsão. Cada camada guarda o seu resultado intermediário. Depois vem a volta: o erro medido na saída é repartido de trás para a frente. Cada peso recebe a sua parcela, o gradiente. É uma seta que diz se aumentar aquele peso faria a perda subir ou descer, e quanto. Calcular essas setas ainda não é mexer nos pesos.",
+    "everydayExample": "Pense em um bolo feito em etapas (calda, massa e cobertura) que saiu doce demais. Para saber o que mudar, você volta da última etapa para a primeira. Com as anotações do preparo, estima quanto cada ingrediente contribuiu para o excesso. No fim, tem uma lista: “açúcar da calda: muito; açúcar da massa: pouco”. Quanto mudar de fato, você só decide na próxima fornada.",
+    "workedExample": {
+      "title": "Uma rede de dois pesos, ida e volta",
+      "illustrative": true,
+      "steps": [
+        "Ida: a entrada x = 1 passa pelo primeiro peso, w1 = 2, e vira h = 2. Depois passa pelo segundo peso, w2 = 0,5, e vira a saída y = 1. A rede guarda h = 2 para a volta (valores ilustrativos).",
+        "O valor certo era 3. Para a conta caber em poucas linhas, usamos o erro quadrático no lugar da entropia cruzada. Então perda = ½ × (1 − 3)² = 2. A lógica da volta é a mesma com qualquer perda.",
+        "Volta, a partir da saída: a perda varia à razão de y − 3 = −2 quando y aumenta. Para w2, essa razão é multiplicada por h = 2, o valor guardado na ida. Gradiente de w2 = −4.",
+        "A volta continua até h: −2 × w2 = −2 × 0,5 = −1. Para w1, multiplica-se pela entrada x = 1. Gradiente de w1 = −1.",
+        "Os dois gradientes são negativos, então aumentar w1 ou w2 reduziria a perda. O efeito de w2 é quatro vezes maior. Nenhum peso mudou ainda: o tamanho do passo é decidido pelo otimizador, na próxima parada."
+      ]
+    },
+    "limit": "O pulso da cena parece um sinal único que desce pela torre. Na verdade, o que volta é um conjunto de números, um para cada peso e cada ativação. Cada seta vale só para aquele lote de exemplos e para os pesos daquele momento. No lote seguinte, todas são recalculadas do zero. A cena também não mostra o custo real. As ativações da ida ficam guardadas para a volta. Por isso o treino exige muito mais memória do que o uso.",
+    "misconceptions": [
+      {
+        "myth": "Retropropagação é o algoritmo inteiro de aprendizado.",
+        "fact": "Ela só calcula os gradientes. Quem usa os gradientes para mudar os pesos é o otimizador, como o SGD ou o AdamW."
+      },
+      {
+        "myth": "O erro volta e cada peso é corrigido pelo valor do erro.",
+        "fact": "Cada peso recebe a derivada da perda em relação a ele, o gradiente. Ela combina o erro da saída com os valores guardados na ida. Um peso que pouco influenciou a saída recebe gradiente pequeno, mesmo com erro grande."
+      },
+      {
+        "myth": "A retropropagação é como o cérebro aprende.",
+        "fact": "Ela exige reaproveitar exatamente os mesmos pesos no sentido inverso. Não há mecanismo comprovado para isso no córtex. A neurociência estuda variantes aproximadas (Lillicrap et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "No exemplo, o gradiente de w2 é −4 e o de w1 é −1. Logo depois da retropropagação, quanto valem w1 e w2?",
+      "answer": "Ainda 2 e 0,5. A retropropagação só calculou para que lado e com que força cada peso deveria mudar. A mudança de fato depende do otimizador e da taxa de aprendizado."
+    },
+    "glossary": [
+      {
+        "term": "Forward pass",
+        "def": "A ida da entrada pelas camadas até a previsão e a perda, guardando os valores intermediários."
+      },
+      {
+        "term": "Retropropagação",
+        "def": "A volta da saída para a entrada, que calcula o gradiente de cada peso pela regra da cadeia."
+      },
+      {
+        "term": "Gradiente",
+        "def": "Para cada peso, quanto a perda muda, e em que sentido, quando o peso aumenta um pouco."
+      },
+      {
+        "term": "Regra da cadeia",
+        "def": "Regra do cálculo que obtém a variação total multiplicando as variações de cada etapa."
+      },
+      {
+        "term": "Ativação",
+        "def": "Valor produzido por uma camada durante a ida."
+      }
+    ]
+  },
+  "en": {
+    "takeaway": "Backpropagation goes through the network from back to front. It calculates which way and how strongly each weight should change. It does not change any weight.",
+    "phenomenon": "The prediction climbs the tower, layer by layer. Each layer keeps a glowing mark of the value it produced. When the loss meter lights up, a pulse of another color goes back down the same path. At each connection, the pulse leaves a small arrow of direction and strength. The connections do not move yet.",
+    "intuition": "First comes the forward pass: the input crosses the layers and becomes a prediction. Each layer keeps its intermediate result. Then comes the way back: the error measured at the output is split from back to front. Each weight gets its share, the gradient. The arrow shows if raising that weight makes the loss go up or down, and by how much. Calculating these arrows is not yet changing the weights.",
+    "everydayExample": "Think of a cake made in stages (syrup, batter and frosting) that came out too sweet. To know what to change, you go from the last stage back to the first. Using your notes from the baking, you estimate how much each ingredient added to the excess. In the end, you have a list: “syrup sugar: a lot; batter sugar: a little”. How much to change, you only decide for the next batch.",
+    "workedExample": {
+      "title": "A two-weight network, there and back",
+      "illustrative": true,
+      "steps": [
+        "Forward: the input x = 1 goes through the first weight, w1 = 2, and becomes h = 2. Then it goes through the second weight, w2 = 0.5, and becomes the output y = 1. The network keeps h = 2 for the way back (illustrative values).",
+        "The right value was 3. To keep the calculation short, we use squared error instead of cross-entropy: loss = ½ × (1 − 3)² = 2. The logic of the way back is the same with any loss.",
+        "Backward, from the output: the loss changes at the rate y − 3 = −2 when y increases. For w2, this rate is multiplied by h = 2, the value kept on the way forward. Gradient of w2 = −4.",
+        "The way back continues to h: −2 × w2 = −2 × 0.5 = −1. For w1, we multiply by the input x = 1. Gradient of w1 = −1.",
+        "Both gradients are negative, so raising w1 or w2 would reduce the loss. The effect of w2 is four times larger. No weight has changed yet. The optimizer decides the size of the step, at the next stop."
+      ]
+    },
+    "limit": "The scene's pulse looks like a single signal going down the tower. In fact, what comes back is a set of numbers, one for each weight and each activation. Each arrow holds only for that batch of examples and for the weights of that moment. In the next batch, all of them are recalculated from scratch. The scene also does not show the real cost. The activations from the forward pass are kept for the way back. That is why training needs much more memory than use.",
+    "misconceptions": [
+      {
+        "myth": "Backpropagation is the whole learning algorithm.",
+        "fact": "It only calculates the gradients. What uses the gradients to change the weights is the optimizer, such as SGD or AdamW."
+      },
+      {
+        "myth": "The error travels back and each weight is corrected by the value of the error.",
+        "fact": "Each weight receives the derivative of the loss with respect to it, the gradient. It combines the output error with the values kept on the way forward. A weight that barely influenced the output gets a small gradient, even with a large error."
+      },
+      {
+        "myth": "Backpropagation is how the brain learns.",
+        "fact": "It requires reusing exactly the same weights in the reverse direction. There is no proven mechanism for this in the cortex. Neuroscience studies approximate variants (Lillicrap et al., 2020)."
+      }
+    ],
+    "check": {
+      "question": "In the example, the gradient of w2 is −4 and that of w1 is −1. Right after backpropagation, what are w1 and w2?",
+      "answer": "Still 2 and 0.5. Backpropagation only calculated which way and how strongly each weight should change. The actual change depends on the optimizer and the learning rate."
+    },
+    "glossary": [
+      {
+        "term": "Forward pass",
+        "def": "The way forward from the input to the prediction and the loss. It keeps the intermediate values."
+      },
+      {
+        "term": "Backpropagation",
+        "def": "The way back from the output to the input, which calculates each weight's gradient using the chain rule."
+      },
+      {
+        "term": "Gradient",
+        "def": "For each weight, how much the loss changes, and which way, when the weight goes up a little."
+      },
+      {
+        "term": "Chain rule",
+        "def": "A rule of calculus that gets the total change by multiplying the changes of each step."
+      },
+      {
+        "term": "Activation",
+        "def": "A value produced by a layer during the forward pass."
+      }
+    ]
+  }
+}

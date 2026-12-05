@@ -1,0 +1,50 @@
+{
+  "regras": {
+    "pt": {
+      "question": "Se você desligar a regra “Tem link”, o que acontece com as mensagens de teste?",
+      "options": ["Nada: as outras regras cobrem", "Alguns golpes passam e um alarme falso some", "O filtro inventa uma regra nova"],
+      "reveal": "Os golpes que só tinham link deixam de ser pegos, e a receita de bolo, que só tinha um link, volta a passar. Cada mensagem diz qual regra bateu; o golpe do “troquei de número” passa com qualquer combinação, porque nenhuma regra o previu."
+    },
+    "en": {
+      "question": "If you switch off the “Has a link” rule, what happens to the test messages?",
+      "options": ["Nothing: the other rules cover it", "Some scams get through and a false alarm goes", "The filter makes up a new rule"],
+      "reveal": "The scams that only had a link are no longer caught, and the cake recipe, which only had a link, gets through again. Each message says which rule fired; the “I changed my number” scam gets through with any combination, because no rule foresaw it."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você desligar a regra do link, o que acontece?",
+        "options": ["Nada muda", "Golpes passam e um alarme falso some", "O filtro cria outra regra"],
+        "reveal": "Golpes que só tinham link passam a ser liberados. A receita de bolo com link também passa. Um golpe passa sempre, porque nenhuma regra o previu."
+      },
+      "en": {
+        "question": "If you switch off the link rule, what happens?",
+        "options": ["Nothing changes", "Scams get through and a false alarm goes", "The filter creates another rule"],
+        "reveal": "Scams that only had a link now get through. The cake recipe with a link gets through too. One scam always gets through, because no rule foresaw it."
+      }
+    }
+  },
+  "aprendizado-maquina": {
+    "pt": {
+      "question": "Se você tirar do treino um único exemplo de mensagem normal, o que acontece no teste?",
+      "options": ["Nada: é só um exemplo", "Mais mensagens normais viram golpe", "O modelo para de achar golpes"],
+      "reveal": "Com um exemplo normal a menos, o modelo passa a marcar mais mensagens normais como golpe, e as palavras que ele acha típicas mudam. O padrão aprendido depende de cada exemplo: tirar um de golpe também pode fazer um golpe passar."
+    },
+    "en": {
+      "question": "If you remove a single normal message from the training examples, what happens in the test?",
+      "options": ["Nothing: it is just one example", "More normal messages get marked as scams", "The model stops finding scams"],
+      "reveal": "With one normal example fewer, the model marks more normal messages as scams, and the words it finds typical change. The learned pattern depends on each example: removing a scam example can also let a scam through."
+    },
+    "simple": {
+      "pt": {
+        "question": "Se você tirar um exemplo de mensagem normal, o que acontece?",
+        "options": ["Nada muda", "Mais mensagens normais viram golpe", "O modelo não acha mais golpes"],
+        "reveal": "O modelo passa a marcar mais mensagens normais como golpe. As palavras que ele acha típicas mudam. Cada exemplo muda o padrão aprendido."
+      },
+      "en": {
+        "question": "If you remove one normal message example, what happens?",
+        "options": ["Nothing changes", "More normal messages become scams", "The model stops finding scams"],
+        "reveal": "The model marks more normal messages as scams. The words it finds typical change. Each example changes the learned pattern."
+      }
+    }
+  }
+}

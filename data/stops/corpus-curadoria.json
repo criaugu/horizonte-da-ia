@@ -1,0 +1,374 @@
+{
+  "id": "corpus-curadoria",
+  "order": 10,
+  "scene": "data-nebula",
+  "dimension": "lifecycle",
+  "essential": true,
+  "itemIds": [
+    "nutricao",
+    "curadoria-dados",
+    "dados-sinteticos",
+    "multimodalidade"
+  ],
+  "mirror": "nutricao",
+  "status": "rascunho",
+  "sources": [
+    {
+      "id": "penedo-2024",
+      "url": "https://arxiv.org/abs/2406.17557",
+      "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+      "authors": "Penedo, G.; Kydlíček, H.; Ben Allal, L.; Lozhkov, A.; Mitchell, M.; Raffel, C.; Von Werra, L.; Wolf, T.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lee-2022",
+      "url": "https://aclanthology.org/2022.acl-long.577/",
+      "title": "Deduplicating Training Data Makes Language Models Better",
+      "authors": "Lee, K.; Ippolito, D.; Nystrom, A.; Zhang, C.; Eck, D.; Callison-Burch, C.; Carlini, N.",
+      "year": 2022,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "carlini-2020",
+      "url": "https://arxiv.org/abs/2012.07805",
+      "title": "Extracting Training Data from Large Language Models",
+      "authors": "Carlini, N.; Tramèr, F.; Wallace, E.; Jagielski, M.; Herbert-Voss, A.; Lee, K.; Roberts, A.; Brown, T.; Song, D.; Erlingsson, Ú.; Oprea, A.; Raffel, C.",
+      "year": 2020,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "longpre-2023",
+      "url": "https://arxiv.org/abs/2310.16787",
+      "title": "The Data Provenance Initiative: A Large Scale Audit of Dataset Licensing & Attribution in AI",
+      "authors": "Longpre, S.; Mahari, R.; Chen, A. et al. (17 autores)",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "sainz-2023",
+      "url": "https://arxiv.org/abs/2310.18018",
+      "title": "NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark",
+      "authors": "Sainz, O.; Campos, J. A.; García-Ferrero, I.; Etxaniz, J.; Lopez de Lacalle, O.; Agirre, E.",
+      "year": 2023,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "shumailov-2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269175/",
+      "title": "AI models collapse when trained on recursively generated data",
+      "authors": "Shumailov, I.; Shumaylov, Z.; Zhao, Y.; Papernot, N.; Anderson, R.; Gal, Y.",
+      "year": 2024,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "lgpd-2018",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "title": "Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)",
+      "authors": "Brasil. Presidência da República",
+      "year": 2018,
+      "kind": "standard",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "gdpr-2016",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": "Regulation (EU) 2016/679 on the protection of natural persons with regard to the processing of personal data (General Data Protection Regulation)",
+      "authors": "European Parliament; Council of the European Union",
+      "year": 2016,
+      "kind": "standard",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "anpd-2024",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/radar_tecnologico_ia_generativa_anpd.pdf",
+      "title": "Radar Tecnológico nº 3: Inteligência Artificial Generativa",
+      "authors": "França, A.; Costa, J.; Cebrian, F. S. P. F.; Anjos, L. C. dos; Guedes, M. S.; Moraes, T. G. (ANPD)",
+      "year": 2024,
+      "kind": "docs",
+      "lang": "pt",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "cs324-2022",
+      "url": "https://stanford-cs324.github.io/winter2022/lectures/data/",
+      "title": "CS324 Large Language Models: Data (notas de aula)",
+      "authors": "Liang, P.; Hashimoto, T.; Ré, C. (Stanford University)",
+      "year": 2022,
+      "kind": "course",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    },
+    {
+      "id": "victora-2008",
+      "drawer": true,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2258311/",
+      "title": "Maternal and child undernutrition: consequences for adult health and human capital",
+      "authors": "Victora, C. G.; Adair, L.; Fall, C.; Hallal, P. C.; Martorell, R.; Richter, L.; Sachdev, H. S.",
+      "year": 2008,
+      "kind": "paper",
+      "lang": "en",
+      "access": "open",
+      "verified": "2026-10-18"
+    }
+  ],
+  "evidence": [
+    {
+      "pt": "O FineWeb reúne cerca de 15 trilhões de tokens tirados de 96 coletas do Common Crawl; o recorte FineWeb-Edu, com cerca de 1,3 trilhão de tokens de texto educativo, gerou modelos bem melhores em testes de conhecimento e raciocínio, como MMLU e ARC.",
+      "en": "FineWeb gathers about 15 trillion tokens taken from 96 Common Crawl snapshots; its FineWeb-Edu subset, with about 1.3 trillion tokens of educational text, produced clearly better models on knowledge and reasoning benchmarks such as MMLU and ARC.",
+      "sources": [
+        "penedo-2024"
+      ]
+    },
+    {
+      "pt": "Para montar o FineWeb-Edu, um modelo de linguagem (Llama-3-70B-Instruct) deu notas de 0 a 5 de valor educativo a 460 mil páginas, e essas notas treinaram um classificador aplicado ao conjunto inteiro: dados gerados por IA usados para filtrar dados.",
+      "en": "To build FineWeb-Edu, a language model (Llama-3-70B-Instruct) scored 460 thousand pages from 0 to 5 for educational value, and those scores trained a classifier applied to the whole dataset: AI-generated data used to filter data.",
+      "sources": [
+        "penedo-2024"
+      ]
+    },
+    {
+      "pt": "No FineWeb, deduplicar todas as coletas juntas removeu até 90% dos dados das coletas mais antigas sem melhorar o modelo; deduplicar cada coleta separadamente deu resultado melhor. O conjunto também mascara e-mails e endereços IP públicos com expressões regulares.",
+      "en": "In FineWeb, deduplicating all snapshots together removed up to 90% of the data in the oldest snapshots without improving the model; deduplicating each snapshot separately worked better. The dataset also masks email addresses and public IP addresses with regular expressions.",
+      "sources": [
+        "penedo-2024"
+      ]
+    },
+    {
+      "pt": "No corpus C4, uma única frase de 61 palavras aparecia mais de 60 mil vezes. Deduplicar reduziu em dez vezes a frequência com que os modelos reproduzem texto memorizado, e mais de 4% dos conjuntos de validação usuais se sobrepunham ao treino.",
+      "en": "In the C4 corpus, a single 61-word sentence appeared more than 60,000 times. Deduplication cut by ten times how often models emit memorized text, and over 4% of standard validation sets overlapped with training data.",
+      "sources": [
+        "lee-2022"
+      ]
+    },
+    {
+      "pt": "Só com perguntas ao GPT-2, pesquisadores extraíram centenas de trechos literais do treino, incluindo nomes, telefones e e-mails, mesmo trechos que apareciam em um único documento; modelos maiores foram mais vulneráveis.",
+      "en": "By querying GPT-2 alone, researchers extracted hundreds of verbatim training sequences, including names, phone numbers and email addresses, even sequences that appeared in a single document; larger models were more vulnerable.",
+      "sources": [
+        "carlini-2020"
+      ]
+    },
+    {
+      "pt": "A LGPD classifica dado referente à saúde como dado pessoal sensível (art. 5º, II) e diz que dados anonimizados deixam de ser dados pessoais, salvo se a anonimização puder ser revertida com esforços razoáveis (art. 12).",
+      "en": "Brazil's LGPD classifies health data as sensitive personal data (art. 5, II) and states that anonymized data is no longer personal data, unless the anonymization can be reversed with reasonable effort (art. 12).",
+      "sources": [
+        "lgpd-2018"
+      ]
+    },
+    {
+      "pt": "No GDPR europeu, o considerando 26 afirma que os princípios de proteção de dados não se aplicam a informação anônima, avaliada pelos meios de identificação razoavelmente prováveis.",
+      "en": "In the EU GDPR, recital 26 states that data protection principles do not apply to anonymous information, judged by the means of identification reasonably likely to be used.",
+      "sources": [
+        "gdpr-2016"
+      ]
+    },
+    {
+      "pt": "Segundo a ANPD, conteúdo de sites públicos continua sujeito à LGPD, e a raspagem de dados (coleta automática da web) para treinar IA precisa indicar uma hipótese legal dos arts. 7º e 11 da lei.",
+      "en": "According to Brazil's data protection authority (ANPD), content on public websites remains subject to the LGPD, and data scraping (automated web collection) to train AI must rely on a legal basis from articles 7 and 11 of the law.",
+      "sources": [
+        "anpd-2024",
+        "lgpd-2018"
+      ]
+    },
+    {
+      "pt": "Uma auditoria de mais de 1.800 conjuntos de dados de texto encontrou licença omitida em 70% ou mais dos casos e erros de licença em 50% ou mais, em sites de hospedagem muito usados.",
+      "en": "An audit of more than 1,800 text datasets found missing licenses in 70% or more of cases and license errors in 50% or more, on widely used hosting sites.",
+      "sources": [
+        "longpre-2023"
+      ]
+    },
+    {
+      "pt": "Quando a parte de teste de um benchmark (teste padronizado de avaliação) entra no treino, o desempenho do modelo é superestimado; a extensão dessa contaminação é difícil de medir.",
+      "en": "When the test split of a benchmark (a standardized evaluation test) ends up in training data, the model's performance is overestimated; the extent of this contamination is hard to measure.",
+      "sources": [
+        "sainz-2023",
+        "cs324-2022"
+      ]
+    },
+    {
+      "pt": "A documentação de conjuntos de dados (datasheets, data statements) registra motivação, origem, composição e restrições de uso, e é tratada como prática recomendada em cursos de modelos de linguagem.",
+      "en": "Dataset documentation (datasheets, data statements) records motivation, origin, composition and usage restrictions, and is taught as recommended practice in language-model courses.",
+      "sources": [
+        "cs324-2022"
+      ]
+    },
+    {
+      "pt": "Treinar repetidamente com dados gerados por modelos, sem critério, faz desaparecer primeiro os casos raros da distribuição original (colapso do modelo).",
+      "en": "Repeatedly training on model-generated data without care makes the rare cases of the original distribution disappear first (model collapse).",
+      "sources": [
+        "shumailov-2024"
+      ]
+    },
+    {
+      "pt": "Em cinco coortes de países de renda baixa e média, a altura para a idade aos 2 anos foi o preditor mais forte de anos de escolaridade, com cerca de meio ano a mais por desvio-padrão.",
+      "en": "In five cohorts from low- and middle-income countries, height-for-age at 2 years was the strongest predictor of years of schooling, with about half a year more per standard deviation.",
+      "sources": [
+        "victora-2008"
+      ]
+    }
+  ],
+  "pt": {
+    "title": "Corpus e curadoria de dados",
+    "question": "O que entra no material de treino, e quem decide isso?",
+    "takeaway": "O modelo só pode aprender o que está nos dados, por isso escolher, limpar e documentar esses dados já é parte do treino.",
+    "phenomenon": "Correntes de texto, imagem e som chegam de muitas fontes: páginas da web, livros, código e transcrições. Algumas trazem a mesma frase repetida milhares de vezes, outras vêm turvas de propaganda, e algumas carregam nomes e telefones de pessoas. Uma barreira deixa passar só parte do material, apaga as cópias, cobre os dados pessoais e prende uma etiqueta de origem em cada lote que segue adiante.",
+    "intuition": "Um modelo de linguagem (o programa que gera texto) aprende quase tudo a partir de um enorme conjunto de exemplos, chamado corpus. Se o corpus tem erros, repetições ou dados pessoais, o modelo absorve isso também. Por isso, antes do treino, as equipes fazem a curadoria: escolhem, limpam e documentam os dados. Elas filtram páginas ruins, removem cópias, protegem dados pessoais e registram de onde veio cada parte e sob qual licença.",
+    "everydayExample": "Imagine uma professora montando uma apostila com materiais achados na internet. Se ela copiar o mesmo exercício vinte vezes, a turma decora aquele exercício. Se incluir as respostas da prova final, as notas sobem sem que ninguém aprenda mais. Se colar uma lista de chamada com telefones, expõe estudantes. Escolher e preparar o material muda o que se aprende, e a curadoria de dados faz o mesmo com um modelo.",
+    "workedExample": {
+      "title": "Um lote de cinco páginas passa pela curadoria",
+      "illustrative": true,
+      "steps": [
+        "Entram cinco páginas coletadas da web por um programa: uma aula de biologia, a mesma aula copiada em outro site, uma página de propaganda repetitiva, um fórum com o e-mail e o telefone de uma pessoa e uma página com as perguntas e respostas de um teste de avaliação conhecido.",
+        "Filtro de qualidade: um classificador (programa que dá nota a cada texto) dá nota baixa à propaganda, que sai. Restam quatro páginas.",
+        "Deduplicação (remoção de cópias): a cópia da aula é quase idêntica à original e sai. Restam três páginas.",
+        "Privacidade: o e-mail e o telefone do fórum são trocados por marcadores. Um padrão de busca simples encontra e-mails, mas não reconhece todo nome ou documento, que exigem outras técnicas.",
+        "Contaminação: a página com o teste sai do treino, para que esse teste continue medindo capacidade, e não memória.",
+        "Proveniência: as duas páginas que seguem recebem registro de origem, data de coleta e licença. Exemplo ilustrativo; em corpora reais, as etapas, a ordem e os critérios variam."
+      ]
+    },
+    "technical": {
+      "term": "Curadoria e governança do corpus de pré-treino",
+      "def": "Conjunto de etapas aplicadas aos dados brutos antes do pré-treino: extração de texto (por exemplo, dos arquivos do Common Crawl), identificação de idioma, filtros heurísticos e por classificador de qualidade, deduplicação exata e aproximada (por exemplo, MinHash sobre n-gramas), remoção ou mascaramento de dados pessoais, descontaminação contra conjuntos de avaliação (busca de sobreposição de n-gramas) e documentação de proveniência e licença (datasheets). Cada etapa é uma decisão empírica: no FineWeb, deduplicar cada coleta separadamente funcionou melhor do que deduplicar tudo junto (Penedo et al., 2024). Dados sintéticos entram tanto como conteúdo quanto como ferramenta de filtragem, e dados multimodais exigem as mesmas perguntas sobre origem, licença e privacidade."
+    },
+    "mirror": "No verbete Nutrição no desenvolvimento, o que pesa é a dieta da fase de formação, não só a quantidade de comida. Nesta parada o paralelo ganha um detalhe: a nutrição depende de escolher e preparar alimentos, e a capacidade do modelo depende de selecionar e preparar dados, com falhas que ajustes posteriores corrigem só em parte.",
+    "limit": "A barreira da cena parece uma peneira única e neutra. Na prática, cada filtro embute escolhas de alguém, como o que conta como qualidade e quais idiomas ficam de fora, e os filtros erram nos dois sentidos: descartam bons textos de grupos pouco representados e deixam passar dados pessoais. Além disso, tirar um dado do corpus não o tira de um modelo já treinado; para isso seria preciso treinar de novo.",
+    "misconceptions": [
+      {
+        "myth": "Quanto mais dados, melhor o modelo.",
+        "fact": "Com o mesmo orçamento de computação, dados filtrados podem render mais: modelos treinados no FineWeb-Edu, um recorte educativo do FineWeb, foram melhores em testes de conhecimento e raciocínio (Penedo et al., 2024)."
+      },
+      {
+        "myth": "Se está público na internet, pode ser usado livremente para treinar IA.",
+        "fact": "No Brasil, dados pessoais publicados continuam protegidos pela LGPD, e a raspagem precisa de base legal (ANPD, 2024). Licenças de conjuntos de dados também limitam usos, e muitas estão ausentes ou erradas nos sites que os hospedam (Longpre et al., 2023)."
+      },
+      {
+        "myth": "Uma nota alta num teste público prova que o modelo aprendeu a tarefa.",
+        "fact": "Se as questões do teste estavam no corpus, a nota pode medir memória. Isso se chama contaminação, e por isso as equipes procuram e removem sobreposições entre treino e teste."
+      }
+    ],
+    "check": {
+      "question": "Duas equipes treinam o mesmo modelo com o mesmo orçamento. A equipe A usa dados brutos; a equipe B usa menos dados, deduplicados e sem as questões de um teste público. A equipe A tira nota maior nesse teste. Por que isso não prova que os dados de A são melhores?",
+      "answer": "Porque os dados brutos de A podem conter cópias das questões do teste (contaminação), o que infla a nota por memória. Para comparar de forma justa, é preciso checar a sobreposição com o teste e avaliar as duas em questões que nenhuma delas viu."
+    },
+    "glossary": [
+      {
+        "term": "Corpus",
+        "def": "Conjunto de textos e outros dados usado para treinar um modelo."
+      },
+      {
+        "term": "Curadoria",
+        "def": "Escolher, limpar, organizar e documentar os dados antes do treino."
+      },
+      {
+        "term": "Deduplicação",
+        "def": "Remoção de cópias exatas ou quase exatas, que fazem o modelo memorizar em vez de generalizar."
+      },
+      {
+        "term": "Proveniência",
+        "def": "Registro de onde cada dado veio, quando foi coletado e sob qual licença pode ser usado."
+      },
+      {
+        "term": "Contaminação",
+        "def": "Presença de questões de um teste de avaliação nos dados de treino, o que infla a nota."
+      },
+      {
+        "term": "Dado pessoal sensível",
+        "def": "Na LGPD, dado sobre saúde, origem racial ou étnica, religião, vida sexual, dado genético ou biométrico, entre outros, ligado a uma pessoa."
+      }
+    ]
+  },
+  "en": {
+    "title": "Corpus and data curation",
+    "question": "What goes into the training material, and who decides?",
+    "takeaway": "A model can only learn what is in its data, so choosing, cleaning and documenting that data is already part of training.",
+    "phenomenon": "Streams of text, images and sound arrive from many sources: web pages, books, code and transcripts. Some carry the same sentence repeated thousands of times, others are murky with advertising, and some carry people's names and phone numbers. A barrier lets only part of the material through, erases the copies, covers the personal data and pins an origin label on every batch that moves on.",
+    "intuition": "A language model (the program that generates text) learns almost everything from a huge collection of examples, called a corpus. If the corpus contains errors, repetitions or personal data, the model absorbs those too. That is why, before training, teams curate the data: they choose, clean and document it. They filter out poor pages, remove copies, protect personal data and record where each part came from and under which license.",
+    "everydayExample": "Picture a teacher putting together a study guide from materials found online. If he pastes the same exercise twenty times, the class memorizes that exercise. If he includes the answers to the final exam, grades go up without anyone learning more. If he pastes a class roster with phone numbers, he exposes students. Choosing and preparing the material changes what is learned, and data curation does the same for a model.",
+    "workedExample": {
+      "title": "A batch of five pages goes through curation",
+      "illustrative": true,
+      "steps": [
+        "Five pages collected from the web by a program come in: a biology lesson, the same lesson copied onto another site, a repetitive advertising page, a forum post with a person's email and phone number, and a page with the questions and answers of a well-known evaluation test.",
+        "Quality filter: a classifier (a program that scores each text) gives the advertising page a low score, and it goes out. Four pages remain.",
+        "Deduplication (removing copies): the copied lesson is nearly identical to the original and goes out. Three pages remain.",
+        "Privacy: the email and phone number in the forum post are replaced by placeholders. A simple search pattern finds emails, but does not recognize every name or ID number, which need other techniques.",
+        "Contamination: the test page is removed from training, so that the test keeps measuring capability rather than memory.",
+        "Provenance: the two remaining pages get a record of origin, collection date and license. Illustrative example; in real corpora the steps, their order and the criteria vary."
+      ]
+    },
+    "technical": {
+      "term": "Pre-training corpus curation and governance",
+      "def": "The set of steps applied to raw data before pre-training: text extraction (for example, from Common Crawl archives), language identification, heuristic and quality-classifier filters, exact and approximate deduplication (for example, MinHash over n-grams), removal or masking of personal data, decontamination against evaluation sets (searching for n-gram overlap) and documentation of provenance and license (datasheets). Each step is an empirical decision: in FineWeb, deduplicating each snapshot separately worked better than deduplicating everything together (Penedo et al., 2024). Synthetic data enters both as content and as a filtering tool, and multimodal data raises the same questions about origin, license and privacy."
+    },
+    "mirror": "In the Nutrition during development item, what matters is the diet during the formative phase, not just the amount of food. At this stop the parallel gains a detail: nutrition depends on choosing and preparing food, and a model's capability depends on selecting and preparing data, with flaws that later adjustments only partly fix.",
+    "limit": "The barrier in the scene looks like a single, neutral sieve. In practice every filter carries someone's choices, such as what counts as quality and which languages are left out, and filters fail in both directions: they discard good text from under-represented groups and let personal data through. Also, removing data from the corpus does not remove it from a model that is already trained; that would require training again.",
+    "misconceptions": [
+      {
+        "myth": "The more data, the better the model.",
+        "fact": "With the same compute budget, filtered data can go further: models trained on FineWeb-Edu, an educational subset of FineWeb, did better on knowledge and reasoning tests (Penedo et al., 2024)."
+      },
+      {
+        "myth": "If it is public on the internet, it can be freely used to train AI.",
+        "fact": "In Brazil, the LGPD still covers personal data that has been published, and the data protection authority says scraping needs a legal basis (ANPD, 2024). Dataset licenses also restrict uses, and many are missing or wrong on the sites that host them (Longpre et al., 2023)."
+      },
+      {
+        "myth": "A high score on a public test proves the model learned the task.",
+        "fact": "If the test questions were in the corpus, the score may measure memory. This is called contamination, which is why teams search for and remove overlaps between training and test data."
+      }
+    ],
+    "check": {
+      "question": "Two teams train the same model on the same budget. Team A uses raw data; team B uses less data, deduplicated and without the questions of a public test. Team A scores higher on that test. Why does this not prove that A's data is better?",
+      "answer": "Because A's raw data may contain copies of the test questions (contamination), which inflates the score through memory. A fair comparison requires checking the overlap with the test and evaluating both on questions neither has seen."
+    },
+    "glossary": [
+      {
+        "term": "Corpus",
+        "def": "The collection of text and other data used to train a model."
+      },
+      {
+        "term": "Curation",
+        "def": "Choosing, cleaning, organizing and documenting data before training."
+      },
+      {
+        "term": "Deduplication",
+        "def": "Removing exact or near-exact copies, which push a model to memorize instead of generalize."
+      },
+      {
+        "term": "Provenance",
+        "def": "A record of where each piece of data came from, when it was collected and under which license it may be used."
+      },
+      {
+        "term": "Contamination",
+        "def": "Questions from an evaluation test appearing in the training data, which inflates the score."
+      },
+      {
+        "term": "Sensitive personal data",
+        "def": "Under Brazil's LGPD, data about health, racial or ethnic origin, religion, sex life, genetic or biometric data, among others, linked to a person."
+      }
+    ]
+  }
+}

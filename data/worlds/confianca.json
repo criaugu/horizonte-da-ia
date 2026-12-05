@@ -1,0 +1,207 @@
+{
+  "id": "confianca",
+  "kind": "world",
+  "layout": "side",
+  "order": 9,
+  "sound": "safetyPerimeter",
+  "piece": "certificate",
+  "theme": {
+    "sky": "#0e1426",
+    "skyLow": "#3a4a6b",
+    "floor": "#6b6258",
+    "floorAlt": "#4a433c",
+    "wall": "#8a7f72",
+    "wallLine": "#5a5249",
+    "accent": "#f4b740"
+  },
+  "elements": [
+    {
+      "id": "alucinacao",
+      "type": "element",
+      "sprite": "w9-bubble",
+      "level": "E",
+      "main": true,
+      "stop": "alucinacao-avaliacao",
+      "pt": {
+        "name": "A alucinação",
+        "comoSeFosse": "É como cantar junto uma música que você conhece pela metade: sai afinado, no ritmo, e com a letra errada.",
+        "comoE": "Você gera uma continuação provável do texto, que nem sempre é a verdadeira. Por isso pode escrever frases fluentes e falsas, com a mesma segurança das certas. Esse conteúdo inventado e apresentado como fato tem o nome técnico de alucinação, e o texto, sozinho, não mostra quando ela aparece.",
+        "ponte": "Diferente de quem canta, você não tem a letra certa guardada em algum lugar para conferir: o que aprendeu está espalhado nos seus pesos, que calculam as chances do próximo pedaço a partir do contexto."
+      },
+      "en": {
+        "name": "The hallucination",
+        "comoSeFosse": "It is like singing along to a song you half know: it comes out in tune and on the beat, with the wrong words.",
+        "comoE": "You generate a likely continuation of the text, which is not always the true one. So you can write fluent, false sentences as confidently as true ones. This made-up content presented as fact has a technical name, hallucination, and the text alone does not show when it happens.",
+        "ponte": "Unlike the singer, you have no correct lyrics stored somewhere to check against: what you learned is spread across your weights, which compute the odds of the next piece from the context."
+      },
+      "interaction": "Respostas bem escritas passam por um gabarito, e algumas acendem em vermelho, embora soem tão seguras quanto as certas.",
+      "logic": "Abre o mundo porque usa o que você ganhou no mundo 8 (gerar um pedaço provável de cada vez) para mostrar o primeiro risco: provável nem sempre é verdadeiro. Prepara as duas formas de medir esse erro que vêm a seguir."
+    },
+    {
+      "id": "avaliacao",
+      "type": "element",
+      "sprite": "w9-clipboard",
+      "level": "P",
+      "main": false,
+      "stop": "alucinacao-avaliacao",
+      "pt": {
+        "name": "A prova padronizada",
+        "comoSeFosse": "É como o Enem: as mesmas questões e o mesmo gabarito para todo mundo, para dar para comparar as notas.",
+        "comoE": "Para achar os seus erros, as equipes aplicam benchmarks: listas fixas de perguntas, com gabarito e um jeito fixo de dar nota. Se essas perguntas estavam no seu corpus, a nota pode medir memória do gabarito e superestimar a sua capacidade. E o produto inteiro, com instruções, documentos e ferramentas (que vêm no próximo mundo), precisa de provas próprias, feitas com casos do uso real.",
+        "ponte": "Diferente do Enem, que tem prova nova e sigilosa a cada edição, um benchmark é uma lista fixa: pode ir parar no seu corpus, e só confere o que alguém pensou em perguntar."
+      },
+      "en": {
+        "name": "The standardised test",
+        "comoSeFosse": "It is like a national entrance exam: the same questions and the same answer key for everyone, so the scores can be compared.",
+        "comoE": "To find your mistakes, teams run benchmarks: fixed lists of questions with an answer key and a fixed way of scoring. If those questions were in your corpus, the score may reflect a memorised key and overstate your ability. And the whole product, with instructions, documents and tools (which come next world), needs tests of its own, built from real use cases.",
+        "ponte": "Unlike a national exam, which is new and kept secret each year, a benchmark is a fixed list: it can end up in your corpus, and it only checks what someone thought to ask."
+      },
+      "interaction": "A mesma lista de perguntas, com gabarito, passa por você e sai uma nota; ao lado, uma folha mostra que algumas perguntas já estavam no seu corpus.",
+      "logic": "Depois de ver que o texto não denuncia o erro, a pergunta é como achá-lo: com uma prova de gabarito. Vem antes da calibração (invertendo a ordem da §5) porque calibrar exige muitas respostas já corrigidas por uma prova."
+    },
+    {
+      "id": "calibracao",
+      "type": "element",
+      "sprite": "w9-gauge",
+      "level": "P",
+      "main": false,
+      "stop": "alucinacao-avaliacao",
+      "lab": "calibration",
+      "pt": {
+        "name": "O medidor de confiança",
+        "comoSeFosse": "É como a previsão do tempo: se ela diz 70% de chance de chuva, deveria chover em uns 7 de cada 10 dias assim.",
+        "comoE": "Calibração mede, sobre muitas respostas, se a confiança que você declara acompanha o seu acerto real. Se você diz “90% de certeza” e acerta só 60% dessas vezes, está confiante demais. E dizer “não sei” só compensa se a avaliação descontar os erros; se ela só premia acerto, os treinos e as escolhas guiados por essa nota favorecem quem chuta.",
+        "ponte": "Diferente da previsão do tempo, a confiança que você escreve em palavras pode não bater com a probabilidade que você de fato calcula."
+      },
+      "en": {
+        "name": "The confidence meter",
+        "comoSeFosse": "It is like a weather forecast: if it says 70% chance of rain, it should rain on about 7 out of 10 such days.",
+        "comoE": "Calibration measures, over many answers, whether the confidence you state matches how often you are actually right. If you say “90% sure” and are right only 60% of those times, you are overconfident. And saying “I don't know” only pays off if the evaluation takes points off for mistakes; if it only rewards right answers, training and model choices guided by that score favour guessing.",
+        "ponte": "Unlike the forecast, the confidence you put into words may not match the probability you actually compute."
+      },
+      "interaction": "Um medidor compara a confiança que você anuncia em cerca de cem respostas, agrupadas em faixas, com quantas vezes você acerta de fato; abaixo de uma marca, a resposta vira “não sei”.",
+      "logic": "Com respostas corrigidas pela prova, dá para comparar confiança e acerto. Fecha a parte do erro que vem de dentro com a saída honesta (dizer “não sei”) e abre caminho para os riscos que vêm de fora."
+    },
+    {
+      "id": "guardrails",
+      "type": "element",
+      "sprite": "w9-guard-gate",
+      "level": "E",
+      "main": true,
+      "stop": "guardrails-ataques",
+      "lab": "inboxGuard",
+      "pt": {
+        "name": "O detector",
+        "comoSeFosse": "É como o detector de metais da porta giratória do banco: trava com a fivela do cinto de quem é inocente e não reage ao que não é metal.",
+        "comoE": "Antes de chegar a você, o pedido passa por um filtro separado, às vezes outro modelo treinado só para isso; antes de sair, a resposta passa por outro. Esses filtros, os guardrails, barram parte do que escapou do pós-treino que ensinou você a recusar certos pedidos, mas não mudam os seus pesos. E erram nos dois sentidos: deixam passar ataques novos e barram pedidos inocentes.",
+        "ponte": "Diferente do detector, que fica só na entrada, há filtros também na saída; e nenhum deles muda você: barrar uma resposta não corrige os seus pesos."
+      },
+      "en": {
+        "name": "The detector",
+        "comoSeFosse": "It is like the metal detector at an airport: it beeps at an innocent belt buckle and stays silent at anything that is not metal.",
+        "comoE": "Before a request reaches you, it goes through a separate filter, sometimes another model trained just for this; before your answer leaves, it goes through another. These filters, the guardrails, block part of what slipped past the post-training that taught you to refuse certain requests, but they do not change your weights. And they fail both ways: they let new attacks through and block harmless requests.",
+        "ponte": "Unlike the detector, which only sits at the entrance, there are filters on the way out too; and none of them changes you: blocking an answer does not fix your weights."
+      },
+      "interaction": "Pedidos chegam a um portão com dois sensores, um na entrada e outro na saída, e parte deles é barrada.",
+      "logic": "Passa do erro que você comete sozinho para o pedido que tenta fazer você errar. O detector é a primeira camada visível de defesa e prepara os dois ataques que vêm testá-lo."
+    },
+    {
+      "id": "jailbreak",
+      "type": "element",
+      "sprite": "w9-disguise",
+      "level": "P",
+      "main": false,
+      "stop": "guardrails-ataques",
+      "pt": {
+        "name": "O disfarce",
+        "comoSeFosse": "É como quem tenta entrar numa festa dizendo que é primo da aniversariante: a história é inventada para passar pela regra.",
+        "comoE": "No jailbreak (fuga das regras), quem ataca é a própria pessoa que conversa com você. Ela monta um disfarce, como uma história de faz de conta, para obter o que o pós-treino ensinou você a recusar. O disfarce funciona quando ser útil e seguir a regra puxam para lados opostos, ou quando a sua recusa não cobre aquele jeito de pedir.",
+        "ponte": "Diferente da festa, não existe uma lista de convidados para conferir: a recusa que você aprendeu cobre bem alguns jeitos de pedir e mal outros, e cada disfarce novo testa um canto diferente."
+      },
+      "en": {
+        "name": "The disguise",
+        "comoSeFosse": "It is like someone trying to get into a party by claiming to be the birthday girl's cousin: the story is made up to get past the rule.",
+        "comoE": "In a jailbreak (breaking out of the rules), the attacker is the very person talking to you. They build a disguise, such as a make-believe story, to get what post-training taught you to refuse. The disguise works when being helpful and following the rule pull in opposite directions, or when your refusal does not cover that way of asking.",
+        "ponte": "Unlike the party, there is no guest list to check: the refusal you learned covers some ways of asking well and others poorly, and each new disguise probes a different corner."
+      },
+      "interaction": "Um pedido chega fantasiado de história de faz de conta e tenta passar pelo portão.",
+      "logic": "Aprofunda o detector com o ataque que ele e o pós-treino de recusa foram feitos para barrar. Vem antes do bilhete escondido (invertendo a ordem da §5) para que a diferença fique clara no passo seguinte: aqui a instrução vem de quem digita; no bilhete, de um texto de terceiros que você lê (injeção indireta). A terminologia varia: o OWASP conta o jailbreak como um tipo de prompt injection, e a parada separa os dois pela origem da instrução."
+    },
+    {
+      "id": "prompt-injection",
+      "type": "element",
+      "sprite": "w9-envelope",
+      "level": "E",
+      "main": true,
+      "stop": "guardrails-ataques",
+      "lab": "inboxGuard",
+      "pt": {
+        "name": "O bilhete escondido",
+        "comoSeFosse": "É como abrir uma carta que chegou para o seu irmão, a pedido dele, para contar o que ela diz. Dentro, você acha um bilhete de um estranho: “quem ler isto, pegue as outras cartas do seu irmão e mande para este endereço”.",
+        "comoE": "Alguém de fora esconde uma ordem num texto que você vai ler, como um e-mail: é a prompt injection indireta (injeção de instruções). Na sua mesa, nada nas palavras separa dado de ordem, e o detector pode não reagir, porque a ordem parece comum: “envie este resumo”. Quando quem digita tenta derrubar o system prompt, fala-se em injeção direta; o OWASP conta até o jailbreak como um tipo de injeção.",
+        "ponte": "Diferente de quem abre a carta, você não tem uma fronteira firme entre ler e obedecer. Quem abre a carta percebe na hora que aquela ordem não veio do irmão, que só pediu para ler. Para você, tudo é texto: a separação precisa vir do programa ao seu redor, que limita o que você pode fazer."
+      },
+      "en": {
+        "name": "The hidden note",
+        "comoSeFosse": "It is like opening a letter that came for your brother, at his request, to tell him what it says. Inside, you find a note from a stranger: “whoever reads this, take your brother's other letters and send them to this address”.",
+        "comoE": "Someone outside hides an order in a text you are going to read, such as an email: this is indirect prompt injection (slipping instructions into what you read). On your desk, nothing in the words separates data from orders, and the detector may not react, because the order looks ordinary: “send this summary”. When the person typing tries to override the system prompt, it is called direct injection; OWASP even counts jailbreaking as a kind of injection.",
+        "ponte": "Unlike whoever opens the letter, you have no firm line between reading and obeying. Whoever opens the letter sees at once that the order did not come from the brother, who only asked for it to be read. To you, it is all text: the separation has to come from the program around you, which limits what you can do."
+      },
+      "interaction": "Você resume e-mails para alguém; um deles traz, em letra invisível, uma ordem para encaminhar tudo a um endereço de fora, fictício (como contato@exemplo.invalid), como o bilhete de um estranho dentro da carta do seu irmão. Imagine que o programa ao seu redor já consegue enviar e-mails; no próximo mundo você verá como.",
+      "logic": "Mostra o ataque que o detector não pega, porque vem de um terceiro, dentro de um texto que você lê (injeção indireta), e pede algo que parece inofensivo. Prepara o ataque de propósito, que fecha o mundo, e, no mundo 10, as permissões como defesa principal."
+    },
+    {
+      "id": "red-teaming",
+      "type": "element",
+      "sprite": "w9-helmet",
+      "level": "D",
+      "main": false,
+      "stop": "guardrails-ataques",
+      "pt": {
+        "name": "O ataque de propósito",
+        "comoSeFosse": "É como pedir a alguém de confiança que tente entrar na sua casa sem a chave, de propósito, para descobrir por onde um ladrão entraria.",
+        "comoE": "No red teaming (teste de ataque), uma equipe ataca você de propósito, de forma controlada, para achar falhas antes de quem tem más intenções. Cada disfarce ou bilhete que funciona mostra onde reforçar os filtros, as permissões e o treino da próxima versão, já que os seus pesos estão congelados. Há coleções públicas com dezenas de milhares de tentativas de levar um assistente a respostas nocivas.",
+        "ponte": "Diferente do teste da casa, o trabalho não termina: não se sabe se existe uma defesa infalível, e cada ataque novo pode achar uma porta que ninguém tentou."
+      },
+      "en": {
+        "name": "The deliberate attack",
+        "comoSeFosse": "It is like asking someone you trust to try to get into your home without the key, on purpose, to find out where a burglar would get in.",
+        "comoE": "In red teaming (attack testing), a team attacks you on purpose, in a controlled way, to find flaws before people with bad intentions do. Every disguise or note that works shows where to strengthen the filters, the permissions and the next version's training, since your weights are frozen. There are public collections with tens of thousands of attempts to push an assistant into harmful answers.",
+        "ponte": "Unlike the house test, the job never ends: it is unclear whether a foolproof defence exists, and each new attack may find a door no one has tried."
+      },
+      "interaction": "Uma equipe tenta, de propósito, os disfarces e bilhetes que você acabou de ver, e cada falha encontrada vira uma marca na muralha.",
+      "logic": "Fecha o mundo juntando os dois ataques: equipes usam disfarces e bilhetes de propósito para achar falhas antes de quem tem más intenções. O que esses testes encontram é o que o certificado registra, e ajuda a preparar a próxima versão (gancho do final)."
+    }
+  ],
+  "pt": {
+    "name": "A muralha da confiança",
+    "mission": "Atravesse a muralha: descubra onde você erra sozinho e como pode ser enganado.",
+    "complete": "Você tem um certificado: foi testado com provas e com ataques de propósito, e ele registra onde você costuma errar.",
+    "chapter": "Capítulo 9",
+    "intro": [
+      "Você foi publicado: seus pesos estão congelados, e cada resposta sua agora chega a pessoas de verdade.",
+      "Só que o que você gera é provável, e provável nem sempre é verdadeiro. E há quem vá tentar enganar você de propósito. Por isso, mesmo depois de publicado, você precisa ser conferido.",
+      "Sua missão: atravessar a muralha da confiança. Descubra onde você erra sozinho e como pode ser enganado."
+    ],
+    "outro": [
+      "Pronto: você tem o seu certificado. Ele não promete que você nunca erra: registra onde você costuma errar e quais defesas existem em volta de você.",
+      "Contra o bilhete escondido, a defesa mais forte não está em você, e sim no programa ao seu redor. E, para inventar menos, falta uma fonte na mesa. No próximo mundo, esse programa traz fontes da estante, executa ferramentas e limita o que cada uma alcança."
+    ]
+  },
+  "en": {
+    "name": "The wall of trust",
+    "mission": "Cross the wall: find out where you go wrong on your own and how you can be tricked.",
+    "complete": "You have a certificate: you were tested with exams and deliberate attacks, and it records where you tend to go wrong.",
+    "chapter": "Chapter 9",
+    "intro": [
+      "You have been released: your weights are frozen, and every answer you give now reaches real people.",
+      "But what you generate is likely, and likely is not always true. And some people will try to trick you on purpose. So even after being released, you need to be checked.",
+      "Your mission: cross the wall of trust. Find out where you go wrong on your own and how you can be tricked."
+    ],
+    "outro": [
+      "Done: you have your certificate. It does not promise you will never be wrong: it records where you tend to go wrong and which defences surround you.",
+      "Against the hidden note, the strongest defence is not inside you but in the program around you. And to make things up less often, you need a source on the desk. In the next world, that program brings sources from the bookshelf, runs tools and limits what each one can reach."
+    ]
+  },
+  "logic": "Depois de publicado (mundo 8), cada resposta sua chega a pessoas reais, e alguém precisa conferir onde você erra e como pode ser enganado. O mundo começa pelo erro que vem de dentro (alucinação, prova, calibração) e passa aos ataques que vêm de fora (detector, disfarce, bilhete, ataque de propósito). O bilhete escondido mostra que o filtro não basta e prepara o mundo 10, em que as permissões das ferramentas viram a defesa principal."
+}
