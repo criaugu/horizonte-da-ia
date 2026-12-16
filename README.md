@@ -2,7 +2,7 @@
 
 **THoAI** (de *The Horizon of AI*, o nome em inglês) é um **jogo de aventura em pixel art** sobre como a IA generativa funciona, em PT e EN. Você é um modelo de IA recém-criado: anda pelos mundos, conversa com cada elemento que forma uma IA e se monta, peça por peça. Cada elemento explica uma parte da IA em dois tempos, **"como se fosse"** (uma comparação conhecida) e **"como é"** (o que acontece de verdade), e o coração de cada mundo são os **laboratórios**: você mexe numa entrada e vê o mecanismo responder. Sem vidas, pontos ou punição.
 
-Especificação: `auditoria/proposta-horizonte-v4-jogo.md`. Público: pessoas da área de tecnologia sem formação em IA. Todo texto segue `docs/guia-de-linguagem.md`.
+Público: pessoas da área de tecnologia sem formação em IA. Todo texto segue `docs/guia-de-linguagem.md`.
 
 **Estado em 27/10/2026:** jogáveis a abertura, o perfil, a vila, os **10 mundos** e a feira dos modelos, em fases laterais: **73 conceitos** (29 essenciais) e **30 paradas**, com **20 laboratórios**. A jornada termina na cena final, o horizonte. A planilha-base (`npm run planilha:exportar`) é a fonte de trabalho do conteúdo.
 
@@ -22,7 +22,6 @@ src/game/           o jogo: arte por código, motor, interface (markup/, js/, cs
 scripts/            validate.js, build.js, export.js, smoke-test.js, a11y-check.js
 gaveta/             o que saiu do produto e continua consultável (atlas do corpo, jornada 3D v1) — ver gaveta/README.md
 vendor/dev/         axe-core, só para o teste de acessibilidade (nunca entra no dist)
-auditoria/          propostas, relatórios e testes
 dist/               gerado pelo build — não editar à mão
 ```
 

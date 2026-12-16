@@ -17,7 +17,7 @@ const BODY_SYSTEMS = ['nervoso', 'esqueletico', 'circulatorio', 'tegumentar', 'i
 const GAP_PLACEHOLDER = /^(—|-)$|complementar, opcional|complementary, optional|reaproveita vocabul|reflexão, não equivalência/i;
 const GAP_MIN = 40;
 
-// Rough mesh envelopes per anchor.part, in normalized body space (see auditoria/brief-execucao.md).
+// Rough mesh envelopes per anchor.part, in normalized body space (internal execution brief, kept out of the repository).
 // +x = patient's LEFT, +z = front, y 0 = feet, 1 = top of head.
 const PART_BOUNDS = {
   head: { x: [-0.45, 0.45], y: [0.875, 0.985], z: [-0.42, 0.56] },
