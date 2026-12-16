@@ -1,11 +1,10 @@
 dist/
 node_modules/
 
-# relatórios e perfis do teste de acessibilidade (npm run test:a11y)
-auditoria/horizonte/a11y-run*/profile/
-
-# saídas do teste no navegador (capturas e resultados, refeitos a cada npm run test:a11y)
-auditoria/horizonte/a11y-run*/
+# propostas, relatórios, decisões de sessões e saídas do teste de acessibilidade (npm run test:a11y):
+# ficam só no computador. Decisão de 16/12/2026: o repositório público leva só o que ajuda a
+# entender, usar e avaliar o jogo.
+auditoria/
 
 # cache local da ferramenta de mapa do código (Understand Anything): logs, pid
 .ua/

@@ -13,4 +13,4 @@ Os textos de anatomia, as posições no corpo e as fontes de biologia continuam 
 
 A jornada antiga **não roda mais sozinha**: os módulos que ela compartilhava (laboratórios, som, textos) foram para `src/core/` e passaram a servir ao jogo. A gaveta fica como referência, não como produto.
 
-Decisão de 19/10/2026; ver `auditoria/proposta-horizonte-v4-jogo.md`.
+Decisão de 19/10/2026 (proposta interna do jogo, fora do repositório).
